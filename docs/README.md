@@ -25,4 +25,5 @@ tags: [indice]
 
 - [Jueces del track](jueces-del-track.md): quiénes son Gabriel y Johanna, qué valoran y cómo ajustar el pitch.
 - [Fuentes de datos](fuentes-de-datos-croma.md): qué sirve de Croma y de datos abiertos para rutas, sedes y mapa de calor.
+- [LegalApp: datos y huecos](legalapp-datos-y-huecos.md): API abierta de LegalApp (rutas, 30.529 instituciones con lat/long, minutas), qué le falta y con qué completarlo.
 - [Autorización de datos personales](autorizacion-datos-personales.md): requisitos de la Ley 1581 y el texto del check.
