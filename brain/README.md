@@ -11,6 +11,7 @@ Fuente de esta carpeta: el `README.md` raíz y los documentos de `docs/`. **No d
 - **[03-ejecucion-y-qa.md](03-ejecucion-y-qa.md)** — Entregables por orden, quién responde por cada uno, criterios de aceptación y cómo se mide.
 - **[04-herramientas.md](04-herramientas.md)** — Las 5 piezas de datos/verificación (Croma, Firecrawl, TypeSafe/Jev, MotherDuck, ClickHouse): para qué sirven, cómo se demuestran y su estado (propuesto vs conectado/probado). Incluye la regla de credenciales.
 - **[05-historias-usuario.md](05-historias-usuario.md)** — HU-01 a HU-04 con criterios Dado/Cuando/Entonces y mapeo a pantallas; riesgo primero, solo datos sintéticos.
+- **[casisticas/](casisticas/README.md)** — banco canónico de 60 casos sintéticos (matriz final) para el ruteador: `id | tema | pregunta | accion | ruta | no_hacer | referencias`, con fuentes oficiales verificadas. Markdown ([casos.md](casisticas/casos.md)) y JSONL ([casos.jsonl](casisticas/casos.jsonl)).
 - **[diseno/](diseno/README.md)** — Mockups estáticos (SVG) de las cuatro pantallas de la demo, mapeados a las historias.
 
 ## Convención de certeza
