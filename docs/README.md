@@ -1,0 +1,26 @@
+---
+title: "Documentos del equipo"
+date: 2026-12-12
+tags: [indice]
+---
+
+# Documentos del equipo
+
+Índice de `docs/`. Se abre como vault de Obsidian (carpeta raíz del repo) y se lee igual en GitHub. Los enlaces son relativos.
+
+## Producto y decisiones
+
+- [Lo que sabemos hasta ahora](2026-12-12-insights-de-las-dos-reuniones.md): qué pide el reto, qué producto definimos, piezas A a J y cruce con el jurado. Empezar aquí.
+- [Consenso del equipo](2026-12-12-consenso-final.md): lo decidido, lo que choca entre documentos y lo pendiente.
+- [Mapa de la persona](mapa-de-la-persona.html): qué puede hacer la persona y de qué depende (HTML, abrir con doble clic).
+
+## Transcripciones
+
+- [Apertura del track de Justicia](transcripciones/2026-12-12-apertura-reto-justicia.md): lo que dijeron jurados y mentores, limpio, para citar frases.
+- [Planificación del equipo, por tema](transcripciones/2026-12-12-planificacion-por-tema.md): la reunión de 1:00 a 2:05 p. m. ordenada por tema.
+
+## Referencia
+
+- [Jueces del track](jueces-del-track.md): quiénes son Gabriel y Johanna, qué valoran y cómo ajustar el pitch.
+- [Fuentes de datos](fuentes-de-datos-croma.md): qué sirve de Croma y de datos abiertos para rutas, sedes y mapa de calor.
+- [Autorización de datos personales](autorizacion-datos-personales.md): requisitos de la Ley 1581 y el texto del check.
