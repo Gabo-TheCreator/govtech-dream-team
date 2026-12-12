@@ -116,7 +116,7 @@ Lo que la demo necesita y para cuándo. El reparto y la forma de construirlo son
 
 ## Documentos
 
-- [Producto: casos de prueba, pantallas y requisitos del hackatón](docs/producto-casos-de-prueba-y-requisitos.md)
+- [Producto: las historias que la aplicación resuelve, pantallas y requisitos del hackatón](docs/producto-casos-de-prueba-y-requisitos.md)
 - [Lo que sabemos hasta ahora: qué pide el reto y qué producto definimos](docs/2026-12-12-insights-de-las-dos-reuniones.md)
 - [Mapa de lo que puede hacer la persona y de qué depende](docs/mapa-de-la-persona.html) (descargar y abrir con doble clic)
 - [Mapa de acción hasta la entrega](docs/mapa-de-accion.png) ([PDF](docs/mapa-de-accion.pdf))
@@ -132,4 +132,4 @@ Lo que la demo necesita y para cuándo. El reparto y la forma de construirlo son
 
 Domingo 13 de diciembre antes de la 1:00 p. m.: video de máximo 2 minutos (obligatorio), enlace del producto (obligatorio) y pitch deck (opcional; lo hacemos). **Confirmado el 12 de diciembre en la página oficial del evento:** «Las entregas cierran el domingo a las 13:00». La versión de las 9:50 a. m. era de una agenda anterior.
 
-La lista completa de requisitos está en [Producto: casos de prueba, pantallas y requisitos](docs/producto-casos-de-prueba-y-requisitos.md#3-requisitos-del-hackatón).
+La lista completa de requisitos está en [Producto: casos de prueba, pantallas y requisitos](docs/producto-casos-de-prueba-y-requisitos.md#5-requisitos-del-hackatón).

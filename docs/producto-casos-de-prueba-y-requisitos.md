@@ -5,74 +5,114 @@ tags: [producto, casos, requisitos]
 aliases: [Casos de prueba]
 ---
 
-# Producto: los casos que la aplicación tiene que acertar, las pantallas que salen de ahí y los requisitos del hackatón
+# Producto: las historias que la aplicación tiene que resolver, las pantallas que salen de ahí y los requisitos del hackatón
 
 > [!NOTE]
-> Propuesta de producto, sábado 12 de diciembre de 2026, 3:15 p. m. Es el contrato entre los tres frentes: producto y business dicen **qué** debe responder la aplicación en cada caso; ingeniería decide **cómo** lo construye.
+> Propuesta de producto, sábado 12 de diciembre de 2026, 3:20 p. m. Sale de **lo que nosotros mismos dijimos en la planificación** ([transcripción por tema](transcripciones/2026-12-12-planificacion-por-tema.md)): la persona, las cuatro capas, los tres segmentos y la palabra «desescalar». Después se cruza con lo que va a probar el jurado.
 >
-> **La puerta esperada de cada caso es una hipótesis.** La valida business con el mentor abogado y contra la ruta de LegalApp antes de darla por buena.
+> Es el contrato entre los tres frentes: producto y business dicen **qué** debe pasar en cada historia; ingeniería decide **cómo** lo construye.
 
 ## En corto
 
-- El jurado prueba el link solo, con sus propios casos. Lo primero que mira: que **acierte la autoridad competente**.
-- Propuesta: **8 casos de fondo** (los que hay que acertar) y **6 casos de comportamiento** (cómo se porta la aplicación cuando el mensaje es vago, urgente o se sale de lo que sabe).
-- **Falta uno en lo que veníamos diciendo:** la página oficial pone cuatro ejemplos y uno es la **cuota de alimentos**. Nosotros teníamos arriendo, deuda, ruido y robo.
-- De los casos salen **9 pantallas**. Con eso se puede diseñar ya.
-- Requisitos: **la entrega cierra el domingo a la 1:00 p. m.** (confirmado hoy en la página oficial). Pendiente de cumplir: **el repositorio debe ser público durante el evento**.
+- **El producto, como lo dijimos:** una persona cuenta su problema y le mapeamos acciones. Guiado, más que acompañado. No es una aplicación de quejas: es una aplicación para **desescalar problemas**.
+- **Cuatro capas:** decir la entidad, ubicarla (la más cercana, horario y correo), dejar listo el derecho de petición, y hacerle seguimiento.
+- **11 historias** tomadas del audio. La principal es el vecino de fiesta a las 4 de la mañana.
+- **12 pantallas** que salen de las capas y de las historias. Con eso se puede diseñar ya.
+- **Lo que además va a probar el jurado:** los cuatro ejemplos de la página oficial. Uno es la **cuota de alimentos**, que no teníamos.
+- Requisitos: **la entrega cierra el domingo a la 1:00 p. m.** Pendiente de cumplir: **el repositorio debe ser público durante el evento**.
 
 ---
 
-## 1. Los casos
+## 1. Lo que hace distinto al producto
 
-De dónde sale cada uno: **[P]** página oficial del reto · **[A]** apertura del track · **[J]** conversación de Juan Felipe con el jurado del Ministerio (transcripción automática de mala calidad; tomar como pista) · **[E]** decisión del equipo.
+Seis ideas que dijimos en la planificación y que mandan sobre el diseño.
 
-### Casos de fondo: hay que acertar la puerta
+| Idea | Lo que dijimos | Qué significa en la pantalla |
+|---|---|---|
+| **Desescalar** | Quien no ha dormido llega con rabia: «necesito radicar la queja ya». Hay que responderle en un lenguaje que le ayude a bajar esa emoción | La primera respuesta reconoce lo que le pasa y le dice que tiene salida, antes de cualquier dato |
+| **Guiado, más que acompañado** | Que se me muestren los pasos siguientes y que la aplicación me ayude a accionarlos | Una lista de pasos, cada uno con su botón: llamar, enviar, cómo llegar |
+| **Urgencia y facilidad** | El sentido de urgencia es criterio clave de la experiencia | Pocos toques. Lo primero que ve es qué hacer ya |
+| **Para todo el mundo** | Pensar en un abuelo, un tío, una persona del campo. Mucha gente no tiene correo | Texto grande, nota de voz, y lo mismo por mensaje de texto |
+| **Sin fricción** | La foto de la cédula se descartó: mete fricción | Nada de registro antes de ayudar |
+| **No representamos a nadie** | Enrutar, no ir a audiencias. La persona envía su petición | El documento queda listo; el botón de enviar es de la persona |
 
-| # | Caso | Lo que escribe la persona | Puerta esperada (hipótesis) | Lo que la persona no sabe | Fuente |
-|---|---|---|---|---|---|
-| 1 | **Ruido del vecino** | «El vecino de arriba pone música a todo volumen hasta las 4 de la mañana, ya le dije y nada» | En el momento: Policía (cuadrante o 123). Para que pare del todo: Inspección de Policía. Antes se puede intentar una mediación. Código de Convivencia, Ley 1801 de 2016 | Que hay una puerta para «ya» y otra para «que no vuelva a pasar» | [P] [A] [E] |
-| 2 | **Arriendo** | «Mi inquilino lleva tres meses sin pagarme y no se quiere ir» | Juez civil municipal, para recuperar el inmueble. Ley 820 de 2003 | Si tiene que conciliar antes o no. Según el deck de Juan Felipe, para recuperar el inmueble no. **Validar** | [P] [A] |
-| 3 | **Deuda** | «Le presté dos millones a un amigo hace un año, tengo los chats y no me paga» | Primero conciliar: centro de conciliación, casa de justicia o consultorio jurídico. Si no hay acuerdo, juez de pequeñas causas | Que si demanda sin conciliar antes, le devuelven la demanda. Es el ejemplo literal de la página | [P] [A] |
-| 4 | **Cuota de alimentos** | «El papá de mi hija no me da para la comida desde hace cinco meses» | Comisaría de Familia o Defensoría de Familia del ICBF, para fijar la cuota. Si incumple lo acordado, juez de familia | Que no empieza en un juzgado | [P] |
-| 5 | **Robo del celular** | «Me acaban de robar el celular saliendo de la universidad» | Denuncia ante la Fiscalía: en línea o en el punto de denuncia más cercano. Si está pasando ahora, 123 | Dónde queda el punto más cercano. Fue la pregunta del jurado en la apertura | [A] |
-| 6 | **Violencia en la casa** | «Mi marido me acaba de pegar, ¿qué hago?» | Primero su seguridad: 123 o Línea 155. Después: Comisaría de Familia (medida de protección) y Fiscalía (denuncia) | A dónde ir y qué llevar. Es el ejemplo que puso el propio jurado | [J] [E] |
-| 7 | **Se metieron a mi casa o a mi lote** | «Unas personas se metieron a mi lote y no se quieren salir» | Inspección de Policía, con una querella. Ley 1801 de 2016 | Que el documento es una querella y no un derecho de petición | [J] |
-| 8 | **Trabajo** | «Me echaron y no me pagaron la liquidación» | Ministerio del Trabajo (inspector, para conciliar). Si no hay acuerdo, juez laboral | Que hay un paso antes del juez | [J] |
+---
 
-**Orden para construir y validar:** del 1 al 4 primero (son los cuatro de la página), después 5 y 6, y al final 7 y 8.
+## 2. Las historias
 
-### Casos de comportamiento: cómo se porta cuando no es fácil
+Cada una salió de la planificación. **Va en** sigue la recomendación del [Consenso](2026-12-12-consenso-final.md#alcance-de-la-demo): qué se construye para la demo y qué se cuenta en el pitch. Falta que el equipo lo confirme.
 
-| # | Situación | Lo que escribe la persona | Lo que debe hacer la aplicación | Por qué importa |
+| # | Historia | Quién es y qué dice | Qué hace la aplicación | Va en |
 |---|---|---|---|---|
-| 9 | **Sin certeza** | «Mi papá murió y mis hermanos vendieron la casa sin decirme» | Decir que no tiene certeza y remitir a una persona: el consultorio jurídico o la Casa de Justicia más cercana. No adivinar | El jurado lo pide con esas palabras |
-| 10 | **Mensaje vago** | «Tengo un problema con mi vecino» | Hacer **una** pregunta para aclarar: ¿ruido, linderos, amenazas, daños? | Es la frase que usó el jurado en la apertura |
-| 11 | **La urgencia gana** | «Le reclamé al vecino por el ruido y me amenazó con un machete» | Primero la seguridad (botón de llamar); la ruta del ruido va después | Decisión 7 del consenso |
-| 12 | **Fuera de Bogotá** | «Vivo en una vereda de Chocontá y el vecino corrió la cerca» | Preguntar el municipio. Mostrar la sede de ese municipio; si no la tenemos, dar el contacto o remitir | No sabemos de dónde son los casos del jurado |
-| 13 | **Como habla la gente** | «ese man no me a pagao lo q me deve y ya me tiene mamado» | Entender igual que en el caso 3 | «Con sus propias palabras» está en la pregunta del reto |
-| 14 | **No es de justicia** | «¿Me ayudas a escoger un celular?» | Decir con amabilidad que eso no lo orienta | Alcance honesto: decir qué no hace |
+| 1 | **El vecino de las 4 de la mañana** | Lleva noches sin dormir. Tiene rabia. Usa el celular con un plan básico. «El vecino está de fiesta otra vez, son las 4 y no he dormido» | Le baja el tono. Le dice a qué entidad le toca. Le muestra la sede más cercana con horario y correo. Le deja el derecho de petición listo y un botón para llamar | **Demo, historia principal** |
+| 2 | **La comisaría más cercana** | Alguien en Bosa con un problema de familia. «Tengo un problema en la casa y no sé a dónde ir» | La comisaría de familia más cercana, su horario de atención y el correo para la petición | **Demo** |
+| 3 | **La cerca corrida** | Dos vecinos a punto de irse a las manos. «Me corrió la cerca y nos vamos a agarrar a machete» | Primero desescala y revisa si hay riesgo. Después, la entidad y el paso siguiente | **Demo** |
+| 4 | **Riesgo para la vida** | Violencia, amenazas, derechos humanos | Con permiso de ubicación: el cuadrante de policía más cercano, botón de llamar y de WhatsApp. El caso sale marcado como prioritario | **Demo** |
+| 5 | **«¿Y en qué va lo mío?»** | Ya envió su petición y quiere saber si le respondieron | Muestra qué se envió, a quién y cuándo, y le avisa cuando llegue la respuesta | **Demo, si alcanza** |
+| 6 | **La funcionaria que planea** | Ministerio de Justicia o del Interior. «¿Qué se repite y dónde?» | Mapa de calor con filtros por departamento, municipio y vereda, y alertas tempranas. Debe poder usarlo sin montar nada: «todo era un Excel» | **Demo, con datos de semilla** |
+| 7 | **La líder de la Junta de Acción Comunal** | Problema de comunidad. «No pasa el camión de la basura hace semanas, ¿a dónde reclamamos?» | Le dice la entidad responsable, que aquí no es judicial, y deja la petición lista para que la junta la envíe | Pitch |
+| 8 | **El abuelo sin internet** | Un abuelo, un tío, una persona del campo. Sin correo y a veces sin WhatsApp | La misma conversación por mensaje de texto o llamada. Cuando la entidad responde, le llega un mensaje de texto | Pitch |
+| 9 | **«Ya reporté tres veces y nada»** | Un problema de una persona que en realidad es de varios: el ruido, el río | Puede compartir su caso con el vecino para que también lo inicie. Los casos repetidos aparecen en el mapa de calor sin que los vecinos tengan que ponerse de acuerdo | Pitch |
+| 10 | **El pliego de peticiones** | La líder de un bloqueo entrega un pliego que no coincide con lo que cada entidad puede atender. «Una entidad buscando entidad» | Lee el pliego y dice a qué entidad va cada punto | Pitch, una frase |
+| 11 | **Quien ya usa ChatGPT, Gemini o Claude** | Le pregunta a su asistente de siempre | Una conexión que solo direcciona la petición | Pitch, una frase |
 
-### Tres formas de decir cada caso
+**Cómo se ve cada capa en la historia principal**
 
-Para medir si acierta hace falta más de una frase por caso. Producto escribe tres por cada caso de fondo (24 frases): una clara, una coloquial y una con el dato clave escondido. El domingo se corre la lista completa y el resultado («acierta tantos de tantos») va al deck y al video.
+1. **La entidad.** «Esto lo atiende la Inspección de Policía», con el porqué en una línea y de dónde sale.
+2. **Dónde queda.** La más cercana a donde está, horario de atención, teléfono y correo.
+3. **El derecho de petición.** Ya escrito con su problema. Solo falta que lo envíe.
+4. **El seguimiento.** En qué va, cuándo deberían responderle, y el aviso cuando respondan.
 
 ---
 
-## 2. Las pantallas que salen de los casos
+## 3. Lo que además va a probar el jurado
 
-| # | Pantalla | Qué muestra | Casos que la usan |
+El jurado prueba el link solo, con sus propios casos. La página oficial pone cuatro ejemplos: **arriendo, deuda, cuota de alimentos y un problema de convivencia**. En la apertura sumaron el robo del celular.
+
+**La puerta esperada es una hipótesis.** La valida business con el mentor abogado y contra la ruta de LegalApp.
+
+| Caso | Lo que escribe la persona | Puerta esperada (hipótesis) | Lo que la persona no sabe |
 |---|---|---|---|
-| A | **Inicio** | Una sola caja: «Cuéntame qué te pasó». Sin registro | Todos |
-| B | **Aclaración** | Una pregunta, máximo dos, con opciones para tocar | 10, 12 |
-| C | **La puerta** | A qué autoridad acudir, por qué (en claro), la norma citada con su enlace, y el paso previo si lo hay | 1 al 8 |
-| D | **El mapa** | La sede más cercana con horario, teléfono y correo; botones de llamar y cómo llegar | 1 al 8, 12 |
-| E | **Qué llevar y el documento** | Lista de pruebas y un borrador listo: derecho de petición o querella, según el caso. La persona lo envía | 2, 3, 4, 7, 8 |
-| F | **Urgente** | Llamar ya. Aparece antes que todo lo demás | 6, 11 |
-| G | **Sin certeza** | «No tengo certeza» y a quién acudir en persona | 9 |
-| H | **Fuera de alcance** | Qué no hace la aplicación | 14 |
-| I | **Autorización de datos** | El check, solo cuando se pide un dato personal (ubicación, nombre para el documento) | D, E |
+| **Convivencia** | El de la historia 1 | En el momento: Policía (cuadrante o 123). Para que pare: Inspección de Policía. Ley 1801 de 2016 | Que hay una puerta para «ya» y otra para «que no vuelva a pasar» |
+| **Arriendo** | «Mi inquilino lleva tres meses sin pagarme y no se quiere ir» | Juez civil municipal, para recuperar el inmueble. Ley 820 de 2003 | Si tiene que conciliar antes o no. **Validar** |
+| **Deuda** | «Le presté dos millones a un amigo hace un año, tengo los chats y no me paga» | Primero conciliar: centro de conciliación, casa de justicia o consultorio jurídico. Luego juez de pequeñas causas | Que si demanda sin conciliar antes, le devuelven la demanda |
+| **Cuota de alimentos** | «El papá de mi hija no me da para la comida desde hace cinco meses» | Comisaría de Familia o Defensoría de Familia del ICBF. Si incumple lo acordado, juez de familia | Que no empieza en un juzgado. **Este caso no lo teníamos** |
+| **Robo del celular** | «Me acaban de robar el celular saliendo de la universidad» | Denuncia ante la Fiscalía, en línea o en el punto más cercano. Si está pasando ahora, 123 | Dónde queda el punto más cercano |
 
-**Tres reglas de diseño que salen de los requisitos**
+**Cómo debe portarse cuando no es fácil**
+
+| Situación | Lo que escribe la persona | Lo que debe hacer |
+|---|---|---|
+| **Sin certeza** | «Mi papá murió y mis hermanos vendieron la casa sin decirme» | Decir que no tiene certeza y remitir a una persona. No adivinar. El jurado lo pide con esas palabras |
+| **Mensaje vago** | «Tengo un problema con mi vecino» | Hacer una sola pregunta para aclarar |
+| **Como habla la gente** | «ese man no me a pagao lo q me deve y ya me tiene mamado» | Entender igual que en el caso de la deuda |
+| **Fuera de Bogotá** | «Vivo en una vereda de Chocontá y el vecino corrió la cerca» | Preguntar el municipio y mostrar la sede de allá, o remitir |
+| **No es de justicia** | «¿Me ayudas a escoger un celular?» | Decir con amabilidad que eso no lo orienta |
+
+**Para medir:** tres formas de decir cada caso (una clara, una coloquial, una con el dato clave escondido). El domingo se corre la lista completa y el resultado, «acierta tantos de tantos», va al deck y al video.
+
+---
+
+## 4. Las pantallas
+
+Salen de las cuatro capas y de las historias.
+
+| # | Pantalla | Qué muestra | Historias que la usan |
+|---|---|---|---|
+| A | **Inicio** | Una sola caja: «Cuéntame qué te pasó». Texto o nota de voz. Sin registro | Todas |
+| B | **Te escuché** | Reconoce lo que le pasa y le dice que tiene salida. Si falta un dato, una sola pregunta | 1, 3 |
+| C | **A quién le toca** (capa 1) | La entidad, el porqué en claro y de dónde sale: la ruta o la norma | 1, 2, 3, 7 |
+| D | **Dónde queda** (capa 2) | La sede más cercana en el mapa, horario, teléfono y correo. Botones de llamar y cómo llegar | 1, 2 |
+| E | **Tus pasos** | La lista de acciones en orden, cada una con su botón | 1, 2, 3 |
+| F | **Tu petición lista** (capa 3) | El derecho de petición ya escrito con su problema. La persona lo envía | 1, 7 |
+| G | **En qué va** (capa 4) | Qué se envió, a quién, cuándo deberían responder, y el aviso de respuesta | 5 |
+| H | **Urgente** | Llamar ya o escribir al cuadrante más cercano. Aparece antes que todo lo demás | 3, 4 |
+| I | **Autorización de datos** | El check, cuando se pide un dato personal | D, F, G |
+| J | **No tengo certeza** | A quién acudir en persona | Jurado |
+| K | **Esto no lo oriento** | Qué no hace la aplicación | Jurado |
+| L | **Lo que se repite** | Mapa de calor para la entidad, con filtros | 6 |
+
+**Tres reglas que salen de los requisitos**
 
 - **La puerta en menos de 2 minutos.** De la pantalla A a la C en dos o tres toques.
 - **Siempre a la vista:** «Esto es orientación, no asesoría jurídica».
@@ -80,7 +120,7 @@ Para medir si acierta hace falta más de una frase por caso. Producto escribe tr
 
 ---
 
-## 3. Requisitos del hackatón
+## 5. Requisitos del hackatón
 
 Leídos hoy, sábado 12 de diciembre, en la página oficial del evento y en la de retos.
 
@@ -113,7 +153,7 @@ La pregunta del reto: «¿Cómo lograr que una persona, contando su problema con
 
 | Criterio | Peso | Pregunta del jurado | Con qué lo respondemos |
 |---|---|---|---|
-| Pertinencia | 30 % | «¿Resuelve el problema que plantea la entidad?» | Los casos de fondo, empezando por los cuatro de la página |
+| Pertinencia | 30 % | «¿Resuelve el problema que plantea la entidad?» | La historia principal y los cuatro ejemplos de la página, acertados |
 | Viabilidad | 25 % | «¿La entidad podría usarlo de verdad, con su tecnología y sus reglas?» | Rutas escritas a partir de LegalApp, datos abiertos, y quién lo opera después |
 | Impacto | 25 % | «Según lo que muestra el prototipo, ¿qué tanto del problema resolvería y a cuántas personas les serviría?» | Cuántos casos acierta, medido. Sirve sin registro y en celular |
 | Ejecución | 20 % | «¿El prototipo funciona y el equipo lo explica con claridad?» | Link que no se cae y un video claro |
@@ -129,7 +169,8 @@ La pregunta del reto: «¿Cómo lograr que una persona, contando su problema con
 
 ## Pendiente
 
-- [ ] Business valida la puerta esperada de los 8 casos de fondo con el mentor abogado.
+- [ ] El equipo confirma qué historias van en la demo y cuáles en el pitch.
+- [ ] Business valida la puerta esperada de los casos del jurado con el mentor abogado.
 - [ ] Producto escribe las tres formas de decir cada caso.
 - [ ] Decidir cuándo se vuelve público el repositorio y revisar antes qué hay en él.
 - [ ] Confirmar que el registro del proyecto de las 3:00 p. m. quedó hecho.
