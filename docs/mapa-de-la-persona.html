@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de la persona · GovTech Dream Team</title>
+<style>
+:root{
+  --bg:#f3f7fc; --surface:#ffffff; --ink:#0d1a2b; --muted:#536379; --line:#d3deeb;
+  --accent:#1c66e0; --accent-soft:#e2edfd; --on-accent:#ffffff;
+  --alert:#b93a0b; --alert-soft:#fdeadf;
+  --chip:#edf2f8; --ok:#17794a; --ok-soft:#e0f4ea;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#091120; --surface:#101b2d; --ink:#eaf1fa; --muted:#93a5bc; --line:#24344d;
+    --accent:#5ea4ff; --accent-soft:#12264a; --on-accent:#06101f;
+    --alert:#ff9a6e; --alert-soft:#351a10;
+    --chip:#18273d; --ok:#55c890; --ok-soft:#10301f;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#091120; --surface:#101b2d; --ink:#eaf1fa; --muted:#93a5bc; --line:#24344d;
+  --accent:#5ea4ff; --accent-soft:#12264a; --on-accent:#06101f;
+  --alert:#ff9a6e; --alert-soft:#351a10;
+  --chip:#18273d; --ok:#55c890; --ok-soft:#10301f;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.wrap{max-width:1480px;margin:0 auto;padding:36px 32px 56px}
+header.top{display:flex;gap:24px;align-items:flex-start;justify-content:space-between;margin-bottom:28px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0 0 10px}
+h1{font-size:clamp(26px,3.1vw,42px);line-height:1.12;margin:0 0 12px;letter-spacing:-.02em;max-width:22ch;text-wrap:balance}
+.lede{font-size:clamp(16px,1.35vw,19px);color:var(--muted);margin:0;max-width:62ch}
+.lede b{color:var(--ink);font-weight:600}
+button.theme{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--ink);
+  font:inherit;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer}
+button.theme:hover{border-color:var(--accent)}
+
+/* ---------- mapa ---------- */
+.map{position:relative;display:grid;grid-template-columns:minmax(0,1fr) 250px minmax(0,1fr);
+  column-gap:84px;align-items:center;margin-top:8px}
+svg.wires{position:absolute;left:0;top:0;pointer-events:none;z-index:0;overflow:visible}
+svg.wires path{fill:none;stroke:var(--accent);stroke-width:1.6;opacity:.55}
+svg.wires path.alert{stroke:var(--alert);opacity:.8}
+svg.wires path.other{stroke:var(--muted);stroke-dasharray:5 6;opacity:.7}
+.col{display:flex;flex-direction:column;gap:14px;position:relative;z-index:1}
+.hub{position:relative;z-index:1;background:var(--accent);color:var(--on-accent);border-radius:26px;
+  padding:26px 22px;text-align:center}
+.hub .k{font-size:12px;letter-spacing:.1em;text-transform:uppercase;opacity:.8;margin:0 0 10px}
+.hub .who{font-size:23px;line-height:1.18;font-weight:650;letter-spacing:-.01em;margin:0 0 14px}
+.hub .what{font-size:15px;line-height:1.4;margin:0;opacity:.92}
+.hub svg{width:44px;height:44px;margin:0 auto 12px;display:block;stroke:currentColor;fill:none;stroke-width:1.6;
+  stroke-linecap:round;stroke-linejoin:round}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px 58px;position:relative}
+.card .n{position:absolute;left:14px;top:14px;width:32px;height:32px;border-radius:50%;
+  background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:15px;
+  display:flex;align-items:center;justify-content:center}
+.card h3{font-size:18px;line-height:1.25;margin:3px 0 5px;letter-spacing:-.01em}
+.card p{font-size:15px;line-height:1.42;color:var(--muted);margin:0 0 10px}
+.deps{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.deps li{font-size:13px;line-height:1.2;background:var(--chip);border-radius:999px;padding:5px 11px 5px 5px;
+  display:flex;align-items:center;gap:7px;white-space:nowrap}
+.deps li i{font-style:normal;font-weight:700;font-size:11.5px;width:20px;height:20px;border-radius:50%;
+  background:var(--ink);color:var(--bg);display:flex;align-items:center;justify-content:center;flex:none}
+.card.alert{border-color:var(--alert);background:var(--alert-soft)}
+.card.alert .n{background:var(--alert);color:var(--bg)}
+.card.alert h3{color:var(--alert)}
+.card.alert p{color:var(--ink)}
+.card.other{border-style:dashed;background:transparent}
+.card.other .n{background:var(--chip);color:var(--muted);font-size:11px}
+.tag{display:block;font-size:11.5px;letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin:2px 0 1px}
+.card.alert .tag{color:var(--alert)}
+
+/* ---------- piezas ---------- */
+h2{font-size:clamp(21px,2vw,28px);letter-spacing:-.015em;margin:52px 0 6px}
+.sub{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.pieces{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.piece{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px 14px 12px;display:flex;flex-direction:column}
+.piece .l{font-weight:700;font-size:13px;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--bg);
+  display:flex;align-items:center;justify-content:center;margin-bottom:9px}
+.piece h4{font-size:16.5px;line-height:1.22;margin:0 0 5px}
+.piece p{font-size:14px;line-height:1.4;color:var(--muted);margin:0 0 12px;flex:1}
+.piece .meta{font-size:12.5px;line-height:1.35;color:var(--muted);border-top:1px solid var(--line);padding-top:9px}
+.piece .meta b{color:var(--ink);font-weight:600}
+.st{display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:2px 8px;margin-bottom:6px;
+  background:var(--chip);color:var(--muted)}
+.st.ok{background:var(--ok-soft);color:var(--ok)}
+.st.slow{background:var(--alert-soft);color:var(--alert)}
+
+/* ---------- cierre ---------- */
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:40px}
+.box{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:var(--surface)}
+.box h3{font-size:18px;margin:0 0 10px}
+.box ul{margin:0;padding:0;list-style:none}
+.box li{font-size:15px;line-height:1.42;padding:8px 0;border-top:1px solid var(--line)}
+.box li:first-child{border-top:0;padding-top:0}
+.box li b{font-weight:600}
+footer{margin-top:28px;font-size:13px;color:var(--muted)}
+
+@media (max-width:1180px){
+  .pieces{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .map{column-gap:48px;grid-template-columns:minmax(0,1fr) 210px minmax(0,1fr)}
+  .hub .who{font-size:20px}
+}
+@media (max-width:900px){
+  .wrap{padding:22px 16px 40px}
+  header.top{flex-direction:column;gap:14px}
+  .map{display:flex;flex-direction:column;gap:14px;align-items:stretch}
+  .hub{order:-1}
+  svg.wires{display:none}
+  .pieces{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .three{grid-template-columns:1fr}
+  .deps li{white-space:normal}
+}
+@media (max-width:520px){ .pieces{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <div>
+    <p class="eyebrow">Hackatón GovTech · sábado 12 de diciembre de 2026 · definición de producto</p>
+    <h1>Lo que puede hacer una persona en la aplicación, y de qué depende</h1>
+    <p class="lede">Una aplicación para <b>desescalar problemas</b>: guía, lleva el caso a la entidad correcta y le hace seguimiento. <b>No representa a nadie.</b> Los números son lo que la persona puede hacer; las letras, las piezas que hay que construir para que pueda.</p>
+  </div>
+  <button class="theme" type="button" id="tema">Día / noche</button>
+</header>
+
+<section class="map" id="mapa">
+  <svg class="wires" aria-hidden="true"></svg>
+
+  <div class="col left">
+    <article class="card">
+      <div class="n">1</div>
+      <h3>Contar su problema</h3>
+      <p>Escribe por mensaje de texto, con sus palabras. Quien no puede escribir, llama. Puede ser un problema propio o de su comunidad.</p>
+      <ul class="deps"><li><i>A</i>Canal de mensajes</li><li><i>B</i>Entender el problema</li></ul>
+    </article>
+    <article class="card">
+      <div class="n">2</div>
+      <h3>Autorizar el uso de sus datos</h3>
+      <p>Antes de pedirle la cédula sale un aviso corto: acepta con un toque y sigue. Si quiere leer el texto completo, ahí está.</p>
+      <ul class="deps"><li><i>C</i>Autorización de datos</li></ul>
+    </article>
+    <article class="card">
+      <div class="n">3</div>
+      <h3>Identificarse con la cédula</h3>
+      <p>Sin registro ni contraseña. El número de cédula es su cuenta de ciudadano y une todo lo que ha contado.</p>
+      <ul class="deps"><li><i>C</i>Autorización de datos</li><li><i>D</i>Registro de casos</li></ul>
+    </article>
+    <article class="card">
+      <div class="n">4</div>
+      <h3>Recibir los pasos a seguir</h3>
+      <p>La aplicación le dice qué hacer y en qué orden, y le ayuda a dar cada paso. Guiado, más que acompañado.</p>
+      <ul class="deps"><li><i>B</i>Entender el problema</li><li><i>E</i>Directorio de entidades</li></ul>
+    </article>
+    <article class="card">
+      <div class="n">5</div>
+      <h3>Enviar su caso a la entidad correcta</h3>
+      <p>Sale por el canal que esa entidad sí atiende: casi siempre correo, a veces llamada. La aplicación enruta; no habla en nombre de la persona.</p>
+      <ul class="deps"><li><i>E</i>Directorio de entidades</li><li><i>F</i>Correo de ida y vuelta</li><li><i>C</i>Autorización de datos</li></ul>
+    </article>
+  </div>
+
+  <div class="hub" id="hub">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="15" r="7"/><path d="M9 41c1.5-9 7.5-13 15-13s13.500 4 15 13"/></svg>
+    <p class="k">En el centro</p>
+    <p class="who">Una persona o una comunidad con un problema</p>
+    <p class="what">Quiere saber a qué puerta tocar y que su caso no se pierda.</p>
+  </div>
+
+  <div class="col right">
+    <article class="card">
+      <div class="n">6</div>
+      <h3>Recibir la respuesta aunque no tenga correo</h3>
+      <p>Si la entidad contesta, a la persona le llega un mensaje de texto. Aviso para allá y aviso para acá.</p>
+      <ul class="deps"><li><i>F</i>Correo de ida y vuelta</li><li><i>A</i>Canal de mensajes</li></ul>
+    </article>
+    <article class="card">
+      <div class="n">7</div>
+      <h3>Saber en qué va su caso</h3>
+      <p>Ve qué se envió, a quién, cuándo y qué falta. Todo queda con rastro.</p>
+      <ul class="deps"><li><i>D</i>Registro de casos</li><li><i>F</i>Correo de ida y vuelta</li></ul>
+    </article>
+    <article class="card alert">
+      <div class="n">8</div>
+      <span class="tag">Esto va primero</span>
+      <h3>Pedir ayuda inmediata si hay riesgo</h3>
+      <p>Si hay violencia, amenazas o riesgo para la vida: un botón para llamar o escribirle al cuadrante de policía más cercano. El caso sale marcado como prioritario.</p>
+      <ul class="deps"><li><i>G</i>Criterios de urgencia</li><li><i>H</i>Ubicación y cuadrantes</li><li><i>A</i>Canal de mensajes</li></ul>
+    </article>
+    <article class="card">
+      <div class="n">9</div>
+      <h3>Sumarse al problema de un vecino</h3>
+      <p>Un problema de una sola persona puede volverse de comunidad, como el ruido: lo comparte y otros marcan «a mí también».</p>
+      <ul class="deps"><li><i>I</i>Casos agrupados</li><li><i>D</i>Registro de casos</li></ul>
+    </article>
+    <article class="card other">
+      <div class="n">otra</div>
+      <span class="tag">La otra cara: la entidad</span>
+      <h3>Ver qué se repite y dónde</h3>
+      <p>Con todos los casos juntos, la entidad ve mapas de calor: qué problema se repite y en qué departamento, municipio o vereda, para prevenir.</p>
+      <ul class="deps"><li><i>D</i>Registro de casos</li><li><i>I</i>Casos agrupados</li><li><i>J</i>Fuentes de Juan Felipe</li></ul>
+    </article>
+  </div>
+</section>
+
+<h2>Las diez piezas de las que todo depende</h2>
+<p class="sub">Esto es lo que producto le pide a construcción. Cada pieza dice qué números del mapa la usan: la que más números tiene, primero.</p>
+
+<section class="pieces">
+  <div class="piece"><div class="l">A</div><h4>Canal de mensajes</h4>
+    <p>Mensaje de texto, WhatsApp y llamada, de ida y de vuelta.</p>
+    <div class="meta"><span class="st">Por construir</span><br>La usan <b>1 · 6 · 8</b></div></div>
+  <div class="piece"><div class="l">B</div><h4>Entender el problema</h4>
+    <p>Leer lo que escribe la persona, armar la ficha del caso y decir de qué tipo es.</p>
+    <div class="meta"><span class="st">Por construir</span><br>La usan <b>1 · 4</b></div></div>
+  <div class="piece"><div class="l">C</div><h4>Autorización de datos</h4>
+    <p>El aviso, la casilla de aceptar y el registro de quién aceptó y cuándo. Que la persona acepte de forma expresa: son datos sensibles.</p>
+    <div class="meta"><span class="st ok">Texto redactado · Freddy</span><br>La usan <b>2 · 3 · 5</b></div></div>
+  <div class="piece"><div class="l">D</div><h4>Registro de casos</h4>
+    <p>Todo lo que la persona cuenta y lo que pasa después, unido por su cédula.</p>
+    <div class="meta"><span class="st">Por construir</span><br>La usan <b>3 · 7 · 9 · la entidad</b></div></div>
+  <div class="piece"><div class="l">E</div><h4>Directorio de entidades</h4>
+    <p>Qué entidad atiende qué problema y por cuál canal. Se arma reuniendo y clasificando lo que las entidades publican en la web.</p>
+    <div class="meta"><span class="st slow">Lo más demorado</span><br>La usan <b>4 · 5</b></div></div>
+  <div class="piece"><div class="l">F</div><h4>Correo de ida y vuelta</h4>
+    <p>Enviar el caso a la entidad y tener un buzón propio que reciba su respuesta.</p>
+    <div class="meta"><span class="st">Por construir</span><br>La usan <b>5 · 6 · 7</b></div></div>
+  <div class="piece"><div class="l">G</div><h4>Criterios de urgencia</h4>
+    <p>Pocos y claros: violencia, amenazas, derechos humanos, riesgo para la vida.</p>
+    <div class="meta"><span class="st">Por definir</span><br>La usa <b>8</b></div></div>
+  <div class="piece"><div class="l">H</div><h4>Ubicación y cuadrantes</h4>
+    <p>El permiso de ubicación de la persona y la lista de cuadrantes de policía con su teléfono.</p>
+    <div class="meta"><span class="st">Por construir</span><br>La usa <b>8</b></div></div>
+  <div class="piece"><div class="l">I</div><h4>Casos agrupados</h4>
+    <p>Juntar casos parecidos por lugar y por tipo de problema.</p>
+    <div class="meta"><span class="st">Por construir</span><br>La usan <b>9 · la entidad</b></div></div>
+  <div class="piece"><div class="l">J</div><h4>Fuentes de Juan Felipe</h4>
+    <p>Más de 6.000 reportes de bloqueos de la Defensoría, tendencias de movilizaciones, la encuesta nacional de percepción de seguridad y las entrevistas a los equipos de tecnología de las entidades.</p>
+    <div class="meta"><span class="st">Por reunir · Juan Felipe</span><br>La usa <b>la entidad</b></div></div>
+</section>
+
+<section class="three">
+  <div class="box">
+    <h3>Límites acordados</h3>
+    <ul>
+      <li><b>Enrutamos y hacemos seguimiento.</b> No representamos a nadie ante la entidad.</li>
+      <li><b>No cambiamos el orden en que la entidad atiende.</b> Solo marcamos el caso como prioritario.</li>
+      <li><b>Sin registro ni contraseña.</b> La cédula es la cuenta de la persona, con su autorización de datos.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>Sin decidir</h3>
+    <ul>
+      <li><b>Una sola palabra</b> para lo que la persona registra: caso, reporte o incidente. Aquí dice «caso».</li>
+      <li><b>Si sumar vecinos cambia la urgencia</b> de un caso, o solo lo hace más visible.</li>
+      <li><b>Cuáles fuentes de Juan Felipe</b> entran al producto y cuáles se quedan como respaldo del pitch.</li>
+    </ul>
+  </div>
+  <div class="box">
+    <h3>Quién hace qué</h3>
+    <ul>
+      <li><b>Gabriel · producto.</b> Este mapa y el diseño de la experiencia.</li>
+      <li><b>Juan Felipe · negocio.</b> Revisar el mapa y dejar claras las fuentes.</li>
+      <li><b>Esteban y Freddy · construcción.</b> Reunir y clasificar las fuentes de las entidades y montar lo que va por detrás.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>Sale de la lluvia de ideas del equipo grabada el sábado 12 de diciembre de 2026 (14 min 46 s). Gabriel, Juan Felipe, Esteban y Freddy.</footer>
+
+</div>
+<script>
+(function(){
+  var root=document.documentElement, map=document.getElementById('mapa'),
+      svg=map.querySelector('svg.wires'), hub=document.getElementById('hub');
+  function side(sel,left,r,h){
+    var cards=map.querySelectorAll(sel+' .card'), n=cards.length, out='';
+    for(var i=0;i<n;i++){
+      var c=cards[i], b=c.getBoundingClientRect();
+      var x1=(left?h.left:h.right)-r.left, y1=h.top+h.height/2-r.top+(i-(n-1)/2)*16;
+      var x2=(left?b.right:b.left)-r.left, y2=b.top+b.height/2-r.top, mx=(x1+x2)/2;
+      var k=c.classList.contains('alert')?' class="alert"':(c.classList.contains('other')?' class="other"':'');
+      out+='<path'+k+' d="M'+x1.toFixed(1)+' '+y1.toFixed(1)+' C'+mx.toFixed(1)+' '+y1.toFixed(1)+' '+mx.toFixed(1)+' '+y2.toFixed(1)+' '+x2.toFixed(1)+' '+y2.toFixed(1)+'"/>';
+    }
+    return out;
+  }
+  function draw(){
+    if(getComputedStyle(svg).display==='none'){svg.innerHTML='';return;}
+    var r=map.getBoundingClientRect(), h=hub.getBoundingClientRect();
+    svg.setAttribute('width',r.width); svg.setAttribute('height',r.height);
+    svg.setAttribute('viewBox','0 0 '+r.width+' '+r.height);
+    svg.innerHTML=side('.left',true,r,h)+side('.right',false,r,h);
+  }
+  window.addEventListener('load',draw); window.addEventListener('resize',draw); draw();
+  document.getElementById('tema').addEventListener('click',function(){
+    var cur=root.getAttribute('data-theme');
+    if(!cur){cur=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+    root.setAttribute('data-theme',cur==='dark'?'light':'dark');
+  });
+})();
+</script>
+</body>
+</html>
