@@ -8,7 +8,7 @@ aliases: [Casos de prueba]
 # Producto: los casos que la aplicación tiene que acertar, las pantallas que salen de ahí y los requisitos del hackatón
 
 > [!NOTE]
-> Propuesta de producto, sábado 12 de diciembre de 2026, 3:30 p. m. Es el contrato entre los tres frentes: producto y business dicen **qué** debe responder la aplicación en cada caso; ingeniería decide **cómo** lo construye.
+> Propuesta de producto, sábado 12 de diciembre de 2026, 3:15 p. m. Es el contrato entre los tres frentes: producto y business dicen **qué** debe responder la aplicación en cada caso; ingeniería decide **cómo** lo construye.
 >
 > **La puerta esperada de cada caso es una hipótesis.** La valida business con el mentor abogado y contra la ruta de LegalApp antes de darla por buena.
 
