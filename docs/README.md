@@ -10,6 +10,7 @@ tags: [indice]
 
 ## Producto y decisiones
 
+- [Producto: casos de prueba, pantallas y requisitos](producto-casos-de-prueba-y-requisitos.md): las 11 historias que contamos en la planificación, lo que además va a probar el jurado, las 12 pantallas que salen de ahí y la lista de cumplimiento del hackatón.
 - [Lo que sabemos hasta ahora](2026-12-12-insights-de-las-dos-reuniones.md): qué pide el reto, qué producto definimos, piezas A a J y cruce con el jurado. Empezar aquí.
 - [Consenso del equipo](2026-12-12-consenso-final.md): lo decidido, lo que choca entre documentos y lo pendiente.
 - [Mapa de la persona](mapa-de-la-persona.html): qué puede hacer la persona y de qué depende (HTML, abrir con doble clic).
@@ -24,4 +25,6 @@ tags: [indice]
 
 - [Jueces del track](jueces-del-track.md): quiénes son Gabriel y Johanna, qué valoran y cómo ajustar el pitch.
 - [Fuentes de datos](fuentes-de-datos-croma.md): qué sirve de Croma y de datos abiertos para rutas, sedes y mapa de calor.
+- [LegalApp: datos y huecos](legalapp-datos-y-huecos.md): API abierta de LegalApp (rutas, 30.529 instituciones con lat/long, minutas), qué le falta y con qué completarlo.
 - [Autorización de datos personales](autorizacion-datos-personales.md): requisitos de la Ley 1581 y el texto del check.
+- [Evidencia del Ministerio del Interior](insumos-mininterior-2026-12-12.md): causas del conflicto, qué lo hace escalar, a quién se le reclama y por qué los sistemas del Estado no se hablan. Lo citable va en las partes 2 a 4; el resto es material interno de consulta.
