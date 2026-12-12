@@ -27,7 +27,8 @@ Una aplicación para **desescalar problemas**: la persona cuenta su problema con
 | 5 | **Solo enrutamos.** No representamos ni vamos a audiencias. El ciudadano envía su petición | [C] |
 | 6 | **No cambiamos la prioridad dentro de la entidad.** Podemos marcar el caso como prioritario en el asunto | [C] |
 | 7 | **Riesgo para la vida** (violencia, amenazas, derechos humanos): botón de llamada inmediata. Con ubicación, policía más cercana | [C] |
-| 8 | Sin foto de cédula en el registro: mete fricción | [C] |
+| 8 | **Cómo se identifica la persona: pendiente.** Dos opciones sobre la mesa — **cédula** como cuenta sin registro ni contraseña ([documento de Gabriel](2026-12-12-insights-de-las-dos-reuniones.md#límites-que-acordamos)) o **solo celular** ([autorización de datos](autorizacion-datos-personales.md)). En ambos casos, sin foto de la cédula: mete fricción. Ver tabla «Lo que choca» | [NV] Falta que el equipo lo cierre |
+| 11 | **Entrega: domingo 13 antes de la 1:00 p. m.** | [C] Confirmado el 12-dic en la página oficial del evento |
 | 9 | Autorización de datos con un check antes de usar la app. Texto: [Autorización de datos personales](autorizacion-datos-personales.md) | [C] |
 | 10 | Pitch: «aplicación para desescalar», no «de quejas». Criterios mencionados: accesibilidad, urgencia, facilidad | [C] |
 
@@ -47,18 +48,18 @@ Una aplicación para **desescalar problemas**: la persona cuenta su problema con
 ## Lo que choca entre documentos
 
 > [!WARNING]
-> Estas diferencias hay que cerrarlas antes de construir.
+> **El identificador (cédula vs celular) sigue abierto:** lo tiene que cerrar el equipo antes de construir. La entrega sí quedó resuelta (ver fila correspondiente).
 
-| Tema | Una versión | Otra versión | Recomendación |
+| Tema | Una versión | Otra versión | Recomendación / Estado |
 |---|---|---|---|
-| Identificador de la persona | **Cédula** como cuenta ([documento de Gabriel](2026-12-12-insights-de-las-dos-reuniones.md#límites-que-acordamos), y se dijo en la reunión) | **Celular**, sin cédula ([autorización de datos](autorizacion-datos-personales.md)) | [R] Celular para la demo: menos datos, menos fricción y menos riesgo con la Ley 1581. La cédula puede pedirse solo dentro del derecho de petición, que el ciudadano envía |
-| Entrega | Domingo antes de la 1:00 p. m., video de máximo 2 min ([README](../README.md#entrega)) | Domingo 9:50 a. m., video de máximo 3 min y repo público (página oficial del evento leída el 10-dic) | [NV] Confirmar con la organización. Mientras tanto, trabajar con la fecha más temprana y el video más corto |
+| Identificador de la persona | **Cédula** como cuenta, sin registro ni contraseña ([documento de Gabriel](2026-12-12-insights-de-las-dos-reuniones.md#límites-que-acordamos), y se dijo en la reunión). Reúne los casos de la persona; obliga a cuidados extra (código por SMS, cifrado, validar con abogado) | **Celular**, sin cédula ([autorización de datos](autorizacion-datos-personales.md)). Menos datos, menos fricción y menos riesgo con la Ley 1581 | **[NV] Pendiente de cerrar por el equipo.** [R] de Claude: celular para la demo (menos datos); la cédula puede pedirse solo dentro del derecho de petición. Hay material a favor de ambas en la autorización de datos |
+| Entrega | Domingo antes de la 1:00 p. m., video de máximo 2 min ([README](../README.md#entrega)) | Domingo 9:50 a. m., video de máximo 3 min y repo público (página oficial del evento leída el 10-dic) | **Resuelto: domingo antes de la 1:00 p. m.** Confirmado el 12-dic en la página oficial; la lectura del 10-dic quedó descartada |
 | Equipos por reto | 5 y 5 (moderación, apertura) | 6 en «¿A qué puerta toco?» y 4 en el otro (dicho en la reunión del equipo) | Sin impacto en el producto |
 | Radicar por la persona | «Llevar el caso a la entidad» ([documento de Gabriel](2026-12-12-insights-de-las-dos-reuniones.md#lo-que-puede-hacer-la-persona-y-de-qué-depende), punto 5) | El ciudadano envía su propia petición (decisión 5) | [R] Que la app abra el correo ya escrito y la persona pulse enviar. Así no hay representación |
 
 ## Pendiente de decidir
 
-- [ ] Identificador: cédula o celular (ver tabla).
+- [ ] Identificador: cédula o celular (ver tabla «Lo que choca»). Hay propuesta escrita para ambas opciones en la autorización de datos; falta que el equipo elija.
 - [ ] Palabra para lo que registra la persona: caso, reporte o incidente.
 - [ ] Si se pueden usar las fuentes propias de Juan Felipe (Defensoría, encuesta de percepción). Preguntar a la organización.
 - [ ] Si se suma un vecino («a mí también»), ¿cambia la urgencia o solo la visibilidad?
