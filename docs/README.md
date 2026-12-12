@@ -10,6 +10,7 @@ tags: [indice]
 
 ## Producto y decisiones
 
+- [Producto: casos de prueba, pantallas y requisitos](producto-casos-de-prueba-y-requisitos.md): las 11 historias que contamos en la planificación, lo que además va a probar el jurado, las 12 pantallas que salen de ahí y la lista de cumplimiento del hackatón.
 - [Lo que sabemos hasta ahora](2026-12-12-insights-de-las-dos-reuniones.md): qué pide el reto, qué producto definimos, piezas A a J y cruce con el jurado. Empezar aquí.
 - [Consenso del equipo](2026-12-12-consenso-final.md): lo decidido, lo que choca entre documentos y lo pendiente.
 - [Mapa de la persona](mapa-de-la-persona.html): qué puede hacer la persona y de qué depende (HTML, abrir con doble clic).
