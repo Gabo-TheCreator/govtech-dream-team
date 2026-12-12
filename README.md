@@ -21,7 +21,7 @@ Para imprimir o proyectar: [mapa-de-accion.pdf](docs/mapa-de-accion.pdf).
 
 ### Tiempos y dinámicas del evento
 
-Agenda de la página del evento, leída el 11 de diciembre. **Por confirmar con la organización:** el [Consenso](docs/2026-12-12-consenso-final.md) cita otra lectura (10 de diciembre) con cierre a las 9:50 a. m. y video de 3 minutos. La apertura arrancó las 24 horas cerca de la 1:00 p. m. del sábado, lo que cuadra con el cierre a la 1:00 p. m.
+Agenda de la página oficial del evento, leída de nuevo el 12 de diciembre. El cierre es el domingo a la 1:00 p. m.; las 9:50 a. m. que cita el [Consenso](docs/2026-12-12-consenso-final.md) eran de una agenda anterior.
 
 | Cuándo | Qué pasa |
 |---|---|
@@ -116,6 +116,7 @@ Lo que la demo necesita y para cuándo. El reparto y la forma de construirlo son
 
 ## Documentos
 
+- [Producto: casos de prueba, pantallas y requisitos del hackatón](docs/producto-casos-de-prueba-y-requisitos.md)
 - [Lo que sabemos hasta ahora: qué pide el reto y qué producto definimos](docs/2026-12-12-insights-de-las-dos-reuniones.md)
 - [Mapa de lo que puede hacer la persona y de qué depende](docs/mapa-de-la-persona.html) (descargar y abrir con doble clic)
 - [Mapa de acción hasta la entrega](docs/mapa-de-accion.png) ([PDF](docs/mapa-de-accion.pdf))
@@ -129,4 +130,6 @@ Lo que la demo necesita y para cuándo. El reparto y la forma de construirlo son
 
 ## Entrega
 
-Domingo 13 de diciembre antes de la 1:00 p. m.: video de máximo 2 minutos, enlace del producto y pitch deck. **Por confirmar con la organización:** otra lectura de la página del evento dice 9:50 a. m. y video de máximo 3 minutos.
+Domingo 13 de diciembre antes de la 1:00 p. m.: video de máximo 2 minutos (obligatorio), enlace del producto (obligatorio) y pitch deck (opcional; lo hacemos). **Confirmado el 12 de diciembre en la página oficial del evento:** «Las entregas cierran el domingo a las 13:00». La versión de las 9:50 a. m. era de una agenda anterior.
+
+La lista completa de requisitos está en [Producto: casos de prueba, pantallas y requisitos](docs/producto-casos-de-prueba-y-requisitos.md#3-requisitos-del-hackatón).
