@@ -99,7 +99,7 @@ Lo que la demo necesita y para cuándo. El reparto y la forma de construirlo son
 **Decisiones abiertas**
 
 - [ ] Sáb 3–5 p. m. · Confirmar el alcance: qué va en la demo y qué queda fuera (todos)
-- [x] Sáb 3–5 p. m. · ¿Cédula o celular? Decidido: **cédula**, como plantea Gabriel (todos)
+- [ ] Sáb 3–5 p. m. · ¿Cédula o celular? Cómo se identifica la persona — pendiente de cerrar por el equipo (todos)
 - [x] Sáb 5–7 p. m. · Hora de entrega confirmada: domingo antes de la 1:00 p. m. (Juan Felipe)
 - [ ] Sáb 5–7 p. m. · Qué fuentes se pueden usar, además de las oficiales (Juan Felipe)
 - [ ] Sáb 7 p. m.–12 a. m. · ¿Caso o reporte? Una sola palabra para todo (Gabriel y Juan Felipe)
