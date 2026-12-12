@@ -20,6 +20,7 @@ tags: [indice]
 
 - [Apertura del track de Justicia](transcripciones/2026-12-12-apertura-reto-justicia.md): lo que dijeron jurados y mentores, limpio, para citar frases.
 - [Planificación del equipo, por tema](transcripciones/2026-12-12-planificacion-por-tema.md): la reunión de 1:00 a 2:05 p. m. ordenada por tema.
+- [Conversación con el jurado del Ministerio de Justicia](transcripciones/2026-12-12-conversacion-jurado-minjusticia.md): Juan le presenta la idea a Gabriel (15 min, Whisper con hablantes). Reemplaza al `.txt` del celular para citar.
 
 ## Referencia
 
