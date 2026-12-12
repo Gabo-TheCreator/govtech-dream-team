@@ -7,12 +7,12 @@ aliases: [Autorización de datos personales]
 
 # Autorización de datos personales para la app (Ley 1581)
 
-> [!NOTE]
-> Actualizado el 12-dic-2026, 3:10 p. m.: el equipo decidió que **la cédula es la cuenta** de la persona ([Consenso](2026-12-12-consenso-final.md#decidido), decisión 8). Se ajustaron la casilla 1, la fila «Datos mínimos», lo que se guarda y el mapa de calor. La cédula es dato personal (no sensible): todo lo que se dice de ella aquí es inferencia, **validar con abogado**.
+> [!WARNING]
+> **El identificador sigue sin decidir** (cédula vs celular; ver [Consenso](2026-12-12-consenso-final.md), decisión 8 y tabla «Lo que choca»). Este documento desarrolla la **opción cédula**: casilla 1, fila «Datos mínimos», lo que se guarda y el mapa de calor quedan redactados para ese caso, conservando también la variante **solo celular** donde se indica. Si el equipo elige celular, se usa la versión sin cédula. La cédula es dato personal (no sensible): todo lo que se dice de ella aquí es inferencia, **validar con abogado**.
 
 ## En corto
 
-Con un check bien hecho la app puede pedir la cédula, el celular y el relato del problema, siempre que el texto diga para qué se usan, quién responde por ellos y cómo borrarlos. Los datos sensibles deben ser opcionales y con permiso aparte. El mapa de calor puede publicarse si los datos quedan anonimizados de forma irreversible.
+Con un check bien hecho la app puede pedir, según la opción que elija el equipo, **solo el celular** o **cédula + celular**, más el relato del problema, siempre que el texto diga para qué se usan, quién responde por ellos y cómo borrarlos. Los datos sensibles deben ser opcionales y con permiso aparte. El mapa de calor puede publicarse si los datos quedan anonimizados de forma irreversible.
 
 - **Confirmado**: leído en la fuente (enlaces al final).
 - **Inferencia**: lectura o recomendación, no lo dice la norma.
