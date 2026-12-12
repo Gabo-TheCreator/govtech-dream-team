@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" role="img" aria-label="Desenredo — ícono / favicon">
+  <title>Desenredo — ícono</title>
+  <desc>Símbolo del nudo al camino dentro de un cuadrado redondeado marfil, para favicon e ícono de app. El cruce se tapa con el color del cuadrado. Sin dependencias externas.</desc>
+  <rect x="0" y="0" width="64" height="64" rx="14" fill="#F8F7F2"/>
+  <g transform="translate(6,8) scale(0.44)">
+    <g fill="none" stroke="#006B63" stroke-width="12" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M40 60 C 20 56, 16 86, 36 88 C 54 90, 54 64, 36 62"/>
+      <path d="M30 72 C 50 76, 58 48, 38 46 C 22 44, 22 66, 40 66"/>
+    </g>
+    <line x1="31" y1="70" x2="39" y2="66" stroke="#F8F7F2" stroke-width="17" stroke-linecap="round"/>
+    <path d="M30 72 C 50 76, 58 48, 38 46" fill="none" stroke="#006B63" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M55 60 C 70 58, 84 54, 98 48" fill="none" stroke="#006B63" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="100" cy="47" r="9" fill="#006B63"/>
+  </g>
+</svg>

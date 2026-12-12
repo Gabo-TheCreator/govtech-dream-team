@@ -1,0 +1,65 @@
+{
+  "_meta": {
+    "id_fixture": "FIX-SC",
+    "basado_en": "estado SIN COBERTURA (brain/06 — nunca enrutar a candidato no verificado)",
+    "SINTETICO": true,
+    "aviso": "Datos de ejemplo EXPLÍCITAMENTE FICTICIOS para diseño. Sin PII.",
+    "recorrido": "sin ruta verificada para el municipio (P4, orientación genérica + honestidad)",
+    "version_contrato": "brain/06-taxonomia-y-ruteo.md v0.1"
+  },
+  "entrada": {
+    "relato_usuario": "Tengo un problema de linderos con un vecino en mi vereda. ¿A dónde voy?",
+    "canal_entrada": "texto"
+  },
+  "hechos": {
+    "tema_principal": "civil",
+    "subtipos": ["linderos", "propiedad"],
+    "intencion": "orientacion",
+    "temporalidad": "pasado",
+    "seguridad_actual": "seguro",
+    "municipio_hechos": "municipio_rural_demo",
+    "municipio_competencia": "municipio_rural_demo",
+    "confirmacion_territorial": "confirmada",
+    "estado_tramite": "nada_iniciado",
+    "faltantes_decisivos": [],
+    "estado_verificacion": "sin_fuente_local_verificada"
+  },
+  "decision": {
+    "criticidad": "baja",
+    "urgencia": "P4",
+    "ruta_id": null,
+    "regla_id": "R08",
+    "version_reglas": "v0.1",
+    "razon_codigo": "sin_cobertura_local_verificada",
+    "accion_primaria": "mostrar_orientacion_generica_honesta",
+    "acciones_secundarias": ["sugerir_canal_nacional", "invitar_reportar_dato_faltante"],
+    "canal_target": "orientacion_generica",
+    "modo_accion": "ninguno_automatico"
+  },
+  "ruta": {
+    "entidad": null,
+    "servicio": "Orientación general (sin sede local verificada)",
+    "mensaje_sin_cobertura": "Todavía no tenemos una sede verificada para este trámite en tu municipio. No vamos a mandarte a una dirección que no hemos confirmado.",
+    "alternativa_nacional": {
+      "organismo": "Ministerio de Justicia — LegalApp",
+      "servicio": "Orientación nacional sobre conflictos entre particulares",
+      "nota": "Para linderos, la vía suele ser conciliación o juez; confírmalo con la fuente antes de desplazarte."
+    }
+  },
+  "evidencia_fuente": [
+    {
+      "organismo": "Ministerio de Justicia — LegalApp",
+      "servicio": "Conciliación y conflictos entre particulares",
+      "territorio": "Colombia",
+      "url": "https://www.minjusticia.gov.co/programas-co/LegalApp",
+      "fecha_consulta": "2026-12-12",
+      "estado": "verificada"
+    }
+  ],
+  "ui_hints": {
+    "mostrar_riesgo_primero": false,
+    "estado_vista": "sin_cobertura",
+    "no_mostrar_candidato_osm": true,
+    "disclaimer": "No mostramos sedes sin verificar. Mejor decirte la verdad que mandarte a la puerta equivocada."
+  }
+}

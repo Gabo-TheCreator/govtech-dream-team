@@ -1,6 +1,11 @@
-# diseno/ — Mockups de pantallas
+# diseno/ — Mockups de pantallas y sistema de diseño
 
-Diagramas **estáticos y editables** de las cuatro pantallas principales de la demo, mapeadas a las historias de [`../05-historias-usuario.md`](../05-historias-usuario.md).
+Diagramas **estáticos y editables** de las cuatro pantallas principales de la demo, mapeadas a las historias de [`../05-historias-usuario.md`](../05-historias-usuario.md), y el **sistema de diseño completo** de Desenredo.
+
+## Sistema de diseño
+
+- **[`desenredo/`](desenredo/)** — Sistema de diseño de Desenredo (**Propuesta v1 / aprobable**): tokens (CSS + JSON), marca (símbolo/wordmark/lockups/favicon), accesibilidad con contrastes medidos, componentes, flujos/contratos de interfaz, fixtures sintéticos, galería estática y QA. Codifica los contratos de [`../06-taxonomia-y-ruteo.md`](../06-taxonomia-y-ruteo.md) (peligro primero, cuatro ejes independientes, evidencia obligatoria, nunca enrutar sin verificar). Ver [`desenredo/README.md`](desenredo/README.md).
+  - Los mockups lo-fi de abajo (`pantallas-hu.svg`) se **conservan**; el sistema de diseño los complementa, no los reemplaza.
 
 ## Archivos
 

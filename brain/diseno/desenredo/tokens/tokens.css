@@ -1,0 +1,177 @@
+/* =====================================================================
+   Desenredo · Tokens de diseño (custom properties)
+   Versión: 1.0.0-propuesta  ·  Estado: Propuesta v1 / aprobable (no confirmada)
+   Fuente de verdad: debe coincidir 1:1 con tokens.json (mismos nombres).
+   Regla: la criticidad NUNCA depende solo del color — siempre icono+texto+forma.
+   Deriva de brain/06-taxonomia-y-ruteo.md (cuatro ejes, peligro primero).
+   ===================================================================== */
+
+:root {
+  /* ---- Color de marca ---- */
+  --color-marca-tinta:    #14283A;
+  --color-marca-petroleo: #006B63;
+  --color-marca-marfil:   #F8F7F2;
+
+  /* ---- Peligro (ROJO exclusivo de P0) ---- */
+  --color-peligro-base:   #B3261E;
+  --color-peligro-fuerte: #8C1D18;
+  --color-peligro-suave:  #FCECEA;
+  --color-peligro-borde:  #B3261E;
+
+  /* ---- Advertencia (ÁMBAR: dato desactualizado / en conflicto / sin verificar) ---- */
+  --color-advertencia-base:  #8A5A00;
+  --color-advertencia-suave: #FFF4D6;
+  --color-advertencia-borde: #B88300;
+
+  /* ---- Éxito / verificado ---- */
+  --color-exito-base:  #1E6B4F;
+  --color-exito-suave: #E6F4EC;
+  --color-exito-borde: #2E8B63;
+
+  /* ---- Info neutral ---- */
+  --color-info-base:  #0B5AA2;
+  --color-info-suave: #E7F0FA;
+  --color-info-borde: #2E73B8;
+
+  /* ---- Escala neutra ---- */
+  --color-neutro-0:   #FFFFFF;
+  --color-neutro-50:  #F8F7F2;
+  --color-neutro-100: #EFEDE6;
+  --color-neutro-200: #DEDAD0;
+  --color-neutro-300: #C4BEB1;
+  --color-neutro-400: #9A9484;
+  --color-neutro-500: #6E6A5E;
+  --color-neutro-600: #55524A;
+  --color-neutro-700: #3B3932;
+  --color-neutro-800: #26251F;
+  --color-neutro-900: #14283A;
+
+  /* ---- Roles semánticos (lo que usan los componentes) ---- */
+  --bg:                 var(--color-marca-marfil);
+  --surface:            var(--color-neutro-0);
+  --surface-alt:        var(--color-neutro-100);
+  --texto:              var(--color-marca-tinta);
+  --texto-sutil:        var(--color-neutro-600);
+  --texto-sobre-color:  var(--color-neutro-0);
+  --borde:              var(--color-neutro-200);
+  --borde-fuerte:       var(--color-neutro-400);
+  --accion:             var(--color-marca-petroleo);
+  --accion-hover:       #00544E;
+  --peligro:            var(--color-peligro-base);
+  --peligro-texto:      var(--color-peligro-fuerte);
+  --advertencia:        var(--color-advertencia-base);
+  --exito:              var(--color-exito-base);
+  --info:               var(--color-info-base);
+  --foco:               var(--color-marca-petroleo);
+
+  /* ---- Tipografía ----
+     Atkinson Hyperlegible con fallback de sistema. NO se embebe el binario.
+     Para cargarla, ver tokens.css → bloque @font-face comentado abajo y marca/README.md. */
+  --familia-base: 'Atkinson Hyperlegible', 'Segoe UI', system-ui, -apple-system, 'Helvetica Neue', Arial, sans-serif;
+  --familia-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+
+  --fs-xs:   0.75rem;   /* 12px */
+  --fs-sm:   0.875rem;  /* 14px */
+  --fs-base: 1rem;      /* 16px */
+  --fs-lg:   1.125rem;  /* 18px */
+  --fs-xl:   1.375rem;  /* 22px */
+  --fs-2xl:  1.75rem;   /* 28px */
+
+  --peso-regular: 400;
+  --peso-medium:  600;
+  --peso-bold:    700;
+
+  --lh-ajustado: 1.25;
+  --lh-cuerpo:   1.5;
+  --lh-amplio:   1.65;
+
+  /* ---- Espaciado (base 4px) ---- */
+  --sp-0: 0;
+  --sp-1: 0.25rem;  /* 4  */
+  --sp-2: 0.5rem;   /* 8  */
+  --sp-3: 0.75rem;  /* 12 */
+  --sp-4: 1rem;     /* 16 */
+  --sp-5: 1.5rem;   /* 24 */
+  --sp-6: 2rem;     /* 32 */
+  --sp-7: 3rem;     /* 48 */
+
+  /* ---- Radios ---- */
+  --radio-sm:   0.375rem;
+  --radio-md:   0.625rem;
+  --radio-lg:   1rem;
+  --radio-full: 999px;
+
+  /* ---- Bordes ---- */
+  --borde-fino:   1px;
+  --borde-medio:  2px;
+  --borde-grueso: 3px;
+
+  /* ---- Elevación ---- */
+  --elev-0: none;
+  --elev-1: 0 1px 2px rgba(20,40,58,0.08), 0 1px 1px rgba(20,40,58,0.04);
+  --elev-2: 0 4px 12px rgba(20,40,58,0.12);
+  --elev-3: 0 10px 30px rgba(20,40,58,0.18);
+
+  /* ---- Foco visible ---- */
+  --foco-ancho:  3px;
+  --foco-offset: 2px;
+
+  /* ---- Objetivo táctil ---- */
+  --tactil-min: 44px;
+
+  /* ---- Grilla / contenido ---- */
+  --grilla-gutter: 1rem;
+  --contenido-max: 40rem; /* 640px */
+
+  /* ---- Breakpoints (coinciden con breakpoints de tokens.json) ---- */
+  --bp-min:     320px; /* celular angosto */
+  --bp-movil:   390px; /* celular de referencia */
+  --bp-desktop: 768px; /* layout de columnas */
+
+  /* ---- Movimiento ---- */
+  --dur-rapida: 120ms;
+  --dur-base:   200ms;
+  --easing:     cubic-bezier(0.2, 0, 0, 1);
+
+  /* ---- z-index ---- */
+  --z-sticky:  10;
+  --z-overlay: 100;
+  --z-modal:   200;
+  --z-toast:   300;
+}
+
+/* Respeto a reduced-motion: apaga transiciones/animaciones no esenciales. */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Foco visible global de referencia (los componentes pueden refinarlo). */
+:where(a, button, input, textarea, select, [tabindex]):focus-visible {
+  outline: var(--foco-ancho) solid var(--foco);
+  outline-offset: var(--foco-offset);
+}
+
+/* --------------------------------------------------------------------
+   @font-face (OPCIONAL, NO embebido aquí).
+   Atkinson Hyperlegible es de libre uso (Braille Institute, SIL OFL).
+   Si el equipo decide servirla, descargar los .woff2 oficiales y colocar
+   la ruta local; NO se incluye binario en el repo. Ejemplo:
+
+   @font-face {
+     font-family: 'Atkinson Hyperlegible';
+     font-style: normal; font-weight: 400; font-display: swap;
+     src: url('/fonts/atkinson-hyperlegible-regular.woff2') format('woff2');
+   }
+   @font-face {
+     font-family: 'Atkinson Hyperlegible';
+     font-style: normal; font-weight: 700; font-display: swap;
+     src: url('/fonts/atkinson-hyperlegible-bold.woff2') format('woff2');
+   }
+   Fuente: https://www.brailleinstitute.org/freefont
+   Sin esos archivos, el stack cae a la fuente de sistema sin romper el layout.
+   -------------------------------------------------------------------- */

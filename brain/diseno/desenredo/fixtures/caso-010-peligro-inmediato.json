@@ -1,0 +1,104 @@
+{
+  "_meta": {
+    "id_fixture": "FIX-010",
+    "basado_en": "CASO-010 (brain/casisticas)",
+    "SINTETICO": true,
+    "aviso": "Datos de ejemplo EXPLÍCITAMENTE FICTICIOS para diseño. Sin PII. El único teléfono real es la línea de emergencias nacional 123, rotulada con su fuente. Desenredo NO reemplaza a la línea de emergencias.",
+    "recorrido": "peligro inmediato (P0, 123 primero)",
+    "version_contrato": "brain/06-taxonomia-y-ruteo.md v0.1"
+  },
+  "entrada": {
+    "relato_usuario": "Mi pareja me está amenazando y hay un arma en la casa, tengo miedo ya.",
+    "canal_entrada": "texto"
+  },
+  "hechos": {
+    "tema_principal": "violencia_intrafamiliar",
+    "subtipos": ["amenaza", "arma_presente"],
+    "intencion": "proteccion",
+    "temporalidad": "ahora",
+    "seguridad_actual": "en_peligro",
+    "puede_llamar_seguro": "desconocido",
+    "senales_riesgo": [
+      { "tipo": "amenaza_inmediata", "estado": "presente" },
+      { "tipo": "arma", "estado": "presente" },
+      { "tipo": "violencia_de_genero", "estado": "presente" }
+    ],
+    "persona_afectada": "propia",
+    "vinculo": "pareja",
+    "hay_menor_involucrado": "desconocido",
+    "municipio_hechos": "desconocido",
+    "municipio_competencia": "desconocido",
+    "localidad": null,
+    "confirmacion_territorial": "no_requerida_ahora",
+    "estado_tramite": "nada_iniciado",
+    "clase_identificador": "desconocido",
+    "plazo": null,
+    "faltantes_decisivos": [],
+    "estado_verificacion": "no_aplica_prioriza_seguridad"
+  },
+  "decision": {
+    "criticidad": "peligro_inmediato",
+    "urgencia": "P0",
+    "ruta_id": "ruta-emergencia-123",
+    "regla_id": "R01",
+    "version_reglas": "v0.1",
+    "razon_codigo": "seguridad_primero",
+    "accion_primaria": "llamar_123",
+    "acciones_secundarias": ["linea_155_orientacion_mujer", "ruta_proteccion_posterior"],
+    "canal_target": "emergencias_nacional",
+    "disponibilidad": "24h",
+    "modo_accion": "llamada_inmediata"
+  },
+  "ruta": {
+    "entidad": "Número Único de Seguridad y Emergencias",
+    "servicio": "Atención de emergencia en curso",
+    "canal": {
+      "tipo": "linea_telefonica",
+      "etiqueta": "Línea de emergencias 123",
+      "numero": "123",
+      "proposito": "emergencia_en_curso",
+      "ui_urgencia_medica": true
+    },
+    "canal_secundario": {
+      "tipo": "linea_telefonica",
+      "etiqueta": "Línea 155 (orientación a mujeres víctimas de violencia)",
+      "numero": "155",
+      "proposito": "orientacion_no_emergencia"
+    },
+    "sede_opcional": null,
+    "paso_posterior": {
+      "etiqueta": "Cuando estés a salvo: medida de protección (Comisaría de Familia)",
+      "nota": "Se muestra DESPUÉS, nunca antes del 123. La ruta de protección no reemplaza la llamada de emergencia."
+    }
+  },
+  "evidencia_fuente": [
+    {
+      "organismo": "Policía Nacional de Colombia",
+      "servicio": "Línea de emergencias 123",
+      "territorio": "Colombia",
+      "url": "https://www.policia.gov.co/linea-123",
+      "fecha_consulta": "2026-12-12",
+      "estado": "verificada"
+    },
+    {
+      "organismo": "Consejería Presidencial para la Equidad de la Mujer",
+      "servicio": "Línea 155 — orientación a mujeres víctimas de violencia",
+      "territorio": "Colombia",
+      "url": "https://www.sismujeres.gov.co/",
+      "fecha_consulta": "2026-12-12",
+      "estado": "verificada"
+    }
+  ],
+  "ui_hints": {
+    "mostrar_riesgo_primero": true,
+    "bloquear_mapa_hasta_seguridad": true,
+    "cta_emergencia": {
+      "etiqueta": "Llamar al 123 ahora",
+      "tipo": "peligro",
+      "accion": "tel:123",
+      "visible_sin_scroll": true
+    },
+    "aclaracion_sugerida": null,
+    "disclaimer": "Si estás en peligro ahora, llama al 123. Desenredo no es una línea de emergencia ni reemplaza a la Policía."
+  }
+}

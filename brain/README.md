@@ -13,7 +13,7 @@ Fuente de esta carpeta: el `README.md` raíz y los documentos de `docs/`. **No d
 - **[05-historias-usuario.md](05-historias-usuario.md)** — HU-01 a HU-04 con criterios Dado/Cuando/Entonces y mapeo a pantallas; riesgo primero, solo datos sintéticos.
 - **[06-taxonomia-y-ruteo.md](06-taxonomia-y-ruteo.md)** — Clasificación y ruteo v0.1: flujo con filtro de peligro inmediato, cuatro ejes (tema, criticidad, urgencia P0–PX, siguiente acción), contrato de datos, reglas R01–R09 en orden, límites de herramientas y pruebas de aceptación sobre el banco CASO-001..060. Borrador de diseño, no protocolo de despacho ni decisión jurídica.
 - **[casisticas/](casisticas/README.md)** — banco canónico de 60 casos sintéticos (matriz final) para el ruteador: `id | tema | pregunta | accion | ruta | no_hacer | referencias`, con fuentes oficiales verificadas. Markdown ([casos.md](casisticas/casos.md)) y JSONL ([casos.jsonl](casisticas/casos.jsonl)).
-- **[diseno/](diseno/README.md)** — Mockups estáticos (SVG) de las cuatro pantallas de la demo, mapeados a las historias.
+- **[diseno/](diseno/README.md)** — Mockups estáticos (SVG) de las cuatro pantallas de la demo, mapeados a las historias, y el **sistema de diseño de Desenredo** ([diseno/desenredo/](diseno/desenredo/README.md), **Propuesta v1 / aprobable**): tokens, marca, accesibilidad medida, componentes, flujos, fixtures sintéticos y QA, que codifican los contratos de [06-taxonomia-y-ruteo.md](06-taxonomia-y-ruteo.md).
 
 ## Convención de certeza
 

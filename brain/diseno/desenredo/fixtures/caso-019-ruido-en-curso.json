@@ -1,0 +1,94 @@
+{
+  "_meta": {
+    "id_fixture": "FIX-019",
+    "basado_en": "CASO-019 (brain/casisticas)",
+    "SINTETICO": true,
+    "aviso": "Datos de ejemplo EXPLÍCITAMENTE FICTICIOS para diseño. No es asesoría ni una sede real. Sin PII. Los teléfonos/sedes mostrados son de demostración salvo los números de línea pública ampliamente conocidos, que se rotulan con su fuente.",
+    "recorrido": "ruido en curso (P3, reporte)",
+    "version_contrato": "brain/06-taxonomia-y-ruteo.md v0.1"
+  },
+  "entrada": {
+    "relato_usuario": "Hay música durísima en el apartamento de arriba en este momento. ¿Quién atiende?",
+    "canal_entrada": "texto"
+  },
+  "hechos": {
+    "tema_principal": "convivencia",
+    "subtipos": ["ruido", "vecinos"],
+    "intencion": "reporte",
+    "temporalidad": "ahora",
+    "seguridad_actual": "seguro",
+    "puede_llamar_seguro": "si",
+    "senales_riesgo": [
+      { "tipo": "amenaza_inmediata", "estado": "negada" },
+      { "tipo": "lesion_grave", "estado": "desconocida" }
+    ],
+    "persona_afectada": "propia",
+    "vinculo": "vecino",
+    "hay_menor_involucrado": "desconocido",
+    "municipio_hechos": "Bogotá",
+    "municipio_competencia": "Bogotá",
+    "localidad": null,
+    "confirmacion_territorial": "referida",
+    "estado_tramite": "nada_iniciado",
+    "clase_identificador": "desconocido",
+    "plazo": null,
+    "faltantes_decisivos": ["localidad_para_sede_presencial"],
+    "estado_verificacion": "condicionada"
+  },
+  "decision": {
+    "criticidad": "baja",
+    "urgencia": "P3",
+    "ruta_id": "ruta-ruido-policia-bogota",
+    "regla_id": "R04",
+    "version_reglas": "v0.1",
+    "razon_codigo": "hecho_en_curso_no_critico",
+    "accion_primaria": "reportar_en_curso",
+    "acciones_secundarias": ["ofrecer_orientacion_humana", "abrir_canal_oficial"],
+    "canal_target": "autoridad_policia_convivencia",
+    "disponibilidad": "24h_linea_reporte",
+    "modo_accion": "llamada_voluntaria"
+  },
+  "ruta": {
+    "entidad": "Autoridad de Policía (convivencia)",
+    "servicio": "Reporte de ruido / alteración de la convivencia en curso",
+    "canal": {
+      "tipo": "linea_telefonica",
+      "etiqueta": "Línea 123 (reporte de convivencia en Bogotá)",
+      "numero": "123",
+      "proposito": "reporte_en_curso",
+      "ui_urgencia_medica": false
+    },
+    "sede_opcional": null,
+    "alternativa_no_presencial": {
+      "etiqueta": "Si es reiterado: Inspección de Policía / mecanismos de convivencia",
+      "nota": "Para un conflicto repetido, no solo el episodio de ahora, existe la ruta de convivencia. No usar un centro de conciliación como respuesta al ruido en curso."
+    }
+  },
+  "evidencia_fuente": [
+    {
+      "organismo": "Ministerio de Justicia — LegalApp",
+      "servicio": "Qué hacer ante exceso de ruido",
+      "territorio": "Colombia",
+      "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFQu%C3%A9-puede-hacer-si-en-la-zona-en-la-que-vivo-hay-exceso-de-ruido.aspx",
+      "fecha_consulta": "2026-12-12",
+      "estado": "verificada"
+    },
+    {
+      "organismo": "Alcaldía Mayor de Bogotá",
+      "servicio": "Línea 123 (coordinación de reporte)",
+      "territorio": "Bogotá",
+      "url": "https://bogota.gov.co/servicios/linea-123",
+      "fecha_consulta": "2026-12-12",
+      "estado": "verificada"
+    }
+  ],
+  "ui_hints": {
+    "mostrar_riesgo_primero": false,
+    "aclaracion_sugerida": {
+      "pregunta": "¿En qué localidad de Bogotá estás? (para mostrarte la sede si luego la necesitas)",
+      "por_que": "La localidad cambia la sede presencial, no el reporte inmediato.",
+      "obligatoria": false
+    },
+    "disclaimer": "Desenredo no radica ni es una autoridad. Te orienta a quién acudir."
+  }
+}

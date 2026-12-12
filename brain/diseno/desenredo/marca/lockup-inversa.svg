@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="120" viewBox="0 0 440 120" role="img" aria-label="Desenredo — logotipo horizontal para fondo oscuro">
+  <title>Desenredo — lockup inverso (sobre fondo oscuro)</title>
+  <desc>Versión para fondos oscuros (tinta): símbolo en petróleo claro y texto en marfil. El rectángulo oscuro es demostrativo; en uso real va sobre el fondo oscuro de la pieza y el cruce se tapa con ese mismo fondo. Editable.</desc>
+  <rect x="0" y="0" width="440" height="120" fill="#14283A"/>
+  <g transform="translate(4,4) scale(0.82)">
+    <g fill="none" stroke="#5FD3C8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M40 60 C 20 56, 16 86, 36 88 C 54 90, 54 64, 36 62"/>
+      <path d="M30 72 C 50 76, 58 48, 38 46 C 22 44, 22 66, 40 66"/>
+    </g>
+    <line x1="31" y1="70" x2="39" y2="66" stroke="#14283A" stroke-width="13" stroke-linecap="round"/>
+    <path d="M30 72 C 50 76, 58 48, 38 46" fill="none" stroke="#5FD3C8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M55 60 C 70 58, 84 54, 98 48" fill="none" stroke="#5FD3C8" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="100" cy="47" r="7" fill="#5FD3C8"/>
+  </g>
+  <text x="124" y="58" font-family="'Atkinson Hyperlegible', 'Segoe UI', system-ui, Arial, sans-serif"
+        font-size="40" font-weight="700" fill="#F8F7F2" letter-spacing="0.2">Desenredo</text>
+  <text x="125" y="84" font-family="'Atkinson Hyperlegible', 'Segoe UI', system-ui, Arial, sans-serif"
+        font-size="15" font-weight="400" fill="#C4BEB1">Encuentra tu siguiente paso</text>
+</svg>
