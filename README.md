@@ -9,11 +9,11 @@ Una aplicación para **desescalar problemas**. Una persona cuenta su problema co
 
 ## Lean canvas del equipo: mapa de acción hasta la entrega
 
-Tres frentes sobre las horas del evento: **business, producto e ingeniería**. Cada caja dice qué hay que tener y para cuándo.
+Tres frentes sobre las horas del evento: **business, producto e ingeniería**. Cada caja dice qué hay que tener y para cuándo. Sale del [documento de producto](docs/producto-casos-de-prueba-y-requisitos.md): desescalar, las cuatro capas y la historia del vecino de las 4 de la mañana.
 
+- **Las cuatro capas mandan el orden:** a quién le toca, dónde queda, la petición lista y en qué va. La cuarta va solo si alcanza.
 - **Ingeniería decide su propio reparto.** El mapa solo dice qué necesita la demo y para cuándo; el cómo y el quién lo deciden Esteban y Freddy.
 - **Vamos con pitch deck y video.** El video y el link son obligatorios; el deck es opcional y lo hacemos.
-- Sigue el alcance de demo que recomienda el [Consenso](docs/2026-12-12-consenso-final.md).
 
 ![Mapa de acción hasta la entrega](docs/mapa-de-accion.png)
 
@@ -51,21 +51,23 @@ Marquen lo que vayan cerrando.
 
 **Business · Juan Felipe**
 
-- [ ] Sáb 3–5 p. m. · Preguntar a los mentores: hora y formato de entrega, fuentes propias permitidas, de dónde son los casos del jurado
-- [ ] Sáb 5–7 p. m. · Escribir 8 a 10 rutas a mano, citando LegalApp: qué puerta y con qué norma
-- [ ] Sáb 7 p. m.–12 a. m. · Validar las rutas con el mentor abogado
+- [ ] Sáb 3–5 p. m. · Preguntar a los mentores: qué fuentes propias se pueden usar y de dónde son los casos del jurado
+- [ ] Sáb 3–5 p. m. · Rutas de los 5 casos del jurado: convivencia, arriendo, deuda, cuota de alimentos y robo del celular
+- [ ] Sáb 7 p. m.–12 a. m. · Validar con el mentor abogado la puerta de cada caso
 - [ ] Sáb 7 p. m.–12 a. m. · Cifras verificadas, con fuente, para el deck
 - [ ] Dom 7–9 a. m. · Quién lo opera después del hackatón (viabilidad es 25 % de la nota)
-- [ ] Dom 7–9 a. m. · Historia del pitch: desescalar evita procesos
-- [ ] Dom 9–10:30 a. m. · Pitch deck, criterio por criterio (con Gabriel)
+- [ ] Dom 7–9 a. m. · Historia del pitch: una aplicación para desescalar, no de quejas
+- [ ] Dom 9–10:30 a. m. · Pitch deck: la demo y la visión (con Gabriel)
 
 **Producto · Gabriel**
 
 - [x] Mapa de la persona
-- [ ] Sáb 3–5 p. m. · Flujo de la demo con los 4 casos, pantalla a pantalla
-- [ ] Sáb 5–7 p. m. · Pantallas en Claude Design, compartidas con el equipo
-- [ ] Sáb 7 p. m.–12 a. m. · Textos en lenguaje claro: avisos, pasos, botones
-- [ ] Dom 7–9 a. m. · Guion del video: máximo 2 minutos, con la demo (con Juan Felipe)
+- [x] Historias y pantallas (propuesta, por confirmar en equipo)
+- [ ] Sáb 3–5 p. m. · Flujo de la historia 1: el vecino de las 4 de la mañana
+- [ ] Sáb 5–7 p. m. · Pantallas de las cuatro capas en Claude Design, compartidas con el equipo
+- [ ] Sáb 7 p. m.–12 a. m. · Tono que desescala: la pantalla «te escuché» y los textos en lenguaje claro
+- [ ] Sáb 7 p. m.–12 a. m. · Tres formas de decir cada caso del jurado: 15 frases para medir
+- [ ] Dom 7–9 a. m. · Guion del video: la historia 1, máximo 2 minutos (con Juan Felipe)
 - [ ] Dom 7–9 a. m. · Prueba con gente de fuera del equipo, con casos que no escribimos
 - [ ] Dom 10:30 a. m.–1 p. m. · Grabar y editar el video
 
@@ -77,33 +79,31 @@ Lo que la demo necesita y para cuándo. El reparto y la forma de construirlo son
 - [x] Fuentes de datos mapeadas (Croma y datos abiertos)
 - [ ] Sáb 3–5 p. m. · Link público del producto: sin registro, sirve en celular
 - [ ] Sáb 3–5 p. m. · Sedes con coordenadas
-- [ ] Sáb 5–7 p. m. · Chat en lenguaje natural: mensaje, ficha del caso, tipo
-- [ ] Sáb 5–7 p. m. · Directorio único de rutas y sedes, en caché
-- [ ] Sáb 7 p. m.–12 a. m. · Entidad competente, con su fuente: ruta o norma
-- [ ] Sáb 7 p. m.–12 a. m. · Mapa de la sede más cercana, con horario y correo
-- [ ] Madrugada · Borrador del derecho de petición; la persona lo envía
-- [ ] Madrugada · Urgencia y falta de certeza: botón de llamar y remisión a una sede
-- [ ] Dom 7–9 a. m. · Mapa de calor con datos de semilla, anónimos
-- [ ] Dom 7–9 a. m. · Solo si alcanza: seguimiento del caso
+- [ ] Sáb 5–7 p. m. · Capa 1, a quién le toca: del mensaje de la persona a la entidad, con su fuente
+- [ ] Sáb 5–7 p. m. · Capa 2, dónde queda: la sede más cercana, con horario y correo
+- [ ] Sáb 7 p. m.–12 a. m. · Capa 3, la petición lista: el borrador del derecho de petición; la persona lo envía
+- [ ] Sáb 7 p. m.–12 a. m. · Urgente y sin certeza: botón de llamar ya, y remitir a una sede cuando no sabe
+- [ ] Madrugada · Lo que se repite: mapa de calor con datos de semilla
+- [ ] Madrugada · Solo si alcanza: capa 4, en qué va (seguimiento y aviso)
+- [ ] Dom 7–9 a. m. · Solo si alcanza: mensaje de texto y voz, para quien no usa internet
 - [ ] Dom 9–10:30 a. m. · Repositorio público con README al día
 
 **Entrega · todos**
 
 - [ ] Sáb 5:00 p. m. · Algo vivo en el link, para el hito de prototipo inicial
-- [ ] Madrugada · Un caso de punta a punta: el vecino ruidoso
-- [ ] Dom 7–9 a. m. · Los 4 casos aciertan: arriendo, deuda, ruido, robo
+- [ ] Madrugada · La historia 1 completa: capas 1 a 3, de corrido
+- [ ] Dom 7–9 a. m. · Medir cuántos casos acierta: 5 casos, 3 formas cada uno
 - [ ] Dom 9:00 a. m. · Congelar funciones antes de grabar; de ahí en adelante, solo arreglos
 - [ ] Dom 9–10:30 a. m. · Probar el link en otro celular, sin el equipo al lado
 - [ ] Dom antes de la 1:00 p. m. · Una persona sube todo: video, link y pitch deck
 
 **Decisiones abiertas**
 
-- [ ] Sáb 3–5 p. m. · Confirmar el alcance: qué va en la demo y qué queda fuera (todos)
-- [ ] Sáb 3–5 p. m. · ¿Cédula o celular? Cómo se identifica la persona (todos)
-- [ ] Sáb 5–7 p. m. · Hora y formato de entrega, confirmados con la organización (Juan Felipe)
+- [ ] Sáb 3–5 p. m. · ¿Demo o pitch? Qué historias se construyen y cuáles se cuentan (todos)
+- [ ] Sáb 3–5 p. m. · ¿Cuándo pedir la cédula? Al inicio o al armar la petición (todos)
 - [ ] Sáb 5–7 p. m. · Qué fuentes se pueden usar, además de las oficiales (Juan Felipe)
+- [ ] Sáb 5–7 p. m. · Cuándo se abre el repositorio: la regla lo pide para la evaluación (Gabriel)
 - [ ] Sáb 7 p. m.–12 a. m. · ¿Caso o reporte? Una sola palabra para todo (Gabriel y Juan Felipe)
-- [ ] Cuándo se hace público el repositorio (Gabriel)
 
 ## Equipo
 
