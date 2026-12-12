@@ -9,85 +9,110 @@ Una aplicación para **desescalar problemas**. Una persona cuenta su problema co
 
 ## Lean canvas del equipo: mapa de acción hasta la entrega
 
-De sábado 3:00 p. m. a domingo 1:00 p. m. Cada caja es una acción con dueño. Rojo bloquea o decide; morado, solo si alcanza.
+Tres frentes sobre las horas del evento: **business, producto e ingeniería**. Cada caja dice qué hay que tener y para cuándo.
 
-- **El reparto entre Esteban y Freddy es una propuesta: ajústenlo.**
-- **La hora de entrega está por confirmar** (ver [Consenso](docs/2026-12-12-consenso-final.md)). El mapa asume la 1:00 p. m. Si resulta ser a las 9:50 a. m., todo el domingo se adelanta a la noche del sábado.
-- Sigue el alcance de demo que recomienda el [Consenso](docs/2026-12-12-consenso-final.md): chat, entidad competente, mapa de la sede más cercana, borrador del derecho de petición, botón de llamar y mapa de calor con datos de semilla.
+- **Ingeniería decide su propio reparto.** El mapa solo dice qué necesita la demo y para cuándo; el cómo y el quién lo deciden Esteban y Freddy.
+- **Vamos con pitch deck y video.** El video y el link son obligatorios; el deck es opcional y lo hacemos.
+- Sigue el alcance de demo que recomienda el [Consenso](docs/2026-12-12-consenso-final.md).
 
 ![Mapa de acción hasta la entrega](docs/mapa-de-accion.png)
 
 Para imprimir o proyectar: [mapa-de-accion.pdf](docs/mapa-de-accion.pdf).
 
-### Tareas por persona
+### Tiempos y dinámicas del evento
+
+Agenda de la página del evento, leída el 11 de diciembre. **Por confirmar con la organización:** el [Consenso](docs/2026-12-12-consenso-final.md) cita otra lectura (10 de diciembre) con cierre a las 9:50 a. m. y video de 3 minutos. La apertura arrancó las 24 horas cerca de la 1:00 p. m. del sábado, lo que cuadra con el cierre a la 1:00 p. m.
+
+| Cuándo | Qué pasa |
+|---|---|
+| Sáb 1:00 p. m. | Arrancan las 24 horas |
+| Sáb 2:00 p. m. | Mentorías por track |
+| Sáb 3:00 p. m. | Registro del proyecto |
+| Sáb 5:00 p. m. | Prototipo inicial |
+| Sáb 7:00 p. m. | Cena |
+| Dom 12:00 a. m. | Refrigerio |
+| Dom 7:00 a. m. | Desayuno |
+| Dom 9:00 a. m. | Abren entregas |
+| Dom 10:30 a. m. | Ventana para grabar el pitch |
+| **Dom 1:00 p. m.** | **Cierran entregas** |
+| Dom 3:00 p. m. | Premiación |
+
+**Cómo se evalúa**
+
+- **Nadie presenta en persona.** Los jurados ven el video y prueban el link, sin el equipo al lado y con sus propios casos.
+- **Se entrega:** video de máximo 2 minutos (obligatorio), link del producto (obligatorio), pitch deck y documentos (opcionales). Una sola persona sube todo.
+- **Criterios:** pertinencia 30 % · viabilidad 25 % · impacto 25 % · ejecución 20 %.
+- **Lo que busca el jurado en nuestro reto:** acertar la autoridad competente en los casos que pruebe, explicar la ruta, citar la norma, remitir a una persona cuando no hay certeza, y responder en menos de 2 minutos, en lenguaje claro.
+- **Por eso el link debe:** abrir sin registro, servir en celular y responder rápido.
+
+### Los tres frentes
 
 Marquen lo que vayan cerrando.
 
-**Gabriel · producto y experiencia**
+**Business · Juan Felipe**
+
+- [ ] Sáb 3–5 p. m. · Preguntar a los mentores: hora y formato de entrega, fuentes propias permitidas, de dónde son los casos del jurado
+- [ ] Sáb 5–7 p. m. · Escribir 8 a 10 rutas a mano, citando LegalApp: qué puerta y con qué norma
+- [ ] Sáb 7 p. m.–12 a. m. · Validar las rutas con el mentor abogado
+- [ ] Sáb 7 p. m.–12 a. m. · Cifras verificadas, con fuente, para el deck
+- [ ] Dom 7–9 a. m. · Quién lo opera después del hackatón (viabilidad es 25 % de la nota)
+- [ ] Dom 7–9 a. m. · Historia del pitch: desescalar evita procesos
+- [ ] Dom 9–10:30 a. m. · Pitch deck, criterio por criterio (con Gabriel)
+
+**Producto · Gabriel**
 
 - [x] Mapa de la persona
 - [ ] Sáb 3–5 p. m. · Flujo de la demo con los 4 casos, pantalla a pantalla
-- [ ] Sáb 5–8 p. m. · Pantallas en Claude Design, compartidas con el equipo
-- [ ] Sáb 8–11 p. m. · Textos en lenguaje claro: avisos, pasos, botones
-- [ ] Dom 6–9 a. m. · Prueba con una persona: ¿entiende sin ayuda?
-- [ ] Dom 6–9 a. m. · Guion del video (con Juan Felipe)
-- [ ] Dom 9–11 a. m. · Grabar el video, el más corto que pidan
-- [ ] Dom 11–12:30 · Editar y subir el video
-- [ ] Dom antes de la 1:00 p. m. · Entregar video y link del producto
+- [ ] Sáb 5–7 p. m. · Pantallas en Claude Design, compartidas con el equipo
+- [ ] Sáb 7 p. m.–12 a. m. · Textos en lenguaje claro: avisos, pasos, botones
+- [ ] Dom 7–9 a. m. · Guion del video: máximo 2 minutos, con la demo (con Juan Felipe)
+- [ ] Dom 7–9 a. m. · Prueba con gente de fuera del equipo, con casos que no escribimos
+- [ ] Dom 10:30 a. m.–1 p. m. · Grabar y editar el video
 
-**Juan Felipe · negocio y fuentes**
+**Ingeniería · Esteban y Freddy**
 
-- [ ] Sáb 3–5 p. m. · Preguntar a los mentores: hora de entrega y duración del video, y qué fuentes propias se pueden usar
-- [ ] Sáb 5–8 p. m. · Escribir 8 a 10 rutas a mano, citando LegalApp: qué puerta y con qué norma
-- [ ] Sáb 8–11 p. m. · Validar las rutas con el mentor abogado
-- [ ] Sáb 8–11 p. m. · Cifras verificadas, con fuente, para el pitch
-- [ ] Dom 6–9 a. m. · Historia del pitch: desescalar evita procesos
-- [ ] Dom 6–9 a. m. · Quién lo opera después del hackatón
-
-**Esteban · construcción: entender y enrutar** (propuesta)
-
-- [ ] Sáb 3–5 p. m. · Sedes con coordenadas, de datos abiertos y Croma
-- [ ] Sáb 5–8 p. m. · Chat en lenguaje natural: mensaje, ficha del caso, tipo
-- [ ] Sáb 5–8 p. m. · Rutas y sedes juntas en un solo directorio, en caché
-- [ ] Sáb 8–11 p. m. · Entidad competente, con su fuente: ruta o norma
-- [ ] Noche · Mapa de la sede más cercana, con horario y correo
-- [ ] Dom 6–9 a. m. · Caso urgente: botón de llamar y 123
-
-**Freddy · construcción: petición y seguimiento** (propuesta)
+Lo que la demo necesita y para cuándo. El reparto y la forma de construirlo son de ingeniería.
 
 - [x] Texto de autorización de datos (Ley 1581)
-- [ ] Sáb 3–5 p. m. · Proyecto y link público, desplegado desde el inicio
-- [ ] Sáb 5–8 p. m. · Autorización de datos: un check antes de usar
-- [ ] Sáb 8–11 p. m. · Derecho de petición: borrador listo; la persona lo envía
-- [ ] Sáb 8–11 p. m. · Mapa de calor con datos de semilla, anónimos
-- [ ] Noche · Seguimiento del caso: en qué va y qué sigue
-- [ ] Noche · Solo si alcanza: mensaje de texto de ida y vuelta
-- [ ] Dom 9–11 a. m. · Repositorio público con README al día
+- [x] Fuentes de datos mapeadas (Croma y datos abiertos)
+- [ ] Sáb 3–5 p. m. · Link público del producto: sin registro, sirve en celular
+- [ ] Sáb 3–5 p. m. · Sedes con coordenadas
+- [ ] Sáb 5–7 p. m. · Chat en lenguaje natural: mensaje, ficha del caso, tipo
+- [ ] Sáb 5–7 p. m. · Directorio único de rutas y sedes, en caché
+- [ ] Sáb 7 p. m.–12 a. m. · Entidad competente, con su fuente: ruta o norma
+- [ ] Sáb 7 p. m.–12 a. m. · Mapa de la sede más cercana, con horario y correo
+- [ ] Madrugada · Borrador del derecho de petición; la persona lo envía
+- [ ] Madrugada · Urgencia y falta de certeza: botón de llamar y remisión a una sede
+- [ ] Dom 7–9 a. m. · Mapa de calor con datos de semilla, anónimos
+- [ ] Dom 7–9 a. m. · Solo si alcanza: seguimiento del caso
+- [ ] Dom 9–10:30 a. m. · Repositorio público con README al día
 
-**Todos**
+**Entrega · todos**
 
-- [ ] Noche · Un caso de punta a punta: el vecino ruidoso
-- [ ] Dom 6–9 a. m. · Los 4 casos funcionan: arriendo, deuda, ruido, robo
-- [ ] Dom 9:00 a. m. · Congelar funciones; de ahí en adelante, solo arreglos
-- [ ] Dom 11–12:30 · Probar el link desde otro celular
+- [ ] Sáb 5:00 p. m. · Algo vivo en el link, para el hito de prototipo inicial
+- [ ] Madrugada · Un caso de punta a punta: el vecino ruidoso
+- [ ] Dom 7–9 a. m. · Los 4 casos aciertan: arriendo, deuda, ruido, robo
+- [ ] Dom 9:00 a. m. · Congelar funciones antes de grabar; de ahí en adelante, solo arreglos
+- [ ] Dom 9–10:30 a. m. · Probar el link en otro celular, sin el equipo al lado
+- [ ] Dom antes de la 1:00 p. m. · Una persona sube todo: video, link y pitch deck
 
 **Decisiones abiertas**
 
 - [ ] Sáb 3–5 p. m. · Confirmar el alcance: qué va en la demo y qué queda fuera (todos)
 - [ ] Sáb 3–5 p. m. · ¿Cédula o celular? Cómo se identifica la persona (todos)
-- [ ] Sáb 5–8 p. m. · Hora de entrega: ¿9:50 a. m. o 1:00 p. m.? (Juan Felipe, con la organización)
-- [ ] Sáb 5–8 p. m. · Qué fuentes se pueden usar, además de las oficiales (Juan Felipe)
-- [ ] Sáb 8–11 p. m. · ¿Caso o reporte? Una sola palabra para todo (Gabriel y Juan Felipe)
+- [ ] Sáb 5–7 p. m. · Hora y formato de entrega, confirmados con la organización (Juan Felipe)
+- [ ] Sáb 5–7 p. m. · Qué fuentes se pueden usar, además de las oficiales (Juan Felipe)
+- [ ] Sáb 7 p. m.–12 a. m. · ¿Caso o reporte? Una sola palabra para todo (Gabriel y Juan Felipe)
 - [ ] Cuándo se hace público el repositorio (Gabriel)
 
 ## Equipo
 
 | Persona | Frente |
 |---|---|
-| Gabriel | Producto y experiencia |
-| Juan Felipe | Negocio y fuentes |
-| Esteban | Construcción |
-| Freddy | Construcción |
+| Juan Felipe | Business |
+| Gabriel | Producto |
+| Esteban | Ingeniería |
+| Freddy | Ingeniería |
 
 ## Documentos
 
@@ -104,4 +129,4 @@ Marquen lo que vayan cerrando.
 
 ## Entrega
 
-Domingo 13 de diciembre antes de la 1:00 p. m.: video de máximo 2 minutos y enlace del producto. **Por confirmar con la organización:** otra lectura de la página del evento dice 9:50 a. m. y video de máximo 3 minutos.
+Domingo 13 de diciembre antes de la 1:00 p. m.: video de máximo 2 minutos, enlace del producto y pitch deck. **Por confirmar con la organización:** otra lectura de la página del evento dice 9:50 a. m. y video de máximo 3 minutos.

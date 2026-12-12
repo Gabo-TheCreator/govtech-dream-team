@@ -13,7 +13,7 @@ tags: [indice]
 - [Lo que sabemos hasta ahora](2026-12-12-insights-de-las-dos-reuniones.md): qué pide el reto, qué producto definimos, piezas A a J y cruce con el jurado. Empezar aquí.
 - [Consenso del equipo](2026-12-12-consenso-final.md): lo decidido, lo que choca entre documentos y lo pendiente.
 - [Mapa de la persona](mapa-de-la-persona.html): qué puede hacer la persona y de qué depende (HTML, abrir con doble clic).
-- [Mapa de acción hasta la entrega](mapa-de-accion.png): quién hace qué y cuándo, de sábado 3:00 p. m. a la entrega ([PDF](mapa-de-accion.pdf)). Las tareas por persona están en el [README](../README.md).
+- [Mapa de acción hasta la entrega](mapa-de-accion.png): tres frentes (business, producto, ingeniería) sobre las horas del evento, de sábado 3:00 p. m. a la entrega ([PDF](mapa-de-accion.pdf)). Las listas por frente están en el [README](../README.md).
 
 ## Transcripciones
 
