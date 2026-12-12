@@ -1,0 +1,129 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="700" viewBox="0 0 1240 700" font-family="Helvetica, Arial, sans-serif">
+  <title>Mockups de pantallas HU-01 a HU-04 — ¿A qué puerta toco?</title>
+  <desc>Wireframes estáticos de cuatro pantallas moviles: P1 contar el caso, P2 ruta/puerta con aviso de riesgo primero, P3 sede competente en el mapa, P4 borrador de peticion sin radicar. Solo datos sinteticos, sin PII.</desc>
+
+  <style>
+    .frame { fill:#ffffff; stroke:#1f2937; stroke-width:2; }
+    .bar { fill:#1f2937; }
+    .bartext { fill:#ffffff; font-size:13px; font-weight:bold; }
+    .label { fill:#111827; font-size:12px; }
+    .muted { fill:#6b7280; font-size:11px; }
+    .box { fill:#f3f4f6; stroke:#d1d5db; stroke-width:1; }
+    .btn { fill:#2563eb; }
+    .btntext { fill:#ffffff; font-size:12px; font-weight:bold; }
+    .risk { fill:#fee2e2; stroke:#dc2626; stroke-width:1.5; }
+    .risktext { fill:#991b1b; font-size:11px; font-weight:bold; }
+    .pin { fill:#dc2626; }
+    .map { fill:#e0f2fe; stroke:#7dd3fc; stroke-width:1; }
+    .caption { fill:#111827; font-size:13px; font-weight:bold; }
+    .hu { fill:#2563eb; font-size:11px; font-weight:bold; }
+  </style>
+
+  <rect x="0" y="0" width="1240" height="700" fill="#f9fafb"/>
+  <text x="20" y="30" class="caption" font-size="16">Mockups · «¿A qué puerta toco?» — HU-01 a HU-04 (wireframes, datos sintéticos)</text>
+
+  <!-- ===== P1 — HU-01 Contar el caso ===== -->
+  <g>
+    <title>P1 - HU-01 Contar el caso</title>
+    <text x="60" y="66" class="caption">P1 · Contar el caso</text>
+    <text x="60" y="82" class="hu">HU-01</text>
+    <rect x="60" y="92" width="240" height="470" rx="18" class="frame"/>
+    <rect x="60" y="92" width="240" height="34" rx="18" class="bar"/>
+    <rect x="60" y="108" width="240" height="18" class="bar"/>
+    <text x="74" y="114" class="bartext">¿A qué puerta toco?</text>
+    <text x="78" y="160" class="label">Contame qué te pasó</text>
+    <rect x="78" y="172" width="204" height="120" rx="6" class="box"/>
+    <text x="88" y="196" class="muted">«Mi vecino hace ruido</text>
+    <text x="88" y="212" class="muted"> a las 4 a. m. y no para…»</text>
+    <text x="88" y="236" class="muted">(texto o voz)</text>
+    <rect x="78" y="306" width="96" height="30" rx="6" class="box"/>
+    <text x="96" y="325" class="label">🎤 Dictar</text>
+    <rect x="186" y="306" width="96" height="30" rx="6" class="box"/>
+    <text x="206" y="325" class="label">📎 Foto</text>
+    <rect x="78" y="500" width="204" height="40" rx="8" class="btn"/>
+    <text x="118" y="525" class="btntext">Buscar mi puerta →</text>
+  </g>
+
+  <!-- ===== P2 — HU-01 Ruta / puerta (riesgo primero) ===== -->
+  <g>
+    <title>P2 - HU-01 Ruta/puerta competente con riesgo primero</title>
+    <text x="360" y="66" class="caption">P2 · Ruta / puerta</text>
+    <text x="360" y="82" class="hu">HU-01 · riesgo primero</text>
+    <rect x="360" y="92" width="240" height="470" rx="18" class="frame"/>
+    <rect x="360" y="92" width="240" height="34" rx="18" class="bar"/>
+    <rect x="360" y="108" width="240" height="18" class="bar"/>
+    <text x="374" y="114" class="bartext">Tu ruta</text>
+    <!-- aviso de riesgo arriba -->
+    <rect x="378" y="140" width="204" height="60" rx="6" class="risk"/>
+    <text x="390" y="162" class="risktext">⚠ Si hay riesgo o amenaza</text>
+    <text x="390" y="178" class="risktext">Llamá ya a la línea 123 / 155</text>
+    <text x="390" y="193" class="risktext">(se muestra antes de la ruta)</text>
+    <!-- ruta -->
+    <rect x="378" y="214" width="204" height="110" rx="6" class="box"/>
+    <text x="390" y="238" class="label">Puerta competente:</text>
+    <text x="390" y="258" class="label" font-weight="bold">Inspección de Policía</text>
+    <text x="390" y="280" class="muted">Ruido / convivencia</text>
+    <text x="390" y="300" class="muted">Fuente: [cita oficial] 🔗</text>
+    <!-- derivacion -->
+    <rect x="378" y="338" width="204" height="44" rx="6" class="box"/>
+    <text x="390" y="356" class="muted">Si no aplica → te derivamos</text>
+    <text x="390" y="372" class="muted">a un canal oficial (sin inventar)</text>
+    <rect x="378" y="500" width="204" height="40" rx="8" class="btn"/>
+    <text x="408" y="525" class="btntext">Ver dónde ir →</text>
+  </g>
+
+  <!-- ===== P3 — HU-02 Sede competente en el mapa ===== -->
+  <g>
+    <title>P3 - HU-02 Sede competente en el mapa</title>
+    <text x="660" y="66" class="caption">P3 · Sede en el mapa</text>
+    <text x="660" y="82" class="hu">HU-02 · competencia antes que cercanía</text>
+    <rect x="660" y="92" width="240" height="470" rx="18" class="frame"/>
+    <rect x="660" y="92" width="240" height="34" rx="18" class="bar"/>
+    <rect x="660" y="108" width="240" height="18" class="bar"/>
+    <text x="674" y="114" class="bartext">Dónde queda</text>
+    <rect x="678" y="140" width="204" height="120" rx="6" class="map"/>
+    <circle cx="760" cy="200" r="7" class="pin"/>
+    <text x="772" y="204" class="muted">sede competente</text>
+    <text x="688" y="156" class="muted">1º filtra por competencia,</text>
+    <text x="688" y="252" class="muted">2º la más cercana</text>
+    <rect x="678" y="274" width="204" height="150" rx="6" class="box"/>
+    <text x="690" y="296" class="label" font-weight="bold">Inspección 10A</text>
+    <text x="690" y="316" class="muted">Horario: L–V 8:00–16:00</text>
+    <text x="690" y="334" class="muted">Qué llevar: documento + relato</text>
+    <text x="690" y="352" class="muted">PQR: correo oficial 🔗</text>
+    <rect x="690" y="366" width="86" height="28" rx="6" class="box"/>
+    <text x="706" y="384" class="label">📞 Llamar</text>
+    <rect x="784" y="366" width="86" height="28" rx="6" class="box"/>
+    <text x="796" y="384" class="label">🧭 Cómo ir</text>
+    <rect x="678" y="500" width="204" height="40" rx="8" class="btn"/>
+    <text x="700" y="525" class="btntext">Generar mi petición →</text>
+  </g>
+
+  <!-- ===== P4 — HU-03 Borrador sin radicar ===== -->
+  <g>
+    <title>P4 - HU-03 Borrador de la peticion sin radicar</title>
+    <text x="960" y="66" class="caption">P4 · Borrador de petición</text>
+    <text x="960" y="82" class="hu">HU-03 · sin radicar</text>
+    <rect x="960" y="92" width="240" height="470" rx="18" class="frame"/>
+    <rect x="960" y="92" width="240" height="34" rx="18" class="bar"/>
+    <rect x="960" y="108" width="240" height="18" class="bar"/>
+    <text x="974" y="114" class="bartext">Tu derecho de petición</text>
+    <rect x="978" y="140" width="204" height="60" rx="6" class="box"/>
+    <text x="990" y="160" class="muted">Para: Inspección de Policía 10A</text>
+    <text x="990" y="178" class="muted">De: NN (cédula ficticia 00000)</text>
+    <text x="990" y="194" class="muted">Asunto: ruido nocturno</text>
+    <rect x="978" y="210" width="204" height="150" rx="6" class="box"/>
+    <text x="990" y="232" class="muted">«Solicito respetuosamente…»</text>
+    <text x="990" y="250" class="muted">(borrador editable)</text>
+    <text x="990" y="286" class="label" font-weight="bold">Podés editarlo antes de enviar</text>
+    <rect x="978" y="372" width="204" height="40" rx="6" class="risk"/>
+    <text x="990" y="390" class="risktext">La app NO radica.</text>
+    <text x="990" y="405" class="risktext">Vos lo enviás por el canal oficial.</text>
+    <rect x="978" y="460" width="96" height="36" rx="6" class="box"/>
+    <text x="996" y="483" class="label">✎ Editar</text>
+    <rect x="1086" y="460" width="96" height="36" rx="8" class="btn"/>
+    <text x="1104" y="483" class="btntext">Abrir correo</text>
+    <text x="990" y="525" class="muted">→ luego: P5 siguiente paso (HU-04)</text>
+  </g>
+
+</svg>

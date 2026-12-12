@@ -9,6 +9,9 @@ Fuente de esta carpeta: el `README.md` raíz y los documentos de `docs/`. **No d
 - **[01-decisiones.md](01-decisiones.md)** — Lo decidido, lo propuesto y lo pendiente, cada uno con su ruta y su evidencia. No es un acta de reunión: es el estado de las decisiones.
 - **[02-solucion-tecnica.md](02-solucion-tecnica.md)** — Cómo funciona el ruteador (relato → hechos → reglas → ruta con fuente, o remisión a una persona), qué hace cada pieza, qué es alcance de demo y qué es roadmap.
 - **[03-ejecucion-y-qa.md](03-ejecucion-y-qa.md)** — Entregables por orden, quién responde por cada uno, criterios de aceptación y cómo se mide.
+- **[04-herramientas.md](04-herramientas.md)** — Las 5 piezas de datos/verificación (Croma, Firecrawl, TypeSafe/Jev, MotherDuck, ClickHouse): para qué sirven, cómo se demuestran y su estado (propuesto vs conectado/probado). Incluye la regla de credenciales.
+- **[05-historias-usuario.md](05-historias-usuario.md)** — HU-01 a HU-04 con criterios Dado/Cuando/Entonces y mapeo a pantallas; riesgo primero, solo datos sintéticos.
+- **[diseno/](diseno/README.md)** — Mockups estáticos (SVG) de las cuatro pantallas de la demo, mapeados a las historias.
 
 ## Convención de certeza
 
