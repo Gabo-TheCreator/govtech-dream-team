@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="64" viewBox="0 0 300 64" role="img" aria-label="Desenredo — wordmark">
+  <title>Desenredo — wordmark</title>
+  <desc>Solo el nombre "Desenredo" en tinta, con la "e" final enlazada por un pequeño trazo petróleo que evoca el camino. Tipografía de sistema, sin embeber fuentes. Editable.</desc>
+  <text x="4" y="46" font-family="'Atkinson Hyperlegible', 'Segoe UI', system-ui, Arial, sans-serif"
+        font-size="44" font-weight="700" fill="#14283A" letter-spacing="0.2">Desenredo</text>
+  <!-- trazo-camino bajo el nombre -->
+  <path d="M6 54 C 90 54, 150 54, 236 50" fill="none" stroke="#006B63" stroke-width="4" stroke-linecap="round"/>
+  <circle cx="238" cy="49.6" r="4" fill="#006B63"/>
+</svg>

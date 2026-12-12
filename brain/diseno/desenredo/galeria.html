@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Desenredo · Galería del sistema de diseño</title>
+  <link rel="icon" href="marca/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="tokens/tokens.css">
+  <style>
+    /* Galería estática, sin dependencias externas. Usa SOLO tokens de tokens.css. */
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--familia-base);
+      color: var(--texto);
+      background: var(--bg);
+      line-height: var(--lh-cuerpo);
+    }
+    .envoltura { max-inline-size: 72rem; margin: 0 auto; padding: var(--sp-5); }
+    header.hero {
+      background: var(--color-marca-tinta);
+      color: var(--color-marca-marfil);
+      padding: var(--sp-6) var(--sp-5);
+    }
+    header.hero .envoltura { padding-block: 0; }
+    header.hero img { max-inline-size: 320px; width: 100%; height: auto; }
+    header.hero p { color: var(--color-neutro-300); margin: var(--sp-2) 0 0; }
+    .aviso {
+      border: var(--borde-medio) dashed var(--color-advertencia-base);
+      background: var(--color-advertencia-suave);
+      color: var(--color-advertencia-base);
+      padding: var(--sp-3) var(--sp-4);
+      border-radius: var(--radio-md);
+      margin: var(--sp-5) 0;
+      font-size: var(--fs-sm);
+    }
+    section { margin-block: var(--sp-6); }
+    h2 {
+      font-size: var(--fs-xl);
+      color: var(--color-marca-tinta);
+      border-bottom: var(--borde-medio) solid var(--color-marca-petroleo);
+      padding-bottom: var(--sp-2);
+    }
+    h3 { color: var(--color-marca-tinta); font-size: var(--fs-lg); }
+    .rejilla { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: var(--sp-4); }
+    .celda {
+      border: var(--borde-fino) solid var(--color-neutro-200);
+      border-radius: var(--radio-md);
+      padding: var(--sp-4);
+      background: var(--surface);
+    }
+    .celda.oscura { background: var(--color-marca-tinta); }
+    .celda img, .celda svg { max-inline-size: 100%; height: auto; }
+    .celda .etiqueta { font-size: var(--fs-xs); color: var(--color-neutro-500); margin-top: var(--sp-2); }
+
+    .muestra-color { display: flex; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-2); }
+    .chip { inline-size: 40px; block-size: 40px; border-radius: var(--radio-sm); border: 1px solid rgba(0,0,0,.15); flex: 0 0 auto; }
+
+    /* Botones de demostración, construidos con tokens */
+    .btn {
+      font: inherit; border: 0; cursor: pointer;
+      min-block-size: 48px; padding: var(--sp-3) var(--sp-5);
+      border-radius: var(--radio-md); display: inline-flex; align-items: center; gap: .5ch;
+    }
+    .btn--primario { background: var(--accion); color: var(--texto-sobre-color); }
+    .btn--secundario { background: transparent; color: var(--color-marca-petroleo); border: var(--borde-medio) solid var(--color-marca-petroleo); }
+    .btn--peligro { background: var(--color-peligro-base); color: #fff; border: var(--borde-medio) solid var(--color-peligro-fuerte); font-weight: 700; }
+    .btn:focus-visible { outline: var(--foco-ancho) solid var(--foco); outline-offset: var(--foco-offset); }
+    .btn[disabled] { background: var(--color-neutro-200); color: var(--color-neutro-500); cursor: not-allowed; border-color: transparent; }
+
+    .alerta { display: flex; gap: var(--sp-3); padding: var(--sp-3) var(--sp-4); border-radius: var(--radio-md); margin-bottom: var(--sp-3); align-items: flex-start; }
+    .alerta .icono { font-size: 1.25rem; line-height: 1; flex: 0 0 auto; }
+    .alerta--info { background: var(--color-info-suave); color: var(--color-info-base); }
+    .alerta--adv { background: var(--color-advertencia-suave); color: var(--color-advertencia-base); border: 1px dashed var(--color-advertencia-base); }
+    .alerta--peligro { background: var(--color-peligro-suave); color: var(--color-peligro-fuerte); border: var(--borde-medio) solid var(--color-peligro-base); }
+
+    .tarjeta-entidad { border: 1px solid var(--color-neutro-200); border-radius: var(--radio-md); padding: var(--sp-4); max-inline-size: 420px; }
+    .tarjeta-entidad h4 { margin: 0 0 var(--sp-1); color: var(--color-marca-tinta); }
+    .cita { font-size: var(--fs-xs); color: var(--color-neutro-500); margin-top: var(--sp-3); }
+    .chip-eje { display:inline-flex; gap:.4ch; align-items:center; font-size: var(--fs-sm); padding: .2rem .6rem; border-radius: 999px; border:1px solid var(--color-neutro-300); margin-right:.4ch; }
+    .chip-eje.no-verif { border-style: dashed; color: var(--color-neutro-500); }
+    code { background: var(--color-neutro-100); padding: .1rem .35rem; border-radius: 4px; }
+    footer { color: var(--color-neutro-500); font-size: var(--fs-xs); margin: var(--sp-6) 0; }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="envoltura">
+      <img src="marca/lockup-inversa.svg" alt="Desenredo — Encuentra tu siguiente paso">
+      <p>Del nudo al camino. Galería del sistema de diseño · Propuesta v1 / aprobable</p>
+    </div>
+  </header>
+
+  <div class="envoltura">
+    <div class="aviso">
+      ⚠ Datos y ejemplos SINTÉTICOS para diseño. Desenredo no radica, no es autoridad, no es abogado y no reemplaza la línea de emergencias. Esta galería es estática y sin dependencias externas.
+    </div>
+
+    <section>
+      <h2>1. Marca</h2>
+      <div class="rejilla">
+        <div class="celda"><img src="marca/simbolo.svg" alt="Símbolo: nudo que se convierte en camino"><div class="etiqueta">símbolo</div></div>
+        <div class="celda"><img src="marca/wordmark.svg" alt="Wordmark Desenredo"><div class="etiqueta">wordmark</div></div>
+        <div class="celda"><img src="marca/lockup-horizontal.svg" alt="Lockup horizontal con promesa"><div class="etiqueta">lockup horizontal</div></div>
+        <div class="celda"><img src="marca/lockup-mono.svg" alt="Lockup monocromático"><div class="etiqueta">mono</div></div>
+        <div class="celda oscura"><img src="marca/lockup-inversa.svg" alt="Lockup inverso sobre fondo oscuro"><div class="etiqueta" style="color:#C4BEB1">inversa</div></div>
+        <div class="celda"><img src="marca/favicon.svg" alt="Favicon" width="64"><div class="etiqueta">favicon</div></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Color de marca</h2>
+      <div class="muestra-color"><span class="chip" style="background:#14283A"></span><span>Tinta <code>--color-marca-tinta</code> #14283A</span></div>
+      <div class="muestra-color"><span class="chip" style="background:#006B63"></span><span>Petróleo <code>--color-marca-petroleo</code> #006B63</span></div>
+      <div class="muestra-color"><span class="chip" style="background:#F8F7F2;border-color:#ccc"></span><span>Marfil <code>--color-marca-marfil</code> #F8F7F2</span></div>
+      <div class="muestra-color"><span class="chip" style="background:#B3261E"></span><span>Peligro (solo emergencia) <code>--color-peligro</code></span></div>
+      <div class="muestra-color"><span class="chip" style="background:#8A5A00"></span><span>Advertencia (texto) <code>--color-advertencia-base</code> #8A5A00</span></div>
+    </section>
+
+    <section>
+      <h2>3. Botones</h2>
+      <p>
+        <button class="btn btn--primario">Ver a quién acudir</button>
+        <button class="btn btn--secundario">Volver</button>
+        <button class="btn btn--primario" disabled>Deshabilitado</button>
+      </p>
+      <h3>CTA de emergencia (único uso del rojo)</h3>
+      <p><button class="btn btn--peligro">📞 Llamar al 123 ahora</button></p>
+      <p style="font-size:var(--fs-sm)">Si estás en peligro en este momento, llama. Desenredo no es una línea de emergencia.</p>
+    </section>
+
+    <section>
+      <h2>4. Alertas (distinguibles sin color)</h2>
+      <div class="alerta alerta--info"><span class="icono" aria-hidden="true">ℹ</span><div><strong>Información.</strong> Este es tu siguiente paso sugerido.</div></div>
+      <div class="alerta alerta--adv"><span class="icono" aria-hidden="true">△</span><div><strong>Por confirmar.</strong> Confírmalo en la fuente antes de desplazarte.</div></div>
+      <div class="alerta alerta--peligro" role="alert"><span class="icono" aria-hidden="true">⬢</span><div><strong>Peligro.</strong> Si estás en peligro ahora, llama al 123.</div></div>
+    </section>
+
+    <section>
+      <h2>5. Tarjeta de entidad + evidencia</h2>
+      <div class="tarjeta-entidad">
+        <h4>Autoridad de Policía (convivencia)</h4>
+        <p>Reporte de ruido / alteración de la convivencia en curso.</p>
+        <button class="btn btn--primario">Llamar al 123 (reporte)</button>
+        <p style="font-size:var(--fs-sm);color:var(--color-neutro-500)">Esta es la entidad que atiende tu caso, aunque no sea la más cerca.</p>
+        <div class="cita">Fuente: Ministerio de Justicia — LegalApp · 2026-12-12 · ✓ Verificada</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>6. Ficha de trámite (ejes independientes)</h2>
+      <div class="tarjeta-entidad">
+        <h4>Ejemplo de trámite</h4>
+        <p>
+          <span class="chip-eje">💲 Gratuito</span>
+          <span class="chip-eje">⚖ No necesitas abogado</span>
+          <span class="chip-eje no-verif">🌐 En línea: no verificado</span>
+        </p>
+        <div class="cita">Confírmalo en la fuente antes de desplazarte.</div>
+      </div>
+    </section>
+
+    <section>
+      <h2>7. Estado SIN COBERTURA</h2>
+      <div class="alerta alerta--info"><span class="icono" aria-hidden="true">ℹ</span><div>Todavía no tenemos una sede verificada para esto en tu municipio. No vamos a mandarte a una dirección sin confirmar. <strong>Mejor decirte la verdad que la puerta equivocada.</strong></div></div>
+    </section>
+
+    <footer>
+      Desenredo · sistema de diseño (brain/diseno/desenredo) · tokens en <code>tokens/tokens.css</code> y <code>tokens/tokens.json</code>. Sin dependencias externas.
+    </footer>
+  </div>
+</body>
+</html>
