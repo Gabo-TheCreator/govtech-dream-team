@@ -27,3 +27,4 @@ tags: [indice]
 - [Fuentes de datos](fuentes-de-datos-croma.md): qué sirve de Croma y de datos abiertos para rutas, sedes y mapa de calor.
 - [LegalApp: datos y huecos](legalapp-datos-y-huecos.md): API abierta de LegalApp (rutas, 30.529 instituciones con lat/long, minutas), qué le falta y con qué completarlo.
 - [Autorización de datos personales](autorizacion-datos-personales.md): requisitos de la Ley 1581 y el texto del check.
+- [Evidencia del Ministerio del Interior](insumos-mininterior-2026-12-12.md): causas del conflicto, qué lo hace escalar, a quién se le reclama y por qué los sistemas del Estado no se hablan. Lo citable va en las partes 2 a 4; el resto es material interno de consulta.
