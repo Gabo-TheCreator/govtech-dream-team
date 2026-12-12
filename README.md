@@ -21,7 +21,7 @@ Para imprimir o proyectar: [mapa-de-accion.pdf](docs/mapa-de-accion.pdf).
 
 ### Tiempos y dinámicas del evento
 
-Agenda de la página del evento, leída el 11 de diciembre. **Por confirmar con la organización:** el [Consenso](docs/2026-12-12-consenso-final.md) cita otra lectura (10 de diciembre) con cierre a las 9:50 a. m. y video de 3 minutos. La apertura arrancó las 24 horas cerca de la 1:00 p. m. del sábado, lo que cuadra con el cierre a la 1:00 p. m.
+Agenda de la página del evento, leída el 11 de diciembre. **Confirmado por el equipo el sábado 12:** las entregas cierran el domingo antes de la 1:00 p. m. (la lectura del 10 de diciembre con cierre a las 9:50 a. m. quedó descartada).
 
 | Cuándo | Qué pasa |
 |---|---|
@@ -99,8 +99,8 @@ Lo que la demo necesita y para cuándo. El reparto y la forma de construirlo son
 **Decisiones abiertas**
 
 - [ ] Sáb 3–5 p. m. · Confirmar el alcance: qué va en la demo y qué queda fuera (todos)
-- [ ] Sáb 3–5 p. m. · ¿Cédula o celular? Cómo se identifica la persona (todos)
-- [ ] Sáb 5–7 p. m. · Hora y formato de entrega, confirmados con la organización (Juan Felipe)
+- [x] Sáb 3–5 p. m. · ¿Cédula o celular? Decidido: **cédula**, como plantea Gabriel (todos)
+- [x] Sáb 5–7 p. m. · Hora de entrega confirmada: domingo antes de la 1:00 p. m. (Juan Felipe)
 - [ ] Sáb 5–7 p. m. · Qué fuentes se pueden usar, además de las oficiales (Juan Felipe)
 - [ ] Sáb 7 p. m.–12 a. m. · ¿Caso o reporte? Una sola palabra para todo (Gabriel y Juan Felipe)
 - [ ] Cuándo se hace público el repositorio (Gabriel)
@@ -129,4 +129,4 @@ Lo que la demo necesita y para cuándo. El reparto y la forma de construirlo son
 
 ## Entrega
 
-Domingo 13 de diciembre antes de la 1:00 p. m.: video de máximo 2 minutos, enlace del producto y pitch deck. **Por confirmar con la organización:** otra lectura de la página del evento dice 9:50 a. m. y video de máximo 3 minutos.
+Domingo 13 de diciembre antes de la 1:00 p. m. (confirmado por el equipo el sábado 12): video de máximo 2 minutos, enlace del producto y pitch deck.

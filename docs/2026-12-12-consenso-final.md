@@ -27,7 +27,8 @@ Una aplicación para **desescalar problemas**: la persona cuenta su problema con
 | 5 | **Solo enrutamos.** No representamos ni vamos a audiencias. El ciudadano envía su petición | [C] |
 | 6 | **No cambiamos la prioridad dentro de la entidad.** Podemos marcar el caso como prioritario en el asunto | [C] |
 | 7 | **Riesgo para la vida** (violencia, amenazas, derechos humanos): botón de llamada inmediata. Con ubicación, policía más cercana | [C] |
-| 8 | Sin foto de cédula en el registro: mete fricción | [C] |
+| 8 | **La persona se identifica con su cédula**, sin registro ni contraseña, como plantea el [documento de Gabriel](2026-12-12-insights-de-las-dos-reuniones.md#límites-que-acordamos). Sin foto de la cédula: mete fricción | [C] Decidido por Freddy el 12-dic, 3:02 p. m. |
+| 11 | **Entrega: domingo 13 antes de la 1:00 p. m.** | [C] Confirmado por Freddy el 12-dic, 3:02 p. m. |
 | 9 | Autorización de datos con un check antes de usar la app. Texto: [Autorización de datos personales](autorizacion-datos-personales.md) | [C] |
 | 10 | Pitch: «aplicación para desescalar», no «de quejas». Criterios mencionados: accesibilidad, urgencia, facilidad | [C] |
 
@@ -44,21 +45,21 @@ Una aplicación para **desescalar problemas**: la persona cuenta su problema con
 
 [R] El reparto demo/roadmap es la recomendación de Claude según lo que el jurado pidió con sus palabras (lenguaje natural, a dónde ir, mapa); coincide con la observación 1 del [documento de Gabriel](2026-12-12-insights-de-las-dos-reuniones.md#3-el-cruce-lo-que-pidió-el-jurado-contra-lo-que-definimos). Falta que el equipo lo confirme.
 
-## Lo que choca entre documentos
+## Lo que chocaba entre documentos
 
-> [!WARNING]
-> Estas diferencias hay que cerrarlas antes de construir.
+> [!NOTE]
+> Identificador y entrega quedaron resueltos el 12-dic a las 3:02 p. m. (decisiones 8 y 11). Se dejan aquí para que se vea qué se descartó.
 
 | Tema | Una versión | Otra versión | Recomendación |
 |---|---|---|---|
-| Identificador de la persona | **Cédula** como cuenta ([documento de Gabriel](2026-12-12-insights-de-las-dos-reuniones.md#límites-que-acordamos), y se dijo en la reunión) | **Celular**, sin cédula ([autorización de datos](autorizacion-datos-personales.md)) | [R] Celular para la demo: menos datos, menos fricción y menos riesgo con la Ley 1581. La cédula puede pedirse solo dentro del derecho de petición, que el ciudadano envía |
-| Entrega | Domingo antes de la 1:00 p. m., video de máximo 2 min ([README](../README.md#entrega)) | Domingo 9:50 a. m., video de máximo 3 min y repo público (página oficial del evento leída el 10-dic) | [NV] Confirmar con la organización. Mientras tanto, trabajar con la fecha más temprana y el video más corto |
+| Identificador de la persona | **Cédula** como cuenta ([documento de Gabriel](2026-12-12-insights-de-las-dos-reuniones.md#límites-que-acordamos), y se dijo en la reunión) | **Celular**, sin cédula ([autorización de datos](autorizacion-datos-personales.md)) | **Resuelto: cédula.** La autorización de datos ya se ajustó para incluirla (validar con abogado). El celular se sigue pidiendo para avisos y seguimiento |
+| Entrega | Domingo antes de la 1:00 p. m., video de máximo 2 min ([README](../README.md#entrega)) | Domingo 9:50 a. m., video de máximo 3 min y repo público (página oficial del evento leída el 10-dic) | **Resuelto: domingo antes de la 1:00 p. m.** La lectura del 10-dic quedó descartada |
 | Equipos por reto | 5 y 5 (moderación, apertura) | 6 en «¿A qué puerta toco?» y 4 en el otro (dicho en la reunión del equipo) | Sin impacto en el producto |
 | Radicar por la persona | «Llevar el caso a la entidad» ([documento de Gabriel](2026-12-12-insights-de-las-dos-reuniones.md#lo-que-puede-hacer-la-persona-y-de-qué-depende), punto 5) | El ciudadano envía su propia petición (decisión 5) | [R] Que la app abra el correo ya escrito y la persona pulse enviar. Así no hay representación |
 
 ## Pendiente de decidir
 
-- [ ] Identificador: cédula o celular (ver tabla).
+- [x] Identificador: cédula (decidido el 12-dic).
 - [ ] Palabra para lo que registra la persona: caso, reporte o incidente.
 - [ ] Si se pueden usar las fuentes propias de Juan Felipe (Defensoría, encuesta de percepción). Preguntar a la organización.
 - [ ] Si se suma un vecino («a mí también»), ¿cambia la urgencia o solo la visibilidad?

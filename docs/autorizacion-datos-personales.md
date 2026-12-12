@@ -8,11 +8,11 @@ aliases: [Autorización de datos personales]
 # Autorización de datos personales para la app (Ley 1581)
 
 > [!NOTE]
-> Redactado el 12-dic-2026 para la versión que pide **solo celular**. Si el equipo decide usar la cédula como cuenta, hay que ajustar la casilla 1 y la fila «Datos mínimos» (ver [Consenso](2026-12-12-consenso-final.md#lo-que-choca-entre-documentos)).
+> Actualizado el 12-dic-2026, 3:10 p. m.: el equipo decidió que **la cédula es la cuenta** de la persona ([Consenso](2026-12-12-consenso-final.md#decidido), decisión 8). Se ajustaron la casilla 1, la fila «Datos mínimos», lo que se guarda y el mapa de calor. La cédula es dato personal (no sensible): todo lo que se dice de ella aquí es inferencia, **validar con abogado**.
 
 ## En corto
 
-Con un check bien hecho la app puede pedir solo el celular y el relato del problema, siempre que el texto diga para qué se usan, quién responde por ellos y cómo borrarlos. Los datos sensibles deben ser opcionales y con permiso aparte. El mapa de calor puede publicarse si los datos quedan anonimizados de forma irreversible.
+Con un check bien hecho la app puede pedir la cédula, el celular y el relato del problema, siempre que el texto diga para qué se usan, quién responde por ellos y cómo borrarlos. Los datos sensibles deben ser opcionales y con permiso aparte. El mapa de calor puede publicarse si los datos quedan anonimizados de forma irreversible.
 
 - **Confirmado**: leído en la fuente (enlaces al final).
 - **Inferencia**: lectura o recomendación, no lo dice la norma.
@@ -29,11 +29,11 @@ La Ley 1581 de 2012 pide un consentimiento previo, expreso e informado, y el Dec
 | Cómo | Por escrito, oral o conducta inequívoca. El silencio nunca vale | Dec. 1377 art. 7 (DUR 2.2.2.25.2.4) | Check **sin premarcar** (inferencia: premarcado se parece a silencio) |
 | Qué informar | Para qué se usa; que responder sobre datos sensibles o de menores es opcional; los derechos; nombre, dirección y teléfono del responsable | Ley 1581 art. 12 | Todo esto va en el texto del check |
 | Finalidad | Legítima y concreta. Si cambia de forma sustancial, hay que pedir permiso nuevo | Ley art. 4; Dec. art. 5 | Declarar desde ya las 4 finalidades, incluida la estadística para entidades |
-| Datos mínimos | Solo los pertinentes para la finalidad | Dec. 1377 art. 4 | Solo celular + relato. Sin foto de cédula |
+| Datos mínimos | Solo los pertinentes para la finalidad | Dec. 1377 art. 4 | Cédula (cuenta y unir los casos de la persona) + celular (avisos y seguimiento) + relato. Sin foto de la cédula ni validación con terceros |
 | Datos sensibles | Prohibidos salvo autorización explícita. Debe decirse que no es obligatorio darlos. Ninguna actividad puede condicionarse a darlos | Ley arts. 5-6; Dec. art. 6 | Segundo check opcional; la app funciona igual sin él |
 | Menores | Prohibido salvo datos públicos | Ley art. 7; Dec. art. 12 | Casilla «soy mayor de 18» (inferencia) |
 | Derechos del titular | Conocer, actualizar, rectificar, pedir prueba de la autorización, saber el uso, quejarse ante la SIC, revocar o pedir supresión, acceso gratis | Ley art. 8 | Un correo o botón «borrar mis datos» |
-| Deberes del responsable | Seguridad contra pérdida o acceso indebido, guardar copia de la autorización, manual interno de políticas, reportar incidentes a la SIC | Ley art. 17 | Guardar fecha, hora y versión del texto aceptado por cada celular |
+| Deberes del responsable | Seguridad contra pérdida o acceso indebido, guardar copia de la autorización, manual interno de políticas, reportar incidentes a la SIC | Ley art. 17 | Guardar fecha, hora y versión del texto aceptado por cada cédula |
 | Política y aviso | Política escrita en lenguaje claro; si no se puede mostrar, aviso de privacidad | Dec. arts. 13-14 | Enlace «Política completa» en el check |
 | Registro de bases | Registro Nacional de Bases de Datos ante la SIC | Ley art. 25 | **No verificado**: quién está obligado a inscribirse. Validar con abogado |
 
@@ -51,7 +51,7 @@ Son dos casillas, ninguna premarcada. La primera es obligatoria para usar la app
 
 **Casilla 1 (obligatoria)**
 
-> ☐ Autorizo a [NOMBRE DEL RESPONSABLE] (correo [CORREO], teléfono [TELÉFONO], [CIUDAD]) a usar mi número de celular y lo que escribo sobre mi problema para: 1) decirme qué entidad debe atenderlo, dónde queda y cómo contactarla; 2) armar el borrador de mi derecho de petición, que yo mismo envío; 3) recordarme hacer seguimiento; y 4) hacer estadísticas anónimas por zona y tipo de problema para que las entidades se preparen. No compartimos mi nombre, mi celular ni mi relato con entidades ni con nadie más, y no me representan ante ninguna entidad. Puedo ver, corregir o borrar mis datos y retirar este permiso cuando quiera escribiendo a [CORREO], y puedo quejarme ante la Superintendencia de Industria y Comercio. Soy mayor de 18 años. [Política completa]
+> ☐ Autorizo a [NOMBRE DEL RESPONSABLE] (correo [CORREO], teléfono [TELÉFONO], [CIUDAD]) a usar mi número de cédula, mi número de celular y lo que escribo sobre mi problema para: 1) identificarme y reunir mis casos sin contraseña; 2) decirme qué entidad debe atenderlo, dónde queda y cómo contactarla; 3) armar el borrador de mi derecho de petición con mis datos, que yo mismo envío; 4) avisarme por mensaje y recordarme hacer seguimiento; y 5) hacer estadísticas anónimas por zona y tipo de problema para que las entidades se preparen. No compartimos mi cédula, mi nombre, mi celular ni mi relato con entidades ni con nadie más, salvo en la petición que yo decida enviar, y no me representan ante ninguna entidad. Puedo ver, corregir o borrar mis datos y retirar este permiso cuando quiera escribiendo a [CORREO], y puedo quejarme ante la Superintendencia de Industria y Comercio. Soy mayor de 18 años. [Política completa]
 
 **Casilla 2 (opcional)**
 
@@ -59,15 +59,21 @@ Son dos casillas, ninguna premarcada. La primera es obligatoria para usar la app
 
 **Debajo del chat (recordatorio corto, inferencia):** «No escribas nombres, cédulas ni direcciones de otras personas.»
 
-**Lo que deben guardar por cada aceptación (confirmado como deber, Ley art. 17):** celular, fecha y hora, versión del texto y qué casillas marcó.
+**Lo que deben guardar por cada aceptación (confirmado como deber, Ley art. 17):** cédula, celular, fecha y hora, versión del texto y qué casillas marcó.
+
+**Cuidados con la cédula (inferencia, validar con abogado):**
+
+- Cualquiera que sepa la cédula de otro podría entrar a sus casos. Para la demo basta; para usuarios reales, pedir además un código por SMS al celular registrado antes de mostrar casos anteriores.
+- Guardar la cédula cifrada en la tabla de casos y nunca mostrarla completa en pantalla (por ejemplo, `•••• 4567`).
+- La cédula no se valida contra la Registraduría: no prometer en el pitch que se verifica la identidad.
 
 ## Regla mínima para el mapa de calor
 
-Las entidades solo deben ver conteos por zona, tema y periodo, nunca casos sueltos. La SIC dice que un dato anonimizado de forma irreversible deja de ser dato personal; si se puede revertir (seudónimo, cifrado, hash del celular), sigue siéndolo (confirmado: concepto SIC 22-437544 del 19-dic-2022, leído en copia publicada por Ámbito Jurídico; el concepto aclara que no es obligatorio).
+Las entidades solo deben ver conteos por zona, tema y periodo, nunca casos sueltos. La SIC dice que un dato anonimizado de forma irreversible deja de ser dato personal; si se puede revertir (seudónimo, cifrado, hash de la cédula o del celular), sigue siéndolo (confirmado: concepto SIC 22-437544 del 19-dic-2022, leído en copia publicada por Ámbito Jurídico; el concepto aclara que no es obligatorio).
 
 Regla para la demo (inferencia, basada en esa idea y en la práctica estadística):
 
-1. **Dos tablas separadas.** Casos (con celular, solo para el ciudadano) y agregados (sin celular, sin texto, sin ID). El tablero de entidades lee solo la segunda.
+1. **Dos tablas separadas.** Casos (con cédula y celular, solo para el ciudadano) y agregados (sin cédula, sin celular, sin texto, sin ID). El tablero de entidades lee solo la segunda.
 2. **Zona grande.** Localidad o UPZ en Bogotá, municipio fuera. Nunca coordenadas exactas ni dirección.
 3. **Tema por categoría cerrada.** «Ruido», «basuras», «linderos»; nunca el relato libre.
 4. **Periodo semanal o mensual.** Nunca fecha y hora exactas.
@@ -80,7 +86,7 @@ Con esto la alerta temprana sigue funcionando: «en Kennedy subieron 40 % las qu
 
 Si preguntan por datos personales:
 
-1. «Pedimos lo mínimo: el celular y lo que el ciudadano decide contar, con una autorización clara antes del primer mensaje, como exige la Ley 1581. Los datos sensibles son opcionales y la app funciona igual sin ellos.»
+1. «Pedimos lo mínimo: la cédula para que no tenga que crear cuenta ni contraseña, el celular para avisarle y lo que decide contar, con una autorización clara antes del primer mensaje, como exige la Ley 1581. Los datos sensibles son opcionales y la app funciona igual sin ellos.»
 2. «No representamos a nadie ni radicamos nada: el ciudadano envía su propia petición. Nosotros le decimos a qué entidad ir y le damos el borrador.»
 3. «Las entidades nunca ven personas, solo conteos por zona y tema, y ocultamos los grupos de menos de 5 casos. Antes de salir con usuarios reales lo validamos con un abogado de protección de datos.»
 
@@ -90,6 +96,7 @@ Si insisten en quién responde por los datos (inferencia): «Hoy el responsable 
 
 - Si un check sin premarcar basta como conducta inequívoca.
 - Quién es el responsable mientras no exista una empresa.
+- Si usar la cédula como cuenta, sin otra verificación, es proporcional a la finalidad (Dec. 1377 art. 4).
 - Si la app debe inscribir la base en el Registro Nacional de Bases de Datos.
 - Cómo tratar los datos de terceros que aparecen en el relato.
 - Si compartir agregados con un ministerio exige algo más que lo descrito.
