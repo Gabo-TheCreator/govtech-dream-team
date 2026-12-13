@@ -1,0 +1,861 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Desi seria: tres caminos</title>
+<style>
+:root{
+  /* paleta base (todavía sin escoger: se repinta desde aquí) */
+  --tinta:#14283A; --blanco:#FFFFFF; --marfil:#F8F7F2; --azul:#0943B5; --amarillo:#FECC2F;
+  /* página */
+  --fondo:var(--marfil); --superficie:var(--blanco); --texto:var(--tinta); --texto-2:#4A5A68; --borde:#D0D5DA;
+  --accion:var(--azul); --accion-texto:var(--azul); --marco:var(--tinta); --panel:var(--marfil);
+  /* Desi */
+  --ds-cuerpo:var(--tinta); --ds-ala:#223E5A; --ds-collar:var(--blanco);
+  --ds-cabeza:#C7A69A; --ds-cresta:#A6847A; --ds-pico:#DDCDA8; --ds-pico-2:#BFAA80; --ds-pico-punta:#8F7B58;
+  --ds-ojo:var(--tinta); --ds-campo:var(--blanco); --ds-aro:var(--azul);
+  --ds-nudo-campo:var(--azul); --ds-nudo-1:var(--amarillo); --ds-nudo-2:var(--blanco);
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --fondo:#0D1A26; --superficie:#14283A; --texto:#F8F7F2; --texto-2:#B4C1CD; --borde:#2D455B;
+    --accion-texto:#8FB1F0; --marco:#3A566F; --panel:#0D1A26;
+    --ds-campo:var(--marfil); --ds-aro:#4F7FE8;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --fondo:#0D1A26; --superficie:#14283A; --texto:#F8F7F2; --texto-2:#B4C1CD; --borde:#2D455B;
+  --accion-texto:#8FB1F0; --marco:#3A566F; --panel:#0D1A26;
+  --ds-campo:var(--marfil); --ds-aro:#4F7FE8;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--texto);
+  font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:600;line-height:1.45;font-size:18px}
+.pagina{max-width:1240px;margin:0 auto;padding:32px 16px 56px}
+.tope{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:28px}
+.tope h1{margin:0 0 10px;font-size:clamp(26px,3.6vw,38px);font-weight:800;line-height:1.18;text-wrap:balance;max-width:26ch}
+.tope p{margin:0;color:var(--texto-2);max-width:62ch}
+.boton{font:inherit;font-weight:800;font-size:16px;color:var(--texto);background:var(--superficie);border:2px solid var(--borde);
+  border-radius:999px;min-height:48px;padding:0 20px;cursor:pointer}
+.boton:hover{border-color:var(--texto-2)}
+.boton:focus-visible{outline:3px solid var(--texto);outline-offset:2px}
+.seccion{margin:44px 0 16px;display:flex;gap:12px 20px;justify-content:space-between;align-items:flex-end;flex-wrap:wrap}
+.seccion h2{margin:0 0 4px;font-size:26px;font-weight:800;line-height:1.2}
+.seccion p{margin:0;color:var(--texto-2);max-width:62ch}
+.caja{background:var(--superficie);border:1px solid var(--borde);border-radius:20px;padding:20px;min-width:0}
+.rotulo{margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--texto-2)}
+.opciones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.opcion{display:flex;flex-direction:column;gap:16px}
+.opcion-cabeza{display:flex;gap:12px;align-items:flex-start}
+.numero{flex:none;width:40px;height:40px;border-radius:50%;background:var(--accion);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
+.opcion h2{margin:0;font-size:22px;font-weight:800;line-height:1.2}
+.resumen{margin:4px 0 0;color:var(--texto-2);font-size:16px}
+.escena{background:var(--panel);border-radius:16px;display:grid;place-items:center;padding:22px 8px}
+.ds{display:block}
+.ds-grande{width:220px;height:220px}
+.fila-pequenos{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.c74{flex:none;display:block;width:74px;height:74px}
+.c32{flex:none;display:block;width:32px;height:32px}
+.c74 .ds,.c32 .ds{width:100%;height:100%}
+.mensaje{display:flex;gap:8px;align-items:flex-end;min-width:0;flex:1 1 180px}
+.burbuja{background:var(--panel);border:1px solid var(--borde);border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:15px;line-height:1.35}
+.lectura{margin:0;display:grid;gap:10px;border-top:1px solid var(--borde);padding-top:16px}
+.lectura dt{font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--accion-texto)}
+.lectura dd{margin:2px 0 0;font-size:16px}
+.estados{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.estados-fila{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.estado{margin:0;display:grid;gap:8px;justify-items:center;text-align:center;background:var(--panel);border-radius:14px;padding:14px 6px 12px}
+.estado .ds{width:100px;height:100px;max-width:100%}
+.estado figcaption b{display:block;font-size:16px;font-weight:800}
+.estado figcaption span{display:block;font-size:14px;color:var(--texto-2);line-height:1.3}
+.celulares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;justify-items:center}
+.celular-caja{margin:0;display:grid;gap:12px;justify-items:center}
+.celular-caja figcaption{font-size:16px;color:var(--texto-2);text-align:center}
+.celular{width:224px;border-radius:34px;background:var(--marco);padding:7px}
+.pantalla{background:var(--fondo);border-radius:28px;height:420px;display:flex;flex-direction:column;padding:14px 12px 12px;overflow:hidden}
+.barra{display:flex;gap:6px;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:var(--texto)}
+.barra svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.centro{flex:1;display:grid;align-content:center;justify-items:center;gap:14px}
+.ds-en-celular{width:148px;height:148px}
+.saludo{margin:0;font-weight:800;font-size:18px;text-align:center;white-space:nowrap}
+.campo{display:flex;align-items:center;gap:8px;background:var(--superficie);border:1.5px solid var(--borde);border-radius:999px;padding:5px 5px 5px 16px;min-height:48px}
+.escribe{flex:1;color:var(--texto-2);font-size:15px}
+.enviar{flex:none;width:36px;height:36px;border-radius:50%;background:var(--accion);display:grid;place-items:center}
+.enviar svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nota{margin:28px 0 0;color:var(--texto-2);font-size:16px;max-width:80ch}
+@media (max-width:980px){
+  .opciones,.estados,.celulares{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ================= Desi seria: el dibujo ================= */
+.ds .ds-campo{fill:var(--ds-campo)}
+.ds .ds-aro{fill:none;stroke:var(--ds-aro);stroke-width:8}
+.ds .ds-cuerpo{fill:var(--ds-cuerpo)}
+.ds .ds-ala-forma{fill:var(--ds-ala)}
+.ds .ds-franja{fill:none;stroke:var(--ds-collar);stroke-width:8;stroke-linecap:round}
+.ds .ds-collar{fill:none;stroke:var(--ds-collar);stroke-width:24;stroke-linecap:round}
+.ds-frente .ds-collar{stroke-width:20}
+.ds-frente .ds-franja{stroke-width:6}
+.ds .ds-piel{fill:var(--ds-cabeza)}
+.ds .ds-cresta{fill:var(--ds-cresta)}
+.ds .ds-pico-arriba{fill:var(--ds-pico)}
+.ds .ds-pico-abajo{fill:var(--ds-pico-2)}
+.ds .ds-pico-punta{fill:var(--ds-pico-punta)}
+.ds .ds-pupila{fill:var(--ds-ojo)}
+.ds .ds-parpado{fill:none;stroke:var(--ds-cresta);stroke-width:2.4;stroke-linecap:round}
+.ds-perfil .ds-franja{stroke-width:9}
+/* en pequeño: más cerca y con el aro más grueso */
+.ds-perfil .ds-zoom{transform-origin:126px 150px;transform:scale(1.12)}
+.ds-frente .ds-zoom{transform-origin:122px 118px;transform:scale(1.1)}
+.ds-perfil.ds-mini .ds-zoom{transform:scale(1.34)}
+.ds-frente.ds-medio .ds-zoom{transform:scale(1.3)}
+.ds-frente.ds-mini .ds-zoom{transform:scale(1.55)}
+.ds-ave.ds-mini .ds-aro{stroke-width:15}
+.ds-mini .ds-detalle{display:none}
+/* el nudo */
+.ds .ds-campo-nudo{fill:var(--ds-nudo-campo)}
+.ds .ds-cinta{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.ds .ds-cinta-1{stroke:var(--ds-nudo-1)}
+.ds .ds-cinta-2{stroke:var(--ds-nudo-2)}
+.ds .ds-onda{fill:none;stroke:var(--ds-nudo-2);stroke-width:1.5;opacity:0}
+
+/* ejes */
+.ds-ave .ds-figura{transform-origin:120px 232px}
+.ds-ave .ds-cabeza{transform-origin:123px 150px}
+.ds-frente .ds-ala-i{transform-origin:92px 110px}
+.ds-frente .ds-ala-d{transform-origin:148px 110px}
+.ds .ds-pupila{transform-box:fill-box;transform-origin:50% 50%}
+.ds-nudo .ds-figura{transform-origin:20px 30px}
+.ds-nudo .ds-onda{transform-box:fill-box;transform-origin:50% 50%}
+
+/* poses (valen también con el movimiento reducido) */
+.ds-ave.ds--escucha .ds-cabeza{transform:rotate(5deg)}
+.ds-ave.ds--asiente .ds-cabeza{transform:rotate(6deg)}
+.ds-frente.ds--escucha .ds-ala-i{transform:rotate(6deg)}
+.ds-frente.ds--escucha .ds-ala-d{transform:rotate(-6deg)}
+.ds-nudo.ds--escucha .ds-figura{transform:rotate(-5deg)}
+.ds-nudo.ds--escucha .ds-onda{opacity:.35}
+.ds-nudo.ds--asiente .ds-figura{transform:rotate(7deg)}
+
+@media (prefers-reduced-motion: no-preference){
+  .ds-ave .ds-figura{animation:ds-respira 6.5s ease-in-out infinite}
+  .ds .ds-pupila{animation:ds-parpadea 7s ease-in-out infinite}
+  .ds-ave.ds--escucha .ds-cabeza{animation:ds-escucha-perfil 5.5s ease-in-out infinite}
+  .ds-ave.ds--asiente .ds-cabeza{animation:ds-asiente-perfil 4.6s ease-in-out infinite}
+  .ds-frente.ds--escucha .ds-ala-i{animation:ds-cobija-i 5.5s ease-in-out infinite}
+  .ds-frente.ds--escucha .ds-ala-d{animation:ds-cobija-d 5.5s ease-in-out infinite}
+  .ds-nudo .ds-figura{animation:ds-late 5.5s ease-in-out infinite}
+  .ds-nudo.ds--escucha .ds-figura{animation:ds-nudo-escucha 5.5s ease-in-out infinite}
+  .ds-nudo.ds--escucha .ds-onda{animation:ds-onda 3.2s ease-out infinite}
+  .ds-nudo.ds--asiente .ds-figura{animation:ds-nudo-asiente 4.6s ease-in-out infinite}
+  .ds--entra .ds-traza{stroke-dasharray:1.06 2;animation:ds-traza var(--ds-dur,.6s) linear var(--ds-espera,0s) both}
+}
+@keyframes ds-respira{0%,100%{transform:scale(1)}50%{transform:scale(1.01,1.016)}}
+@keyframes ds-parpadea{0%,88%,100%{transform:scaleY(1)}93%,95%{transform:scaleY(.1)}}
+@keyframes ds-escucha-perfil{0%,100%{transform:rotate(4deg)}50%{transform:rotate(6.5deg)}}
+@keyframes ds-asiente-perfil{0%,62%,100%{transform:rotate(0)}16%{transform:rotate(8deg)}31%{transform:rotate(1.5deg)}46%{transform:rotate(7deg)}}
+@keyframes ds-cobija-i{0%,100%{transform:rotate(4.5deg)}50%{transform:rotate(7.5deg)}}
+@keyframes ds-cobija-d{0%,100%{transform:rotate(-4.5deg)}50%{transform:rotate(-7.5deg)}}
+@keyframes ds-late{0%,100%{transform:scale(1)}50%{transform:scale(1.045)}}
+@keyframes ds-nudo-escucha{0%,100%{transform:rotate(-4deg) scale(1)}50%{transform:rotate(-6deg) scale(1.03)}}
+@keyframes ds-onda{0%{transform:scale(.55);opacity:.6}100%{transform:scale(1.5);opacity:0}}
+@keyframes ds-nudo-asiente{0%,62%,100%{transform:rotate(0)}16%{transform:rotate(11deg)}31%{transform:rotate(2deg)}46%{transform:rotate(9deg)}}
+@keyframes ds-traza{0%{stroke-dashoffset:1.1;opacity:0}2%{opacity:1}100%{stroke-dashoffset:0;opacity:1}}
+</style>
+</head>
+<body>
+<main class="pagina">
+  <header class="tope">
+    <div>
+      <h1>Recomiendo a Desi de perfil, como un sello: es serena, conserva al cóndor y se lee bien en pequeño</h1>
+      <p>Desi acompaña a una persona en un momento duro. Por eso deja de ser caricatura y pasa a ser emblema: ave adulta, quieta, sin sonrisa dibujada. Aquí hay tres caminos para escoger.</p>
+    </div>
+    <button class="boton" id="tema" type="button">Día / noche</button>
+  </header>
+
+  <section class="opciones" aria-label="Las tres direcciones">
+    <article class="caja opcion" data-opcion="perfil">
+      <header class="opcion-cabeza">
+        <span class="numero">1</span>
+        <div><h2>Sereno, de perfil</h2><p class="resumen">Un busto de perfil, como el de un sello o una moneda: cabeza, collar y hombros.</p></div>
+      </header>
+      <div class="escena" data-captura="grande-perfil">
+        <svg class="ds ds-ave ds-perfil ds-grande" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Desi, dirección 1: sereno, de perfil">
+  <clipPath id="r1"><circle cx="120" cy="120" r="109"/></clipPath>
+  <circle class="ds-campo" cx="120" cy="120" r="112"/>
+  <g clip-path="url(#r1)">
+    <g class="ds-zoom">
+      <g class="ds-figura">
+        <path class="ds-cuerpo" d="M-30 260 V214 C8 178 44 146 80 132 C90 128 152 128 162 132 C198 146 232 178 270 214 V260 Z"/>
+        <path class="ds-franja ds-detalle" d="M40 206 C60 192 82 184 104 182"/>
+        <g class="ds-cabeza">
+          <path class="ds-piel" d="M105 158 C105 139 109 125 107 112 C102 104 100 93 102 84 C105 70 117 61 131 61 C146 61 156 69 157 82 C158 91 154 99 147 104 C142 109 141 122 141 137 L141 158 Z"/>
+          <path class="ds-cresta" d="M147 73 C147 64 160 62.5 164 72.5 C158 70.5 152 71 147 73 Z"/>
+          <g class="ds-pico">
+            <path class="ds-pico-abajo" d="M150 94 H172 C174 98 171 102 165 102 H150 Z"/>
+            <path class="ds-pico-arriba" d="M150 73 C163 71 180 75 189 85 C195 92 195 101 190 108 C188 101 181 95 171 94 L150 94 Z"/>
+            <path class="ds-pico-punta" d="M184 80.5 C190 85 195 93 194.5 100 C194 104 192.5 106.5 190 108 C188.8 103 185.5 98.8 181 96.5 C184.5 92 185.5 86 184 80.5 Z"/>
+          </g>
+          <g class="ds-ojo">
+            <path class="ds-parpado" d="M130.5 77 Q136.5 73.6 142.5 77"/>
+            <circle class="ds-pupila" cx="136.5" cy="81.5" r="3.7"/>
+          </g>
+        </g>
+        <path class="ds-collar" d="M82 146 Q123 162 164 146"/>
+      </g>
+    </g>
+  </g>
+  <circle class="ds-aro" cx="120" cy="120" r="112"/>
+</svg>
+      </div>
+      <div>
+        <p class="rotulo">En pequeño</p>
+        <div class="fila-pequenos" data-captura="pequenos-perfil">
+          <span class="c74"><svg class="ds ds-ave ds-perfil ds-medio" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <clipPath id="r2"><circle cx="120" cy="120" r="109"/></clipPath>
+  <circle class="ds-campo" cx="120" cy="120" r="112"/>
+  <g clip-path="url(#r2)">
+    <g class="ds-zoom">
+      <g class="ds-figura">
+        <path class="ds-cuerpo" d="M-30 260 V214 C8 178 44 146 80 132 C90 128 152 128 162 132 C198 146 232 178 270 214 V260 Z"/>
+        <path class="ds-franja ds-detalle" d="M40 206 C60 192 82 184 104 182"/>
+        <g class="ds-cabeza">
+          <path class="ds-piel" d="M105 158 C105 139 109 125 107 112 C102 104 100 93 102 84 C105 70 117 61 131 61 C146 61 156 69 157 82 C158 91 154 99 147 104 C142 109 141 122 141 137 L141 158 Z"/>
+          <path class="ds-cresta" d="M147 73 C147 64 160 62.5 164 72.5 C158 70.5 152 71 147 73 Z"/>
+          <g class="ds-pico">
+            <path class="ds-pico-abajo" d="M150 94 H172 C174 98 171 102 165 102 H150 Z"/>
+            <path class="ds-pico-arriba" d="M150 73 C163 71 180 75 189 85 C195 92 195 101 190 108 C188 101 181 95 171 94 L150 94 Z"/>
+            <path class="ds-pico-punta" d="M184 80.5 C190 85 195 93 194.5 100 C194 104 192.5 106.5 190 108 C188.8 103 185.5 98.8 181 96.5 C184.5 92 185.5 86 184 80.5 Z"/>
+          </g>
+          <g class="ds-ojo">
+            <path class="ds-parpado" d="M130.5 77 Q136.5 73.6 142.5 77"/>
+            <circle class="ds-pupila" cx="136.5" cy="81.5" r="3.7"/>
+          </g>
+        </g>
+        <path class="ds-collar" d="M82 146 Q123 162 164 146"/>
+      </g>
+    </g>
+  </g>
+  <circle class="ds-aro" cx="120" cy="120" r="112"/>
+</svg></span>
+          <div class="mensaje">
+            <span class="c32" data-captura="mini-perfil"><svg class="ds ds-ave ds-perfil ds-mini" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <clipPath id="r3"><circle cx="120" cy="120" r="109"/></clipPath>
+  <circle class="ds-campo" cx="120" cy="120" r="112"/>
+  <g clip-path="url(#r3)">
+    <g class="ds-zoom">
+      <g class="ds-figura">
+        <path class="ds-cuerpo" d="M-30 260 V214 C8 178 44 146 80 132 C90 128 152 128 162 132 C198 146 232 178 270 214 V260 Z"/>
+        <path class="ds-franja ds-detalle" d="M40 206 C60 192 82 184 104 182"/>
+        <g class="ds-cabeza">
+          <path class="ds-piel" d="M105 158 C105 139 109 125 107 112 C102 104 100 93 102 84 C105 70 117 61 131 61 C146 61 156 69 157 82 C158 91 154 99 147 104 C142 109 141 122 141 137 L141 158 Z"/>
+          <path class="ds-cresta" d="M147 73 C147 64 160 62.5 164 72.5 C158 70.5 152 71 147 73 Z"/>
+          <g class="ds-pico">
+            <path class="ds-pico-abajo" d="M150 94 H172 C174 98 171 102 165 102 H150 Z"/>
+            <path class="ds-pico-arriba" d="M150 73 C163 71 180 75 189 85 C195 92 195 101 190 108 C188 101 181 95 171 94 L150 94 Z"/>
+            <path class="ds-pico-punta" d="M184 80.5 C190 85 195 93 194.5 100 C194 104 192.5 106.5 190 108 C188.8 103 185.5 98.8 181 96.5 C184.5 92 185.5 86 184 80.5 Z"/>
+          </g>
+          <g class="ds-ojo">
+            <path class="ds-parpado" d="M130.5 77 Q136.5 73.6 142.5 77"/>
+            <circle class="ds-pupila" cx="136.5" cy="81.5" r="3.7"/>
+          </g>
+        </g>
+        <path class="ds-collar" d="M82 146 Q123 162 164 146"/>
+      </g>
+    </g>
+  </g>
+  <circle class="ds-aro" cx="120" cy="120" r="112"/>
+</svg></span>
+            <span class="burbuja">Tranqui, esto tiene salida.</span>
+          </div>
+        </div>
+      </div>
+      <dl class="lectura">
+        <div><dt>Qué transmite</dt><dd>Calma y respeto. Parece el sello de una entidad que te toma en serio.</dd></div>
+        <div><dt>Qué cuesta</dt><dd>Mira de lado, no a ti. La cercanía la tiene que poner el movimiento.</dd></div>
+      </dl>
+    </article>
+    <article class="caja opcion" data-opcion="frente">
+      <header class="opcion-cabeza">
+        <span class="numero">2</span>
+        <div><h2>Guardián, de frente</h2><p class="resumen">El cuerpo de frente, con las alas recogidas como una capa. La cabeza va de perfil, como en los escudos.</p></div>
+      </header>
+      <div class="escena" data-captura="grande-frente">
+        <svg class="ds ds-ave ds-frente ds-grande" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Desi, dirección 2: guardián, de frente">
+  <clipPath id="r4"><circle cx="120" cy="120" r="109"/></clipPath>
+  <circle class="ds-campo" cx="120" cy="120" r="112"/>
+  <g clip-path="url(#r4)">
+    <g class="ds-zoom">
+      <g class="ds-figura">
+        <path class="ds-cuerpo" d="M120 224 C92 216 66 188 62 152 C60 132 68 111 86 107 H154 C172 111 180 132 178 152 C174 188 148 216 120 224 Z"/>
+        <g class="ds-ala ds-ala-i">
+          <path class="ds-ala-forma" d="M62 152 C60 132 68 111 86 107 L114 107 C113 150 115 192 120 224 C92 216 66 188 62 152 Z"/>
+          <path class="ds-franja" d="M74 168 C78 184 86 197 97 206"/>
+        </g>
+        <g class="ds-ala ds-ala-d">
+          <path class="ds-ala-forma" d="M178 152 C180 132 172 111 154 107 L126 107 C127 150 125 192 120 224 C148 216 174 188 178 152 Z"/>
+          <path class="ds-franja" d="M166 168 C162 184 154 197 143 206"/>
+        </g>
+        <g transform="translate(26 13) scale(.76)">
+        <g class="ds-cabeza">
+          <path class="ds-piel" d="M105 158 C105 139 109 125 107 112 C102 104 100 93 102 84 C105 70 117 61 131 61 C146 61 156 69 157 82 C158 91 154 99 147 104 C142 109 141 122 141 137 L141 158 Z"/>
+          <path class="ds-cresta" d="M147 73 C147 64 160 62.5 164 72.5 C158 70.5 152 71 147 73 Z"/>
+          <g class="ds-pico">
+            <path class="ds-pico-abajo" d="M150 94 H172 C174 98 171 102 165 102 H150 Z"/>
+            <path class="ds-pico-arriba" d="M150 73 C163 71 180 75 189 85 C195 92 195 101 190 108 C188 101 181 95 171 94 L150 94 Z"/>
+            <path class="ds-pico-punta" d="M184 80.5 C190 85 195 93 194.5 100 C194 104 192.5 106.5 190 108 C188.8 103 185.5 98.8 181 96.5 C184.5 92 185.5 86 184 80.5 Z"/>
+          </g>
+          <g class="ds-ojo">
+            <path class="ds-parpado" d="M130.5 77 Q136.5 73.6 142.5 77"/>
+            <circle class="ds-pupila" cx="136.5" cy="81.5" r="3.7"/>
+          </g>
+        </g>
+        </g>
+        <path class="ds-collar" d="M88 119 Q120 134 152 119"/>
+      </g>
+    </g>
+  </g>
+  <circle class="ds-aro" cx="120" cy="120" r="112"/>
+</svg>
+      </div>
+      <div>
+        <p class="rotulo">En pequeño</p>
+        <div class="fila-pequenos" data-captura="pequenos-frente">
+          <span class="c74"><svg class="ds ds-ave ds-frente ds-medio" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <clipPath id="r5"><circle cx="120" cy="120" r="109"/></clipPath>
+  <circle class="ds-campo" cx="120" cy="120" r="112"/>
+  <g clip-path="url(#r5)">
+    <g class="ds-zoom">
+      <g class="ds-figura">
+        <path class="ds-cuerpo" d="M120 224 C92 216 66 188 62 152 C60 132 68 111 86 107 H154 C172 111 180 132 178 152 C174 188 148 216 120 224 Z"/>
+        <g class="ds-ala ds-ala-i">
+          <path class="ds-ala-forma" d="M62 152 C60 132 68 111 86 107 L114 107 C113 150 115 192 120 224 C92 216 66 188 62 152 Z"/>
+          <path class="ds-franja" d="M74 168 C78 184 86 197 97 206"/>
+        </g>
+        <g class="ds-ala ds-ala-d">
+          <path class="ds-ala-forma" d="M178 152 C180 132 172 111 154 107 L126 107 C127 150 125 192 120 224 C148 216 174 188 178 152 Z"/>
+          <path class="ds-franja" d="M166 168 C162 184 154 197 143 206"/>
+        </g>
+        <g transform="translate(26 13) scale(.76)">
+        <g class="ds-cabeza">
+          <path class="ds-piel" d="M105 158 C105 139 109 125 107 112 C102 104 100 93 102 84 C105 70 117 61 131 61 C146 61 156 69 157 82 C158 91 154 99 147 104 C142 109 141 122 141 137 L141 158 Z"/>
+          <path class="ds-cresta" d="M147 73 C147 64 160 62.5 164 72.5 C158 70.5 152 71 147 73 Z"/>
+          <g class="ds-pico">
+            <path class="ds-pico-abajo" d="M150 94 H172 C174 98 171 102 165 102 H150 Z"/>
+            <path class="ds-pico-arriba" d="M150 73 C163 71 180 75 189 85 C195 92 195 101 190 108 C188 101 181 95 171 94 L150 94 Z"/>
+            <path class="ds-pico-punta" d="M184 80.5 C190 85 195 93 194.5 100 C194 104 192.5 106.5 190 108 C188.8 103 185.5 98.8 181 96.5 C184.5 92 185.5 86 184 80.5 Z"/>
+          </g>
+          <g class="ds-ojo">
+            <path class="ds-parpado" d="M130.5 77 Q136.5 73.6 142.5 77"/>
+            <circle class="ds-pupila" cx="136.5" cy="81.5" r="3.7"/>
+          </g>
+        </g>
+        </g>
+        <path class="ds-collar" d="M88 119 Q120 134 152 119"/>
+      </g>
+    </g>
+  </g>
+  <circle class="ds-aro" cx="120" cy="120" r="112"/>
+</svg></span>
+          <div class="mensaje">
+            <span class="c32" data-captura="mini-frente"><svg class="ds ds-ave ds-frente ds-mini" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <clipPath id="r6"><circle cx="120" cy="120" r="109"/></clipPath>
+  <circle class="ds-campo" cx="120" cy="120" r="112"/>
+  <g clip-path="url(#r6)">
+    <g class="ds-zoom">
+      <g class="ds-figura">
+        <path class="ds-cuerpo" d="M120 224 C92 216 66 188 62 152 C60 132 68 111 86 107 H154 C172 111 180 132 178 152 C174 188 148 216 120 224 Z"/>
+        <g class="ds-ala ds-ala-i">
+          <path class="ds-ala-forma" d="M62 152 C60 132 68 111 86 107 L114 107 C113 150 115 192 120 224 C92 216 66 188 62 152 Z"/>
+          <path class="ds-franja" d="M74 168 C78 184 86 197 97 206"/>
+        </g>
+        <g class="ds-ala ds-ala-d">
+          <path class="ds-ala-forma" d="M178 152 C180 132 172 111 154 107 L126 107 C127 150 125 192 120 224 C148 216 174 188 178 152 Z"/>
+          <path class="ds-franja" d="M166 168 C162 184 154 197 143 206"/>
+        </g>
+        <g transform="translate(26 13) scale(.76)">
+        <g class="ds-cabeza">
+          <path class="ds-piel" d="M105 158 C105 139 109 125 107 112 C102 104 100 93 102 84 C105 70 117 61 131 61 C146 61 156 69 157 82 C158 91 154 99 147 104 C142 109 141 122 141 137 L141 158 Z"/>
+          <path class="ds-cresta" d="M147 73 C147 64 160 62.5 164 72.5 C158 70.5 152 71 147 73 Z"/>
+          <g class="ds-pico">
+            <path class="ds-pico-abajo" d="M150 94 H172 C174 98 171 102 165 102 H150 Z"/>
+            <path class="ds-pico-arriba" d="M150 73 C163 71 180 75 189 85 C195 92 195 101 190 108 C188 101 181 95 171 94 L150 94 Z"/>
+            <path class="ds-pico-punta" d="M184 80.5 C190 85 195 93 194.5 100 C194 104 192.5 106.5 190 108 C188.8 103 185.5 98.8 181 96.5 C184.5 92 185.5 86 184 80.5 Z"/>
+          </g>
+          <g class="ds-ojo">
+            <path class="ds-parpado" d="M130.5 77 Q136.5 73.6 142.5 77"/>
+            <circle class="ds-pupila" cx="136.5" cy="81.5" r="3.7"/>
+          </g>
+        </g>
+        </g>
+        <path class="ds-collar" d="M88 119 Q120 134 152 119"/>
+      </g>
+    </g>
+  </g>
+  <circle class="ds-aro" cx="120" cy="120" r="112"/>
+</svg></span>
+            <span class="burbuja">Tranqui, esto tiene salida.</span>
+          </div>
+        </div>
+      </div>
+      <dl class="lectura">
+        <div><dt>Qué transmite</dt><dd>Presencia y cobijo. Se ve entero y firme, con las alas listas para abrirse.</dd></div>
+        <div><dt>Qué cuesta</dt><dd>Tiene más piezas. En pequeño hay que recortarlo a la cabeza y el collar, y ahí queda casi igual a la opción 1.</dd></div>
+      </dl>
+    </article>
+    <article class="caja opcion" data-opcion="nudo">
+      <header class="opcion-cabeza">
+        <span class="numero">3</span>
+        <div><h2>El nudo es Desi</h2><p class="resumen">Sin animal: la cinta del logo como presencia viva. El cóndor queda para ilustraciones y video.</p></div>
+      </header>
+      <div class="escena" data-captura="grande-nudo">
+        <svg class="ds ds-nudo ds-grande" viewBox="-8 -8 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Desi, dirección 3: el nudo es desi">
+  <circle class="ds-campo-nudo" cx="24" cy="24" r="30"/>
+  <circle class="ds-onda" cx="18" cy="22" r="15"/>
+  <g class="ds-figura">
+    <path class="ds-cinta ds-cinta-2 ds-traza" pathLength="1" style="--ds-espera:.75s;--ds-dur:.6s" d="M10.2 15.8 C9.5 17.1 9 18.7 9 20.5 C9 26.6 13.2 32 19.6 34.5 C22.1 35.5 24.9 36 28 36 C33 36 38 36 43 36"/>
+    <path class="ds-cinta ds-cinta-1 ds-traza" pathLength="1" style="--ds-espera:.15s;--ds-dur:.6s" d="M5 33 C14 33 25 29 25 21 C25 15.5 21.5 12 17 12 C14.1 12 11.7 13.4 10.2 15.8"/>
+  </g>
+</svg>
+      </div>
+      <div>
+        <p class="rotulo">En pequeño</p>
+        <div class="fila-pequenos" data-captura="pequenos-nudo">
+          <span class="c74"><svg class="ds ds-nudo ds-medio" viewBox="-8 -8 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <circle class="ds-campo-nudo" cx="24" cy="24" r="30"/>
+  <circle class="ds-onda" cx="18" cy="22" r="15"/>
+  <g class="ds-figura">
+    <path class="ds-cinta ds-cinta-2 ds-traza" pathLength="1" style="--ds-espera:.75s;--ds-dur:.6s" d="M10.2 15.8 C9.5 17.1 9 18.7 9 20.5 C9 26.6 13.2 32 19.6 34.5 C22.1 35.5 24.9 36 28 36 C33 36 38 36 43 36"/>
+    <path class="ds-cinta ds-cinta-1 ds-traza" pathLength="1" style="--ds-espera:.15s;--ds-dur:.6s" d="M5 33 C14 33 25 29 25 21 C25 15.5 21.5 12 17 12 C14.1 12 11.7 13.4 10.2 15.8"/>
+  </g>
+</svg></span>
+          <div class="mensaje">
+            <span class="c32" data-captura="mini-nudo"><svg class="ds ds-nudo ds-mini" viewBox="-8 -8 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <circle class="ds-campo-nudo" cx="24" cy="24" r="30"/>
+  <circle class="ds-onda" cx="18" cy="22" r="15"/>
+  <g class="ds-figura">
+    <path class="ds-cinta ds-cinta-2 ds-traza" pathLength="1" style="--ds-espera:.75s;--ds-dur:.6s" d="M10.2 15.8 C9.5 17.1 9 18.7 9 20.5 C9 26.6 13.2 32 19.6 34.5 C22.1 35.5 24.9 36 28 36 C33 36 38 36 43 36"/>
+    <path class="ds-cinta ds-cinta-1 ds-traza" pathLength="1" style="--ds-espera:.15s;--ds-dur:.6s" d="M5 33 C14 33 25 29 25 21 C25 15.5 21.5 12 17 12 C14.1 12 11.7 13.4 10.2 15.8"/>
+  </g>
+</svg></span>
+            <span class="burbuja">Tranqui, esto tiene salida.</span>
+          </div>
+        </div>
+      </div>
+      <dl class="lectura">
+        <div><dt>Qué transmite</dt><dd>Sobriedad total. Es la marca misma la que acompaña.</dd></div>
+        <div><dt>Qué cuesta</dt><dd>No hay a quién mirar: acompaña menos. Y Desi y el logo quedan casi iguales.</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <div class="seccion">
+    <div>
+      <h2>Cómo acompaña: tres estados</h2>
+      <p>El acompañamiento está en el movimiento, que es lento. Nada salta ni rebota.</p>
+    </div>
+    <button class="boton" id="repetir" type="button">Repetir</button>
+  </div>
+  <section class="estados" aria-label="Los estados de cada dirección" data-repite>
+    <article class="caja estados-opcion" data-captura="estados-perfil">
+      <p class="rotulo">1 · Sereno, de perfil</p>
+      <div class="estados-fila">
+        <figure class="estado">
+          <svg class="ds ds-ave ds-perfil ds-estado " viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sereno, de perfil: en reposo">
+  <clipPath id="r7"><circle cx="120" cy="120" r="109"/></clipPath>
+  <circle class="ds-campo" cx="120" cy="120" r="112"/>
+  <g clip-path="url(#r7)">
+    <g class="ds-zoom">
+      <g class="ds-figura">
+        <path class="ds-cuerpo" d="M-30 260 V214 C8 178 44 146 80 132 C90 128 152 128 162 132 C198 146 232 178 270 214 V260 Z"/>
+        <path class="ds-franja ds-detalle" d="M40 206 C60 192 82 184 104 182"/>
+        <g class="ds-cabeza">
+          <path class="ds-piel" d="M105 158 C105 139 109 125 107 112 C102 104 100 93 102 84 C105 70 117 61 131 61 C146 61 156 69 157 82 C158 91 154 99 147 104 C142 109 141 122 141 137 L141 158 Z"/>
+          <path class="ds-cresta" d="M147 73 C147 64 160 62.5 164 72.5 C158 70.5 152 71 147 73 Z"/>
+          <g class="ds-pico">
+            <path class="ds-pico-abajo" d="M150 94 H172 C174 98 171 102 165 102 H150 Z"/>
+            <path class="ds-pico-arriba" d="M150 73 C163 71 180 75 189 85 C195 92 195 101 190 108 C188 101 181 95 171 94 L150 94 Z"/>
+            <path class="ds-pico-punta" d="M184 80.5 C190 85 195 93 194.5 100 C194 104 192.5 106.5 190 108 C188.8 103 185.5 98.8 181 96.5 C184.5 92 185.5 86 184 80.5 Z"/>
+          </g>
+          <g class="ds-ojo">
+            <path class="ds-parpado" d="M130.5 77 Q136.5 73.6 142.5 77"/>
+            <circle class="ds-pupila" cx="136.5" cy="81.5" r="3.7"/>
+          </g>
+        </g>
+        <path class="ds-collar" d="M82 146 Q123 162 164 146"/>
+      </g>
+    </g>
+  </g>
+  <circle class="ds-aro" cx="120" cy="120" r="112"/>
+</svg>
+          <figcaption><b>En reposo</b><span>Respira despacio.</span></figcaption>
+        </figure>
+        <figure class="estado">
+          <svg class="ds ds-ave ds-perfil ds-estado ds--escucha" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sereno, de perfil: escucha">
+  <clipPath id="r8"><circle cx="120" cy="120" r="109"/></clipPath>
+  <circle class="ds-campo" cx="120" cy="120" r="112"/>
+  <g clip-path="url(#r8)">
+    <g class="ds-zoom">
+      <g class="ds-figura">
+        <path class="ds-cuerpo" d="M-30 260 V214 C8 178 44 146 80 132 C90 128 152 128 162 132 C198 146 232 178 270 214 V260 Z"/>
+        <path class="ds-franja ds-detalle" d="M40 206 C60 192 82 184 104 182"/>
+        <g class="ds-cabeza">
+          <path class="ds-piel" d="M105 158 C105 139 109 125 107 112 C102 104 100 93 102 84 C105 70 117 61 131 61 C146 61 156 69 157 82 C158 91 154 99 147 104 C142 109 141 122 141 137 L141 158 Z"/>
+          <path class="ds-cresta" d="M147 73 C147 64 160 62.5 164 72.5 C158 70.5 152 71 147 73 Z"/>
+          <g class="ds-pico">
+            <path class="ds-pico-abajo" d="M150 94 H172 C174 98 171 102 165 102 H150 Z"/>
+            <path class="ds-pico-arriba" d="M150 73 C163 71 180 75 189 85 C195 92 195 101 190 108 C188 101 181 95 171 94 L150 94 Z"/>
+            <path class="ds-pico-punta" d="M184 80.5 C190 85 195 93 194.5 100 C194 104 192.5 106.5 190 108 C188.8 103 185.5 98.8 181 96.5 C184.5 92 185.5 86 184 80.5 Z"/>
+          </g>
+          <g class="ds-ojo">
+            <path class="ds-parpado" d="M130.5 77 Q136.5 73.6 142.5 77"/>
+            <circle class="ds-pupila" cx="136.5" cy="81.5" r="3.7"/>
+          </g>
+        </g>
+        <path class="ds-collar" d="M82 146 Q123 162 164 146"/>
+      </g>
+    </g>
+  </g>
+  <circle class="ds-aro" cx="120" cy="120" r="112"/>
+</svg>
+          <figcaption><b>Escucha</b><span>Se inclina, atenta.</span></figcaption>
+        </figure>
+        <figure class="estado">
+          <svg class="ds ds-ave ds-perfil ds-estado ds--asiente" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Sereno, de perfil: asiente">
+  <clipPath id="r9"><circle cx="120" cy="120" r="109"/></clipPath>
+  <circle class="ds-campo" cx="120" cy="120" r="112"/>
+  <g clip-path="url(#r9)">
+    <g class="ds-zoom">
+      <g class="ds-figura">
+        <path class="ds-cuerpo" d="M-30 260 V214 C8 178 44 146 80 132 C90 128 152 128 162 132 C198 146 232 178 270 214 V260 Z"/>
+        <path class="ds-franja ds-detalle" d="M40 206 C60 192 82 184 104 182"/>
+        <g class="ds-cabeza">
+          <path class="ds-piel" d="M105 158 C105 139 109 125 107 112 C102 104 100 93 102 84 C105 70 117 61 131 61 C146 61 156 69 157 82 C158 91 154 99 147 104 C142 109 141 122 141 137 L141 158 Z"/>
+          <path class="ds-cresta" d="M147 73 C147 64 160 62.5 164 72.5 C158 70.5 152 71 147 73 Z"/>
+          <g class="ds-pico">
+            <path class="ds-pico-abajo" d="M150 94 H172 C174 98 171 102 165 102 H150 Z"/>
+            <path class="ds-pico-arriba" d="M150 73 C163 71 180 75 189 85 C195 92 195 101 190 108 C188 101 181 95 171 94 L150 94 Z"/>
+            <path class="ds-pico-punta" d="M184 80.5 C190 85 195 93 194.5 100 C194 104 192.5 106.5 190 108 C188.8 103 185.5 98.8 181 96.5 C184.5 92 185.5 86 184 80.5 Z"/>
+          </g>
+          <g class="ds-ojo">
+            <path class="ds-parpado" d="M130.5 77 Q136.5 73.6 142.5 77"/>
+            <circle class="ds-pupila" cx="136.5" cy="81.5" r="3.7"/>
+          </g>
+        </g>
+        <path class="ds-collar" d="M82 146 Q123 162 164 146"/>
+      </g>
+    </g>
+  </g>
+  <circle class="ds-aro" cx="120" cy="120" r="112"/>
+</svg>
+          <figcaption><b>Asiente</b><span>Confirma, sin prisa.</span></figcaption>
+        </figure>
+      </div>
+    </article>
+    <article class="caja estados-opcion" data-captura="estados-frente">
+      <p class="rotulo">2 · Guardián, de frente</p>
+      <div class="estados-fila">
+        <figure class="estado">
+          <svg class="ds ds-ave ds-frente ds-estado " viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guardián, de frente: en reposo">
+  <clipPath id="r10"><circle cx="120" cy="120" r="109"/></clipPath>
+  <circle class="ds-campo" cx="120" cy="120" r="112"/>
+  <g clip-path="url(#r10)">
+    <g class="ds-zoom">
+      <g class="ds-figura">
+        <path class="ds-cuerpo" d="M120 224 C92 216 66 188 62 152 C60 132 68 111 86 107 H154 C172 111 180 132 178 152 C174 188 148 216 120 224 Z"/>
+        <g class="ds-ala ds-ala-i">
+          <path class="ds-ala-forma" d="M62 152 C60 132 68 111 86 107 L114 107 C113 150 115 192 120 224 C92 216 66 188 62 152 Z"/>
+          <path class="ds-franja" d="M74 168 C78 184 86 197 97 206"/>
+        </g>
+        <g class="ds-ala ds-ala-d">
+          <path class="ds-ala-forma" d="M178 152 C180 132 172 111 154 107 L126 107 C127 150 125 192 120 224 C148 216 174 188 178 152 Z"/>
+          <path class="ds-franja" d="M166 168 C162 184 154 197 143 206"/>
+        </g>
+        <g transform="translate(26 13) scale(.76)">
+        <g class="ds-cabeza">
+          <path class="ds-piel" d="M105 158 C105 139 109 125 107 112 C102 104 100 93 102 84 C105 70 117 61 131 61 C146 61 156 69 157 82 C158 91 154 99 147 104 C142 109 141 122 141 137 L141 158 Z"/>
+          <path class="ds-cresta" d="M147 73 C147 64 160 62.5 164 72.5 C158 70.5 152 71 147 73 Z"/>
+          <g class="ds-pico">
+            <path class="ds-pico-abajo" d="M150 94 H172 C174 98 171 102 165 102 H150 Z"/>
+            <path class="ds-pico-arriba" d="M150 73 C163 71 180 75 189 85 C195 92 195 101 190 108 C188 101 181 95 171 94 L150 94 Z"/>
+            <path class="ds-pico-punta" d="M184 80.5 C190 85 195 93 194.5 100 C194 104 192.5 106.5 190 108 C188.8 103 185.5 98.8 181 96.5 C184.5 92 185.5 86 184 80.5 Z"/>
+          </g>
+          <g class="ds-ojo">
+            <path class="ds-parpado" d="M130.5 77 Q136.5 73.6 142.5 77"/>
+            <circle class="ds-pupila" cx="136.5" cy="81.5" r="3.7"/>
+          </g>
+        </g>
+        </g>
+        <path class="ds-collar" d="M88 119 Q120 134 152 119"/>
+      </g>
+    </g>
+  </g>
+  <circle class="ds-aro" cx="120" cy="120" r="112"/>
+</svg>
+          <figcaption><b>En reposo</b><span>Respira despacio.</span></figcaption>
+        </figure>
+        <figure class="estado">
+          <svg class="ds ds-ave ds-frente ds-estado ds--escucha" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guardián, de frente: escucha">
+  <clipPath id="r11"><circle cx="120" cy="120" r="109"/></clipPath>
+  <circle class="ds-campo" cx="120" cy="120" r="112"/>
+  <g clip-path="url(#r11)">
+    <g class="ds-zoom">
+      <g class="ds-figura">
+        <path class="ds-cuerpo" d="M120 224 C92 216 66 188 62 152 C60 132 68 111 86 107 H154 C172 111 180 132 178 152 C174 188 148 216 120 224 Z"/>
+        <g class="ds-ala ds-ala-i">
+          <path class="ds-ala-forma" d="M62 152 C60 132 68 111 86 107 L114 107 C113 150 115 192 120 224 C92 216 66 188 62 152 Z"/>
+          <path class="ds-franja" d="M74 168 C78 184 86 197 97 206"/>
+        </g>
+        <g class="ds-ala ds-ala-d">
+          <path class="ds-ala-forma" d="M178 152 C180 132 172 111 154 107 L126 107 C127 150 125 192 120 224 C148 216 174 188 178 152 Z"/>
+          <path class="ds-franja" d="M166 168 C162 184 154 197 143 206"/>
+        </g>
+        <g transform="translate(26 13) scale(.76)">
+        <g class="ds-cabeza">
+          <path class="ds-piel" d="M105 158 C105 139 109 125 107 112 C102 104 100 93 102 84 C105 70 117 61 131 61 C146 61 156 69 157 82 C158 91 154 99 147 104 C142 109 141 122 141 137 L141 158 Z"/>
+          <path class="ds-cresta" d="M147 73 C147 64 160 62.5 164 72.5 C158 70.5 152 71 147 73 Z"/>
+          <g class="ds-pico">
+            <path class="ds-pico-abajo" d="M150 94 H172 C174 98 171 102 165 102 H150 Z"/>
+            <path class="ds-pico-arriba" d="M150 73 C163 71 180 75 189 85 C195 92 195 101 190 108 C188 101 181 95 171 94 L150 94 Z"/>
+            <path class="ds-pico-punta" d="M184 80.5 C190 85 195 93 194.5 100 C194 104 192.5 106.5 190 108 C188.8 103 185.5 98.8 181 96.5 C184.5 92 185.5 86 184 80.5 Z"/>
+          </g>
+          <g class="ds-ojo">
+            <path class="ds-parpado" d="M130.5 77 Q136.5 73.6 142.5 77"/>
+            <circle class="ds-pupila" cx="136.5" cy="81.5" r="3.7"/>
+          </g>
+        </g>
+        </g>
+        <path class="ds-collar" d="M88 119 Q120 134 152 119"/>
+      </g>
+    </g>
+  </g>
+  <circle class="ds-aro" cx="120" cy="120" r="112"/>
+</svg>
+          <figcaption><b>Escucha</b><span>Se inclina, atenta.</span></figcaption>
+        </figure>
+        <figure class="estado">
+          <svg class="ds ds-ave ds-frente ds-estado ds--asiente" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Guardián, de frente: asiente">
+  <clipPath id="r12"><circle cx="120" cy="120" r="109"/></clipPath>
+  <circle class="ds-campo" cx="120" cy="120" r="112"/>
+  <g clip-path="url(#r12)">
+    <g class="ds-zoom">
+      <g class="ds-figura">
+        <path class="ds-cuerpo" d="M120 224 C92 216 66 188 62 152 C60 132 68 111 86 107 H154 C172 111 180 132 178 152 C174 188 148 216 120 224 Z"/>
+        <g class="ds-ala ds-ala-i">
+          <path class="ds-ala-forma" d="M62 152 C60 132 68 111 86 107 L114 107 C113 150 115 192 120 224 C92 216 66 188 62 152 Z"/>
+          <path class="ds-franja" d="M74 168 C78 184 86 197 97 206"/>
+        </g>
+        <g class="ds-ala ds-ala-d">
+          <path class="ds-ala-forma" d="M178 152 C180 132 172 111 154 107 L126 107 C127 150 125 192 120 224 C148 216 174 188 178 152 Z"/>
+          <path class="ds-franja" d="M166 168 C162 184 154 197 143 206"/>
+        </g>
+        <g transform="translate(26 13) scale(.76)">
+        <g class="ds-cabeza">
+          <path class="ds-piel" d="M105 158 C105 139 109 125 107 112 C102 104 100 93 102 84 C105 70 117 61 131 61 C146 61 156 69 157 82 C158 91 154 99 147 104 C142 109 141 122 141 137 L141 158 Z"/>
+          <path class="ds-cresta" d="M147 73 C147 64 160 62.5 164 72.5 C158 70.5 152 71 147 73 Z"/>
+          <g class="ds-pico">
+            <path class="ds-pico-abajo" d="M150 94 H172 C174 98 171 102 165 102 H150 Z"/>
+            <path class="ds-pico-arriba" d="M150 73 C163 71 180 75 189 85 C195 92 195 101 190 108 C188 101 181 95 171 94 L150 94 Z"/>
+            <path class="ds-pico-punta" d="M184 80.5 C190 85 195 93 194.5 100 C194 104 192.5 106.5 190 108 C188.8 103 185.5 98.8 181 96.5 C184.5 92 185.5 86 184 80.5 Z"/>
+          </g>
+          <g class="ds-ojo">
+            <path class="ds-parpado" d="M130.5 77 Q136.5 73.6 142.5 77"/>
+            <circle class="ds-pupila" cx="136.5" cy="81.5" r="3.7"/>
+          </g>
+        </g>
+        </g>
+        <path class="ds-collar" d="M88 119 Q120 134 152 119"/>
+      </g>
+    </g>
+  </g>
+  <circle class="ds-aro" cx="120" cy="120" r="112"/>
+</svg>
+          <figcaption><b>Asiente</b><span>Confirma, sin prisa.</span></figcaption>
+        </figure>
+      </div>
+    </article>
+    <article class="caja estados-opcion" data-captura="estados-nudo">
+      <p class="rotulo">3 · El nudo es Desi</p>
+      <div class="estados-fila">
+        <figure class="estado">
+          <svg class="ds ds-nudo ds-estado  ds--entra" viewBox="-8 -8 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="El nudo es Desi: en reposo">
+  <circle class="ds-campo-nudo" cx="24" cy="24" r="30"/>
+  <circle class="ds-onda" cx="18" cy="22" r="15"/>
+  <g class="ds-figura">
+    <path class="ds-cinta ds-cinta-2 ds-traza" pathLength="1" style="--ds-espera:.75s;--ds-dur:.6s" d="M10.2 15.8 C9.5 17.1 9 18.7 9 20.5 C9 26.6 13.2 32 19.6 34.5 C22.1 35.5 24.9 36 28 36 C33 36 38 36 43 36"/>
+    <path class="ds-cinta ds-cinta-1 ds-traza" pathLength="1" style="--ds-espera:.15s;--ds-dur:.6s" d="M5 33 C14 33 25 29 25 21 C25 15.5 21.5 12 17 12 C14.1 12 11.7 13.4 10.2 15.8"/>
+  </g>
+</svg>
+          <figcaption><b>En reposo</b><span>Respira despacio.</span></figcaption>
+        </figure>
+        <figure class="estado">
+          <svg class="ds ds-nudo ds-estado ds--escucha ds--entra" viewBox="-8 -8 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="El nudo es Desi: escucha">
+  <circle class="ds-campo-nudo" cx="24" cy="24" r="30"/>
+  <circle class="ds-onda" cx="18" cy="22" r="15"/>
+  <g class="ds-figura">
+    <path class="ds-cinta ds-cinta-2 ds-traza" pathLength="1" style="--ds-espera:.75s;--ds-dur:.6s" d="M10.2 15.8 C9.5 17.1 9 18.7 9 20.5 C9 26.6 13.2 32 19.6 34.5 C22.1 35.5 24.9 36 28 36 C33 36 38 36 43 36"/>
+    <path class="ds-cinta ds-cinta-1 ds-traza" pathLength="1" style="--ds-espera:.15s;--ds-dur:.6s" d="M5 33 C14 33 25 29 25 21 C25 15.5 21.5 12 17 12 C14.1 12 11.7 13.4 10.2 15.8"/>
+  </g>
+</svg>
+          <figcaption><b>Escucha</b><span>Se inclina, atenta.</span></figcaption>
+        </figure>
+        <figure class="estado">
+          <svg class="ds ds-nudo ds-estado ds--asiente ds--entra" viewBox="-8 -8 64 64" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="El nudo es Desi: asiente">
+  <circle class="ds-campo-nudo" cx="24" cy="24" r="30"/>
+  <circle class="ds-onda" cx="18" cy="22" r="15"/>
+  <g class="ds-figura">
+    <path class="ds-cinta ds-cinta-2 ds-traza" pathLength="1" style="--ds-espera:.75s;--ds-dur:.6s" d="M10.2 15.8 C9.5 17.1 9 18.7 9 20.5 C9 26.6 13.2 32 19.6 34.5 C22.1 35.5 24.9 36 28 36 C33 36 38 36 43 36"/>
+    <path class="ds-cinta ds-cinta-1 ds-traza" pathLength="1" style="--ds-espera:.15s;--ds-dur:.6s" d="M5 33 C14 33 25 29 25 21 C25 15.5 21.5 12 17 12 C14.1 12 11.7 13.4 10.2 15.8"/>
+  </g>
+</svg>
+          <figcaption><b>Asiente</b><span>Confirma, sin prisa.</span></figcaption>
+        </figure>
+      </div>
+    </article>
+  </section>
+
+  <div class="seccion">
+    <div>
+      <h2>En la conversación vacía</h2>
+      <p>La primera pantalla que ve la persona, con cada dirección.</p>
+    </div>
+  </div>
+  <section class="celulares" aria-label="Cada dirección en el celular">
+      <figure class="celular-caja">
+        <div class="celular" data-captura="celular-perfil">
+          <div class="pantalla">
+            <div class="barra"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 33C14 33 25 29 25 21C25 15.5 21.5 12 17 12C12.5 12 9 15.5 9 20.5C9 29 17 36 28 36H43"/></svg><span>Desenredo</span></div>
+            <div class="centro">
+              <svg class="ds ds-ave ds-perfil ds-en-celular" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <clipPath id="r13"><circle cx="120" cy="120" r="109"/></clipPath>
+  <circle class="ds-campo" cx="120" cy="120" r="112"/>
+  <g clip-path="url(#r13)">
+    <g class="ds-zoom">
+      <g class="ds-figura">
+        <path class="ds-cuerpo" d="M-30 260 V214 C8 178 44 146 80 132 C90 128 152 128 162 132 C198 146 232 178 270 214 V260 Z"/>
+        <path class="ds-franja ds-detalle" d="M40 206 C60 192 82 184 104 182"/>
+        <g class="ds-cabeza">
+          <path class="ds-piel" d="M105 158 C105 139 109 125 107 112 C102 104 100 93 102 84 C105 70 117 61 131 61 C146 61 156 69 157 82 C158 91 154 99 147 104 C142 109 141 122 141 137 L141 158 Z"/>
+          <path class="ds-cresta" d="M147 73 C147 64 160 62.5 164 72.5 C158 70.5 152 71 147 73 Z"/>
+          <g class="ds-pico">
+            <path class="ds-pico-abajo" d="M150 94 H172 C174 98 171 102 165 102 H150 Z"/>
+            <path class="ds-pico-arriba" d="M150 73 C163 71 180 75 189 85 C195 92 195 101 190 108 C188 101 181 95 171 94 L150 94 Z"/>
+            <path class="ds-pico-punta" d="M184 80.5 C190 85 195 93 194.5 100 C194 104 192.5 106.5 190 108 C188.8 103 185.5 98.8 181 96.5 C184.5 92 185.5 86 184 80.5 Z"/>
+          </g>
+          <g class="ds-ojo">
+            <path class="ds-parpado" d="M130.5 77 Q136.5 73.6 142.5 77"/>
+            <circle class="ds-pupila" cx="136.5" cy="81.5" r="3.7"/>
+          </g>
+        </g>
+        <path class="ds-collar" d="M82 146 Q123 162 164 146"/>
+      </g>
+    </g>
+  </g>
+  <circle class="ds-aro" cx="120" cy="120" r="112"/>
+</svg>
+              <p class="saludo">Cuéntame tu enredo</p>
+            </div>
+            <div class="campo"><span class="escribe">Escribe aquí</span><span class="enviar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/></svg></span></div>
+          </div>
+        </div>
+        <figcaption>1 · Sereno, de perfil</figcaption>
+      </figure>
+      <figure class="celular-caja">
+        <div class="celular" data-captura="celular-frente">
+          <div class="pantalla">
+            <div class="barra"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 33C14 33 25 29 25 21C25 15.5 21.5 12 17 12C12.5 12 9 15.5 9 20.5C9 29 17 36 28 36H43"/></svg><span>Desenredo</span></div>
+            <div class="centro">
+              <svg class="ds ds-ave ds-frente ds-en-celular" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <clipPath id="r14"><circle cx="120" cy="120" r="109"/></clipPath>
+  <circle class="ds-campo" cx="120" cy="120" r="112"/>
+  <g clip-path="url(#r14)">
+    <g class="ds-zoom">
+      <g class="ds-figura">
+        <path class="ds-cuerpo" d="M120 224 C92 216 66 188 62 152 C60 132 68 111 86 107 H154 C172 111 180 132 178 152 C174 188 148 216 120 224 Z"/>
+        <g class="ds-ala ds-ala-i">
+          <path class="ds-ala-forma" d="M62 152 C60 132 68 111 86 107 L114 107 C113 150 115 192 120 224 C92 216 66 188 62 152 Z"/>
+          <path class="ds-franja" d="M74 168 C78 184 86 197 97 206"/>
+        </g>
+        <g class="ds-ala ds-ala-d">
+          <path class="ds-ala-forma" d="M178 152 C180 132 172 111 154 107 L126 107 C127 150 125 192 120 224 C148 216 174 188 178 152 Z"/>
+          <path class="ds-franja" d="M166 168 C162 184 154 197 143 206"/>
+        </g>
+        <g transform="translate(26 13) scale(.76)">
+        <g class="ds-cabeza">
+          <path class="ds-piel" d="M105 158 C105 139 109 125 107 112 C102 104 100 93 102 84 C105 70 117 61 131 61 C146 61 156 69 157 82 C158 91 154 99 147 104 C142 109 141 122 141 137 L141 158 Z"/>
+          <path class="ds-cresta" d="M147 73 C147 64 160 62.5 164 72.5 C158 70.5 152 71 147 73 Z"/>
+          <g class="ds-pico">
+            <path class="ds-pico-abajo" d="M150 94 H172 C174 98 171 102 165 102 H150 Z"/>
+            <path class="ds-pico-arriba" d="M150 73 C163 71 180 75 189 85 C195 92 195 101 190 108 C188 101 181 95 171 94 L150 94 Z"/>
+            <path class="ds-pico-punta" d="M184 80.5 C190 85 195 93 194.5 100 C194 104 192.5 106.5 190 108 C188.8 103 185.5 98.8 181 96.5 C184.5 92 185.5 86 184 80.5 Z"/>
+          </g>
+          <g class="ds-ojo">
+            <path class="ds-parpado" d="M130.5 77 Q136.5 73.6 142.5 77"/>
+            <circle class="ds-pupila" cx="136.5" cy="81.5" r="3.7"/>
+          </g>
+        </g>
+        </g>
+        <path class="ds-collar" d="M88 119 Q120 134 152 119"/>
+      </g>
+    </g>
+  </g>
+  <circle class="ds-aro" cx="120" cy="120" r="112"/>
+</svg>
+              <p class="saludo">Cuéntame tu enredo</p>
+            </div>
+            <div class="campo"><span class="escribe">Escribe aquí</span><span class="enviar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/></svg></span></div>
+          </div>
+        </div>
+        <figcaption>2 · Guardián, de frente</figcaption>
+      </figure>
+      <figure class="celular-caja">
+        <div class="celular" data-captura="celular-nudo">
+          <div class="pantalla">
+            <div class="barra"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 33C14 33 25 29 25 21C25 15.5 21.5 12 17 12C12.5 12 9 15.5 9 20.5C9 29 17 36 28 36H43"/></svg><span>Desenredo</span></div>
+            <div class="centro">
+              <svg class="ds ds-nudo ds-en-celular" viewBox="-8 -8 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <circle class="ds-campo-nudo" cx="24" cy="24" r="30"/>
+  <circle class="ds-onda" cx="18" cy="22" r="15"/>
+  <g class="ds-figura">
+    <path class="ds-cinta ds-cinta-2 ds-traza" pathLength="1" style="--ds-espera:.75s;--ds-dur:.6s" d="M10.2 15.8 C9.5 17.1 9 18.7 9 20.5 C9 26.6 13.2 32 19.6 34.5 C22.1 35.5 24.9 36 28 36 C33 36 38 36 43 36"/>
+    <path class="ds-cinta ds-cinta-1 ds-traza" pathLength="1" style="--ds-espera:.15s;--ds-dur:.6s" d="M5 33 C14 33 25 29 25 21 C25 15.5 21.5 12 17 12 C14.1 12 11.7 13.4 10.2 15.8"/>
+  </g>
+</svg>
+              <p class="saludo">Cuéntame tu enredo</p>
+            </div>
+            <div class="campo"><span class="escribe">Escribe aquí</span><span class="enviar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/></svg></span></div>
+          </div>
+        </div>
+        <figcaption>3 · El nudo es Desi</figcaption>
+      </figure>
+  </section>
+
+  <p class="nota">Los colores salen de cinco valores: tinta, blanco, marfil, azul y amarillo. Si la paleta cambia, Desi se repinta sin volver a dibujarla. Con la opción de reducir el movimiento activada, se queda quieta en su pose.</p>
+</main>
+<script>
+(function(){
+  var raiz = document.documentElement;
+  function oscuroAhora(){
+    var t = raiz.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  document.getElementById('tema').addEventListener('click', function(){
+    raiz.setAttribute('data-theme', oscuroAhora() ? 'light' : 'dark');
+  });
+  document.getElementById('repetir').addEventListener('click', function(){
+    var lista = document.querySelectorAll('[data-repite] .ds');
+    for (var i = 0; i < lista.length; i++){
+      var viejo = lista[i];
+      viejo.parentNode.replaceChild(viejo.cloneNode(true), viejo);
+    }
+  });
+})();
+</script>
+</body>
+</html>

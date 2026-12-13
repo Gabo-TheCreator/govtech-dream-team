@@ -21,7 +21,7 @@ Diagramas **estáticos y editables** de las cuatro pantallas principales de la d
 
 - **[`color/opciones-de-color.html`](color/opciones-de-color.html)** y **[`color/paletas.css`](color/paletas.css)** — Tres paletas para escoger, pintadas sobre las pantallas reales y con el logotipo encima: oficial (Kit UI de GOV.CO, versión 9.2, leída en la fuente: azul Cobalt `#0943B5`), bandera (mandan los colores del logo) y mixta (base oficial y el tricolor como firma). Contraste AA medido en día y noche. Sin decidir. Ojo: bandera y mixta cambian la regla de [`sistema/`](sistema/README.md) «los colores de la bandera se quedan en el logo».
 
-- **[`mascota/opciones-de-estilo.html`](mascota/opciones-de-estilo.html)** — Tres estilos para Desi, el cóndor, para que el equipo escoja: redonda y tierna, geométrica y plana, y de un solo trazo. En vector y por piezas, para poder animarla. Son bocetos: el estilo no está decidido.
+- **[`mascota/desi-seria.html`](mascota/desi-seria.html)** — Desi como emblema, no como caricatura: tres direcciones sobrias para escoger (sereno de perfil, como un sello; guardián de frente; y el nudo del logo como Desi, sin animal). Criterio de producto: la persona llega en una situación dura, así que el avatar acompaña con calma; no saluda ni celebra, escucha y asiente. Sin decidir. La primera exploración, más tierna, quedó en [`mascota/opciones-de-estilo.html`](mascota/opciones-de-estilo.html) y se descartó por infantil.
 
 - **[`sistema/`](sistema/README.md)** — Sistema de diseño de Desenredo v0.1 (**propuesta**): logo, tokens de color y tipografía, reglas de uso y voz.
 
