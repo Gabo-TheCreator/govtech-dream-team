@@ -1,0 +1,109 @@
+/* ==========================================================================
+   Desenredo · paleta de la aplicación (PROPUESTA: la mixta; falta que el
+   equipo la confirme)
+
+   La interfaz toma los colores del Kit UI de GOV.CO, versión 9.2 (agosto de
+   2025, MinTIC y Agencia Nacional Digital): azul Cobalt #0943B5 para actuar,
+   y el amarillo oficial donde habla Desi. El tricolor del logo va como firma:
+   una cinta fina arriba, en proporción 2:1:1.
+   Cada color dice de dónde sale: «GOV.CO», «logo» o «derivado» (calculado a
+   partir de uno de los anteriores; no es oficial).
+
+   Es un juego de variables --dz-* que repinta los componentes de
+   componentes.css sin tocar el marcado. Se aplica en .dz-app.
+   Va después de tokens.css y componentes.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   PUENTE: las reglas que les dan variable propia a los momentos de Desi, al
+   mensaje de la persona, a la barra de arriba y a la cinta. Si la variable no
+   existe, todo queda como hoy. Cuando la paleta quede escogida, pasan a componentes.css.
+   -------------------------------------------------------------------------- */
+/* Desi es el logo del equipo y va siempre sobre marfil: aquí solo cambia el borde */
+.dz-desi { border-color: var(--dz-desi-borde, var(--dz-accion)); }
+.dz-desi--escucha::after { border-color: var(--dz-desi-borde, var(--dz-accion)); }
+.dz-mensaje--persona, .dz-audio--persona { background: var(--dz-persona-fondo, var(--dz-accion-suave)); }
+.dz-boton-icono--contorno, .dz-boton-icono--contorno:hover, .dz-boton-icono--contorno:active, .dz-boton-icono--contorno.es-presionado {
+  border-color: var(--dz-hablar-borde, var(--dz-accion)); color: var(--dz-hablar-texto, var(--dz-accion)); background: var(--dz-hablar-fondo, var(--dz-accion-suave));
+}
+.dz-pantalla::before { content: ""; flex: none; height: var(--dz-cinta-alto, 0px); background: var(--dz-cinta, none); }
+.dz-menu { background-image: var(--dz-cinta, none); background-size: 100% var(--dz-cinta-alto, 0px); background-repeat: no-repeat; background-position: left top; }
+.dz-mensaje--desi, .dz-audio--desi, .dz-escribiendo__puntos { background: var(--dz-desi-mensaje, var(--dz-gris)); }
+.dz-barra:not(.dz-barra--limpia) { background: var(--dz-barra-fondo, var(--dz-superficie)); border-bottom-color: var(--dz-barra-linea, var(--dz-linea)); color: var(--dz-barra-texto, inherit); }
+.dz-barra:not(.dz-barra--limpia) .dz-boton-icono { color: var(--dz-barra-texto, var(--dz-texto)); }
+.dz-barra:not(.dz-barra--limpia) .dz-barra__accion { color: var(--dz-barra-accion, var(--dz-accion)); }
+
+/* --------------------------------------------------------------------------
+   DÍA
+   -------------------------------------------------------------------------- */
+.dz-app {
+  --dz-fondo: #FFFFFF;                 /* White, GOV.CO */
+  --dz-superficie: #FFFFFF;
+  --dz-texto: #14283A;                 /* tinta del logo */
+  --dz-texto-secundario: #4C4C4C;      /* Matterhorn, GOV.CO */
+  --dz-borde: #B9B9B9;                 /* Silver, GOV.CO */
+  --dz-borde-fuerte: #7E7E7E;          /* Grey, GOV.CO */
+  --dz-linea: #E3E3E3;                 /* derivado de Silver */
+  --dz-foco: #14283A;
+  --dz-accion: #0943B5;                /* Cobalt, GOV.CO */
+  --dz-accion-presionado: #07348D;     /* derivado de Cobalt */
+  --dz-sobre-accion: #FFFFFF;
+  --dz-accion-suave: #E5ECF8;          /* Solitude, GOV.CO */
+  --dz-gris: #F4F4F4;                  /* White Smoke, GOV.CO */
+  --dz-gris-2: #DCDCDC;                /* derivado de Silver */
+  --dz-peligro: #A80521;               /* Red, GOV.CO */
+  --dz-peligro-fondo: #FBE9EC;         /* derivado de Red */
+  --dz-sobre-peligro: #FFFFFF;
+  --dz-peligro-presionado: #7E0419;    /* derivado de Red */
+  --dz-advertencia-texto: #6B5100;     /* derivado de Golden Brown */
+  --dz-advertencia-fondo: #FFFAE8;     /* Corn Silk, GOV.CO */
+  --dz-confirmado: #0F6B4F;            /* derivado de Green */
+  --dz-confirmado-fondo: #E4F3EE;      /* derivado de Green */
+  --dz-sin-confirmar: #4C4C4C;
+  --dz-sin-confirmar-fondo: #F4F4F4;
+  --dz-velo: rgba(20, 40, 58, .45);
+  --dz-sombra: 0 1px 2px rgba(20, 40, 58, .06), 0 8px 24px rgba(20, 40, 58, .10);
+  --dz-persona-fondo: #E5ECF8;         /* Solitude, GOV.CO */
+  --dz-desi-borde: #0943B5;
+  --dz-hablar-fondo: #FECC2F;
+  --dz-hablar-borde: #0943B5;
+  --dz-hablar-texto: #14283A;
+  --dz-desi-mensaje: #FEE697;          /* Vis Vis, GOV.CO: así habla Desi */
+  --dz-barra-fondo: #FFFFFF; --dz-barra-texto: #14283A; --dz-barra-accion: #0943B5; --dz-barra-linea: #E3E3E3;
+  --dz-cinta: linear-gradient(90deg, #FCD116 0 50%, #003893 50% 75%, #CE1126 75% 100%);  /* el tricolor del logo, 2:1:1 */
+  --dz-cinta-alto: 5px;
+}
+
+/* Noche: todos los tonos son derivados; el Kit UI de GOV.CO no trae paleta de noche */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dz-app {
+    --dz-fondo: #0A1020; --dz-superficie: #121A2E; --dz-texto: #F4F4F4; --dz-texto-secundario: #B9B9B9;
+    --dz-borde: #34405E; --dz-borde-fuerte: #7E8CAA; --dz-linea: #222C44; --dz-foco: #F4F4F4;
+    --dz-accion: #83A0DA; --dz-accion-presionado: #B5C7E9; --dz-sobre-accion: #000000; --dz-accion-suave: #1A2A52;
+    --dz-gris: #1B243A; --dz-gris-2: #2C3855;
+    --dz-peligro: #FF8A9B; --dz-peligro-fondo: #3B0F17; --dz-sobre-peligro: #2A0008; --dz-peligro-presionado: #FFB3BE;
+    --dz-advertencia-texto: #FECC2F; --dz-advertencia-fondo: #3A2E08;
+    --dz-confirmado: #5FD0A8; --dz-confirmado-fondo: #0E3327;
+    --dz-sin-confirmar: #B9B9B9; --dz-sin-confirmar-fondo: #1B243A;
+    --dz-velo: rgba(0, 0, 0, .55); --dz-sombra: 0 1px 2px rgba(0, 0, 0, .30), 0 8px 24px rgba(0, 0, 0, .35);
+    --dz-persona-fondo: #1A2A52;
+    --dz-desi-borde: #FECC2F;
+    --dz-hablar-fondo: #FECC2F; --dz-hablar-borde: #FECC2F; --dz-hablar-texto: #14283A;
+    --dz-desi-mensaje: #3A3010; --dz-barra-fondo: #121A2E; --dz-barra-texto: #F4F4F4; --dz-barra-accion: #83A0DA; --dz-barra-linea: #222C44;
+  }
+}
+:root[data-theme="dark"] .dz-app {
+  --dz-fondo: #0A1020; --dz-superficie: #121A2E; --dz-texto: #F4F4F4; --dz-texto-secundario: #B9B9B9;
+  --dz-borde: #34405E; --dz-borde-fuerte: #7E8CAA; --dz-linea: #222C44; --dz-foco: #F4F4F4;
+  --dz-accion: #83A0DA; --dz-accion-presionado: #B5C7E9; --dz-sobre-accion: #000000; --dz-accion-suave: #1A2A52;
+  --dz-gris: #1B243A; --dz-gris-2: #2C3855;
+  --dz-peligro: #FF8A9B; --dz-peligro-fondo: #3B0F17; --dz-sobre-peligro: #2A0008; --dz-peligro-presionado: #FFB3BE;
+  --dz-advertencia-texto: #FECC2F; --dz-advertencia-fondo: #3A2E08;
+  --dz-confirmado: #5FD0A8; --dz-confirmado-fondo: #0E3327;
+  --dz-sin-confirmar: #B9B9B9; --dz-sin-confirmar-fondo: #1B243A;
+  --dz-velo: rgba(0, 0, 0, .55); --dz-sombra: 0 1px 2px rgba(0, 0, 0, .30), 0 8px 24px rgba(0, 0, 0, .35);
+  --dz-persona-fondo: #1A2A52;
+  --dz-desi-borde: #FECC2F;
+  --dz-hablar-fondo: #FECC2F; --dz-hablar-borde: #FECC2F; --dz-hablar-texto: #14283A;
+  --dz-desi-mensaje: #3A3010; --dz-barra-fondo: #121A2E; --dz-barra-texto: #F4F4F4; --dz-barra-accion: #83A0DA; --dz-barra-linea: #222C44;
+}

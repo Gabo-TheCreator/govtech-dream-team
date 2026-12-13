@@ -1,0 +1,154 @@
+/* ==========================================================================
+   Desenredo · las otras dos paletas que se exploraron (OPCIONAL)
+   Solo para comparar mientras se decide: index.html?paleta=oficial o
+   index.html?paleta=bandera. Cuando la paleta quede escogida, este archivo
+   se borra y no pasa nada.
+   ========================================================================== */
+
+/* OFICIAL: la paleta de GOV.CO tal cual */
+.dz-app.paleta-oficial {
+  --dz-fondo: #FFFFFF;                 /* White, GOV.CO */
+  --dz-superficie: #FFFFFF;            /* White, GOV.CO */
+  --dz-texto: #000000;                 /* Black, GOV.CO */
+  --dz-texto-secundario: #4C4C4C;      /* Matterhorn, GOV.CO */
+  --dz-borde: #B9B9B9;                 /* Silver, GOV.CO */
+  --dz-borde-fuerte: #7E7E7E;          /* Grey, GOV.CO */
+  --dz-linea: #E3E3E3;                 /* derivado de Silver */
+  --dz-foco: #000000;
+  --dz-accion: #0943B5;                /* Cobalt, GOV.CO: el azul principal */
+  --dz-accion-presionado: #07348D;     /* derivado de Cobalt */
+  --dz-sobre-accion: #FFFFFF;
+  --dz-accion-suave: #E5ECF8;          /* Solitude, GOV.CO */
+  --dz-gris: #F4F4F4;                  /* White Smoke, GOV.CO */
+  --dz-gris-2: #DCDCDC;                /* derivado de Silver, para que el texto apagado se lea */
+  --dz-peligro: #A80521;               /* Red, GOV.CO */
+  --dz-peligro-fondo: #FBE9EC;         /* derivado de Red */
+  --dz-sobre-peligro: #FFFFFF;
+  --dz-peligro-presionado: #7E0419;    /* derivado de Red */
+  --dz-advertencia-texto: #6B5100;     /* derivado de Golden Brown #9D7700 */
+  --dz-advertencia-fondo: #FFFAE8;     /* Corn Silk, GOV.CO */
+  --dz-confirmado: #0F6B4F;            /* derivado de Green #158361, que sobre el fondo verde claro no alcanza 4,5 a 1 */
+  --dz-confirmado-fondo: #E4F3EE;      /* derivado de Green */
+  --dz-sin-confirmar: #4C4C4C;
+  --dz-sin-confirmar-fondo: #F4F4F4;
+  --dz-velo: rgba(0, 0, 0, .45);
+  --dz-sombra: 0 1px 2px rgba(0, 0, 0, .06), 0 8px 24px rgba(0, 0, 0, .10);
+  --dz-persona-fondo: #E5ECF8;         /* Solitude, GOV.CO */
+  --dz-desi-borde: #0943B5;
+  --dz-hablar-fondo: #E5ECF8;
+  --dz-hablar-borde: #0943B5;
+  --dz-hablar-texto: #0943B5;
+  --dz-desi-mensaje: #F4F4F4;          /* White Smoke, GOV.CO */
+  --dz-barra-fondo: #FFFFFF; --dz-barra-texto: #000000; --dz-barra-accion: #0943B5; --dz-barra-linea: #E3E3E3;
+  --dz-cinta: none;
+  --dz-cinta-alto: 0px;
+}
+
+/* Noche: todos los tonos son derivados; el Kit UI de GOV.CO no trae paleta de noche */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dz-app.paleta-oficial {
+    --dz-fondo: #0A1020; --dz-superficie: #121A2E; --dz-texto: #F4F4F4; --dz-texto-secundario: #B9B9B9;
+    --dz-borde: #34405E; --dz-borde-fuerte: #7E8CAA; --dz-linea: #222C44; --dz-foco: #F4F4F4;
+    --dz-accion: #83A0DA; --dz-accion-presionado: #B5C7E9; --dz-sobre-accion: #000000; --dz-accion-suave: #1A2A52;
+    --dz-gris: #1B243A; --dz-gris-2: #2C3855;
+    --dz-peligro: #FF8A9B; --dz-peligro-fondo: #3B0F17; --dz-sobre-peligro: #2A0008; --dz-peligro-presionado: #FFB3BE;
+    --dz-advertencia-texto: #FECC2F; --dz-advertencia-fondo: #3A2E08;
+    --dz-confirmado: #5FD0A8; --dz-confirmado-fondo: #0E3327;
+    --dz-sin-confirmar: #B9B9B9; --dz-sin-confirmar-fondo: #1B243A;
+    --dz-velo: rgba(0, 0, 0, .55); --dz-sombra: 0 1px 2px rgba(0, 0, 0, .30), 0 8px 24px rgba(0, 0, 0, .35);
+    --dz-persona-fondo: #1A2A52;
+    --dz-desi-borde: #83A0DA;
+    --dz-hablar-fondo: #1A2A52; --dz-hablar-borde: #83A0DA; --dz-hablar-texto: #83A0DA;
+    --dz-desi-mensaje: #1B243A; --dz-barra-fondo: #121A2E; --dz-barra-texto: #F4F4F4; --dz-barra-accion: #83A0DA; --dz-barra-linea: #222C44;
+  }
+}
+:root[data-theme="dark"] .dz-app.paleta-oficial {
+  --dz-fondo: #0A1020; --dz-superficie: #121A2E; --dz-texto: #F4F4F4; --dz-texto-secundario: #B9B9B9;
+  --dz-borde: #34405E; --dz-borde-fuerte: #7E8CAA; --dz-linea: #222C44; --dz-foco: #F4F4F4;
+  --dz-accion: #83A0DA; --dz-accion-presionado: #B5C7E9; --dz-sobre-accion: #000000; --dz-accion-suave: #1A2A52;
+  --dz-gris: #1B243A; --dz-gris-2: #2C3855;
+  --dz-peligro: #FF8A9B; --dz-peligro-fondo: #3B0F17; --dz-sobre-peligro: #2A0008; --dz-peligro-presionado: #FFB3BE;
+  --dz-advertencia-texto: #FECC2F; --dz-advertencia-fondo: #3A2E08;
+  --dz-confirmado: #5FD0A8; --dz-confirmado-fondo: #0E3327;
+  --dz-sin-confirmar: #B9B9B9; --dz-sin-confirmar-fondo: #1B243A;
+  --dz-velo: rgba(0, 0, 0, .55); --dz-sombra: 0 1px 2px rgba(0, 0, 0, .30), 0 8px 24px rgba(0, 0, 0, .35);
+  --dz-persona-fondo: #1A2A52;
+  --dz-desi-borde: #83A0DA;
+  --dz-hablar-fondo: #1A2A52; --dz-hablar-borde: #83A0DA; --dz-hablar-texto: #83A0DA;
+  --dz-desi-mensaje: #1B243A; --dz-barra-fondo: #121A2E; --dz-barra-texto: #F4F4F4; --dz-barra-accion: #83A0DA; --dz-barra-linea: #222C44;
+}
+
+/* BANDERA: mandan los colores del logo */
+.dz-app.paleta-bandera {
+  --dz-fondo: #F8F7F2;                 /* marfil del logo */
+  --dz-superficie: #FFFFFF;
+  --dz-texto: #14283A;                 /* tinta del logo */
+  --dz-texto-secundario: #4A5A68;      /* tokens del equipo */
+  --dz-borde: #D3CFC2;                 /* derivado del marfil */
+  --dz-borde-fuerte: #7F7A6C;          /* derivado del marfil */
+  --dz-linea: #E5E2D8;                 /* derivado del marfil */
+  --dz-foco: #14283A;
+  --dz-accion: #003893;                /* azul de la bandera, del logo */
+  --dz-accion-presionado: #002A70;     /* derivado */
+  --dz-sobre-accion: #FFFFFF;
+  --dz-accion-suave: #E2E9F6;          /* derivado del azul de la bandera */
+  --dz-gris: #EEECE4;                  /* derivado del marfil */
+  --dz-gris-2: #DEDBD0;                /* derivado del marfil */
+  --dz-peligro: #CE1126;               /* rojo de la bandera, del logo: solo peligro */
+  --dz-peligro-fondo: #FDE9EB;         /* derivado */
+  --dz-sobre-peligro: #FFFFFF;
+  --dz-peligro-presionado: #A50D1E;    /* derivado */
+  --dz-advertencia-texto: #6B4E00;     /* tokens del equipo */
+  --dz-advertencia-fondo: #FFF3CD;     /* tokens del equipo */
+  --dz-confirmado: #1E6B3A;            /* tokens del equipo */
+  --dz-confirmado-fondo: #E6F4EA;      /* tokens del equipo */
+  --dz-sin-confirmar: #4A5A68;
+  --dz-sin-confirmar-fondo: #EEECE4;
+  --dz-velo: rgba(20, 40, 58, .45);
+  --dz-sombra: 0 1px 2px rgba(20, 40, 58, .06), 0 8px 24px rgba(20, 40, 58, .10);
+  --dz-persona-fondo: #E2E9F6;         /* derivado del azul de la bandera */
+  --dz-desi-borde: #003893;
+  --dz-hablar-fondo: #FCD116;
+  --dz-hablar-borde: #003893;
+  --dz-hablar-texto: #14283A;
+  --dz-desi-mensaje: #FFF0B8;          /* derivado del amarillo de la bandera: así habla Desi */
+  --dz-barra-fondo: #FCD116;           /* amarillo de la bandera: la barra de arriba */
+  --dz-barra-texto: #14283A; --dz-barra-accion: #003893; --dz-barra-linea: #E0B800;
+  --dz-cinta: none;
+  --dz-cinta-alto: 0px;
+}
+
+/* Noche: todos los tonos son derivados; el Kit UI de GOV.CO no trae paleta de noche */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .dz-app.paleta-bandera {
+    --dz-fondo: #0E1A26; --dz-superficie: #15273A; --dz-texto: #EEF2F6; --dz-texto-secundario: #9FB0C0;
+    --dz-borde: #2C4258; --dz-borde-fuerte: #7890A8; --dz-linea: #22364A; --dz-foco: #EEF2F6;
+    --dz-accion: #8FB2FF; --dz-accion-presionado: #B5CBFF; --dz-sobre-accion: #071226; --dz-accion-suave: #1A2F57;
+    --dz-gris: #1D3145; --dz-gris-2: #2A4159;
+    --dz-peligro: #FF8F8F; --dz-peligro-fondo: #3A1418; --dz-sobre-peligro: #2A0608; --dz-peligro-presionado: #FFB3B3;
+    --dz-advertencia-texto: #FFD98A; --dz-advertencia-fondo: #3A2E0A;
+    --dz-confirmado: #6FD39A; --dz-confirmado-fondo: #143524;
+    --dz-sin-confirmar: #9FB0C0; --dz-sin-confirmar-fondo: #1D3145;
+    --dz-velo: rgba(0, 0, 0, .55); --dz-sombra: 0 1px 2px rgba(0, 0, 0, .30), 0 8px 24px rgba(0, 0, 0, .35);
+    --dz-persona-fondo: #1A2F57;
+    --dz-desi-borde: #FCD116;
+    --dz-hablar-fondo: #FCD116; --dz-hablar-borde: #FCD116; --dz-hablar-texto: #14283A;
+    --dz-desi-mensaje: #3D3310; --dz-barra-fondo: #15273A; --dz-barra-texto: #EEF2F6; --dz-barra-accion: #FCD116; --dz-barra-linea: #22364A;
+  }
+}
+:root[data-theme="dark"] .dz-app.paleta-bandera {
+  --dz-fondo: #0E1A26; --dz-superficie: #15273A; --dz-texto: #EEF2F6; --dz-texto-secundario: #9FB0C0;
+  --dz-borde: #2C4258; --dz-borde-fuerte: #7890A8; --dz-linea: #22364A; --dz-foco: #EEF2F6;
+  --dz-accion: #8FB2FF; --dz-accion-presionado: #B5CBFF; --dz-sobre-accion: #071226; --dz-accion-suave: #1A2F57;
+  --dz-gris: #1D3145; --dz-gris-2: #2A4159;
+  --dz-peligro: #FF8F8F; --dz-peligro-fondo: #3A1418; --dz-sobre-peligro: #2A0608; --dz-peligro-presionado: #FFB3B3;
+  --dz-advertencia-texto: #FFD98A; --dz-advertencia-fondo: #3A2E0A;
+  --dz-confirmado: #6FD39A; --dz-confirmado-fondo: #143524;
+  --dz-sin-confirmar: #9FB0C0; --dz-sin-confirmar-fondo: #1D3145;
+  --dz-velo: rgba(0, 0, 0, .55); --dz-sombra: 0 1px 2px rgba(0, 0, 0, .30), 0 8px 24px rgba(0, 0, 0, .35);
+  --dz-persona-fondo: #1A2F57;
+  --dz-desi-borde: #FCD116;
+  --dz-hablar-fondo: #FCD116; --dz-hablar-borde: #FCD116; --dz-hablar-texto: #14283A;
+  --dz-desi-mensaje: #3D3310; --dz-barra-fondo: #15273A; --dz-barra-texto: #EEF2F6; --dz-barra-accion: #FCD116; --dz-barra-linea: #22364A;
+}
+

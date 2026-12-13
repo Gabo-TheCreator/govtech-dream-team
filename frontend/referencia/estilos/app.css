@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Desenredo · lo nuevo de la aplicación (prefijo ap-)
+   Solo lo que componentes.css todavía no trae. Va después de paleta.css.
+   Lo marcado con «al sistema» debería pasar a componentes.css.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   El marco: en computador, un celular de 390 por 844; en celular, toda la pantalla
+   -------------------------------------------------------------------------- */
+html, body { height: 100%; margin: 0; }
+body { overflow: hidden; }
+/* El escritorio alrededor del celular (body.dz-app, para ganarle al fondo que pone .dz-app) */
+body.dz-app { background: #E6E8EB; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) body.dz-app { background: #04070B; }
+}
+:root[data-theme="dark"] body.dz-app { background: #04070B; }
+
+.ap-escena {
+  height: 100vh; height: 100dvh;
+  display: flex; align-items: center; justify-content: center;
+  padding: 10px;
+}
+.ap-marco {
+  position: relative; flex: none;
+  width: 390px; max-width: 100%; height: 844px; max-height: 100%;
+  overflow: hidden;
+  border: 2px solid var(--dz-texto); border-radius: 36px;
+  background: var(--dz-fondo);
+  box-shadow: 0 18px 50px rgba(20, 40, 58, .18);
+}
+.ap-marco > .dz-pantalla { height: 100%; min-height: 0; }
+.ap-pie { flex: none; }
+
+@media (max-width: 600px) {
+  body.dz-app, :root[data-theme="dark"] body.dz-app, :root:not([data-theme="light"]) body.dz-app { background: var(--dz-fondo); }
+  .ap-escena { padding: 0; align-items: stretch; }
+  .ap-marco { flex: 1; width: 100%; height: auto; max-height: none; border: 0; border-radius: 0; box-shadow: none; }
+}
+
+/* --------------------------------------------------------------------------
+   La conversación
+   -------------------------------------------------------------------------- */
+/* al sistema: el hilo tiene que poder encogerse para que solo él se desplace */
+.ap-marco .dz-hilo { min-height: 0; }
+
+/* al sistema: el mensaje de Desi con su logo pequeño al lado */
+.ap-fila { align-self: flex-start; display: flex; align-items: flex-end; gap: 8px; max-width: 92%; }
+.ap-fila .dz-mensaje { max-width: none; }
+
+/* al sistema: la tarjeta de enredo es un botón, no un enlace */
+button.dz-enredo { width: 100%; border: 0; font: inherit; text-align: left; cursor: pointer; }
+
+/* El aviso de datos, dentro de la tarjeta */
+.ap-aviso { display: flex; flex-direction: column; gap: 10px; font-size: var(--dz-texto-s); line-height: 1.45; }
+.ap-aviso p, .ap-aviso ol { margin: 0; }
+.ap-aviso ol { padding-left: 22px; display: flex; flex-direction: column; gap: 4px; }
+/* Lo que el equipo todavía tiene que llenar en el texto legal */
+.ap-por-llenar { border-bottom: 2px dotted var(--dz-borde-fuerte); color: var(--dz-texto-secundario); }
+
+/* --------------------------------------------------------------------------
+   Hablar con Desi
+   -------------------------------------------------------------------------- */
+/* al sistema: la pantalla de voz con la conversación debajo de Desi */
+.ap-voz { min-height: 0; padding-top: 4px; }
+.ap-voz__rollo { flex: 1; min-height: 0; width: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 0 4px 6px; }
+.ap-voz__cabeza { display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 10px 0; text-align: center; }
+.ap-voz__lugar { margin: auto 0; }
+/* Con conversación debajo, Desi se queda arriba mientras lo demás se desplaza */
+.ap-voz__lugar.es-compacto { position: sticky; top: 0; z-index: 1; margin: 0 -4px; padding: 0 4px; background: var(--dz-fondo); }
+.ap-voz__cabeza.es-compacta { gap: 8px; }
+.ap-voz__cabeza.es-compacta .dz-desi--l { width: 84px; height: 84px; }
+.ap-voz__cabeza.es-compacta .dz-titulo { font-size: var(--dz-texto-m); }
+.ap-voz__hilo { display: flex; flex-direction: column; gap: 10px; text-align: left; }
+.ap-voz__hilo:empty { display: none; }
+.ap-voz__hilo .dz-audio--persona { align-self: flex-end; }
+.ap-voz__pie { flex: none; width: 100%; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+
+/* al sistema: el botón de hablar mientras graba */
+.ap-grabando, .ap-grabando:hover, .ap-grabando:active {
+  background: var(--dz-accion); border-color: var(--dz-accion); color: var(--dz-sobre-accion);
+  animation: ap-late 1.2s ease-in-out infinite;
+}
+@keyframes ap-late {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(9, 67, 181, .35); }
+  50% { box-shadow: 0 0 0 14px rgba(9, 67, 181, 0); }
+}
+.ap-tiempo, [data-cronometro] { font-variant-numeric: tabular-nums; font-weight: 800; }
+
+/* --------------------------------------------------------------------------
+   Cuando se abre una pantalla por su enlace (#estado=…): quieta, sin animación
+   -------------------------------------------------------------------------- */
+.ap-quieta *, .ap-quieta *::before, .ap-quieta *::after { animation: none !important; transition: none !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .ap-grabando { animation: none; }
+}
