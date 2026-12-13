@@ -120,3 +120,11 @@ test("12 casos: puerta esperada, 123 siempre en P0, sin LegalApp genérico, amen
   assert.match(machete.cuerpo.mensajes[0], /Llama al 123/);
   assert.match(machete.cuerpo.mensajes[1], /Inspección de Policía[\s\S]*art\. 27/);
 });
+
+test("modelo caído (clave mala, red): orienta sin inventar, nunca lanza", async () => {
+  const { procesar } = await import("./index.example.mjs");
+  const roto = { extraer: async () => { throw Object.assign(new Error("401 unauthorized"), { status: 401 }); } };
+  const d = await procesar({ texto: "mi arrendador no me devuelve el depósito", session_id: "s", request_id: "r" }, { adaptador: roto });
+  assert.equal(d.regla_id, "R09");
+  assert.equal(d.urgencia, "PX");
+});
