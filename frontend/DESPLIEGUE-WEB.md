@@ -47,3 +47,22 @@ Web y WhatsApp comparten exactamente el mismo motor. No hay dos cerebros.
 - Se guarda en `DESENREDO_DATOS_DIR` (en la imagen, `/datos`): un JSON por navegador, con nombre SHA-256.
   **Montar `/datos` como volumen** (`-v desenredo-conversaciones:/datos`), o se pierden al redesplegar.
 - El relato nunca va a los registros. Para pasarlo a ClickHouse después, basta otro `almacen` con `leer`/`escribir`.
+
+## «Mis enredos» en produccion — volumen persistente (13-dic)
+
+Las conversaciones del dispositivo (dueño aleatorio en localStorage del navegador, loginless,
+sin cedula ni celular) se guardan server-side en `DESENREDO_DATOS_DIR=/datos`. Para que
+SOBREVIVAN al redespliegue hay que montar un volumen nombrado:
+
+```
+docker run -d --name desenredo-web --network desenredo-net \
+  -p 127.0.0.1:8155:8790 \
+  -v desenredo-conversaciones:/datos \
+  -e PORT=8790 -e DESI_WEB_URL=http://jurismil:8151/v1/web/mensaje \
+  -e DESENREDO_DATOS_DIR=/datos --restart unless-stopped desenredo-web:v8
+```
+
+Verificacion:
+- `GET /api/salud` debe traer `"conversaciones": true` (si no, el menu «Mis enredos» no se activa).
+- `docker inspect desenredo-web --format '{{json .Mounts}}'` debe mostrar `/datos`.
+- Sin `autorizacion_datos:true` NO se escribe nada (Ley 1581).
