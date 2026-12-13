@@ -1,0 +1,1245 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Desenredo</title>
+<style>
+/* Desenredo · tokens de diseño v0.1 (PROPUESTA, ver README.md de esta carpeta) */
+:root {
+  /* Marca */
+  --dz-tinta: #14283A;
+  --dz-marfil: #F8F7F2;
+  --dz-blanco: #FFFFFF;
+  --dz-amarillo: #FCD116;      /* solo en el logo */
+  --dz-azul-bandera: #003893;  /* solo en el logo */
+  --dz-rojo-bandera: #CE1126;  /* solo en el logo; no usar en la interfaz */
+
+  /* Interfaz */
+  --dz-accion: #3366CC;        /* botones y enlaces; texto blanco encima = 5,4:1 */
+  --dz-accion-presionado: #284FA0;
+  --dz-acento: #007BFF;        /* solo decorativo o texto grande: 4,0:1 sobre blanco, no pasa AA en texto normal */
+  --dz-fondo: #F8F7F2;
+  --dz-superficie: #FFFFFF;
+  --dz-texto: #14283A;
+  --dz-texto-secundario: #4A5A68;
+  --dz-borde: #D0D5DA;
+  --dz-foco: #14283A;
+
+  /* Estados (siempre con ícono y texto, nunca solo color) */
+  --dz-peligro: #B3261E;
+  --dz-peligro-fondo: #FDECEA;
+  --dz-advertencia-texto: #6B4E00;
+  --dz-advertencia-fondo: #FFF3CD;
+  --dz-confirmado: #1E6B3A;
+  --dz-confirmado-fondo: #E6F4EA;
+  --dz-sin-confirmar: #4A5A68;
+  --dz-sin-confirmar-fondo: #EEF0F2;
+
+  /* Tipografía */
+  --dz-fuente: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --dz-peso-texto: 600;
+  --dz-peso-titulo: 800;
+  --dz-texto-xs: 14px;
+  --dz-texto-s: 16px;
+  --dz-texto-m: 18px;   /* cuerpo en móvil */
+  --dz-texto-l: 22px;
+  --dz-texto-xl: 28px;
+  --dz-texto-xxl: 36px;
+  --dz-interlinea: 1.45;
+
+  /* Espaciado y forma */
+  --dz-esp-1: 4px;
+  --dz-esp-2: 8px;
+  --dz-esp-3: 12px;
+  --dz-esp-4: 16px;
+  --dz-esp-5: 24px;
+  --dz-esp-6: 32px;
+  --dz-esp-7: 48px;
+  --dz-radio-s: 8px;
+  --dz-radio-m: 12px;
+  --dz-radio-pastilla: 999px;
+  --dz-toque-minimo: 48px;
+  --dz-foco-contorno: 3px solid var(--dz-foco);
+  --dz-foco-separacion: 2px;
+}
+
+/* ==========================================================================
+   Desenredo · componentes v0.2 (PROPUESTA de producto, 13 de diciembre de 2026)
+   Aplicación del ciudadano. Ordenado con Atomic Design: átomos, moléculas,
+   organismos y plantillas. Necesita tokens.css (las variables --dz-*).
+   Uso: <body class="dz-app"> y adentro los componentes con sus clases dz-.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   PROPUESTA: lo que tokens.css todavía no trae
+   -------------------------------------------------------------------------- */
+:root {
+  --dz-sobre-accion: #FFFFFF;        /* texto sobre el botón principal */
+  --dz-accion-suave: #E4ECFA;        /* mensaje de la persona, número del paso */
+  --dz-gris: #EEF0F2;                /* mensaje de Desi, tarjeta de enredo */
+  --dz-gris-2: #DDE1E6;              /* botón apagado, fondo de la pista */
+  --dz-linea: #E3E6EA;               /* separadores */
+  --dz-borde-fuerte: #7C8894;        /* borde de campos: 3 a 1 o más sobre el fondo */
+  --dz-sobre-peligro: #FFFFFF;
+  --dz-peligro-presionado: #8C1D17;
+  --dz-velo: rgba(20, 40, 58, .45);  /* detrás del menú lateral */
+  --dz-radio-l: 16px;
+  --dz-radio-burbuja: 20px;
+  --dz-radio-cola: 6px;              /* la esquina que apunta a quien habla */
+  --dz-sombra: 0 1px 2px rgba(20, 40, 58, .06), 0 8px 24px rgba(20, 40, 58, .10);
+  /* movimiento */
+  --dz-mov-rapido: 120ms;            /* presionar */
+  --dz-mov: 240ms;                   /* entra un mensaje */
+  --dz-mov-lento: 480ms;             /* entra una tarjeta, se traza el visto bueno */
+  --dz-curva: cubic-bezier(.2, .8, .2, 1);
+  --dz-curva-rebote: cubic-bezier(.34, 1.56, .64, 1);
+}
+
+/* PROPUESTA: modo noche. Las mismas variables, redefinidas. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --dz-fondo: #0E1A26; --dz-superficie: #15273A; --dz-texto: #EEF2F6; --dz-texto-secundario: #9FB0C0;
+    --dz-borde: #2C4258; --dz-borde-fuerte: #7890A8; --dz-linea: #22364A; --dz-foco: #EEF2F6;
+    --dz-accion: #7AA7FF; --dz-accion-presionado: #A3C2FF; --dz-sobre-accion: #0B1622; --dz-accion-suave: #1B3152;
+    --dz-gris: #1D3145; --dz-gris-2: #2A4159;
+    --dz-peligro: #FF8F85; --dz-peligro-fondo: #3A1A17; --dz-sobre-peligro: #2A0B08; --dz-peligro-presionado: #FFB1AA;
+    --dz-advertencia-texto: #FFD98A; --dz-advertencia-fondo: #3A2E0A;
+    --dz-confirmado: #6FD39A; --dz-confirmado-fondo: #143524;
+    --dz-sin-confirmar: #9FB0C0; --dz-sin-confirmar-fondo: #1D3145;
+    --dz-velo: rgba(0, 0, 0, .55);
+    --dz-sombra: 0 1px 2px rgba(0, 0, 0, .30), 0 8px 24px rgba(0, 0, 0, .35);
+  }
+}
+:root[data-theme="dark"] {
+  --dz-fondo: #0E1A26; --dz-superficie: #15273A; --dz-texto: #EEF2F6; --dz-texto-secundario: #9FB0C0;
+  --dz-borde: #2C4258; --dz-borde-fuerte: #7890A8; --dz-linea: #22364A; --dz-foco: #EEF2F6;
+  --dz-accion: #7AA7FF; --dz-accion-presionado: #A3C2FF; --dz-sobre-accion: #0B1622; --dz-accion-suave: #1B3152;
+  --dz-gris: #1D3145; --dz-gris-2: #2A4159;
+  --dz-peligro: #FF8F85; --dz-peligro-fondo: #3A1A17; --dz-sobre-peligro: #2A0B08; --dz-peligro-presionado: #FFB1AA;
+  --dz-advertencia-texto: #FFD98A; --dz-advertencia-fondo: #3A2E0A;
+  --dz-confirmado: #6FD39A; --dz-confirmado-fondo: #143524;
+  --dz-sin-confirmar: #9FB0C0; --dz-sin-confirmar-fondo: #1D3145;
+  --dz-velo: rgba(0, 0, 0, .55);
+  --dz-sombra: 0 1px 2px rgba(0, 0, 0, .30), 0 8px 24px rgba(0, 0, 0, .35);
+}
+
+/* --------------------------------------------------------------------------
+   BASE
+   -------------------------------------------------------------------------- */
+.dz-app {
+  font-family: var(--dz-fuente);
+  font-weight: var(--dz-peso-texto);
+  font-size: var(--dz-texto-m);
+  line-height: var(--dz-interlinea);
+  color: var(--dz-texto);
+  background: var(--dz-fondo);
+  -webkit-text-size-adjust: 100%;
+}
+/* Reinicios con :where(): no le ganan a ninguna clase de componente */
+:where(.dz-app) *, :where(.dz-app) *::before, :where(.dz-app) *::after { box-sizing: border-box; }
+:where(.dz-app) :where(button, textarea, input) { font: inherit; color: inherit; }
+.dz-app :focus-visible, .dz-app .es-foco { outline: var(--dz-foco-contorno); outline-offset: var(--dz-foco-separacion); }
+/* Texto solo para el lector de pantalla */
+.dz-oculto { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* --------------------------------------------------------------------------
+   ÁTOMOS
+   -------------------------------------------------------------------------- */
+
+/* Tipografía */
+.dz-titulo { margin: 0; font-size: var(--dz-texto-l); font-weight: var(--dz-peso-titulo); line-height: 1.2; }
+.dz-titulo--xl { font-size: var(--dz-texto-xl); letter-spacing: -.01em; }
+.dz-apoyo { margin: 0; font-size: var(--dz-texto-s); line-height: 1.4; color: var(--dz-texto-secundario); }
+.dz-meta { font-size: var(--dz-texto-xs); line-height: 1.3; color: var(--dz-texto-secundario); }
+
+/* Ícono: SVG de línea, 24 px, toma el color del texto */
+.dz-icono { width: 24px; height: 24px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Botón */
+.dz-boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: var(--dz-toque-minimo); padding: 10px 20px;
+  border: 2px solid transparent; border-radius: var(--dz-radio-m);
+  background: var(--dz-accion); color: var(--dz-sobre-accion);
+  font-size: var(--dz-texto-m); font-weight: var(--dz-peso-titulo); line-height: 1.2;
+  text-align: center; text-decoration: none; cursor: pointer; position: relative;
+  transition: background var(--dz-mov-rapido) var(--dz-curva), transform var(--dz-mov-rapido) var(--dz-curva);
+  -webkit-tap-highlight-color: transparent;
+}
+.dz-boton:hover { background: var(--dz-accion-presionado); }
+.dz-boton:active, .dz-boton.es-presionado { background: var(--dz-accion-presionado); transform: scale(.97); }
+.dz-boton--secundario { background: transparent; color: var(--dz-accion); border-color: var(--dz-accion); }
+.dz-boton--secundario:hover, .dz-boton--secundario:active, .dz-boton--secundario.es-presionado { background: var(--dz-accion-suave); }
+.dz-boton--peligro { background: var(--dz-peligro); color: var(--dz-sobre-peligro); }
+.dz-boton--peligro:hover, .dz-boton--peligro:active, .dz-boton--peligro.es-presionado { background: var(--dz-peligro-presionado); }
+.dz-boton--bloque { display: flex; width: 100%; }
+.dz-boton--pastilla { border-radius: var(--dz-radio-pastilla); min-width: 64px; padding: 10px 18px; }
+.dz-boton:disabled, .dz-boton.es-apagado { background: var(--dz-gris-2); color: var(--dz-texto-secundario); border-color: transparent; cursor: not-allowed; transform: none; }
+.dz-boton.es-cargando { color: transparent; pointer-events: none; }
+.dz-boton.es-cargando::after {
+  content: ""; position: absolute; width: 20px; height: 20px; border-radius: 50%;
+  border: 3px solid var(--dz-sobre-accion); border-right-color: transparent;
+  animation: dz-gira .8s linear infinite;
+}
+.dz-boton--secundario.es-cargando::after { border-color: var(--dz-accion); border-right-color: transparent; }
+
+/* Botón de ícono */
+.dz-boton-icono {
+  display: inline-flex; align-items: center; justify-content: center; flex: none;
+  width: var(--dz-toque-minimo); height: var(--dz-toque-minimo);
+  border: 2px solid transparent; border-radius: 50%; background: transparent; color: var(--dz-texto);
+  cursor: pointer; padding: 0;
+  transition: background var(--dz-mov-rapido) var(--dz-curva), transform var(--dz-mov-rapido) var(--dz-curva);
+  -webkit-tap-highlight-color: transparent;
+}
+.dz-boton-icono:hover { background: var(--dz-gris); }
+.dz-boton-icono:active, .dz-boton-icono.es-presionado { background: var(--dz-gris-2); transform: scale(.94); }
+.dz-boton-icono--contorno { border-color: var(--dz-accion); color: var(--dz-accion); background: var(--dz-accion-suave); }
+.dz-boton-icono--contorno:hover, .dz-boton-icono--contorno:active, .dz-boton-icono--contorno.es-presionado { background: var(--dz-accion-suave); }
+.dz-boton-icono--lleno { background: var(--dz-accion); color: var(--dz-sobre-accion); }
+.dz-boton-icono--lleno:hover, .dz-boton-icono--lleno:active, .dz-boton-icono--lleno.es-presionado { background: var(--dz-accion-presionado); }
+.dz-boton-icono--tinta { background: var(--dz-texto); color: var(--dz-fondo); }
+.dz-boton-icono--tinta:hover, .dz-boton-icono--tinta:active, .dz-boton-icono--tinta.es-presionado { background: var(--dz-texto-secundario); }
+.dz-boton-icono--grande { width: 88px; height: 88px; }
+.dz-boton-icono--grande .dz-icono { width: 36px; height: 36px; }
+.dz-boton-icono:disabled, .dz-boton-icono.es-apagado { background: transparent; border-color: transparent; color: var(--dz-borde-fuerte); cursor: not-allowed; transform: none; }
+.dz-boton-icono--lleno:disabled, .dz-boton-icono--lleno.es-apagado { background: var(--dz-gris-2); color: var(--dz-texto-secundario); }
+
+/* Opción de respuesta */
+.dz-opcion {
+  display: flex; align-items: center; justify-content: center; width: 100%;
+  min-height: var(--dz-toque-minimo); padding: 10px 16px;
+  border: 2px solid var(--dz-accion); border-radius: var(--dz-radio-m);
+  background: var(--dz-superficie); color: var(--dz-accion);
+  font-size: var(--dz-texto-m); font-weight: var(--dz-peso-titulo); line-height: 1.25; text-align: center;
+  cursor: pointer; transition: background var(--dz-mov-rapido) var(--dz-curva), transform var(--dz-mov-rapido) var(--dz-curva);
+}
+.dz-opcion:hover, .dz-opcion:active, .dz-opcion.es-presionado { background: var(--dz-accion-suave); }
+.dz-opcion:active, .dz-opcion.es-presionado { transform: scale(.98); }
+.dz-opcion.es-elegida { background: var(--dz-accion); color: var(--dz-sobre-accion); }
+.dz-opcion:disabled, .dz-opcion.es-apagado { border-color: var(--dz-gris-2); background: var(--dz-gris-2); color: var(--dz-texto-secundario); cursor: not-allowed; }
+
+/* Campo de texto */
+.dz-campo {
+  display: block; width: 100%; min-height: var(--dz-toque-minimo); padding: 11px 14px;
+  border: 2px solid var(--dz-borde-fuerte); border-radius: var(--dz-radio-m);
+  background: var(--dz-superficie); color: var(--dz-texto);
+  font-size: var(--dz-texto-m); line-height: 1.3;
+}
+.dz-campo::placeholder { color: var(--dz-texto-secundario); opacity: 1; }
+.dz-campo:disabled, .dz-campo.es-apagado { background: var(--dz-gris); border-color: var(--dz-gris-2); cursor: not-allowed; }
+
+/* Etiqueta de acción del paso: Ver, Llamar, Abrir */
+.dz-etiqueta {
+  display: inline-flex; align-items: center; gap: 4px; flex: none; padding: 4px 12px;
+  border: 2px solid var(--dz-accion); border-radius: var(--dz-radio-pastilla);
+  color: var(--dz-accion); font-size: var(--dz-texto-s); font-weight: var(--dz-peso-titulo); line-height: 1.2; white-space: nowrap;
+}
+
+/* Separador */
+.dz-separador { width: 100%; height: 0; margin: 4px 0; border: 0; border-top: 1px solid var(--dz-linea); }
+
+/* El lugar de Desi. Hoy es un círculo; aquí entra la mascota (un <svg> o <img> adentro). */
+.dz-desi {
+  display: inline-flex; align-items: center; justify-content: center; flex: none; position: relative;
+  border-radius: 50%; border: 2px solid var(--dz-accion); background: var(--dz-accion-suave); color: var(--dz-accion);
+  font-weight: var(--dz-peso-titulo); line-height: 1;
+}
+.dz-desi--s { width: 32px; height: 32px; font-size: 0; }
+.dz-desi--m { width: 74px; height: 74px; font-size: var(--dz-texto-s); }
+.dz-desi--l { width: 160px; height: 160px; font-size: var(--dz-texto-l); }
+.dz-desi > svg, .dz-desi > img { width: 100%; height: 100%; border-radius: 50%; }
+.dz-desi--escucha::after {
+  content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--dz-accion);
+  animation: dz-halo 1.8s var(--dz-curva) infinite;
+}
+
+/* --------------------------------------------------------------------------
+   MOLÉCULAS
+   -------------------------------------------------------------------------- */
+
+/* Mensaje */
+.dz-mensaje {
+  max-width: 86%; margin: 0; padding: 12px 16px; border-radius: var(--dz-radio-burbuja);
+  font-size: var(--dz-texto-m); line-height: 1.4; overflow-wrap: anywhere; color: var(--dz-texto);
+}
+.dz-mensaje--persona { align-self: flex-end; background: var(--dz-accion-suave); border-bottom-right-radius: var(--dz-radio-cola); }
+.dz-mensaje--desi { align-self: flex-start; background: var(--dz-gris); border-bottom-left-radius: var(--dz-radio-cola); }
+
+/* Audio: nota de voz de la persona y pista de Desi */
+.dz-audio {
+  display: flex; align-items: center; gap: 12px; width: min(86%, 300px); padding: 8px 16px 8px 8px;
+  border-radius: var(--dz-radio-burbuja);
+}
+.dz-audio--persona { align-self: flex-end; background: var(--dz-accion-suave); border-bottom-right-radius: var(--dz-radio-cola); }
+.dz-audio--desi { align-self: flex-start; background: var(--dz-gris); border-bottom-left-radius: var(--dz-radio-cola); }
+.dz-audio--ancho { width: 100%; align-self: stretch; border-radius: var(--dz-radio-burbuja); }
+.dz-audio__onda { flex: 1; min-width: 0; height: 32px; display: flex; align-items: center; gap: 3px; }
+.dz-audio__onda i { flex: 1; height: var(--h, 50%); min-height: 4px; border-radius: 2px; background: var(--dz-accion); opacity: .75; }
+.dz-audio__pista { flex: 1; min-width: 0; height: 6px; border-radius: 3px; background: var(--dz-gris-2); overflow: hidden; }
+.dz-audio__avance { display: block; height: 100%; width: var(--avance, 38%); border-radius: 3px; background: var(--dz-accion); }
+.dz-audio.es-sonando .dz-audio__avance { animation: dz-avanza var(--dur, 18s) linear both; }
+.dz-audio__tiempo { flex: none; font-size: var(--dz-texto-s); font-weight: var(--dz-peso-titulo); color: var(--dz-texto-secundario); font-variant-numeric: tabular-nums; }
+
+/* Archivo adjunto */
+.dz-archivo {
+  align-self: flex-end; display: flex; align-items: center; gap: 12px; max-width: 86%; padding: 12px 16px;
+  border: 2px solid var(--dz-accion); border-radius: var(--dz-radio-burbuja); border-bottom-right-radius: var(--dz-radio-cola);
+  background: var(--dz-accion-suave); color: var(--dz-texto);
+}
+.dz-archivo .dz-icono { color: var(--dz-accion); }
+.dz-archivo__nombre { display: block; font-weight: var(--dz-peso-titulo); line-height: 1.25; overflow-wrap: anywhere; }
+
+/* Aviso de que algo quedó hecho */
+.dz-hecho {
+  align-self: flex-start; display: flex; align-items: flex-start; gap: 8px; max-width: 100%; margin: 0; padding: 10px 14px;
+  border-radius: var(--dz-radio-m); background: var(--dz-confirmado-fondo); color: var(--dz-confirmado);
+  font-size: var(--dz-texto-s); font-weight: var(--dz-peso-titulo); line-height: 1.35;
+}
+.dz-hecho .dz-icono { width: 22px; height: 22px; stroke-width: 2.6; }
+
+/* Desi está respondiendo */
+.dz-escribiendo { align-self: flex-start; display: flex; align-items: center; gap: 8px; }
+.dz-escribiendo__puntos {
+  display: flex; align-items: center; gap: 5px; padding: 16px 16px; border-radius: var(--dz-radio-burbuja);
+  border-bottom-left-radius: var(--dz-radio-cola); background: var(--dz-gris);
+}
+.dz-escribiendo__puntos i { width: 8px; height: 8px; border-radius: 50%; background: var(--dz-texto-secundario); animation: dz-punto 1.2s var(--dz-curva) infinite; }
+.dz-escribiendo__puntos i:nth-child(2) { animation-delay: .15s; }
+.dz-escribiendo__puntos i:nth-child(3) { animation-delay: .3s; }
+
+/* Paso del plan. Con acción es un <button>; sin acción, un <div>. */
+.dz-paso {
+  display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; padding: 10px 12px;
+  border: 2px solid var(--dz-borde); border-radius: var(--dz-radio-m); background: var(--dz-superficie); color: var(--dz-texto);
+  font-size: var(--dz-texto-m); font-weight: var(--dz-peso-titulo); line-height: 1.25; text-align: left;
+  transition: background var(--dz-mov-rapido) var(--dz-curva), border-color var(--dz-mov-rapido) var(--dz-curva);
+}
+button.dz-paso { cursor: pointer; }
+button.dz-paso:hover { border-color: var(--dz-accion); }
+button.dz-paso:active, button.dz-paso.es-presionado { border-color: var(--dz-accion); background: var(--dz-accion-suave); }
+.dz-paso__n {
+  flex: none; width: 28px; height: 28px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+  background: var(--dz-accion-suave); color: var(--dz-accion); font-size: var(--dz-texto-s); line-height: 1;
+}
+.dz-paso__texto { flex: 1; min-width: 0; }
+
+/* Mapa con la sede. El fondo rayado es el lugar del mapa real. */
+.dz-mapa {
+  position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--dz-radio-m); overflow: hidden;
+  background: repeating-linear-gradient(135deg, var(--dz-gris) 0 14px, var(--dz-gris-2) 14px 16px);
+  display: flex; align-items: center; justify-content: center; color: var(--dz-accion);
+}
+.dz-mapa .dz-icono { width: 40px; height: 40px; fill: var(--dz-accion-suave); }
+
+/* Tarjeta de enredo (menú lateral) */
+.dz-enredo {
+  display: flex; flex-direction: column; justify-content: center; gap: 2px; min-height: 56px; padding: 10px 14px;
+  border-radius: var(--dz-radio-m); background: var(--dz-gris); color: var(--dz-texto); text-decoration: none;
+  transition: background var(--dz-mov-rapido) var(--dz-curva);
+}
+.dz-enredo:hover, .dz-enredo:active, .dz-enredo.es-presionado { background: var(--dz-gris-2); }
+.dz-enredo.es-actual { background: var(--dz-accion-suave); }
+.dz-enredo__nombre { font-weight: var(--dz-peso-titulo); line-height: 1.25; }
+
+/* Enlace del menú */
+.dz-enlace-menu {
+  display: flex; align-items: center; gap: 12px; min-height: var(--dz-toque-minimo); padding: 0 12px;
+  border-radius: var(--dz-radio-m); color: var(--dz-texto); font-weight: var(--dz-peso-titulo); text-decoration: none;
+  transition: background var(--dz-mov-rapido) var(--dz-curva);
+}
+.dz-enlace-menu:hover, .dz-enlace-menu:active, .dz-enlace-menu.es-presionado { background: var(--dz-gris); }
+
+/* «¿Te sirvió?» */
+.dz-sirvio { align-self: flex-start; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: var(--dz-texto-s); font-weight: var(--dz-peso-titulo); color: var(--dz-texto-secundario); }
+
+/* Campo para escribir: adjuntar, texto y audio */
+.dz-escribir { display: flex; align-items: flex-end; gap: 8px; padding: 8px 12px; background: var(--dz-superficie); border-top: 1px solid var(--dz-linea); }
+.dz-escribir__texto {
+  flex: 1; min-width: 0; min-height: var(--dz-toque-minimo); max-height: 160px; padding: 11px 16px; resize: none;
+  border: 2px solid var(--dz-borde-fuerte); border-radius: 24px; background: var(--dz-fondo); color: var(--dz-texto);
+  font-size: var(--dz-texto-m); line-height: 1.3; display: block;
+}
+.dz-escribir__texto::placeholder { color: var(--dz-texto-secundario); opacity: 1; }
+.dz-escribir__texto:disabled { background: var(--dz-gris); border-color: var(--dz-gris-2); cursor: not-allowed; }
+.dz-escribir__grabando {
+  flex: 1; min-width: 0; min-height: var(--dz-toque-minimo); padding: 0 16px; display: flex; align-items: center; gap: 10px;
+  border: 2px solid var(--dz-accion); border-radius: 24px; background: var(--dz-accion-suave);
+  font-weight: var(--dz-peso-titulo); font-variant-numeric: tabular-nums;
+}
+.dz-escribir__grabando::before { content: ""; flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--dz-accion); animation: dz-late 1s ease-in-out infinite; }
+
+/* --------------------------------------------------------------------------
+   ORGANISMOS
+   -------------------------------------------------------------------------- */
+
+/* Barra de arriba */
+.dz-barra { display: flex; align-items: center; gap: 4px; min-height: 56px; padding: 4px 8px; background: var(--dz-superficie); border-bottom: 1px solid var(--dz-linea); }
+.dz-barra--limpia { background: transparent; border-bottom-color: transparent; }
+.dz-barra__titulo { flex: 1; min-width: 0; font-size: var(--dz-texto-m); font-weight: var(--dz-peso-titulo); }
+.dz-barra__accion {
+  display: inline-flex; align-items: center; gap: 6px; min-height: var(--dz-toque-minimo); padding: 0 14px; border: 0;
+  border-radius: var(--dz-radio-m); background: transparent; color: var(--dz-accion);
+  font-size: var(--dz-texto-m); font-weight: var(--dz-peso-titulo); cursor: pointer;
+  transition: background var(--dz-mov-rapido) var(--dz-curva);
+}
+.dz-barra__accion:hover, .dz-barra__accion:active, .dz-barra__accion.es-presionado { background: var(--dz-accion-suave); }
+
+/* Tarjeta de acción: de aquí salen las diez burbujas de Desi y el aviso de datos */
+.dz-tarjeta {
+  align-self: stretch; display: flex; flex-direction: column; gap: 12px; padding: 16px;
+  border: 2px solid var(--dz-accion); border-radius: var(--dz-radio-burbuja); border-bottom-left-radius: var(--dz-radio-cola);
+  background: var(--dz-superficie); box-shadow: var(--dz-sombra);
+}
+.dz-tarjeta__titulo { display: flex; align-items: flex-start; gap: 8px; margin: 0; font-size: var(--dz-texto-m); font-weight: var(--dz-peso-titulo); line-height: 1.25; }
+.dz-tarjeta__texto { margin: 0; font-size: var(--dz-texto-m); line-height: 1.4; }
+.dz-tarjeta__borrador { margin: 0; padding: 12px; border-radius: var(--dz-radio-m); background: var(--dz-gris); font-size: var(--dz-texto-s); line-height: 1.45; }
+.dz-tarjeta__pasos, .dz-tarjeta__opciones { display: flex; flex-direction: column; gap: 8px; }
+.dz-tarjeta__acciones { display: flex; flex-wrap: wrap; gap: 8px; }
+.dz-tarjeta__acciones > .dz-boton { flex: 1 1 auto; white-space: nowrap; }
+.dz-tarjeta--peligro { border-color: var(--dz-peligro); background: var(--dz-peligro-fondo); }
+.dz-tarjeta--peligro .dz-tarjeta__titulo { color: var(--dz-peligro); }
+
+/* Menú lateral */
+.dz-menu {
+  display: flex; flex-direction: column; gap: 8px; width: min(84%, 320px); min-height: 100%; padding: 20px 16px;
+  background: var(--dz-superficie); border-right: 1px solid var(--dz-linea); box-shadow: var(--dz-sombra);
+}
+.dz-menu__rotulo { margin: 4px 0 0; font-size: var(--dz-texto-s); font-weight: var(--dz-peso-titulo); color: var(--dz-texto-secundario); }
+
+/* Conversación vacía */
+.dz-vacio { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px 16px; text-align: center; }
+
+/* Panel de voz */
+.dz-voz { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 16px; padding: 24px 16px 28px; text-align: center; }
+.dz-voz__centro { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 20px; width: 100%; }
+.dz-voz__controles { display: grid; grid-template-columns: 1fr auto 1fr; align-items: end; width: 100%; }
+.dz-voz__controles > :nth-child(1) { grid-column: 2; }
+.dz-voz__controles > :nth-child(2) { grid-column: 3; justify-self: end; }
+
+/* --------------------------------------------------------------------------
+   PLANTILLAS
+   -------------------------------------------------------------------------- */
+.dz-pantalla { position: relative; display: flex; flex-direction: column; min-height: 100%; overflow: hidden; background: var(--dz-fondo); }
+.dz-hilo { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 16px; overflow-y: auto; }
+.dz-pagina-texto { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 20px 16px; }
+.dz-pagina-texto .dz-titulo:not(:first-child) { margin-top: 16px; }
+.dz-pagina-texto p { margin: 0; }
+.dz-capa { position: absolute; inset: 0; display: flex; }
+.dz-capa__velo { flex: 1; background: var(--dz-velo); border: 0; padding: 0; cursor: pointer; }
+
+/* --------------------------------------------------------------------------
+   MOVIMIENTO (propuesta)
+   -------------------------------------------------------------------------- */
+@keyframes dz-entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+@keyframes dz-entra-tarjeta { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
+@keyframes dz-punto { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-5px); opacity: 1; } }
+@keyframes dz-halo { from { transform: scale(1); opacity: .7; } to { transform: scale(1.35); opacity: 0; } }
+@keyframes dz-avanza { from { width: 0; } to { width: 100%; } }
+@keyframes dz-traza { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+@keyframes dz-gira { to { transform: rotate(360deg); } }
+@keyframes dz-late { 0%, 100% { opacity: 1; } 50% { opacity: .3; } }
+
+/* Se le pone a lo que acaba de llegar a la conversación */
+.dz-entra { animation: dz-entra var(--dz-mov) var(--dz-curva) both; }
+.dz-tarjeta.dz-entra { animation: dz-entra-tarjeta var(--dz-mov-lento) var(--dz-curva-rebote) both; }
+.dz-tarjeta.dz-entra .dz-paso, .dz-tarjeta.dz-entra .dz-opcion {
+  animation: dz-entra var(--dz-mov) var(--dz-curva) both; animation-delay: calc(var(--i, 0) * 70ms + 200ms);
+}
+.dz-hecho.dz-entra .dz-icono { stroke-dasharray: 24; animation: dz-traza var(--dz-mov-lento) var(--dz-curva) both; animation-delay: 160ms; }
+
+/* Avance del enredo: el nudo que se va soltando. PROPUESTA sin aprobar; no va en las páginas. */
+.dz-avance {
+  --pn: 0; position: relative; display: grid; grid-template-columns: repeat(4, 1fr); margin: 0; padding: 26px 0 0; list-style: none;
+  font-size: var(--dz-texto-xs); font-weight: var(--dz-peso-titulo); line-height: 1.2; color: var(--dz-texto-secundario); text-align: center;
+}
+.dz-avance::before {
+  content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 1px; height: 14px; background: var(--dz-borde-fuerte);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14'%3E%3Cpath d='M0 7c4-8 8-8 12 0s8 8 12 0' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='14'%3E%3Cpath d='M0 7c4-8 8-8 12 0s8 8 12 0' fill='none' stroke='black' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x left center;
+  clip-path: inset(0 0 0 calc(100% * var(--pn)));
+  transition: clip-path var(--dz-mov-lento) var(--dz-curva);
+}
+.dz-avance::after {
+  content: ""; position: absolute; left: 12.5%; top: 6.5px; height: 3px; border-radius: 2px; width: calc(75% * var(--pn));
+  background: var(--dz-accion); transition: width var(--dz-mov-lento) var(--dz-curva);
+}
+.dz-avance li { position: relative; padding: 0 4px; }
+.dz-avance li::before {
+  content: ""; position: absolute; z-index: 1; top: -25px; left: 50%; width: 14px; height: 14px; margin-left: -7px; border-radius: 50%;
+  background: var(--dz-superficie); border: 3px solid var(--dz-borde-fuerte);
+  transition: background var(--dz-mov) var(--dz-curva), border-color var(--dz-mov) var(--dz-curva);
+}
+.dz-avance li.es-hecho::before { background: var(--dz-accion); border-color: var(--dz-accion); }
+.dz-avance li.es-actual::before { border-color: var(--dz-accion); }
+.dz-avance li.es-hecho, .dz-avance li.es-actual { color: var(--dz-texto); }
+
+/* Quien pidió menos movimiento no ve ninguna animación */
+@media (prefers-reduced-motion: reduce) {
+  [class*="dz-"], [class*="dz-"]::before, [class*="dz-"]::after { animation: none !important; transition: none !important; }
+}
+
+/* ==========================================================================
+   Desenredo · tres opciones de color (PROPUESTA, 13 de diciembre de 2026)
+   Cada opción es un juego de variables --dz-* (día y noche) que repinta los
+   mismos componentes de componentes.css. Escoger es dejar un solo bloque.
+   Uso: poner la clase en <body class="dz-app paleta-…"> o en un contenedor.
+
+   De dónde salen los colores
+   - GOV.CO: Kit UI versión 9.2, agosto de 2025 (MinTIC y Agencia Nacional
+     Digital), sección «Color». El documento escribe dos códigos: Cobalt
+     #0943B5 y Matterhorn #4C4C4C. Los demás se leyeron de las muestras de
+     color del mismo PDF; con ese método Cobalt y Matterhorn dan igual que
+     el texto.
+   - Logo: los archivos del equipo en brain/diseno/sistema/logo/.
+   - Derivado: tono calculado a partir de uno de los anteriores. No es oficial.
+   El Kit UI no trae paleta de noche: todos los tonos de noche son derivados.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   PUENTE: nueve reglas que les dan variable propia a los momentos de Desi, al
+   mensaje de la persona, a la barra de arriba y a la cinta. Si la variable no
+   existe, todo queda como hoy. Al escoger paleta, pasan a componentes.css.
+   -------------------------------------------------------------------------- */
+.dz-desi { border-color: var(--dz-desi-borde, var(--dz-accion)); background: var(--dz-desi-fondo, var(--dz-accion-suave)); color: var(--dz-desi-texto, var(--dz-accion)); }
+.dz-desi--escucha::after { border-color: var(--dz-desi-borde, var(--dz-accion)); }
+.dz-mensaje--persona, .dz-audio--persona { background: var(--dz-persona-fondo, var(--dz-accion-suave)); }
+.dz-boton-icono--contorno, .dz-boton-icono--contorno:hover, .dz-boton-icono--contorno:active, .dz-boton-icono--contorno.es-presionado {
+  border-color: var(--dz-hablar-borde, var(--dz-accion)); color: var(--dz-hablar-texto, var(--dz-accion)); background: var(--dz-hablar-fondo, var(--dz-accion-suave));
+}
+.dz-pantalla::before { content: ""; flex: none; height: var(--dz-cinta-alto, 0px); background: var(--dz-cinta, none); }
+.dz-menu { background-image: var(--dz-cinta, none); background-size: 100% var(--dz-cinta-alto, 0px); background-repeat: no-repeat; background-position: left top; }
+.dz-mensaje--desi, .dz-audio--desi, .dz-escribiendo__puntos { background: var(--dz-desi-mensaje, var(--dz-gris)); }
+.dz-barra:not(.dz-barra--limpia) { background: var(--dz-barra-fondo, var(--dz-superficie)); border-bottom-color: var(--dz-barra-linea, var(--dz-linea)); color: var(--dz-barra-texto, inherit); }
+.dz-barra:not(.dz-barra--limpia) .dz-boton-icono { color: var(--dz-barra-texto, var(--dz-texto)); }
+.dz-barra:not(.dz-barra--limpia) .dz-barra__accion { color: var(--dz-barra-accion, var(--dz-accion)); }
+
+/* ==========================================================================
+   1 · OFICIAL — la paleta de GOV.CO tal como está en el Kit UI
+   ========================================================================== */
+.paleta-oficial {
+  --dz-fondo: #FFFFFF;                 /* White, GOV.CO */
+  --dz-superficie: #FFFFFF;            /* White, GOV.CO */
+  --dz-texto: #000000;                 /* Black, GOV.CO */
+  --dz-texto-secundario: #4C4C4C;      /* Matterhorn, GOV.CO */
+  --dz-borde: #B9B9B9;                 /* Silver, GOV.CO */
+  --dz-borde-fuerte: #7E7E7E;          /* Grey, GOV.CO */
+  --dz-linea: #E3E3E3;                 /* derivado de Silver */
+  --dz-foco: #000000;
+  --dz-accion: #0943B5;                /* Cobalt, GOV.CO: el azul principal */
+  --dz-accion-presionado: #07348D;     /* derivado de Cobalt */
+  --dz-sobre-accion: #FFFFFF;
+  --dz-accion-suave: #E5ECF8;          /* Solitude, GOV.CO */
+  --dz-gris: #F4F4F4;                  /* White Smoke, GOV.CO */
+  --dz-gris-2: #DCDCDC;                /* derivado de Silver, para que el texto apagado se lea */
+  --dz-peligro: #A80521;               /* Red, GOV.CO */
+  --dz-peligro-fondo: #FBE9EC;         /* derivado de Red */
+  --dz-sobre-peligro: #FFFFFF;
+  --dz-peligro-presionado: #7E0419;    /* derivado de Red */
+  --dz-advertencia-texto: #6B5100;     /* derivado de Golden Brown #9D7700 */
+  --dz-advertencia-fondo: #FFFAE8;     /* Corn Silk, GOV.CO */
+  --dz-confirmado: #0F6B4F;            /* derivado de Green #158361, que sobre el fondo verde claro no alcanza 4,5 a 1 */
+  --dz-confirmado-fondo: #E4F3EE;      /* derivado de Green */
+  --dz-sin-confirmar: #4C4C4C;
+  --dz-sin-confirmar-fondo: #F4F4F4;
+  --dz-velo: rgba(0, 0, 0, .45);
+  --dz-sombra: 0 1px 2px rgba(0, 0, 0, .06), 0 8px 24px rgba(0, 0, 0, .10);
+  --dz-persona-fondo: #E5ECF8;         /* Solitude, GOV.CO */
+  --dz-desi-fondo: #E5ECF8;            /* Solitude, GOV.CO */
+  --dz-desi-borde: #0943B5;
+  --dz-desi-texto: #0943B5;
+  --dz-hablar-fondo: #E5ECF8;
+  --dz-hablar-borde: #0943B5;
+  --dz-hablar-texto: #0943B5;
+  --dz-desi-mensaje: #F4F4F4;          /* White Smoke, GOV.CO */
+  --dz-barra-fondo: #FFFFFF; --dz-barra-texto: #000000; --dz-barra-accion: #0943B5; --dz-barra-linea: #E3E3E3;
+  --dz-cinta: none;
+  --dz-cinta-alto: 0px;
+}
+
+/* ==========================================================================
+   2 · BANDERA — mandan los colores del logo; cada color de la bandera tiene
+   un oficio: el amarillo es la barra y es Desi, el azul actúa, el rojo avisa
+   de peligro
+   ========================================================================== */
+.paleta-bandera {
+  --dz-fondo: #F8F7F2;                 /* marfil del logo */
+  --dz-superficie: #FFFFFF;
+  --dz-texto: #14283A;                 /* tinta del logo */
+  --dz-texto-secundario: #4A5A68;      /* tokens del equipo */
+  --dz-borde: #D3CFC2;                 /* derivado del marfil */
+  --dz-borde-fuerte: #7F7A6C;          /* derivado del marfil */
+  --dz-linea: #E5E2D8;                 /* derivado del marfil */
+  --dz-foco: #14283A;
+  --dz-accion: #003893;                /* azul de la bandera, del logo */
+  --dz-accion-presionado: #002A70;     /* derivado */
+  --dz-sobre-accion: #FFFFFF;
+  --dz-accion-suave: #E2E9F6;          /* derivado del azul de la bandera */
+  --dz-gris: #EEECE4;                  /* derivado del marfil */
+  --dz-gris-2: #DEDBD0;                /* derivado del marfil */
+  --dz-peligro: #CE1126;               /* rojo de la bandera, del logo: solo peligro */
+  --dz-peligro-fondo: #FDE9EB;         /* derivado */
+  --dz-sobre-peligro: #FFFFFF;
+  --dz-peligro-presionado: #A50D1E;    /* derivado */
+  --dz-advertencia-texto: #6B4E00;     /* tokens del equipo */
+  --dz-advertencia-fondo: #FFF3CD;     /* tokens del equipo */
+  --dz-confirmado: #1E6B3A;            /* tokens del equipo */
+  --dz-confirmado-fondo: #E6F4EA;      /* tokens del equipo */
+  --dz-sin-confirmar: #4A5A68;
+  --dz-sin-confirmar-fondo: #EEECE4;
+  --dz-velo: rgba(20, 40, 58, .45);
+  --dz-sombra: 0 1px 2px rgba(20, 40, 58, .06), 0 8px 24px rgba(20, 40, 58, .10);
+  --dz-persona-fondo: #E2E9F6;         /* derivado del azul de la bandera */
+  --dz-desi-fondo: #FCD116;            /* amarillo de la bandera, del logo */
+  --dz-desi-borde: #003893;
+  --dz-desi-texto: #14283A;
+  --dz-hablar-fondo: #FCD116;
+  --dz-hablar-borde: #003893;
+  --dz-hablar-texto: #14283A;
+  --dz-desi-mensaje: #FFF0B8;          /* derivado del amarillo de la bandera: así habla Desi */
+  --dz-barra-fondo: #FCD116;           /* amarillo de la bandera: la barra de arriba */
+  --dz-barra-texto: #14283A; --dz-barra-accion: #003893; --dz-barra-linea: #E0B800;
+  --dz-cinta: none;
+  --dz-cinta-alto: 0px;
+}
+
+/* ==========================================================================
+   3 · MIXTA — la interfaz con la paleta de GOV.CO y el tricolor del logo como
+   firma: una cinta fina arriba y el amarillo oficial como la voz de Desi
+   ========================================================================== */
+.paleta-mixta {
+  --dz-fondo: #FFFFFF;                 /* White, GOV.CO */
+  --dz-superficie: #FFFFFF;
+  --dz-texto: #14283A;                 /* tinta del logo */
+  --dz-texto-secundario: #4C4C4C;      /* Matterhorn, GOV.CO */
+  --dz-borde: #B9B9B9;                 /* Silver, GOV.CO */
+  --dz-borde-fuerte: #7E7E7E;          /* Grey, GOV.CO */
+  --dz-linea: #E3E3E3;                 /* derivado de Silver */
+  --dz-foco: #14283A;
+  --dz-accion: #0943B5;                /* Cobalt, GOV.CO */
+  --dz-accion-presionado: #07348D;     /* derivado de Cobalt */
+  --dz-sobre-accion: #FFFFFF;
+  --dz-accion-suave: #E5ECF8;          /* Solitude, GOV.CO */
+  --dz-gris: #F4F4F4;                  /* White Smoke, GOV.CO */
+  --dz-gris-2: #DCDCDC;                /* derivado de Silver */
+  --dz-peligro: #A80521;               /* Red, GOV.CO */
+  --dz-peligro-fondo: #FBE9EC;         /* derivado de Red */
+  --dz-sobre-peligro: #FFFFFF;
+  --dz-peligro-presionado: #7E0419;    /* derivado de Red */
+  --dz-advertencia-texto: #6B5100;     /* derivado de Golden Brown */
+  --dz-advertencia-fondo: #FFFAE8;     /* Corn Silk, GOV.CO */
+  --dz-confirmado: #0F6B4F;            /* derivado de Green */
+  --dz-confirmado-fondo: #E4F3EE;      /* derivado de Green */
+  --dz-sin-confirmar: #4C4C4C;
+  --dz-sin-confirmar-fondo: #F4F4F4;
+  --dz-velo: rgba(20, 40, 58, .45);
+  --dz-sombra: 0 1px 2px rgba(20, 40, 58, .06), 0 8px 24px rgba(20, 40, 58, .10);
+  --dz-persona-fondo: #E5ECF8;         /* Solitude, GOV.CO */
+  --dz-desi-fondo: #FECC2F;            /* Sunglow, GOV.CO: el amarillo oficial, casi el de la bandera */
+  --dz-desi-borde: #0943B5;
+  --dz-desi-texto: #14283A;
+  --dz-hablar-fondo: #FECC2F;
+  --dz-hablar-borde: #0943B5;
+  --dz-hablar-texto: #14283A;
+  --dz-desi-mensaje: #FEE697;          /* Vis Vis, GOV.CO: así habla Desi */
+  --dz-barra-fondo: #FFFFFF; --dz-barra-texto: #14283A; --dz-barra-accion: #0943B5; --dz-barra-linea: #E3E3E3;
+  --dz-cinta: linear-gradient(90deg, #FCD116 0 50%, #003893 50% 75%, #CE1126 75% 100%);  /* el tricolor del logo, 2:1:1 */
+  --dz-cinta-alto: 5px;
+}
+
+/* ==========================================================================
+   NOCHE — todo derivado; el Kit UI no trae paleta de noche
+   ========================================================================== */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .paleta-oficial {
+    --dz-fondo: #0A1020; --dz-superficie: #121A2E; --dz-texto: #F4F4F4; --dz-texto-secundario: #B9B9B9;
+    --dz-borde: #34405E; --dz-borde-fuerte: #7E8CAA; --dz-linea: #222C44; --dz-foco: #F4F4F4;
+    --dz-accion: #83A0DA; --dz-accion-presionado: #B5C7E9; --dz-sobre-accion: #000000; --dz-accion-suave: #1A2A52;
+    --dz-gris: #1B243A; --dz-gris-2: #2C3855;
+    --dz-peligro: #FF8A9B; --dz-peligro-fondo: #3B0F17; --dz-sobre-peligro: #2A0008; --dz-peligro-presionado: #FFB3BE;
+    --dz-advertencia-texto: #FECC2F; --dz-advertencia-fondo: #3A2E08;
+    --dz-confirmado: #5FD0A8; --dz-confirmado-fondo: #0E3327;
+    --dz-sin-confirmar: #B9B9B9; --dz-sin-confirmar-fondo: #1B243A;
+    --dz-velo: rgba(0, 0, 0, .55); --dz-sombra: 0 1px 2px rgba(0, 0, 0, .30), 0 8px 24px rgba(0, 0, 0, .35);
+    --dz-persona-fondo: #1A2A52;
+    --dz-desi-fondo: #E5ECF8; --dz-desi-borde: #83A0DA; --dz-desi-texto: #0943B5;
+    --dz-hablar-fondo: #1A2A52; --dz-hablar-borde: #83A0DA; --dz-hablar-texto: #83A0DA;
+    --dz-desi-mensaje: #1B243A; --dz-barra-fondo: #121A2E; --dz-barra-texto: #F4F4F4; --dz-barra-accion: #83A0DA; --dz-barra-linea: #222C44;
+  }
+  :root:not([data-theme="light"]) .paleta-bandera {
+    --dz-fondo: #0E1A26; --dz-superficie: #15273A; --dz-texto: #EEF2F6; --dz-texto-secundario: #9FB0C0;
+    --dz-borde: #2C4258; --dz-borde-fuerte: #7890A8; --dz-linea: #22364A; --dz-foco: #EEF2F6;
+    --dz-accion: #8FB2FF; --dz-accion-presionado: #B5CBFF; --dz-sobre-accion: #071226; --dz-accion-suave: #1A2F57;
+    --dz-gris: #1D3145; --dz-gris-2: #2A4159;
+    --dz-peligro: #FF8F8F; --dz-peligro-fondo: #3A1418; --dz-sobre-peligro: #2A0608; --dz-peligro-presionado: #FFB3B3;
+    --dz-advertencia-texto: #FFD98A; --dz-advertencia-fondo: #3A2E0A;
+    --dz-confirmado: #6FD39A; --dz-confirmado-fondo: #143524;
+    --dz-sin-confirmar: #9FB0C0; --dz-sin-confirmar-fondo: #1D3145;
+    --dz-velo: rgba(0, 0, 0, .55); --dz-sombra: 0 1px 2px rgba(0, 0, 0, .30), 0 8px 24px rgba(0, 0, 0, .35);
+    --dz-persona-fondo: #1A2F57;
+    --dz-desi-fondo: #FCD116; --dz-desi-borde: #FCD116; --dz-desi-texto: #14283A;
+    --dz-hablar-fondo: #FCD116; --dz-hablar-borde: #FCD116; --dz-hablar-texto: #14283A;
+    --dz-desi-mensaje: #3D3310; --dz-barra-fondo: #15273A; --dz-barra-texto: #EEF2F6; --dz-barra-accion: #FCD116; --dz-barra-linea: #22364A;
+  }
+  :root:not([data-theme="light"]) .paleta-mixta {
+    --dz-fondo: #0A1020; --dz-superficie: #121A2E; --dz-texto: #F4F4F4; --dz-texto-secundario: #B9B9B9;
+    --dz-borde: #34405E; --dz-borde-fuerte: #7E8CAA; --dz-linea: #222C44; --dz-foco: #F4F4F4;
+    --dz-accion: #83A0DA; --dz-accion-presionado: #B5C7E9; --dz-sobre-accion: #000000; --dz-accion-suave: #1A2A52;
+    --dz-gris: #1B243A; --dz-gris-2: #2C3855;
+    --dz-peligro: #FF8A9B; --dz-peligro-fondo: #3B0F17; --dz-sobre-peligro: #2A0008; --dz-peligro-presionado: #FFB3BE;
+    --dz-advertencia-texto: #FECC2F; --dz-advertencia-fondo: #3A2E08;
+    --dz-confirmado: #5FD0A8; --dz-confirmado-fondo: #0E3327;
+    --dz-sin-confirmar: #B9B9B9; --dz-sin-confirmar-fondo: #1B243A;
+    --dz-velo: rgba(0, 0, 0, .55); --dz-sombra: 0 1px 2px rgba(0, 0, 0, .30), 0 8px 24px rgba(0, 0, 0, .35);
+    --dz-persona-fondo: #1A2A52;
+    --dz-desi-fondo: #FECC2F; --dz-desi-borde: #FECC2F; --dz-desi-texto: #14283A;
+    --dz-hablar-fondo: #FECC2F; --dz-hablar-borde: #FECC2F; --dz-hablar-texto: #14283A;
+    --dz-desi-mensaje: #3A3010; --dz-barra-fondo: #121A2E; --dz-barra-texto: #F4F4F4; --dz-barra-accion: #83A0DA; --dz-barra-linea: #222C44;
+  }
+}
+:root[data-theme="dark"] .paleta-oficial {
+  --dz-fondo: #0A1020; --dz-superficie: #121A2E; --dz-texto: #F4F4F4; --dz-texto-secundario: #B9B9B9;
+  --dz-borde: #34405E; --dz-borde-fuerte: #7E8CAA; --dz-linea: #222C44; --dz-foco: #F4F4F4;
+  --dz-accion: #83A0DA; --dz-accion-presionado: #B5C7E9; --dz-sobre-accion: #000000; --dz-accion-suave: #1A2A52;
+  --dz-gris: #1B243A; --dz-gris-2: #2C3855;
+  --dz-peligro: #FF8A9B; --dz-peligro-fondo: #3B0F17; --dz-sobre-peligro: #2A0008; --dz-peligro-presionado: #FFB3BE;
+  --dz-advertencia-texto: #FECC2F; --dz-advertencia-fondo: #3A2E08;
+  --dz-confirmado: #5FD0A8; --dz-confirmado-fondo: #0E3327;
+  --dz-sin-confirmar: #B9B9B9; --dz-sin-confirmar-fondo: #1B243A;
+  --dz-velo: rgba(0, 0, 0, .55); --dz-sombra: 0 1px 2px rgba(0, 0, 0, .30), 0 8px 24px rgba(0, 0, 0, .35);
+  --dz-persona-fondo: #1A2A52;
+  --dz-desi-fondo: #E5ECF8; --dz-desi-borde: #83A0DA; --dz-desi-texto: #0943B5;
+  --dz-hablar-fondo: #1A2A52; --dz-hablar-borde: #83A0DA; --dz-hablar-texto: #83A0DA;
+    --dz-desi-mensaje: #1B243A; --dz-barra-fondo: #121A2E; --dz-barra-texto: #F4F4F4; --dz-barra-accion: #83A0DA; --dz-barra-linea: #222C44;
+}
+:root[data-theme="dark"] .paleta-bandera {
+  --dz-fondo: #0E1A26; --dz-superficie: #15273A; --dz-texto: #EEF2F6; --dz-texto-secundario: #9FB0C0;
+  --dz-borde: #2C4258; --dz-borde-fuerte: #7890A8; --dz-linea: #22364A; --dz-foco: #EEF2F6;
+  --dz-accion: #8FB2FF; --dz-accion-presionado: #B5CBFF; --dz-sobre-accion: #071226; --dz-accion-suave: #1A2F57;
+  --dz-gris: #1D3145; --dz-gris-2: #2A4159;
+  --dz-peligro: #FF8F8F; --dz-peligro-fondo: #3A1418; --dz-sobre-peligro: #2A0608; --dz-peligro-presionado: #FFB3B3;
+  --dz-advertencia-texto: #FFD98A; --dz-advertencia-fondo: #3A2E0A;
+  --dz-confirmado: #6FD39A; --dz-confirmado-fondo: #143524;
+  --dz-sin-confirmar: #9FB0C0; --dz-sin-confirmar-fondo: #1D3145;
+  --dz-velo: rgba(0, 0, 0, .55); --dz-sombra: 0 1px 2px rgba(0, 0, 0, .30), 0 8px 24px rgba(0, 0, 0, .35);
+  --dz-persona-fondo: #1A2F57;
+  --dz-desi-fondo: #FCD116; --dz-desi-borde: #FCD116; --dz-desi-texto: #14283A;
+  --dz-hablar-fondo: #FCD116; --dz-hablar-borde: #FCD116; --dz-hablar-texto: #14283A;
+    --dz-desi-mensaje: #3D3310; --dz-barra-fondo: #15273A; --dz-barra-texto: #EEF2F6; --dz-barra-accion: #FCD116; --dz-barra-linea: #22364A;
+}
+:root[data-theme="dark"] .paleta-mixta {
+  --dz-fondo: #0A1020; --dz-superficie: #121A2E; --dz-texto: #F4F4F4; --dz-texto-secundario: #B9B9B9;
+  --dz-borde: #34405E; --dz-borde-fuerte: #7E8CAA; --dz-linea: #222C44; --dz-foco: #F4F4F4;
+  --dz-accion: #83A0DA; --dz-accion-presionado: #B5C7E9; --dz-sobre-accion: #000000; --dz-accion-suave: #1A2A52;
+  --dz-gris: #1B243A; --dz-gris-2: #2C3855;
+  --dz-peligro: #FF8A9B; --dz-peligro-fondo: #3B0F17; --dz-sobre-peligro: #2A0008; --dz-peligro-presionado: #FFB3BE;
+  --dz-advertencia-texto: #FECC2F; --dz-advertencia-fondo: #3A2E08;
+  --dz-confirmado: #5FD0A8; --dz-confirmado-fondo: #0E3327;
+  --dz-sin-confirmar: #B9B9B9; --dz-sin-confirmar-fondo: #1B243A;
+  --dz-velo: rgba(0, 0, 0, .55); --dz-sombra: 0 1px 2px rgba(0, 0, 0, .30), 0 8px 24px rgba(0, 0, 0, .35);
+  --dz-persona-fondo: #1A2A52;
+  --dz-desi-fondo: #FECC2F; --dz-desi-borde: #FECC2F; --dz-desi-texto: #14283A;
+  --dz-hablar-fondo: #FECC2F; --dz-hablar-borde: #FECC2F; --dz-hablar-texto: #14283A;
+    --dz-desi-mensaje: #3A3010; --dz-barra-fondo: #121A2E; --dz-barra-texto: #F4F4F4; --dz-barra-accion: #83A0DA; --dz-barra-linea: #222C44;
+}
+
+
+/* ==========================================================================
+   La prueba: el marco, la franja de quien hace la prueba y las pantallas que
+   no son del producto (entrada, preferencia, gracias y registro).
+   ========================================================================== */
+html, body { height: 100%; margin: 0; }
+body { overflow: hidden; background: #E6E8EB; }
+@media (prefers-color-scheme: dark) { body { background: #04070B; } }
+.p-escena { height: 100vh; height: 100dvh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; padding: 10px; }
+.p-marco { order: 2; position: relative; width: 390px; max-width: 100%; height: 844px; max-height: calc(100% - 54px); flex: none; overflow: hidden;
+  border: 2px solid var(--dz-texto); border-radius: 36px; background: var(--dz-fondo); box-shadow: 0 18px 50px rgba(20, 40, 58, .18); }
+.p-marco > .dz-pantalla { height: 100%; min-height: 0; }
+.dz-hilo { min-height: 0; }
+.p-franja { order: 1; display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 48px; }
+.p-franja[hidden] { display: flex; visibility: hidden; }
+.p-franja button { min-height: 48px; padding: 0 14px; border: 0; border-radius: 10px; background: transparent; color: var(--dz-texto-secundario);
+  font: inherit; font-size: 14px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.p-franja button:active { background: var(--dz-gris-2); }
+@media (max-width: 600px) {
+  body { background: var(--dz-fondo); }
+  .p-escena { padding: 0; gap: 0; justify-content: flex-start; align-items: stretch; }
+  .p-marco { order: 1; width: 100%; height: auto; max-height: none; flex: 1; min-height: 0; border: 0; border-radius: 0; box-shadow: none; }
+  .p-franja { order: 2; background: var(--dz-gris); border-top: 1px solid var(--dz-linea); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  .p-franja[hidden] { display: none; }
+}
+
+/* Avatar: el símbolo del equipo sobre un disco claro (el tricolor solo va sobre marfil o blanco) */
+.dz-desi.p-nudo { background: #F8F7F2; border-color: var(--dz-desi-borde, var(--dz-accion)); }
+.dz-desi.p-nudo > svg { display: block; }
+.p-fila { align-self: flex-start; display: flex; align-items: flex-end; gap: 8px; max-width: 92%; }
+.p-fila .dz-mensaje { max-width: none; }
+
+/* Entrada, preferencia y gracias */
+.p-centro { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 28px 20px; text-align: center; }
+.p-logo svg { display: block; width: 230px; max-width: 100%; height: auto; }
+.p-logo path[fill="#14283A"] { fill: var(--dz-texto); }
+.p-lema { margin: 0; max-width: 24ch; font-size: var(--dz-texto-l); line-height: 1.3; color: var(--dz-texto); }
+.p-pregunta { margin: 8px 0 0; font-size: var(--dz-texto-l); font-weight: 800; line-height: 1.2; }
+.p-dos { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; width: 100%; max-width: 340px; }
+.p-eleccion { flex-direction: column; gap: 10px; min-height: 136px; padding: 16px 8px; font-size: var(--dz-texto-l); }
+.p-eleccion .dz-icono { width: 40px; height: 40px; }
+.p-tres { display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 340px; }
+.p-enlace { min-height: 48px; padding: 0 14px; border: 0; background: transparent; color: var(--dz-texto-secundario); font: inherit; font-size: 14px; font-weight: 800; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+/* Registro */
+.p-reg { flex: 1; min-height: 0; overflow-y: auto; display: flex; flex-direction: column; gap: 12px; padding: 20px 16px; }
+.p-reg pre { margin: 0; padding: 14px; border-radius: 12px; background: var(--dz-gris); font: 600 15px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+.p-reg .dz-boton { font-size: var(--dz-texto-s); }
+
+/* Voz */
+.p-voz { min-height: 0; padding-top: 4px; }
+.p-voz__hilo { flex: 1; min-height: 0; width: 100%; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; padding: 6px 4px 6px; text-align: left; }
+.p-voz__cabeza { display: flex; flex-direction: column; align-items: center; gap: 16px; margin: auto 0; padding: 10px 0; text-align: center; }
+.p-voz__cabeza.es-compacta { margin: 0; gap: 8px; }
+.p-voz__cabeza.es-compacta .dz-desi--l { width: 84px; height: 84px; }
+.p-voz__cabeza.es-compacta .dz-titulo { font-size: var(--dz-texto-m); }
+.p-voz .dz-audio--persona { align-self: flex-end; }
+.p-voz .dz-tarjeta, .p-voz .dz-sirvio { text-align: left; }
+#mic.es-grabando { background: var(--dz-accion); border-color: var(--dz-accion); color: var(--dz-sobre-accion); animation: p-late 1.2s ease-in-out infinite; }
+#mic:disabled { opacity: .55; }
+@keyframes p-late { 0%, 100% { box-shadow: 0 0 0 0 rgba(9, 67, 181, .35); } 50% { box-shadow: 0 0 0 14px rgba(9, 67, 181, 0); } }
+.p-tiempo { font-variant-numeric: tabular-nums; font-weight: 800; }
+@media (prefers-reduced-motion: reduce) { #mic.es-grabando { animation: none; } }
+</style>
+</head>
+<body class="dz-app paleta-mixta">
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<symbol id="dz-i-menu" viewBox="0 0 24 24"><path d="M4 6.5h16M4 12h16M4 17.5h16"/></symbol>
+<symbol id="dz-i-telefono" viewBox="0 0 24 24"><path d="M7.2 3.5h2.3a1 1 0 0 1 1 .7l.9 3.1a1 1 0 0 1-.3 1L9.6 9.7a11.5 11.5 0 0 0 4.7 4.7l1.4-1.5a1 1 0 0 1 1-.3l3.1.9a1 1 0 0 1 .7 1v2.3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 5.2 5.7A2 2 0 0 1 7.2 3.5z"/></symbol>
+<symbol id="dz-i-microfono" viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></symbol>
+<symbol id="dz-i-enviar" viewBox="0 0 24 24"><path d="M12 19.5V5M5.5 11.5L12 5l6.5 6.5"/></symbol>
+<symbol id="dz-i-reproducir" viewBox="0 0 24 24"><path d="M8.5 5.8v12.4a.6.6 0 0 0 .9.5l10-6.2a.6.6 0 0 0 0-1l-10-6.2a.6.6 0 0 0-.9.5z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="dz-i-pausar" viewBox="0 0 24 24"><path d="M8.5 5.5v13M15.5 5.5v13" stroke-width="3"/></symbol>
+<symbol id="dz-i-detener" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="2.5" fill="currentColor" stroke="none"/></symbol>
+<symbol id="dz-i-cerrar" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+<symbol id="dz-i-ubicacion" viewBox="0 0 24 24"><path d="M12 21.5s-6.5-6-6.5-11.5a6.5 6.5 0 0 1 13 0c0 5.500-6.5 11.5-6.5 11.5z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+<symbol id="dz-i-hecho" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+<symbol id="dz-i-escribir" viewBox="0 0 24 24"><path d="M4.5 19.5l.9-4.1L16.6 4.200a2 2 0 0 1 2.800 0l.4.4a2 2 0 0 1 0 2.800L8.600 18.600z"/><path d="M14.5 6.300l3.200 3.200"/></symbol>
+</svg>
+
+<div class="p-escena">
+  <div class="p-marco" id="marco"></div>
+  <div class="p-franja" id="franja" hidden>
+    <button type="button" id="otra">Probar de la otra forma</button>
+    <button type="button" id="terminar">Terminar</button>
+  </div>
+</div>
+
+<template id="logotipo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="-8 -80.73 651.50 108.73" fill="none" role="img" aria-label="Desenredo, logotipo horizontal"><title>Desenredo, logotipo horizontal</title><g transform="translate(0 -97.149) scale(2.4910) translate(-2 0)"><path d="M5 33C14 33 25 29 25 21C25 15.5 21.5 12 17 12C12.5 12 9 15.5 9 20.5C9 29 17 36 28 36H43" stroke="#CE1126" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 33C14 33 25 29 25 21C25 15.5 21.5 12 17 12C12.5 12 9 15.5 9 20.5C9 29 17 36 28 36H43" stroke="#FCD116" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="47.206 999"/><path d="M5 33C14 33 25 29 25 21C25 15.5 21.5 12 17 12C12.5 12 9 15.5 9 20.5C9 29 17 36 28 36H43" stroke="#003893" stroke-width="5" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="23.603 999" stroke-dashoffset="-47.206"/></g><path transform="translate(131.60 0)" fill="#14283A" d="M15.200000000000001 0.0Q11.3 0.0 9.200000000000001 -2.1Q7.1000000000000005 -4.2 7.1000000000000005 -8.1V-62.400000000000006Q7.1000000000000005 -66.3 9.200000000000001 -68.4Q11.3 -70.5 15.200000000000001 -70.5H34.7Q52.800000000000004 -70.5 62.650000000000006 -61.35Q72.5 -52.2 72.5 -35.300000000000004Q72.5 -26.8 69.95 -20.25Q67.4 -13.700000000000001 62.60000000000001 -9.200000000000001Q57.800000000000004 -4.7 50.800000000000004 -2.35Q43.800000000000004 0.0 34.7 0.0ZM22.6 -12.700000000000001H33.800000000000004Q39.5 -12.700000000000001 43.7 -14.100000000000001Q47.900000000000006 -15.5 50.7 -18.3Q53.5 -21.1 54.900000000000006 -25.35Q56.300000000000004 -29.6 56.300000000000004 -35.300000000000004Q56.300000000000004 -46.7 50.650000000000006 -52.25Q45.0 -57.800000000000004 33.800000000000004 -57.800000000000004H22.6Z M107.7 1.1Q99.0 1.1 92.75 -2.05Q86.5 -5.2 83.15 -10.95Q79.80000000000001 -16.7 79.80000000000001 -24.5Q79.80000000000001 -32.1 83.0 -37.85Q86.2 -43.6 91.95 -46.85Q97.7 -50.1 105.0 -50.1Q110.30000000000001 -50.1 114.60000000000001 -48.35Q118.9 -46.6 122.0 -43.35Q125.10000000000001 -40.1 126.70000000000002 -35.45Q128.3 -30.8 128.3 -25.1Q128.3 -23.200000000000003 127.10000000000001 -22.25Q125.9 -21.3 123.60000000000001 -21.3H94.10000000000001Q94.80000000000001 -16.5 97.5 -13.8Q101.0 -10.200000000000001 108.0 -10.200000000000001Q110.4 -10.200000000000001 113.5 -10.8Q116.60000000000001 -11.4 119.30000000000001 -12.700000000000001Q121.60000000000001 -13.8 123.4 -13.450000000000001Q125.20000000000002 -13.100000000000001 126.20000000000002 -11.8Q127.20000000000002 -10.5 127.35000000000001 -8.8Q127.5 -7.1000000000000005 126.60000000000001 -5.45Q125.70000000000002 -3.8000000000000003 123.60000000000001 -2.7Q120.20000000000002 -0.8 115.95000000000002 0.15000000000000002Q111.70000000000002 1.1 107.7 1.1ZM94.10000000000001 -29.1H115.80000000000001Q115.60000000000001 -32.300000000000004 114.60000000000001 -34.6Q113.4 -37.300000000000004 111.15 -38.7Q108.9 -40.1 105.60000000000001 -40.1Q101.9 -40.1 99.30000000000001 -38.400000000000006Q96.7 -36.7 95.30000000000001 -33.5Q94.4 -31.5 94.10000000000001 -29.1Z M154.9 1.1Q150.5 1.1 145.85000000000002 0.30000000000000004Q141.20000000000002 -0.5 137.4 -2.4000000000000004Q135.4 -3.4000000000000004 134.55 -4.95Q133.70000000000002 -6.5 133.8 -8.100000000000001Q133.9 -9.700000000000001 134.85000000000002 -11.0Q135.8 -12.3 137.35000000000002 -12.75Q138.9 -13.200000000000001 140.8 -12.4Q144.9 -10.700000000000001 148.3 -10.0Q151.70000000000002 -9.3 155.0 -9.3Q159.3 -9.3 161.25 -10.65Q163.20000000000002 -12.0 163.20000000000002 -14.200000000000001Q163.20000000000002 -16.2 161.90000000000003 -17.2Q160.60000000000002 -18.2 158.10000000000002 -18.6L147.60000000000002 -20.5Q141.4 -21.6 138.05 -25.05Q134.70000000000002 -28.5 134.70000000000002 -33.9Q134.70000000000002 -38.900000000000006 137.5 -42.550000000000004Q140.3 -46.2 145.25 -48.150000000000006Q150.20000000000002 -50.1 156.5 -50.1Q161.0 -50.1 164.8 -49.3Q168.60000000000002 -48.5 172.10000000000002 -46.7Q173.9 -45.800000000000004 174.65 -44.300000000000004Q175.4 -42.800000000000004 175.15 -41.2Q174.9 -39.6 173.9 -38.3Q172.9 -37.0 171.35000000000002 -36.6Q169.8 -36.2 167.8 -37.0Q164.60000000000002 -38.5 161.90000000000003 -39.150000000000006Q159.20000000000002 -39.800000000000004 156.70000000000002 -39.800000000000004Q152.20000000000002 -39.800000000000004 150.20000000000002 -38.35Q148.20000000000002 -36.9 148.20000000000002 -34.7Q148.20000000000002 -33.0 149.35000000000002 -31.85Q150.5 -30.700000000000003 152.9 -30.3L163.4 -28.400000000000002Q169.9 -27.3 173.3 -24.05Q176.70000000000002 -20.8 176.70000000000002 -15.200000000000001Q176.70000000000002 -7.6000000000000005 170.75 -3.25Q164.8 1.1 154.9 1.1Z M209.8 1.1Q201.1 1.1 194.85 -2.05Q188.6 -5.2 185.25 -10.95Q181.9 -16.7 181.9 -24.5Q181.9 -32.1 185.10000000000002 -37.85Q188.3 -43.6 194.05 -46.85Q199.8 -50.1 207.1 -50.1Q212.4 -50.1 216.7 -48.35Q221.0 -46.6 224.1 -43.35Q227.2 -40.1 228.8 -35.45Q230.4 -30.8 230.4 -25.1Q230.4 -23.200000000000003 229.2 -22.25Q228.0 -21.3 225.7 -21.3H196.2Q196.9 -16.5 199.6 -13.8Q203.1 -10.200000000000001 210.1 -10.200000000000001Q212.5 -10.200000000000001 215.6 -10.8Q218.7 -11.4 221.4 -12.700000000000001Q223.7 -13.8 225.5 -13.450000000000001Q227.3 -13.100000000000001 228.3 -11.8Q229.3 -10.5 229.45 -8.8Q229.6 -7.1000000000000005 228.7 -5.45Q227.8 -3.8000000000000003 225.7 -2.7Q222.3 -0.8 218.05 0.15000000000000002Q213.8 1.1 209.8 1.1ZM196.2 -29.1H217.9Q217.7 -32.300000000000004 216.7 -34.6Q215.5 -37.300000000000004 213.25 -38.7Q211.0 -40.1 207.7 -40.1Q204.0 -40.1 201.4 -38.400000000000006Q198.8 -36.7 197.4 -33.5Q196.5 -31.5 196.2 -29.1Z M245.8 0.9Q242.1 0.9 240.15 -1.1Q238.20000000000002 -3.1 238.20000000000002 -6.800000000000001V-42.300000000000004Q238.20000000000002 -46.0 240.15 -47.95Q242.1 -49.900000000000006 245.6 -49.900000000000006Q249.20000000000002 -49.900000000000006 251.10000000000002 -47.95Q253.0 -46.0 253.0 -42.300000000000004V-41.900000000000006Q255.20000000000002 -45.400000000000006 258.8 -47.5Q263.3 -50.1 269.1 -50.1Q275.0 -50.1 278.8 -47.85Q282.6 -45.6 284.5 -41.05Q286.4 -36.5 286.4 -29.5V-6.800000000000001Q286.4 -3.1 284.45 -1.1Q282.5 0.9 278.8 0.9Q275.2 0.9 273.25 -1.1Q271.3 -3.1 271.3 -6.800000000000001V-28.8Q271.3 -33.9 269.45000000000005 -36.150000000000006Q267.6 -38.400000000000006 263.8 -38.400000000000006Q259.0 -38.400000000000006 256.15 -35.400000000000006Q253.3 -32.4 253.3 -27.400000000000002V-6.800000000000001Q253.3 0.9 245.8 0.9Z M304.5 0.9Q300.7 0.9 298.7 -1.1Q296.7 -3.1 296.7 -6.800000000000001V-42.300000000000004Q296.7 -46.0 298.65 -47.95Q300.59999999999997 -49.900000000000006 304.09999999999997 -49.900000000000006Q307.7 -49.900000000000006 309.6 -47.95Q311.5 -46.0 311.5 -42.300000000000004V-40.5Q312.9 -44.1 315.79999999999995 -46.400000000000006Q319.9 -49.7 326.4 -50.1Q328.9 -50.300000000000004 330.25 -48.85000000000001Q331.59999999999997 -47.400000000000006 331.7 -44.1Q331.9 -41.0 330.45 -39.2Q329.0 -37.4 325.59999999999997 -37.0L323.29999999999995 -36.800000000000004Q317.59999999999997 -36.300000000000004 314.84999999999997 -33.5Q312.09999999999997 -30.700000000000003 312.09999999999997 -25.400000000000002V-6.800000000000001Q312.09999999999997 -3.1 310.15 -1.1Q308.2 0.9 304.5 0.9Z M362.4 1.1Q353.7 1.1 347.45 -2.05Q341.2 -5.2 337.84999999999997 -10.95Q334.49999999999994 -16.7 334.49999999999994 -24.5Q334.49999999999994 -32.1 337.69999999999993 -37.85Q340.9 -43.6 346.65 -46.85Q352.4 -50.1 359.7 -50.1Q364.99999999999994 -50.1 369.29999999999995 -48.35Q373.59999999999997 -46.6 376.69999999999993 -43.35Q379.79999999999995 -40.1 381.4 -35.45Q383.0 -30.8 383.0 -25.1Q383.0 -23.200000000000003 381.79999999999995 -22.25Q380.59999999999997 -21.3 378.29999999999995 -21.3H348.79999999999995Q349.49999999999994 -16.5 352.2 -13.8Q355.7 -10.200000000000001 362.7 -10.200000000000001Q365.09999999999997 -10.200000000000001 368.19999999999993 -10.8Q371.29999999999995 -11.4 374.0 -12.700000000000001Q376.29999999999995 -13.8 378.09999999999997 -13.450000000000001Q379.9 -13.100000000000001 380.9 -11.8Q381.9 -10.5 382.04999999999995 -8.8Q382.2 -7.1000000000000005 381.29999999999995 -5.45Q380.4 -3.8000000000000003 378.29999999999995 -2.7Q374.9 -0.8 370.65 0.15000000000000002Q366.4 1.1 362.4 1.1ZM348.79999999999995 -29.1H370.5Q370.29999999999995 -32.300000000000004 369.29999999999995 -34.6Q368.09999999999997 -37.300000000000004 365.84999999999997 -38.7Q363.59999999999997 -40.1 360.29999999999995 -40.1Q356.59999999999997 -40.1 354.0 -38.400000000000006Q351.4 -36.7 349.99999999999994 -33.5Q349.09999999999997 -31.5 348.79999999999995 -29.1Z M409.9 1.1Q403.5 1.1 398.65 -2.0Q393.8 -5.1000000000000005 391.1 -10.9Q388.4 -16.7 388.4 -24.6Q388.4 -32.5 391.1 -38.2Q393.8 -43.900000000000006 398.65 -47.0Q403.5 -50.1 409.9 -50.1Q415.7 -50.1 420.2 -47.300000000000004Q423.4 -45.300000000000004 425.1 -42.400000000000006V-63.7Q425.1 -67.5 427.0 -69.45Q428.9 -71.4 432.6 -71.4Q436.2 -71.4 438.2 -69.45Q440.2 -67.5 440.2 -63.7V-6.800000000000001Q440.2 -3.1 438.25 -1.1Q436.3 0.9 432.70000000000005 0.9Q429.1 0.9 427.15 -1.1Q425.2 -3.1 425.2 -6.800000000000001V-7.0Q423.6 -3.9000000000000004 420.4 -1.9000000000000001Q415.8 1.1 409.9 1.1ZM414.4 -10.200000000000001Q417.7 -10.200000000000001 420.1 -11.8Q422.5 -13.4 423.9 -16.55Q425.3 -19.700000000000003 425.3 -24.6Q425.3 -31.900000000000002 422.3 -35.35Q419.3 -38.800000000000004 414.4 -38.800000000000004Q411.2 -38.800000000000004 408.75 -37.300000000000004Q406.3 -35.800000000000004 404.95000000000005 -32.650000000000006Q403.6 -29.5 403.6 -24.6Q403.6 -17.3 406.6 -13.75Q409.6 -10.200000000000001 414.4 -10.200000000000001Z M474.4 1.1Q466.5 1.1 460.65 -2.0Q454.8 -5.1000000000000005 451.6 -10.9Q448.4 -16.7 448.4 -24.6Q448.4 -30.5 450.2 -35.2Q452.0 -39.900000000000006 455.45 -43.25Q458.9 -46.6 463.7 -48.35Q468.5 -50.1 474.4 -50.1Q482.3 -50.1 488.15 -47.0Q494.0 -43.900000000000006 497.25 -38.2Q500.5 -32.5 500.5 -24.6Q500.5 -18.6 498.65 -13.900000000000002Q496.8 -9.200000000000001 493.4 -5.800000000000001Q490.0 -2.4000000000000004 485.15 -0.6500000000000001Q480.3 1.1 474.4 1.1ZM474.4 -10.200000000000001Q477.7 -10.200000000000001 480.1 -11.8Q482.5 -13.4 483.9 -16.55Q485.3 -19.700000000000003 485.3 -24.6Q485.3 -31.900000000000002 482.3 -35.35Q479.3 -38.800000000000004 474.4 -38.800000000000004Q471.2 -38.800000000000004 468.75 -37.300000000000004Q466.3 -35.800000000000004 464.95000000000005 -32.650000000000006Q463.6 -29.5 463.6 -24.6Q463.6 -17.3 466.6 -13.75Q469.6 -10.200000000000001 474.4 -10.200000000000001Z"/></svg></template>
+
+<script>
+(function () {
+'use strict';
+
+var marco = document.getElementById('marco');
+var franja = document.getElementById('franja');
+var LOGO = document.getElementById('logotipo').innerHTML;
+var NUDO = '<svg viewBox="-10 -9 68 66" aria-hidden="true" fill="none"><path d="M5 33C14 33 25 29 25 21C25 15.5 21.5 12 17 12C12.5 12 9 15.5 9 20.5C9 29 17 36 28 36H43" stroke="#CE1126" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 33C14 33 25 29 25 21C25 15.5 21.5 12 17 12C12.5 12 9 15.5 9 20.5C9 29 17 36 28 36H43" stroke="#FCD116" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="47.206 999"/><path d="M5 33C14 33 25 29 25 21C25 15.5 21.5 12 17 12C12.5 12 9 15.5 9 20.5C9 29 17 36 28 36H43" stroke="#003893" stroke-width="5" stroke-linecap="butt" stroke-linejoin="round" stroke-dasharray="23.603 999" stroke-dashoffset="-47.206"/></svg>';
+
+function ico(n) { return '<svg class="dz-icono" aria-hidden="true"><use href="#dz-i-' + n + '"/></svg>'; }
+function desi(tam, extra) { return '<span class="dz-desi dz-desi--' + tam + ' p-nudo' + (extra ? ' ' + extra : '') + '" role="img" aria-label="Desi">' + NUDO + '</span>'; }
+function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+function el(html) { var d = document.createElement('div'); d.innerHTML = html.trim(); return d.firstElementChild; }
+function mmss(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60); }
+var NOMBRE = { texto: 'Escribir', voz: 'Hablar', igual: 'Las dos por igual' };
+
+/* ---------- paleta ---------- */
+var pal = 'mixta';
+try { var q = new URLSearchParams(location.search).get('paleta'); if (q === 'oficial' || q === 'bandera' || q === 'mixta') pal = q; } catch (e) {}
+document.body.className = 'dz-app paleta-' + pal;
+
+/* ---------- registro (solo cuentas y tiempos; nada de lo que la persona escribe o dice) ---------- */
+var CLAVE = 'desenredo-prueba-texto-o-voz';
+function guardados() { try { return JSON.parse(localStorage.getItem(CLAVE) || '[]') || []; } catch (e) { return []; } }
+function guarda(lista) { try { localStorage.setItem(CLAVE, JSON.stringify(lista)); } catch (e) {} }
+
+var E = null;          // la prueba en curso
+var camino = null;     // 'texto' o 'voz'
+var desde = null;      // desde cuándo está en ese camino
+var paso = 0;          // 0: no ha contado; 1: Desi preguntó la localidad; 2: ya tiene el plan
+var localidad = '';    // solo en memoria, para el título de la sede
+var gen = 0;           // cambia en cada pantalla: lo que quedó programado en la anterior no corre
+var ocupada = false;   // Desi está respondiendo
+var hilo = null;       // dónde se agregan los mensajes
+var urls = [];         // grabaciones en memoria
+
+function entra(c) { sale(); camino = c; desde = Date.now(); if (E.caminos.indexOf(c) < 0) E.caminos.push(c); }
+function sale() { if (camino && desde) E.seg[camino] += (Date.now() - desde) / 1000; desde = null; }
+function luego(ms, f) { var g = gen; setTimeout(function () { if (g === gen) f(); }, ms); }
+
+function limpia() {
+  gen++; ocupada = false; hilo = null;
+  paraDesi(); sueltaGrabacion();
+}
+function descartaAudios() { urls.forEach(function (u) { try { URL.revokeObjectURL(u); } catch (e) {} }); urls = []; }
+
+/* ---------- la voz de Desi ---------- */
+var sint = ('speechSynthesis' in window && window.speechSynthesis && window.SpeechSynthesisUtterance) ? window.speechSynthesis : null;
+var desbloqueada = false, dicho = null, pistaViva = null;
+if (sint) { try { sint.getVoices(); if ('onvoiceschanged' in sint) sint.onvoiceschanged = function () { sint.getVoices(); }; } catch (e) {} }
+function vozEs() {
+  var vs = []; try { vs = sint.getVoices() || []; } catch (e) {}
+  var orden = ['es-co', 'es-mx', 'es-us', 'es-419', 'es-ar', 'es-cl', 'es-pe', 'es-ve', 'es-es'];
+  var buenas = /paulina|jimena|soledad|ang[eé]lica|salom[eé]|dalia|sabina|m[oó]nica|marisol|google espa[nñ]ol/i;
+  var raras = /eddy|flo\b|grandma|grandpa|reed|rocko|sandy|shelley|albert|bahh|bells|boing|bubbles|cellos|wobble|zarvox|trinoids|whisper|organ|jester|junior|ralph|fred|bad news|good news|superstar/i;
+  var mejor = null, nota = 1e9;
+  for (var i = 0; i < vs.length; i++) {
+    var l = String(vs[i].lang || '').replace('_', '-').toLowerCase();
+    if (l.indexOf('es') !== 0) continue;
+    var n = orden.indexOf(l); if (n < 0) n = 6;
+    if (buenas.test(vs[i].name)) n -= 20;
+    if (raras.test(vs[i].name)) n += 40;
+    if (n < nota) { nota = n; mejor = vs[i]; }
+  }
+  return mejor;
+}
+function desbloquea() {
+  if (!sint || desbloqueada) return; desbloqueada = true;
+  try { var u = new SpeechSynthesisUtterance(' '); u.volume = 0; u.lang = 'es-CO'; sint.speak(u); } catch (e) {}
+}
+function hablar(texto, fin) {
+  var hecho = false, acaba = function () { if (hecho) return; hecho = true; if (fin) fin(); };
+  if (!sint) { if (E && E.vozDesi === 'sin usar') E.vozDesi = 'sin sonido'; return false; }
+  try {
+    var habia = sint.speaking || sint.pending;
+    if (habia) sint.cancel();
+    var u = new SpeechSynthesisUtterance(texto), v = vozEs();
+    if (v) { u.voice = v; u.lang = v.lang; } else { u.lang = 'es-CO'; }
+    u.rate = 1; u.pitch = 1;
+    u.onstart = function () { if (E) E.vozDesi = 'con sonido' + (v ? ' (' + v.name + ', ' + v.lang + ')' : ''); };
+    u.onend = acaba; u.onerror = acaba;
+    dicho = u;
+    if (habia) setTimeout(function () { try { sint.speak(u); } catch (e) { acaba(); } }, 80); else sint.speak(u);
+    if (E && E.vozDesi === 'sin usar') E.vozDesi = 'sin sonido';
+    return true;
+  } catch (e) { return false; }
+}
+function paraDesi() {
+  if (sint) { try { sint.cancel(); } catch (e) {} }
+  if (pistaViva) { pistaViva.para(); }
+}
+
+/* Una pista de Desi: avanza mientras suena la voz; se puede pausar y repetir */
+function pista(texto) {
+  var dur = Math.max(2, Math.round(texto.length / 13));
+  var nodo = el('<div class="dz-audio dz-audio--desi dz-audio--ancho"><button type="button" class="dz-boton-icono dz-boton-icono--lleno" aria-label="Oír la respuesta de Desi">' + ico('reproducir') + '</button><span class="dz-audio__pista" aria-hidden="true"><span class="dz-audio__avance" style="width:0"></span></span><span class="dz-audio__tiempo">' + mmss(dur) + '</span></div>');
+  var boton = nodo.querySelector('button'), barra = nodo.querySelector('.dz-audio__avance');
+  var sonando = false, t0 = 0, cuadro = 0, hablando = false;
+  var yo = {
+    nodo: nodo,
+    suena: function () {
+      if (pistaViva && pistaViva !== yo) pistaViva.para();
+      pistaViva = yo; sonando = true; t0 = Date.now();
+      boton.innerHTML = ico('pausar'); boton.setAttribute('aria-label', 'Pausar la respuesta de Desi');
+      var titulo = document.getElementById('vozTitulo'); if (titulo) titulo.textContent = 'Te respondo';
+      hablando = hablar(texto, function () { hablando = false; if (sonando && (Date.now() - t0) / 1000 >= dur * 0.5) yo.termina(); });
+      var paso1 = function () {
+        if (!sonando) return;
+        var p = (Date.now() - t0) / 1000 / dur;
+        if ((p >= 1 && !hablando) || p >= 3) { yo.termina(); return; }
+        barra.style.width = Math.min(hablando ? 96 : 100, p * 100) + '%';
+        cuadro = requestAnimationFrame(paso1);
+      };
+      cuadro = requestAnimationFrame(paso1);
+    },
+    termina: function () { barra.style.width = '100%'; yo.para(true); },
+    para: function (completa) {
+      if (!sonando) return; sonando = false; cancelAnimationFrame(cuadro);
+      if (!completa && sint) { try { sint.cancel(); } catch (e) {} }
+      boton.innerHTML = ico('reproducir'); boton.setAttribute('aria-label', 'Oír la respuesta de Desi');
+      if (pistaViva === yo) pistaViva = null;
+      var titulo = document.getElementById('vozTitulo'); if (titulo && !grab) titulo.textContent = 'Te escucho';
+    }
+  };
+  boton.addEventListener('click', function () { if (sonando) yo.para(); else { barra.style.width = '0'; yo.suena(); } });
+  return yo;
+}
+
+/* ---------- lo que se agrega a la conversación ---------- */
+function agrega(nodo, sinEntrada) {
+  if (!hilo) return nodo;
+  if (!sinEntrada) nodo.classList.add('dz-entra');
+  hilo.appendChild(nodo);
+  var cab = hilo.querySelector('.p-voz__cabeza'); if (cab) cab.classList.add('es-compacta');
+  var h = hilo; setTimeout(function () { try { h.scrollTo({ top: h.scrollHeight, behavior: 'smooth' }); } catch (e) { h.scrollTop = h.scrollHeight; } }, 40);
+  return nodo;
+}
+function mDesi(t) { return el('<div class="p-fila">' + desi('s') + '<p class="dz-mensaje dz-mensaje--desi">' + esc(t) + '</p></div>'); }
+function mPersona(t) { return el('<p class="dz-mensaje dz-mensaje--persona">' + esc(t) + '</p>'); }
+function hecho(t) { return el('<p class="dz-hecho">' + ico('hecho') + '<span>' + esc(t) + '</span></p>'); }
+function pensando() { return el('<div class="dz-escribiendo" role="status" aria-label="Desi está respondiendo">' + desi('s') + '<span class="dz-escribiendo__puntos"><i></i><i></i><i></i></span></div>'); }
+function tPlan() {
+  return el('<section class="dz-tarjeta" aria-label="Tu plan"><h3 class="dz-tarjeta__titulo"><span>Tu plan · le toca a la Inspección de Policía</span></h3><p class="dz-tarjeta__texto">Ruido que afecta la convivencia. Ley 1801 de 2016, art. 33.</p><div class="dz-tarjeta__pasos">' +
+    '<button type="button" class="dz-paso" style="--i:0" data-a="llamar"><span class="dz-paso__n">1</span><span class="dz-paso__texto">Ahora: llamar a la Policía</span><span class="dz-etiqueta">Llamar</span></button>' +
+    '<button type="button" class="dz-paso" style="--i:1" data-a="sede"><span class="dz-paso__n">2</span><span class="dz-paso__texto">Si se repite: ir a la Inspección</span><span class="dz-etiqueta">Ver</span></button>' +
+    '<button type="button" class="dz-paso" style="--i:2" data-a="conciliar"><span class="dz-paso__n">3</span><span class="dz-paso__texto">Hablar con el vecino, con un conciliador</span><span class="dz-etiqueta">Ver</span></button>' +
+    '</div><p class="dz-apoyo">Desenredo te orienta. No es asesoría jurídica ni radica por ti.</p></section>');
+}
+function tSirvio() { return el('<div class="dz-sirvio" role="group" aria-label="¿Te sirvió?"><span>¿Te sirvió?</span><button type="button" class="dz-boton dz-boton--secundario dz-boton--pastilla" data-a="sirvio-si">Sí</button><button type="button" class="dz-boton dz-boton--secundario dz-boton--pastilla" data-a="sirvio-no">No</button></div>'); }
+function tConfirmar() { return el('<section class="dz-tarjeta" aria-label="Confirmar la llamada"><h3 class="dz-tarjeta__titulo"><span>Vas a llamar al cuadrante de tu barrio</span></h3><p class="dz-tarjeta__texto">Es un reporte, no una emergencia. La llamada sale desde tu celular.</p><div class="dz-tarjeta__acciones"><button type="button" class="dz-boton" data-a="si-llamar">Sí, llamar</button><button type="button" class="dz-boton dz-boton--secundario" data-a="no-llamar">Ahora no</button></div></section>'); }
+function tMapa() {
+  var titulo = localidad ? 'Inspección de Policía · ' + localidad : 'Inspección de Policía de tu localidad';
+  return el('<section class="dz-tarjeta" aria-label="Dónde queda"><div class="dz-mapa" aria-hidden="true">' + ico('ubicacion') + '</div><h3 class="dz-tarjeta__titulo"><span>' + esc(titulo) + '</span></h3><p class="dz-tarjeta__texto">Lun a vie, 7:00 a. m. a 4:00 p. m. Lleva la cédula, la dirección del vecino y las fechas del ruido.</p><div class="dz-tarjeta__acciones"><button type="button" class="dz-boton" data-a="como-llegar">' + ico('ubicacion') + 'Cómo llegar</button><button type="button" class="dz-boton dz-boton--secundario" data-a="llamar-sede">' + ico('telefono') + 'Llamar</button></div></section>');
+}
+function tQuePaso() {
+  var ops = ['La entidad me dijo que no era', 'La sede no existe o cambió', 'El horario o el correo está mal', 'No entendí la respuesta', 'Quiero hablar con una persona'];
+  return el('<section class="dz-tarjeta" aria-label="¿Qué pasó?"><h3 class="dz-tarjeta__titulo"><span>¿Qué pasó?</span></h3><div class="dz-tarjeta__opciones">' + ops.map(function (o, i) { return '<button type="button" class="dz-opcion" style="--i:' + i + '" data-a="que-paso">' + o + '</button>'; }).join('') + '</div></section>');
+}
+function apaga(nodo) { Array.prototype.forEach.call(nodo.querySelectorAll('button'), function (b) { b.disabled = true; }); }
+function diceDesi(t) { agrega(mDesi(t)); if (camino === 'voz') hablar(t); }
+
+function alTocar(ev) {
+  var b = ev.target.closest ? ev.target.closest('[data-a]') : null; if (!b || b.disabled) return;
+  var a = b.getAttribute('data-a'), caja = b.closest('.dz-tarjeta, .dz-sirvio');
+  if (a === 'llamar') { E.hitos[camino].confirmar = true; agrega(tConfirmar()); if (camino === 'voz') hablar('Vas a llamar al cuadrante de tu barrio. Es un reporte, no una emergencia. ¿Confirmas?'); }
+  else if (a === 'si-llamar') { apaga(caja); agrega(hecho('En la aplicación real, aquí se abre la llamada.')); }
+  else if (a === 'no-llamar') { apaga(caja); diceDesi('Listo. Los pasos siguen aquí cuando quieras.'); }
+  else if (a === 'sede') { E.hitos[camino].mapa = true; agrega(tMapa()); if (camino === 'voz') hablar('Aquí está la Inspección de Policía. Atiende de lunes a viernes, de siete de la mañana a cuatro de la tarde.'); }
+  else if (a === 'como-llegar') { agrega(hecho('En la aplicación real, aquí se abre el mapa con la ruta.')); }
+  else if (a === 'llamar-sede') { agrega(hecho('En la aplicación real, aquí se abre la llamada.')); }
+  else if (a === 'conciliar') { diceDesi('Un conciliador los ayuda a llegar a un acuerdo, gratis. Te digo dónde cuando quieras.'); }
+  else if (a === 'sirvio-si') { apaga(caja); diceDesi('Gracias. Aquí sigo si necesitas algo más.'); }
+  else if (a === 'sirvio-no') { apaga(caja); agrega(tQuePaso()); if (camino === 'voz') hablar('¿Qué pasó?'); }
+  else if (a === 'que-paso') { b.classList.add('es-elegida'); apaga(caja); diceDesi('Gracias por decírmelo.'); }
+}
+
+/* ---------- el guion: lo que la persona diga no cambia la respuesta ---------- */
+var FRASE_1 = 'Tranqui, esto tiene salida. ¿En qué localidad vives?';
+var FRASE_PLAN = 'Le toca a la Inspección de Policía. Ahora puedes llamar a la Policía. Y si se repite, vas a la Inspección, para que no vuelva a pasar. Aquí te dejo los pasos.';
+function anotaLocalidad(t) {
+  t = String(t || '').replace(/^\s*(vivo|estoy|queda|es)?\s*(en|por)?\s+/i, ' ').replace(/[.!¡¿?,;]+/g, ' ').replace(/\s+/g, ' ').trim();
+  if (t && t.length <= 24 && t.split(' ').length <= 3 && /^[A-Za-zÁÉÍÓÚÜÑáéíóúüñ ]+$/.test(t)) {
+    localidad = t.replace(/(^|\s)([a-záéíóúüñ])/g, function (m, a, b) { return a + b.toUpperCase(); });
+  }
+}
+function sigue(texto) {
+  if (ocupada) return;
+  var c = camino, espera = agrega(pensando());
+  ocupada = true;
+  var titulo = document.getElementById('vozTitulo'); if (titulo) titulo.textContent = 'Un momento';
+  var cual = paso;
+  if (paso === 0) paso = 1; else if (paso === 1) { if (c === 'texto') anotaLocalidad(texto); paso = 2; }
+  luego(cual === 1 ? 1700 : 1400, function () {
+    if (espera.parentNode) espera.parentNode.removeChild(espera);
+    if (c === 'texto') {
+      if (cual === 0) { agrega(mDesi('Tranqui, esto tiene salida.')); luego(650, function () { agrega(mDesi('¿En qué localidad vives?')); ocupada = false; }); }
+      else if (cual === 1) { E.hitos.texto.plan = true; agrega(tPlan()); luego(500, function () { agrega(tSirvio()); ocupada = false; }); }
+      else { agrega(mDesi('Aquí sigo. Arriba están los pasos: toca el que quieras ver.')); ocupada = false; }
+    } else {
+      var t = cual === 0 ? FRASE_1 : cual === 1 ? FRASE_PLAN : 'Aquí sigo. Toca el paso que quieras ver.';
+      var p = pista(t); agrega(p.nodo); agrega(el('<p class="dz-mensaje dz-mensaje--desi">' + esc(t) + '</p>')); p.suena();
+      if (cual === 1) { E.hitos.voz.plan = true; luego(700, function () { agrega(tPlan()); luego(400, function () { agrega(tSirvio()); ocupada = false; }); }); }
+      else ocupada = false;
+    }
+  });
+}
+/* Al pasar de una forma a la otra por los controles del producto, la conversación sigue donde iba */
+function retoma() {
+  if (paso >= 1 && camino === 'texto') { agrega(mDesi('Tranqui, esto tiene salida.'), true); if (paso === 1) agrega(mDesi('¿En qué localidad vives?'), true); }
+  if (paso === 1 && camino === 'voz') agrega(el('<p class="dz-mensaje dz-mensaje--desi">' + esc(FRASE_1) + '</p>'), true);
+  if (paso >= 2) { E.hitos[camino].plan = true; agrega(tPlan(), true); agrega(tSirvio(), true); }
+}
+
+/* ---------- pantallas ---------- */
+function barra(limpia) {
+  return '<header class="dz-barra' + (limpia ? ' dz-barra--limpia' : '') + '"><button type="button" class="dz-boton-icono" id="menu" aria-label="Abrir el menú">' + ico('menu') + '</button>' +
+    (limpia ? '' : '<span class="dz-barra__titulo">Desi</span><button type="button" class="dz-barra__accion" id="aVoz">' + ico('microfono') + 'Hablar</button>') + '</header>';
+}
+function abreMenu() {
+  var pantalla = marco.querySelector('.dz-pantalla'); if (!pantalla || pantalla.querySelector('.dz-capa')) return;
+  var capa = el('<div class="dz-capa"><nav class="dz-menu" aria-label="Menú"><p class="dz-titulo">Desenredo</p><button type="button" class="dz-boton dz-boton--bloque" id="mNuevo">Enredo nuevo</button><hr class="dz-separador"><p class="dz-apoyo">Desenredo te orienta y te deja los pasos listos. No da asesoría jurídica ni envía nada por ti.</p></nav><button type="button" class="dz-capa__velo" aria-label="Cerrar el menú"></button></div>');
+  pantalla.appendChild(capa);
+  capa.querySelector('.dz-capa__velo').addEventListener('click', function () { pantalla.removeChild(capa); });
+  capa.querySelector('#mNuevo').addEventListener('click', function () { paso = 0; localidad = ''; abre(camino); });
+}
+
+function pintaEntrada() {
+  limpia(); franja.hidden = true;
+  var boton = function (c) { return '<button type="button" class="dz-boton dz-boton--secundario p-eleccion" data-camino="' + c + '">' + ico(c === 'texto' ? 'escribir' : 'microfono') + NOMBRE[c] + '</button>'; };
+  marco.innerHTML = '<div class="dz-pantalla"><div class="p-centro"><div class="p-logo">' + LOGO + '</div><p class="p-lema">Cuéntale a Desi qué te está pasando y te dice a dónde ir.</p><h1 class="p-pregunta">¿Cómo le quieres contar?</h1><div class="p-dos">' + boton(E.orden[0]) + boton(E.orden[1]) + '</div></div></div>';
+  E.mostrada = Date.now();
+  Array.prototype.forEach.call(marco.querySelectorAll('[data-camino]'), function (b) {
+    b.addEventListener('click', function () {
+      desbloquea();
+      var c = b.getAttribute('data-camino');
+      E.primera = c; E.segPrimera = (Date.now() - E.mostrada) / 1000; paso = 0; localidad = '';
+      abre(c);
+    });
+  });
+}
+
+function abre(c) { limpia(); entra(c); franja.hidden = false; if (c === 'texto') pintaTexto(); else pintaVoz(); }
+
+function pintaTexto() {
+  marco.innerHTML = '<div class="dz-pantalla">' + barra(false) + '<main class="dz-hilo" id="hilo" role="log" aria-live="polite"></main><form class="dz-escribir" id="forma"><textarea class="dz-escribir__texto" id="texto" rows="1" placeholder="Escribe aquí" aria-label="Escribe tu mensaje"></textarea><button type="submit" class="dz-boton-icono dz-boton-icono--lleno" aria-label="Enviar">' + ico('enviar') + '</button></form></div>';
+  hilo = document.getElementById('hilo');
+  hilo.addEventListener('click', alTocar);
+  agrega(mDesi('Hola, soy Desi. Cuéntame qué está pasando.'), paso > 0);
+  retoma();
+  var ta = document.getElementById('texto'), forma = document.getElementById('forma');
+  var envia = function () {
+    var t = ta.value.replace(/\s+$/, '').replace(/^\s+/, ''); if (!t) return;
+    ta.value = ''; ta.style.height = '';
+    agrega(mPersona(t)); E.envios.texto++; sigue(t);
+  };
+  forma.addEventListener('submit', function (ev) { ev.preventDefault(); envia(); ta.focus(); });
+  ta.addEventListener('keydown', function (ev) { if (ev.key === 'Enter' && !ev.shiftKey && !ev.isComposing) { ev.preventDefault(); envia(); } });
+  ta.addEventListener('input', function () { ta.style.height = 'auto'; ta.style.height = Math.min(160, ta.scrollHeight + 4) + 'px'; });
+  document.getElementById('aVoz').addEventListener('click', function () { desbloquea(); E.cambios++; abre('voz'); });
+  document.getElementById('menu').addEventListener('click', abreMenu);
+  try { ta.focus(); } catch (e) {}
+}
+
+/* ---------- voz: audio va, pista viene ---------- */
+var grab = null, reloj = 0;
+function sueltaGrabacion() {
+  clearInterval(reloj);
+  if (grab) { grab.parar = true; try { if (grab.rec && grab.rec.state !== 'inactive') { grab.rec.onstop = null; grab.rec.stop(); } } catch (e) {} if (grab.stream) grab.stream.getTracks().forEach(function (t) { t.stop(); }); grab = null; }
+}
+function pintaVoz() {
+  marco.innerHTML = '<div class="dz-pantalla">' + barra(true) + '<section class="dz-voz p-voz" aria-label="Hablar con Desi"><div class="p-voz__hilo" id="hilo" role="log" aria-live="polite"><div class="p-voz__cabeza">' + desi('l', 'dz-desi--escucha') + '<h2 class="dz-titulo" id="vozTitulo">Te escucho</h2></div></div><p class="dz-apoyo" id="vozApoyo">Toca para hablar</p><div class="dz-voz__controles"><button type="button" class="dz-boton-icono dz-boton-icono--grande dz-boton-icono--contorno" id="mic" aria-label="Hablar">' + ico('microfono') + '</button><button type="button" class="dz-boton-icono dz-boton-icono--tinta" id="aTexto" aria-label="Volver al chat">' + ico('cerrar') + '</button></div></section></div>';
+  hilo = document.getElementById('hilo');
+  hilo.addEventListener('click', alTocar);
+  retoma();
+  var mic = document.getElementById('mic'), apoyo = document.getElementById('vozApoyo'), titulo = document.getElementById('vozTitulo');
+  var empieza = function () {
+    paraDesi();
+    var g = grab = { t0: Date.now(), chunks: [], parar: false, rec: null, stream: null };
+    mic.classList.add('es-grabando'); mic.innerHTML = ico('detener'); mic.setAttribute('aria-label', 'Terminar de hablar');
+    titulo.textContent = 'Te escucho';
+    apoyo.innerHTML = 'Toca para terminar · <span class="p-tiempo">0:00</span>';
+    reloj = setInterval(function () { var s = apoyo.querySelector('.p-tiempo'); if (s) s.textContent = mmss((Date.now() - g.t0) / 1000); }, 250);
+    try {
+      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder) {
+        navigator.mediaDevices.getUserMedia({ audio: true }).then(function (st) {
+          if (grab !== g || g.parar) { st.getTracks().forEach(function (t) { t.stop(); }); return; }
+          g.stream = st;
+          try { g.rec = new MediaRecorder(st); g.rec.ondataavailable = function (e) { if (e.data && e.data.size) g.chunks.push(e.data); }; g.rec.start(); }
+          catch (e) { g.rec = null; st.getTracks().forEach(function (t) { t.stop(); }); g.stream = null; }
+        }).catch(function () {});
+      }
+    } catch (e) {}
+  };
+  var termina = function () {
+    var g = grab; if (!g) return; grab = null; g.parar = true; clearInterval(reloj);
+    var seg = Math.max(1, Math.round((Date.now() - g.t0) / 1000)), yo = gen;
+    mic.classList.remove('es-grabando'); mic.innerHTML = ico('microfono'); mic.setAttribute('aria-label', 'Hablar');
+    apoyo.textContent = 'Toca para hablar';
+    var listo = function (url) {
+      if (yo !== gen) return;
+      if (url) E.mic = 'grabó de verdad'; else if (E.mic !== 'grabó de verdad') E.mic = 'simulado (sin permiso o sin micrófono)';
+      agrega(nota(seg, url)); E.envios.voz++; sigue('');
+    };
+    if (g.rec && g.rec.state !== 'inactive') {
+      g.rec.onstop = function () {
+        var url = null;
+        try { if (g.chunks.length) { url = URL.createObjectURL(new Blob(g.chunks, { type: g.rec.mimeType || 'audio/webm' })); urls.push(url); } } catch (e) {}
+        if (g.stream) g.stream.getTracks().forEach(function (t) { t.stop(); });
+        listo(url);
+      };
+      try { g.rec.stop(); } catch (e) { listo(null); }
+    } else { if (g.stream) g.stream.getTracks().forEach(function (t) { t.stop(); }); listo(null); }
+  };
+  mic.addEventListener('click', function () { desbloquea(); if (grab) termina(); else if (!ocupada) empieza(); });
+  document.getElementById('aTexto').addEventListener('click', function () { E.cambios++; abre('texto'); });
+  document.getElementById('menu').addEventListener('click', abreMenu);
+}
+function nota(seg, url) {
+  var barras = ''; for (var i = 0; i < 22; i++) barras += '<i style="--h:' + (22 + Math.round(Math.abs(Math.sin(i * 1.7 + seg)) * 70)) + '%"></i>';
+  var n = el('<div class="dz-audio dz-audio--persona"><button type="button" class="dz-boton-icono dz-boton-icono--lleno" aria-label="Oír tu audio">' + ico('reproducir') + '</button><span class="dz-audio__onda" aria-hidden="true">' + barras + '</span><span class="dz-audio__tiempo">' + mmss(seg) + '</span></div>');
+  var b = n.querySelector('button'), audio = null, sonando = false;
+  var fin = function () { sonando = false; b.innerHTML = ico('reproducir'); };
+  b.addEventListener('click', function () {
+    if (sonando) { if (audio) { try { audio.pause(); audio.currentTime = 0; } catch (e) {} } fin(); return; }
+    paraDesi(); sonando = true; b.innerHTML = ico('pausar');
+    if (url) { try { audio = new Audio(url); audio.onended = fin; audio.onerror = fin; var p = audio.play(); if (p && p.catch) p.catch(fin); } catch (e) { fin(); } }
+    else setTimeout(fin, Math.min(seg, 4) * 1000);
+  });
+  return n;
+}
+
+/* ---------- cierre de la prueba ---------- */
+function pintaPreferencia() {
+  limpia(); sale(); camino = null; franja.hidden = true;
+  var boton = function (c) { return '<button type="button" class="dz-boton dz-boton--secundario dz-boton--bloque" data-pref="' + c + '">' + NOMBRE[c] + '</button>'; };
+  marco.innerHTML = '<div class="dz-pantalla"><div class="p-centro"><h1 class="p-pregunta">¿Cuál preferiste?</h1><div class="p-tres">' + boton(E.orden[0]) + boton(E.orden[1]) + boton('igual') + '</div></div></div>';
+  Array.prototype.forEach.call(marco.querySelectorAll('[data-pref]'), function (b) {
+    b.addEventListener('click', function () {
+      E.preferencia = b.getAttribute('data-pref');
+      var lista = guardados(); lista.push({ n: E.n, texto: textoRegistro() }); guarda(lista);
+      descartaAudios(); localidad = '';
+      pintaGracias();
+    });
+  });
+}
+function pintaGracias() {
+  limpia(); franja.hidden = true;
+  marco.innerHTML = '<div class="dz-pantalla"><div class="p-centro">' + desi('m') + '<h1 class="p-pregunta">Gracias</h1><p class="p-lema">Lo que nos dijiste nos ayuda a mejorarla.</p><button type="button" class="p-enlace" id="verReg">Ver registro</button></div></div>';
+  document.getElementById('verReg').addEventListener('click', pintaRegistro);
+}
+function sino(v) { return v ? 'sí' : 'no'; }
+function textoRegistro() {
+  var f = E.inicio, fecha;
+  try { fecha = f.toLocaleString('es-CO', { dateStyle: 'full', timeStyle: 'short' }); } catch (e) { fecha = String(f); }
+  var h = E.hitos, L = [];
+  L.push('Prueba texto o voz · Desenredo');
+  L.push('Participante: ' + E.n);
+  L.push('Fecha y hora: ' + fecha);
+  L.push('Orden de los botones: ' + NOMBRE[E.orden[0]] + ', ' + NOMBRE[E.orden[1]]);
+  L.push('Escogió primero: ' + (E.primera ? NOMBRE[E.primera] + ' (tardó ' + Math.round(E.segPrimera) + ' s)' : 'nada'));
+  L.push('Caminos que probó: ' + (E.caminos.length ? E.caminos.map(function (c) { return NOMBRE[c].toLowerCase(); }).join(', ') : 'ninguno'));
+  L.push('Escribiendo: ' + Math.round(E.seg.texto) + ' s · mensajes enviados: ' + E.envios.texto + ' · plan visto: ' + sino(h.texto.plan) + ' · confirmar tocado: ' + sino(h.texto.confirmar) + ' · mapa visto: ' + sino(h.texto.mapa));
+  L.push('Hablando: ' + Math.round(E.seg.voz) + ' s · audios enviados: ' + E.envios.voz + ' · plan visto: ' + sino(h.voz.plan) + ' · confirmar tocado: ' + sino(h.voz.confirmar) + ' · mapa visto: ' + sino(h.voz.mapa));
+  L.push('Cambió de forma por su cuenta: ' + E.cambios + (E.cambios === 1 ? ' vez' : ' veces'));
+  L.push('Segunda vuelta («Probar de la otra forma»): ' + (E.vueltas ? 'sí' + (E.vueltas > 1 ? ', ' + E.vueltas + ' veces' : '') : 'no'));
+  L.push('Prefirió al final: ' + (E.preferencia ? NOMBRE[E.preferencia] : 'sin responder'));
+  L.push('Micrófono: ' + E.mic);
+  L.push('Voz de Desi: ' + E.vozDesi);
+  L.push('Colores: ' + E.paleta);
+  return L.join('\n');
+}
+function copia(texto, boton) {
+  var bien = function () { var t = boton.textContent; boton.textContent = 'Copiado'; setTimeout(function () { boton.textContent = t; }, 1400); };
+  var respaldo = function () {
+    try { var ta = document.createElement('textarea'); ta.value = texto; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); bien(); } catch (e) {}
+  };
+  try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(texto).then(bien, respaldo); else respaldo(); } catch (e) { respaldo(); }
+}
+function pintaRegistro() {
+  limpia(); franja.hidden = true;
+  var lista = guardados(), este = lista.length ? lista[lista.length - 1].texto : textoRegistro();
+  marco.innerHTML = '<div class="dz-pantalla"><div class="p-reg"><h1 class="dz-titulo">Registro</h1><p class="dz-apoyo">Solo cuentas y tiempos. No se guarda nada de lo que la persona escribió o dijo.</p><pre id="reg"></pre><button type="button" class="dz-boton dz-boton--bloque" id="cop">Copiar registro</button><button type="button" class="dz-boton dz-boton--secundario dz-boton--bloque" id="copTodos">Copiar todos (' + lista.length + ')</button><button type="button" class="dz-boton dz-boton--secundario dz-boton--bloque" id="nueva">Nueva prueba</button><button type="button" class="p-enlace" id="borra">Borrar los registros guardados</button></div></div>';
+  document.getElementById('reg').textContent = este;
+  document.getElementById('cop').addEventListener('click', function () { copia(este, this); });
+  document.getElementById('copTodos').addEventListener('click', function () { copia(lista.map(function (r) { return r.texto; }).join('\n\n———\n\n'), this); });
+  document.getElementById('nueva').addEventListener('click', nuevaPrueba);
+  var borra = document.getElementById('borra'), seguro = false;
+  borra.addEventListener('click', function () { if (!seguro) { seguro = true; borra.textContent = 'Toca otra vez para borrarlos'; return; } guarda([]); nuevaPrueba(); });
+}
+
+function nuevaPrueba() {
+  descartaAudios();
+  E = { n: guardados().length + 1, inicio: new Date(), orden: Math.random() < 0.5 ? ['texto', 'voz'] : ['voz', 'texto'], mostrada: 0, primera: null, segPrimera: 0,
+    caminos: [], seg: { texto: 0, voz: 0 }, envios: { texto: 0, voz: 0 },
+    hitos: { texto: { plan: false, confirmar: false, mapa: false }, voz: { plan: false, confirmar: false, mapa: false } },
+    cambios: 0, vueltas: 0, preferencia: null, mic: 'sin usar', vozDesi: 'sin usar', paleta: pal };
+  camino = null; desde = null; paso = 0; localidad = '';
+  pintaEntrada();
+}
+
+document.getElementById('otra').addEventListener('click', function () { if (!camino) return; desbloquea(); E.vueltas++; paso = 0; localidad = ''; abre(camino === 'texto' ? 'voz' : 'texto'); });
+document.getElementById('terminar').addEventListener('click', function () { if (E) pintaPreferencia(); });
+window.addEventListener('pagehide', function () { paraDesi(); descartaAudios(); });
+
+nuevaPrueba();
+})();
+</script>
+</body>
+</html>
