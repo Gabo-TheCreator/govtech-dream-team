@@ -373,30 +373,70 @@ def desi(wa_id, user_msg, history=""):
         texto = _ajustar_lenguaje(deriv["texto"], tiene_municipio=bool(muni))
         enlace = deriv.get("enlace")
         llamar = deriv.get("llamar")
-        d = {**d, "puerta": deriv.get("puerta_cod") or d.get("puerta"), "_derivada": deriv.get("entidad")}
+        d = {**d, "puerta": deriv.get("puerta_cod") or d.get("puerta"), "_derivada": deriv.get("entidad"), "_derivada_cod": deriv.get("cod")}
         return {"texto": texto, "enlace": enlace, "llamar": llamar, "mapa": None, "_raw": d}
     # Ajustes de lenguaje colombiano/cercano + no re-preguntar municipio si ya lo tenemos.
     texto = _ajustar_lenguaje(texto, tiene_municipio=bool(muni))
-    # ANTI-LOOP GLOBAL: el motor es stateless y a veces repite su misma respuesta en los
-    # mensajes de seguimiento (porque el relato acumulado sigue igual). Si la respuesta nueva
-    # es casi identica a la ultima que dio Desi, no la repetimos: avanzamos la conversacion.
-    _ult_desi = ""
+    # ANTI-LOOP + CONVERSACION REAL: el motor es stateless y repite su orientacion generica en
+    # los mensajes de seguimiento. Si la respuesta nueva es casi identica a ALGUNA de las ultimas
+    # 3 que dio Desi, NO la repetimos: respondemos la PREGUNTA concreta de la persona con pasos
+    # accionables (que hacer, donde, que llevar), para que se sienta una conversacion de verdad.
+    _ultimas = []
     for ln in reversed((history or "").splitlines()):
         if ln.strip().lower().startswith("desi:"):
-            _ult_desi = ln.split(":", 1)[1].strip(); break
-    def _norm(s): return re.sub(r"[^a-z0-9]", "", (s or "").lower())[:140]
-    if _ult_desi and _norm(texto) and _norm(texto) == _norm(_ult_desi):
-        _puerta = d.get("puerta")
-        if _puerta and ENR is not None:
-            texto = ("Como te conté, esto le corresponde a esa entidad. "
-                     "¿Quieres que te arme la solicitud para enviarla? Responde Sí. "
-                     "O cuéntame otra cosa en la que te pueda orientar.")
-        else:
-            texto = ("Ya te dejé la ruta y el canal arriba. ¿Te quedó alguna duda, "
-                     "o hay otra cosa en la que te pueda orientar?")
+            _ultimas.append(ln.split(":", 1)[1].strip())
+            if len(_ultimas) >= 3:
+                break
+    def _norm(s): return re.sub(r"[^a-z0-9]", "", (s or "").lower())[:120]
+    _nt = _norm(texto)
+    _repite = _nt and any(_nt and (_nt == _norm(u) or (len(_nt) > 40 and _nt[:80] == _norm(u)[:80])) for u in _ultimas)
+    # Entidad ya establecida antes en la conversacion + la persona hace una pregunta/seguimiento
+    # ("y que hago", "donde", "como", "no me sirve"...) => respondemos con PASOS, sin repetir.
+    _hay_entidad = bool(_ultimas) and bool(
+        (d or {}).get("_derivada_cod") or (d or {}).get("puerta")
+        or _REGLA_A_COD.get((d or {}).get("regla_id")))
+    _um = (user_msg or "").lower()
+    _es_seguimiento = bool(re.search(r"\?|que (debo )?(hago|hacer)|donde|c[oó]mo|y ahora|no me sirve|no sirve|no entiendo|y entonces|y luego|cu[aá]nto|necesito|me ayudas?", _um))
+    _frustrado = bool(re.search(r"no me sirve|no sirve|no entiendo|no me ayud|otra cosa|eso ya", _um))
+    if _repite or (_hay_entidad and _es_seguimiento):
+        texto = _responder_seguimiento(user_msg, d, frustrado=_frustrado)
     # Boton de Google Maps: si hay puerta + municipio, buscamos la entidad cerca.
     mapa = _link_mapa(d.get("puerta"), muni)
     return {"texto": texto, "enlace": enlace, "llamar": llamar, "mapa": mapa, "_raw": d}
+
+# Pasos accionables por entidad/puerta, para responder preguntas de seguimiento de verdad
+# (que hacer, donde ir, que llevar) cuando el motor solo repite su orientacion generica.
+_PASOS = {
+    "fiscalia": "Para denunciar ante la Fiscalía: 1) Reune lo que tengas (datos, fecha, lugar, testigos, pruebas). 2) Radica la denuncia en una URI o SAU de la Fiscalía, o en línea en el portal «ADenunciar». 3) Si fue hace poco o hay riesgo, llama ya al 123. Guarda el número de noticia criminal que te den.",
+    "inspeccion_policia": "Para la Inspección de Policía: 1) Si está pasando ahora, llama al 123. 2) Para que quede constancia, pon una querella en la Inspección de Policía de tu localidad. 3) Lleva tu documento y lo que pruebe el problema (fotos, videos, testigos).",
+    "centro_conciliacion": "Para conciliar: 1) Acude a un Centro de Conciliación o Casa de Justicia. 2) Pide una cita de conciliación y lleva tu documento y los datos de la otra persona. 3) Es gratis en los centros públicos; sales con un acta que tiene valor legal.",
+    "comisaria_familia": "En la Comisaría de Familia: 1) Ve a la comisaría más cercana (o llama al 123 si hay peligro). 2) Pide una medida de protección y cuenta lo que pasa. 3) Lleva tu documento; si hay niños, sus datos. Es gratis.",
+    "icbf": "Con el ICBF: 1) Llama a la Línea 141 (gratis) o ve a la Defensoría de Familia de tu zona. 2) Cuenta el caso del niño o niña. 3) Lleva tu documento y el registro civil del menor si lo tienes.",
+    "sic_consumo": "Con la SIC: 1) Primero reclama por escrito a la empresa y guarda la respuesta. 2) Si no te resuelven, radica la queja en la página de la SIC. 3) Ten a mano la factura, el contrato o el soporte de la compra.",
+    "salud": "En salud: 1) Pon la queja en tu EPS y guarda el radicado. 2) Si no responde, llama a la Supersalud (Línea 192). 3) Si es una urgencia médica, ve a urgencias o llama al 123.",
+    "servicios_publicos": "Servicios públicos: 1) Radica el reclamo en la empresa del servicio y guarda el número. 2) Si no te resuelven, acude a la Superservicios. 3) Ten el recibo o factura a la mano.",
+    "laboral": "Laboral: 1) Reune tu contrato, desprendibles de pago y mensajes. 2) Radica la queja ante el Ministerio del Trabajo. 3) Puedes pedir una inspección laboral; es gratis.",
+    "linea_purpura": "Línea Púrpura: llama al 018000112137, es gratis y 24 horas; te orientan y acompañan con confidencialidad. Si hay peligro ahora, llama al 123.",
+}
+# Reglas del motor que mapean a una entidad conocida (cuando no viene 'puerta').
+_REGLA_A_COD = {"R06": "fiscalia", "R03": "comisaria_familia", "R04": "inspeccion_policia",
+                "R05": "centro_conciliacion"}
+def _responder_seguimiento(user_msg, d, frustrado=False):
+    """Responde la pregunta concreta del ciudadano (que hacer / donde / que llevar) con pasos,
+    en vez de repetir la orientacion generica. Usa la puerta/entidad ya detectada."""
+    clave = ((d or {}).get("_derivada_cod") or (d or {}).get("puerta")
+             or _REGLA_A_COD.get((d or {}).get("regla_id")) or "")
+    pasos = _PASOS.get(clave)
+    if frustrado:
+        base = pasos or ""
+        extra = ("\n\n" if base else "") + ("Si prefieres hablar con una persona, puedes ir gratis a una "
+                 "Casa de Justicia o al consultorio jurídico de una universidad. ¿Quieres que te arme la "
+                 "solicitud para enviarla, o me cuentas más para orientarte mejor?")
+        return (base + extra).strip()
+    if not pasos:
+        return ("Te resumo lo importante: ya sabes a qué entidad acudir. Si quieres, te armo la "
+                "solicitud para esa entidad (responde Sí), o cuéntame otro detalle y te oriento.")
+    return pasos + "\n\nSi quieres, te armo la solicitud lista para enviar (responde Sí)."
 
 # Directorio de entidades FUERA de las 6 puertas, con detector, mensaje y canal oficial.
 # Orden = prioridad (el primero que haga match gana). NO incluye violencia familiar ni P0:
@@ -484,10 +524,10 @@ def _derivar_entidad(relato, d, user_msg="", history=""):
                     "proteccion_animal": "Repórtalo a la autoridad de protección animal de tu municipio o a la Policía Ambiental.",
                     "datos": "La queja por tus datos la radicas en la SIC (botón).",
                 }.get(cod, msg)
-                return {"entidad": nom, "puerta_cod": None, "texto": corto, "llamar": tel, "enlace": enl}
+                return {"entidad": nom, "cod": cod, "puerta_cod": None, "texto": corto, "llamar": tel, "enlace": enl}
             # Primera vez: bloque completo.
             return {
-                "entidad": nom, "puerta_cod": None,
+                "entidad": nom, "cod": cod, "puerta_cod": None,
                 "texto": "Hola, soy Desi, de Desenredo. " + msg + "\n\nDesenredo orienta: esta ruta no es de las 6 entidades que gestiono directamente, pero te dejo a dónde acudir.",
                 "llamar": tel, "enlace": enl,
             }
