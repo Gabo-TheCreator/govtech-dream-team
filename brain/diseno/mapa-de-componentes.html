@@ -370,7 +370,7 @@ var P=[
  {t:'«¿Te sirvió?»',u:'Debajo de cada respuesta, menos la urgente',n:'Una línea con dos respuestas. No es tarjeta.',b:[['fb']]}
  ]},
 
- {k:'De la burbuja al componente',t:'De cuál tarjeta sale cada burbuja',d:'Las que más se necesitan son el plan y «dónde queda»: diez y siete de las doce historias.',tab:{cols:['Burbuja','Sale de','Botones','Historias que la necesitan'],rows:[
+ {k:'De la burbuja al componente',a:'burbujas',t:'De cuál tarjeta sale cada burbuja',d:'Las que más se necesitan son el plan y «dónde queda»: diez y siete de las doce historias.',tab:{cols:['Burbuja','Sale de','Botones','Historias que la necesitan'],rows:[
   ['Aviso de datos','La tarjeta base','Acepto y empiezo · Leer el aviso','Todas, al empezar'],
   ['Urgente','La tarjeta de peligro','Llamar al 123','1 de 12; va antes que todo'],
   ['Pregunta con opciones','La tarjeta con opciones','Las respuestas, hasta cinco','3 de 12'],
@@ -393,7 +393,7 @@ var P=[
  {t:'Texto de apoyo',u:'En la conversación vacía y al final del plan',n:'Letra pequeña para lo que siempre debe estar a la vista.',b:[['p','Si estás en peligro ahora, llama al 123.'],['p','Desenredo te orienta. No es asesoría jurídica ni radica por ti.']]}
  ]},
 
- {k:'La mascota',t:'Lo que las pantallas le piden al cóndor',d:'Para quien lo dibuje. Las dos primeras filas ya están en el wireframe; las otras son propuesta.',tab:{cols:['Dónde aparece','Tamaño','Qué hace ahí','De dónde sale'],rows:[
+ {k:'La mascota',a:'mascota',t:'Lo que las pantallas le piden al cóndor',d:'Para quien lo dibuje. Las dos primeras filas ya están en el wireframe; las otras son propuesta.',tab:{cols:['Dónde aparece','Tamaño','Qué hace ahí','De dónde sale'],rows:[
   ['La conversación vacía','Grande, al centro','Saluda e invita a contar el enredo','Está en el wireframe'],
   ['Hablar con Desi','Grande, al centro','Escucha, habla mientras suena la pista y pregunta antes de una acción','Está en el wireframe'],
   ['Mientras Desi responde','Pequeña, en la conversación','Piensa','Propuesta'],
@@ -426,7 +426,7 @@ P.forEach(function(p){
   out+='<section class="prod"><div class="phead"><span class="n">'+p.n+'</span><h2>'+T(p.t)+'</h2><p>'+T(p.p)+'</p></div>';
   p.nav.forEach(function(nv){out+='<div class="nav"><b>'+T(nv[0])+'</b>'+nv[1].map(function(x){return '<span>'+T(x)+'</span>'}).join('<em>·</em>')+'</div>'});
   p.rows.forEach(function(r){
-    out+='<h3 class="histo"><i>'+T(r.k)+'</i>'+T(r.t)+'</h3><p class="filad">'+T(r.d)+'</p>';
+    out+='<h3 class="histo"'+(r.a?' id="'+r.a+'"':'')+'><i>'+T(r.k)+'</i>'+T(r.t)+'</h3><p class="filad">'+T(r.d)+'</p>';
     if(r.f) out+='<div class="grid">'+r.f.map(frame).join('')+'</div>';
     if(r.c) out+='<div class="grid">'+r.c.map(comp).join('')+'</div>';
     if(r.tab) out+=tabla(r.tab);
@@ -434,6 +434,7 @@ P.forEach(function(p){
   out+='</section>';
 });
 document.getElementById('app').innerHTML=out;
+if(location.hash){var ancla=document.getElementById(location.hash.slice(1));if(ancla)ancla.scrollIntoView();}
 var root=document.documentElement;
 document.getElementById('tema').addEventListener('click',function(){
   var cur=root.getAttribute('data-theme');
