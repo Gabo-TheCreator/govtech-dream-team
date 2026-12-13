@@ -35,9 +35,14 @@ export function solicitudPara(decision, texto) {
   const b = decision.base_legal;
   return {
     puerta: decision.puerta,
+    plan_id: plan?.id ?? null,
     entidad: ENTIDAD[decision.puerta] ?? null,
     asunto: plan?.peticion ? `${ENTIDAD[decision.puerta]}: ${plan.peticion.split(",")[0].replace(/\.$/, "")}` : null,
     peticion: plan?.peticion ?? null,
+    // Qué se pide, en palabras simples: va ANTES del texto formal (lo pidió el jurado y Juan).
+    explicacion: plan?.explicacion ?? null,
+    // El borrador va al correo de la persona y ella lo reenvía: Desenredo no se apodera del caso.
+    envio: "correo_de_la_persona",
     base_legal: b ? `${b.norma}${b.articulo ? `, art. ${b.articulo}` : ""}` : null,
   };
 }

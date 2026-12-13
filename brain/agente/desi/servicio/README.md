@@ -34,3 +34,22 @@ curl -s localhost:8787/v1/desi/procesar -H 'Content-Type: application/json' \
 - Primer mensaje con la presentación de Desi y el enlace a la autorización de datos (ver [conversacion.md](../conversacion.md)).
 - Persistencia de casos (cédula con HMAC, número de desenredo): no está; ver [seguridad.md](../seguridad.md).
 - En el gateway: cambiar el id opaco de FNV-32 por HMAC-SHA256 con clave del servidor (FNV-32 choca entre personas y se revierte probando todos los celulares).
+
+## Borrador al correo de la persona y "Editar" (13-dic, feedback del jurado)
+
+Desenredo ya **no envía** la solicitud a la entidad. Se la manda a la persona a su correo y ella la reenvía, así el caso sigue siendo suyo.
+
+1. `POST /v1/desi/procesar` devuelve `solicitud` con estos campos: `puerta`, `plan_id`, `entidad`, `asunto`, `peticion`, `explicacion`, `base_legal` y `envio: "correo_de_la_persona"`. Es `null` en P0 o sin puerta.
+2. Cuando la persona acepta, el gateway llama a `POST /v1/desi/borrador` con `{ request_id, solicitud, hechos }`.
+   - `hechos` son los mensajes de la persona, en sus palabras (`contexto-conversacional.py`). Nunca el texto de Desi.
+   - Responde con:
+     - `mensajes`: 1) explicación en palabras simples, 2) el texto formal, 3) la pregunta con *Editar* / *Enviar a mi correo*.
+     - `borrador`, con `asunto` y `cuerpo`, para el correo.
+     - `hechos`: la lista ya editada.
+3. **Editar**: la persona escribe lo que quiere cambiar ("agrégale que…", "quita lo de…", "no es X, es Y"). El gateway vuelve a llamar a `/v1/desi/borrador` con los mismos `hechos` y la lista de `ediciones` acumulada.
+   - Se aplica sin modelo.
+   - Lo que no se entiende entra tal cual como "Aclaración: …".
+   - La petición, la entidad y la ley no cambian.
+4. **Enviar a mi correo**: el gateway reemplaza `{{DATOS_SOLICITANTE}}` por nombre, cédula, celular y correo, ya autorizados antes de pedir la cédula. Luego lo manda al correo de la persona.
+   - El número ENR va como "Número de desenredo (seguimiento interno)", no como radicado.
+5. Este endpoint no loguea nada: trae hechos de la persona.

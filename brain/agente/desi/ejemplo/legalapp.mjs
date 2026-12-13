@@ -114,18 +114,33 @@ const SEDES_DE = {
 function candidatas(puerta, tipo) {
   return tipo === "consultorio" ? CONSULTORIOS : SEDES.filter((s) => s.tipo === tipo);
 }
-/** ¿Hay alguna sede para esta puerta? Si no, no se pregunta el municipio para dar sede. */
-export const haySedePara = (puerta) => (SEDES_DE[puerta] ?? []).some((t) => candidatas(puerta, t).length);
+/** ¿Hay alguna sede para esta puerta? Si no, no se pregunta el municipio para dar sede.
+ * La Inspección de Policía siempre: depende de la alcaldía de cada municipio (Ley 1801, art. 206). */
+export const haySedePara = (puerta) => puerta === "inspeccion_policia" || (SEDES_DE[puerta] ?? []).some((t) => candidatas(puerta, t).length);
+
+const NOMBRE_LOCALIDAD = { usaquen: "Usaquén", chapinero: "Chapinero", "santa fe": "Santa Fe", "san cristobal": "San Cristóbal", usme: "Usme", tunjuelito: "Tunjuelito", bosa: "Bosa", kennedy: "Kennedy", fontibon: "Fontibón", engativa: "Engativá", suba: "Suba", "barrios unidos": "Barrios Unidos", teusaquillo: "Teusaquillo", "los martires": "Los Mártires", "antonio narino": "Antonio Nariño", "puente aranda": "Puente Aranda", "la candelaria": "La Candelaria", "rafael uribe": "Rafael Uribe Uribe", "ciudad bolivar": "Ciudad Bolívar", sumapaz: "Sumapaz" };
+const titulo = (c) => c.split(" ").map((w) => (MINUSC.has(w) ? w : w.charAt(0).toUpperCase() + w.slice(1))).join(" ");
+/** Sin sede en la tabla: la Inspección de Policía la nombra la alcaldía (en Bogotá, la Alcaldía Local). */
+function inspeccionGenerica(texto) {
+  const ciudad = ciudadEn(texto);
+  if (!ciudad) return null;
+  const t = ` ${normalizar(texto ?? "")} `;
+  const loc = ciudad === "bogota" ? Object.keys(NOMBRE_LOCALIDAD).find((l) => t.includes(` ${l} `)) : null;
+  return { tipo: "alcaldia", generica: true, ciudad: ciudad === "bogota" ? "Bogotá" : titulo(ciudad), localidad: loc ? NOMBRE_LOCALIDAD[loc] : null };
+}
 /** La sede de la puerta en la ciudad que escribió la persona, en el orden de SEDES_DE. */
 export function sedePara(puerta, texto) {
   for (const tipo of SEDES_DE[puerta] ?? []) {
     const s = buscarEn(candidatas(puerta, tipo), texto);
     if (s) return { ...s, tipo: s.tipo ?? "consultorio" };
   }
-  return null;
+  return puerta === "inspeccion_policia" ? inspeccionGenerica(texto) : null;
 }
 const ETIQUETA_TIPO = { comisaria_familia: "Comisaría de Familia", inspeccion_policia: "Inspección de Policía", centro_conciliacion: "Centro de Conciliación", casa_justicia: "Casa de Justicia", juez: "Juzgado", consultorio: "Consultorio jurídico gratuito" };
 export function textoSede(s) {
+  if (s.generica && s.localidad) return `En Bogotá, la Inspección de Policía que te toca funciona en la Alcaldía Local de ${s.localidad}. Allá radicas la queja o te dicen cuál inspección atiende tu barrio.`;
+  if (s.generica && s.ciudad === "Bogotá") return "En Bogotá, cada localidad tiene su Inspección de Policía en la Alcaldía Local. Ve a la de tu localidad y radica la queja allá.";
+  if (s.generica) return `La Inspección de Policía depende de la Alcaldía de ${s.ciudad}. Allá radicas la queja o te dicen cuál inspección atiende tu barrio.`;
   return [`${ETIQUETA_TIPO[s.tipo] ?? "Sede"} cerca de ti: ${nombreCorto(s.nombre)}.`, s.direccion && `Dirección: ${s.direccion}.`, s.telefono && `Teléfono: ${s.telefono}.`, s.horario && `Horario: ${s.horario}.`, "Dato de LegalApp: llama antes de ir para confirmar el horario."]
     .filter(Boolean).join("\n");
 }
