@@ -15,6 +15,16 @@ import { camposPuerta } from "./puertas.mjs";
 // mostrar contactos de Bogotá a quien no dijo que está en Bogotá.
 const MUNICIPIO = new WeakMap();
 export const municipioDe = (decision) => MUNICIPIO.get(decision) ?? null;
+// Etiquetas de la extracción (nunca el relato) para continuar la conversación.
+const ETIQUETAS = new WeakMap();
+export const etiquetasDe = (decision) => ETIQUETAS.get(decision) ?? null;
+const etiquetar = (ex) => ({
+  tema_principal: ex.tema_principal, intencion: ex.intencion ?? null, temporalidad: ex.temporalidad ?? "desconocido",
+  seguridad_actual: ex.seguridad_actual ?? "desconocido", hay_menor_involucrado: ex.hay_menor_involucrado ?? "desconocido",
+  intentos_previos: ex.intentos_previos ?? "desconocido", conciliacion_previa: ex.conciliacion_previa ?? "desconocido",
+  amenaza_vecino: ex.amenaza_vecino ?? "desconocido", municipio_explicito: ex.municipio_explicito ?? null,
+  senal_peligro_actual: false, faltantes_decisivos: [], contiene_datos_personales: false,
+});
 import { crearAdaptadorOpenAI } from "./openai-adapter.mjs";
 import { crearAdaptadorGemini } from "./gemini-adapter.mjs";
 import { crearAdaptadorJev } from "./jev-adapter.mjs";
@@ -77,6 +87,7 @@ export async function procesar(entrada, opts = {}) {
       d = { ...d, ...campos };
     }
     MUNICIPIO.set(d, municipio);
+    ETIQUETAS.set(d, etiquetar({ tema_principal: "desconocido", amenaza_vecino: detectarAmenazaVecino(entrada.texto), municipio_explicito: municipio }));
     return d;
   }
 
@@ -100,6 +111,7 @@ export async function procesar(entrada, opts = {}) {
   // 3) Motor de reglas deriva criticidad/urgencia/ruta/accion.
   const d = decidir(extraccion, { catalogo: opts.catalogo });
   MUNICIPIO.set(d, extraccion.municipio_explicito ?? null);
+  ETIQUETAS.set(d, etiquetar(extraccion));
   return d;
 }
 

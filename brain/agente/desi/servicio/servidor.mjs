@@ -16,7 +16,8 @@
 import { createServer } from "node:http";
 import { timingSafeEqual } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { procesar, logSeguro, municipioDe } from "../ejemplo/index.example.mjs";
+import { procesar, logSeguro, municipioDe, etiquetasDe } from "../ejemplo/index.example.mjs";
+import { recordar, previo, continuar } from "./sesion.mjs";
 import { validar } from "../ejemplo/validador.mjs";
 import { armarMensaje, mensajeDespues } from "./mensaje.mjs";
 import { enriquecerConCroma } from "../ejemplo/croma-cache.mjs";
@@ -59,8 +60,17 @@ export async function manejar(entrada, opts = {}) {
   if (errores.length) return { status: 400, cuerpo: { error: "entrada_invalida" } };
   // Datos oficiales del caché de Croma (sin red); opts.croma permite inyectar otro caché en pruebas.
   // Los contactos del caché son de entidades de Bogotá: solo si la persona está en Bogotá.
-  const base = await procesar(entrada, opts);
-  const enBogota = /bogot/i.test(municipioDe(base) ?? "");
+  let base = await procesar(entrada, opts);
+  let etiquetas = etiquetasDe(base);
+  // Continuar la conversación: si este mensaje solo no se entiende (R09) y viene después
+  // de otro, se decide con el contexto anterior (solo etiquetas, nunca el relato).
+  const antes = previo(entrada.session_id);
+  if (antes && base.regla_id === "R09" && base.urgencia !== "P0") {
+    const sigue = continuar(antes, entrada.texto);
+    if (sigue) { base = sigue; etiquetas = { ...(antes.etiquetas ?? {}), municipio_explicito: municipioDe(base) ?? antes.etiquetas?.municipio_explicito ?? null }; }
+  }
+  recordar(entrada.session_id, base, etiquetas);
+  const enBogota = /bogot/i.test(municipioDe(base) ?? etiquetas?.municipio_explicito ?? "");
   const decision = enBogota ? enriquecerConCroma(base, opts.croma) : base;
   const m = armarMensaje(decision);
   const despues = mensajeDespues(decision);
