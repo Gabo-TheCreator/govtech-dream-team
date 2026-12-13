@@ -22,7 +22,7 @@ Web para celular, sin usuario ni contraseña. **Dos interfaces y nada más:** el
 
 | # | Pantalla | Ruta | Qué hace | HU |
 |---|---|---|---|---|
-| C1 | Inicio: la conversación, vacía | `/` | Lo más limpio posible: Desi, «Cuéntame tu enredo» y el campo de texto con audio y adjuntar (imagen, video, audio o ubicación). Sin sugerencias | P1 |
+| C1 | Inicio: la conversación, vacía | `/` | Lo más limpio posible: Desi, «Cuéntame tu enredo» y el campo de texto con audio y adjuntar (imagen, video, audio o ubicación). Sin sugerencias. **Con el primer mensaje el enredo se crea y se guarda solo** | P1 |
 | C2 | La conversación, en curso | `/` (la misma pantalla) | Desi pregunta una cosa a la vez y responde con **burbujas accionables**: cada una trae su botón para llamar, ir o enviar | P1 |
 | C3 | Interfaz agéntica: hablar con Desi | `/` («Llamar», arriba a la derecha) | El segundo camino: ida y vuelta por voz. Tres controles y nada más: el menú, el botón para hablar y la equis para volver al chat. Lo dicho queda escrito en la conversación; un paso para tomar llega como una sola burbuja | |
 | C5 | El plan, como burbuja | `/` (dentro de la conversación) | A quién le toca, de dónde sale y los pasos, cada uno con su botón | P2 |
@@ -31,15 +31,14 @@ Web para celular, sin usuario ni contraseña. **Dos interfaces y nada más:** el
 | C17 | Confirmar antes de actuar, en el chat | `/` (dentro de la conversación) | Burbuja de confirmación antes de llamar o enviar: «Sí, llamar» o «Ahora no» | |
 | C18 | Confirmar antes de actuar, hablando | `/` (interfaz agéntica) | Lo mismo por voz: un solo botón para confirmar | |
 | C10 | Cierre: ya quedaste enrutado | `/` (dentro de la conversación) | Al dar el paso, el enredo se cierra. Lo que siga se averigua directo con la entidad | |
-| C9 | Guardar tu enredo | `/e/:numero/guardar` | Opcional y después de orientar. Sirve para volver a ver la conversación, no para hacer seguimiento. Aquí nace el número de desenredo | |
-| C11 | Consultar | `/consultar` | Volver a ver un enredo sin cuenta: número de desenredo y la llave | |
+| C11 | Consultar | `/consultar` | Abrir en otro celular un enredo que ya existe: número de desenredo y la llave | |
 | C12 | Menú lateral: páginas y mis enredos | las tres rayas | Enredo nuevo, los enredos anteriores (al tocar uno se abre su chat), enredo de comunidad, «tengo un número» y ayuda. Muestra los de este celular; los demás se traen con el número de desenredo | |
 | C13 | Enredo de comunidad | `/comunidad/nuevo` | Quién habla por el grupo y a cuántos afecta; después, la misma conversación | |
 | C14 | Página del enredo de comunidad | `/c/:numero` | Para compartir por enlace; quien llega se suma | |
 | C15 | Otras burbujas de Desi | `/` (dentro de la conversación) | Lo urgente (va primero y en rojo, con llamar al 123 y al cuadrante), cuando no tiene certeza y cuando el tema no es de justicia | P2 |
 | C16 | Ayuda | `/ayuda` | Qué es, qué no hace y qué pasa con los datos | |
 
-La C4 (Urgente) y la C8 (Llamar) se eliminaron como pantallas: lo urgente es una burbuja y llamar es un botón que marca directo. El plan (C5), la sede (C6) y la petición (C7) ya no son páginas: son burbujas dentro de la conversación. Los códigos no se renumeran.
+La C9 (Guardar) se eliminó: guardar es automático, no una opción. La C4 (Urgente) y la C8 (Llamar) se eliminaron como pantallas: lo urgente es una burbuja y llamar es un botón que marca directo. El plan (C5), la sede (C6) y la petición (C7) ya no son páginas: son burbujas dentro de la conversación. Los códigos no se renumeran.
 
 ## 02 · Aplicación del gobierno
 
@@ -68,7 +67,7 @@ La misma conversación, sin instalar nada.
 | W1 | Saludo y permiso | Desi se presenta y pide la autorización de datos con un botón | |
 | W2 | Cuenta tu enredo | Texto, nota de voz o foto; si falta algo, una pregunta con botones | P1 |
 | W3 | Tu plan | A quién le toca y los pasos: llamar, ubicación de la sede, la petición como documento | P2 |
-| W4 | Tu número de desenredo | Si la persona quiere guardarlo, el número y el enlace para volver a verlo | |
+| W4 | Tu número de desenredo | El enredo se guarda solo desde el primer mensaje; Desi entrega el número y el enlace para volver a verlo | |
 | W5 | Confirmar y cerrar | Botón para confirmar antes de llamar o enviar. Al dar el paso, el enredo se cierra | |
 
 Palabras que entiende: `nuevo`, `mis enredos`, `ayuda`.
@@ -94,7 +93,7 @@ Un conector para quien ya usa un asistente. No tiene pantallas propias: son cinc
 ## Por decidir
 
 - **La llave para consultar.** En esta sesión se habló de celular y correo. Los [Acuerdos de identidad](../../docs/2026-12-12-acuerdos-identidad-y-datos.md) dicen cédula más número de desenredo, y advierten que celular y correo no son secretos.
-- **Guardar y consultar.** Si no hay seguimiento, ¿hace falta el número de desenredo (C9, C11), o basta la conversación en el celular?
+- **Permiso de datos y contacto.** El enredo se guarda solo desde el primer mensaje. Falta decidir cómo se da el permiso de datos (los [Acuerdos](../../docs/2026-12-12-acuerdos-identidad-y-datos.md) hablan de un check antes del primer mensaje) y cuándo se pide el contacto.
 - **Mascota y símbolo.** El cóndor y el nudo: cuál va dónde.
 
 ## Lo que choca con el repo
