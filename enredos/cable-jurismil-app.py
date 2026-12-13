@@ -389,17 +389,19 @@ def desi(wa_id, user_msg, history=""):
                 break
     def _norm(s): return re.sub(r"[^a-z0-9]", "", (s or "").lower())[:120]
     _nt = _norm(texto)
-    _repite = _nt and any(_nt and (_nt == _norm(u) or (len(_nt) > 40 and _nt[:80] == _norm(u)[:80])) for u in _ultimas)
+    _repite = _nt and any(_nt and (_nt == _norm(u) or (len(_nt) > 30 and _nt[:50] == _norm(u)[:50])) for u in _ultimas)
     # Entidad ya establecida antes en la conversacion + la persona hace una pregunta/seguimiento
     # ("y que hago", "donde", "como", "no me sirve"...) => respondemos con PASOS, sin repetir.
     _hay_entidad = bool(_ultimas) and bool(
         (d or {}).get("_derivada_cod") or (d or {}).get("puerta")
         or _REGLA_A_COD.get((d or {}).get("regla_id")))
     _um = (user_msg or "").lower()
-    _es_seguimiento = bool(re.search(r"\?|que (debo )?(hago|hacer)|donde|c[oó]mo|y ahora|no me sirve|no sirve|no entiendo|y entonces|y luego|cu[aá]nto|necesito|me ayudas?", _um))
+    _es_seguimiento = bool(re.search(r"\?|que (debo )?(hago|hacer)|d[oó]nde|c[oó]mo|y ahora|no me sirve|no sirve|no entiendo|y entonces|y luego|cu[aá]nto|necesito|me ayudas?|que m[aá]s|que sigue|y despues|y luego|gracias|gual|gu[aá]l|ayuda", _um))
+    # Mensaje corto con entidad ya establecida = casi seguro un seguimiento (no un caso nuevo).
+    _corto = len((_um or "").split()) <= 5
     _frustrado = bool(re.search(r"no me sirve|no sirve|no entiendo|no me ayud|otra cosa|eso ya", _um))
-    if _repite or (_hay_entidad and _es_seguimiento):
-        texto = _responder_seguimiento(user_msg, d, frustrado=_frustrado)
+    if _repite or (_hay_entidad and (_es_seguimiento or _corto)):
+        texto = _responder_seguimiento(user_msg, d, frustrado=_frustrado, history=history)
     # Boton de Google Maps: si hay puerta + municipio, buscamos la entidad cerca.
     mapa = _link_mapa(d.get("puerta"), muni)
     return {"texto": texto, "enlace": enlace, "llamar": llamar, "mapa": mapa, "_raw": d}
@@ -421,22 +423,35 @@ _PASOS = {
 # Reglas del motor que mapean a una entidad conocida (cuando no viene 'puerta').
 _REGLA_A_COD = {"R06": "fiscalia", "R03": "comisaria_familia", "R04": "inspeccion_policia",
                 "R05": "centro_conciliacion"}
-def _responder_seguimiento(user_msg, d, frustrado=False):
-    """Responde la pregunta concreta del ciudadano (que hacer / donde / que llevar) con pasos,
-    en vez de repetir la orientacion generica. Usa la puerta/entidad ya detectada."""
+def _responder_seguimiento(user_msg, d, frustrado=False, history=""):
+    """Responde la pregunta de seguimiento del ciudadano SIN repetir. Rota segun cuantas veces
+    ya respondimos en pasos: 1a vez = pasos; 2a = ofrecer solicitud + opcion humana; 3a+ = cierre
+    breve que invita a actuar. Asi nunca sale el mismo bloque dos veces seguidas."""
     clave = ((d or {}).get("_derivada_cod") or (d or {}).get("puerta")
              or _REGLA_A_COD.get((d or {}).get("regla_id")) or "")
     pasos = _PASOS.get(clave)
+    # Cuantas veces ya dimos "pasos" o el cierre en esta conversacion (para rotar).
+    h = (history or "")
+    ya_pasos = h.count("Para ") + h.count("Primero ") + h.count("Línea ") >= 1
+    ya_ofrecio = "te armo la solicitud" in h or "Casa de Justicia" in h
     if frustrado:
-        base = pasos or ""
-        extra = ("\n\n" if base else "") + ("Si prefieres hablar con una persona, puedes ir gratis a una "
-                 "Casa de Justicia o al consultorio jurídico de una universidad. ¿Quieres que te arme la "
-                 "solicitud para enviarla, o me cuentas más para orientarte mejor?")
-        return (base + extra).strip()
+        return ("Entiendo que quieres algo más concreto. Dos caminos: 1) te armo aquí mismo la "
+                "solicitud lista para que la envíes (responde Sí), o 2) habla gratis con una persona en "
+                "una Casa de Justicia o el consultorio jurídico de una universidad. ¿Con cuál seguimos?")
     if not pasos:
-        return ("Te resumo lo importante: ya sabes a qué entidad acudir. Si quieres, te armo la "
-                "solicitud para esa entidad (responde Sí), o cuéntame otro detalle y te oriento.")
-    return pasos + "\n\nSi quieres, te armo la solicitud lista para enviar (responde Sí)."
+        return ("Ya sabes a qué entidad acudir. ¿Te armo la solicitud lista para enviar (responde Sí), "
+                "o me cuentas otro detalle del caso?")
+    if not ya_pasos:
+        # Primera vez: los pasos concretos.
+        return pasos + "\n\nSi quieres, te armo la solicitud lista para enviar (responde Sí)."
+    if not ya_ofrecio:
+        # Segunda vez: no repito los pasos; ofrezco la solicitud y la opcion humana.
+        return ("Ya te di los pasos arriba. Para avanzar: te armo la solicitud lista para que la envíes "
+                "(responde Sí), o si prefieres hablar con una persona, puedes ir gratis a una Casa de "
+                "Justicia. ¿Con cuál seguimos?")
+    # Tercera vez en adelante: cierre breve, sin repetir.
+    return ("Estoy para ayudarte. Si quieres que te arme la solicitud, responde Sí; o si tienes otra "
+            "duda o un caso distinto, cuéntame y te oriento.")
 
 # Directorio de entidades FUERA de las 6 puertas, con detector, mensaje y canal oficial.
 # Orden = prioridad (el primero que haga match gana). NO incluye violencia familiar ni P0:
