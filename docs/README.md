@@ -12,6 +12,7 @@ tags: [indice]
 
 - [Producto: casos de prueba, pantallas y requisitos](producto-casos-de-prueba-y-requisitos.md): las 11 historias que contamos en la planificación, lo que además va a probar el jurado, las 12 pantallas que salen de ahí y la lista de cumplimiento del hackatón.
 - [Lo que sabemos hasta ahora](2026-12-12-insights-de-las-dos-reuniones.md): qué pide el reto, qué producto definimos, piezas A a J y cruce con el jurado. Empezar aquí.
+- [Handoff: después del feedback del juez](2026-12-13-handoff-despues-del-feedback-del-juez.md): **empezar aquí el domingo.** Qué aprobó el juez, en qué va cada ajuste, las decisiones que faltan y lo que falta para entregar a la 1:00 p. m.
 - [Insights del feedback del juez](2026-12-13-insights-feedback-del-juez.md): qué aprobó, qué pidió cambiar antes de entregar (si Desenredo envía el correo por la persona necesita un poder) y la idea de negocio que dejó.
 - [Consenso del equipo](2026-12-12-consenso-final.md): lo decidido, lo que choca entre documentos y lo pendiente.
 - [Acuerdos de identidad y datos (12-dic, 8 p. m.)](2026-12-12-acuerdos-identidad-y-datos.md): cédula como llave, WhatsApp como identidad, consulta con cédula y número de desenredo, copia al correo de Desenredo, cóndor; riesgos.
