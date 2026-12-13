@@ -34,11 +34,12 @@ pero es generación de texto, más lenta, y su certeza no se ve.
 |---|---|---|
 | R-J1 | peligro `abierta` y no dice "a salvo" | se pregunta seguridad primero |
 | R-J2 | tema bajo el umbral | `desconocido` y se pregunta el trámite |
-| R-J3 | menor `abierta` en temas de familia | se pregunta si hay menor |
+| R-J3 | tema de familia y Jev no afirma menor | se pregunta si hay menor |
 | R-J4 | no hay municipio en la lista | se pregunta municipio |
 | R-J5 | "a salvo" explícito | `seguro`, gana sobre peligro |
 | R-J6 | peligro `si` y no "a salvo" | `senal_peligro_actual = true` → R01 |
 | R-J7 | datos personales `abierta` | se trata como PII (más cuidado) |
+| R-J8 | menor con probabilidad baja | `desconocido`, nunca `no`: no mencionarlo no prueba que no haya |
 
 También se agregó al motor la regla **R09a**: si la seguridad quedó en duda, Desi
 pregunta antes de mandar el caso a una puerta de baja urgencia. Aplica a todos los
@@ -54,6 +55,17 @@ adaptadores.
 - **Latencia:** se espera menor que generar JSON con un LLM. **No verificado**: la
   red de esta sesión bloquea `api.typesafe.ai`. Medir con
   `PROBAR_VECES=5 node --env-file=.env brain/agente/desi/ejemplo/probar-modelo.mjs`.
+
+## Medición (Freddy, 12-dic 10:18 p.m., 5 llamadas, 1 relato tranquilo, vía proxy)
+
+| Modelo | p50 | p95 |
+|---|---|---|
+| jev-latest | 163 ms | 381 ms |
+| gpt-6-luna | 2.445 ms | 2.784 ms |
+
+Ambos: convivencia_ruido_vecinos, Bogotá, ahora, sin peligro. Diferencia: menor
+"no" (Jev, p=0,04) vs "desconocido" (Luna) → se corrigió con R-J8. Mide velocidad,
+no calidad de clasificación.
 
 ## Riesgos y pendientes
 

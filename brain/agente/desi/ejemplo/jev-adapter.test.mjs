@@ -62,6 +62,18 @@ test("reglas: tema bajo el umbral -> desconocido y se pregunta el trámite; duda
   assert.ok(r.faltantes_decisivos.includes("municipio"));
 });
 
+test("reglas: Jev nunca NIEGA un menor; en temas de familia pregunta si no lo afirma", () => {
+  const ruido = aExtraccion(base({ hay_menor: noul(0.04) }), "x", 0.7);
+  assert.equal(ruido.hay_menor_involucrado, "desconocido");
+  assert.ok(!ruido.faltantes_decisivos.includes("menor_involucrado"));
+  const familia = aExtraccion(base({ hay_menor: noul(0.04), tema: choice("custodia_visitas", 0.9) }), "x", 0.7);
+  assert.equal(familia.hay_menor_involucrado, "desconocido");
+  assert.ok(familia.faltantes_decisivos.includes("menor_involucrado"));
+  const si = aExtraccion(base({ hay_menor: noul(0.9), tema: choice("custodia_visitas", 0.9) }), "x", 0.7);
+  assert.equal(si.hay_menor_involucrado, "si");
+  assert.ok(!si.faltantes_decisivos.includes("menor_involucrado"));
+});
+
 test("municipio: lista cerrada, sin adivinar", () => {
   assert.equal(detectarMunicipio("vivo en Kennedy"), "Bogotá");
   assert.equal(detectarMunicipio("en BOGOTÁ"), "Bogotá");

@@ -165,8 +165,9 @@ export function aExtraccion(answers, texto, certeza) {
   if (peligro === "abierta" && aSalvo !== "si") faltantes.push("seguridad_actual");
   // R-J2: tema dudoso -> "desconocido" y se pregunta el tipo de trámite.
   if (!tema) faltantes.push("tipo_tramite");
-  // R-J3: menor dudoso en temas de familia -> se pregunta.
-  if (menor === "abierta" && ["familia_alimentos", "custodia_visitas", "proteccion_ninez"].includes(tema)) faltantes.push("menor_involucrado");
+  // R-J3: en temas de familia, si Jev no AFIRMA que hay menor, se pregunta.
+  // Una probabilidad baja no prueba ausencia: el relato puede no mencionarlo.
+  if (menor !== "si" && ["familia_alimentos", "custodia_visitas", "proteccion_ninez", "proteccion_violencia_familiar"].includes(tema)) faltantes.push("menor_involucrado");
   // R-J4: sin municipio explícito -> se pregunta.
   if (!municipio) faltantes.push("municipio");
 
@@ -190,7 +191,9 @@ export function aExtraccion(answers, texto, certeza) {
     temporalidad: temporalidad ?? "desconocido",
     // R-J5: "a salvo" explícito gana sobre peligro; si no hay certeza, desconocido.
     seguridad_actual: aSalvo === "si" ? "seguro" : peligro === "si" ? "en_peligro" : "desconocido",
-    hay_menor_involucrado: menor === "si" ? "si" : menor === "no" ? "no" : "desconocido",
+    // R-J8: Jev solo puede AFIRMAR que hay menor; nunca negarlo. Que el relato no lo
+    // mencione no es un "no": queda "desconocido" (igual que Luna).
+    hay_menor_involucrado: menor === "si" ? "si" : "desconocido",
     // R-J6: solo "sí" con certeza dispara R01; "a salvo" explícito lo apaga.
     senal_peligro_actual: peligro === "si" && aSalvo !== "si",
     senales_riesgo: senales,
