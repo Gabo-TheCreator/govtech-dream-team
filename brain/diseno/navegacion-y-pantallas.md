@@ -8,12 +8,13 @@ Las etiquetas **P1 a P5** son las pantallas de las [historias de usuario](../05-
 
 ## El ciclo de vida de un enredo
 
-Reportado → Aclarado con Desi → Con plan → En marcha → Respondido → Desenredado.
+Reportado → Aclarado con Desi → Con plan → **Cerrado**.
 
-- **Urgente** puede aparecer en cualquier momento y va antes que todo.
+- **Solo enrutamos.** Desenredo no hace seguimiento ni acompañamiento del proceso. El enredo se cierra cuando la persona da el paso y queda enrutada; lo que siga es directo con la entidad. (Decisión de producto de la sesión del sábado en la noche; ver «Lo que choca con el repo», abajo.)
+- **Confirmar antes de actuar.** Toda acción con efecto en el mundo que no se puede deshacer, como llamar o enviar, se confirma con un botón, en el chat y en la conversación hablada.
+- **Urgente** es una burbuja en la conversación; puede aparecer en cualquier momento y va antes que todo.
 - **Sin certeza:** Desi no adivina, remite a una persona.
 - **Individual o de comunidad:** el mismo ciclo.
-- **Un número de desenredo**, el mismo en los cuatro productos.
 
 ## 01 · Aplicación del ciudadano
 
@@ -27,9 +28,11 @@ Web para celular, sin usuario ni contraseña. **Dos interfaces y nada más:** el
 | C5 | El plan, como burbuja | `/` (dentro de la conversación) | A quién le toca, de dónde sale y los pasos, cada uno con su botón | P2 |
 | C6 | Burbuja: dónde queda | `/` (dentro de la conversación) | La sede competente más cercana, con mapa, horario, qué llevar, cómo llegar y llamar | P3 |
 | C7 | Burbuja: tu petición lista | `/` (dentro de la conversación) | El borrador; los cambios se le piden a Desi; se abre en el correo de la persona y ella lo envía | P4 |
-| C9 | Guardar tu enredo | `/e/:numero/guardar` | Datos y autorización, después de orientar. Aquí nace el número de desenredo | |
-| C10 | En qué va | `/e/:numero` | La línea de tiempo del enredo | P5 |
-| C11 | Consultar | `/consultar` | Volver sin cuenta: número de desenredo y la llave | |
+| C17 | Confirmar antes de actuar, en el chat | `/` (dentro de la conversación) | Burbuja de confirmación antes de llamar o enviar: «Sí, llamar» o «Ahora no» | |
+| C18 | Confirmar antes de actuar, hablando | `/` (interfaz agéntica) | Lo mismo por voz: un solo botón para confirmar | |
+| C10 | Cierre: ya quedaste enrutado | `/` (dentro de la conversación) | Al dar el paso, el enredo se cierra. Lo que siga se averigua directo con la entidad | |
+| C9 | Guardar tu enredo | `/e/:numero/guardar` | Opcional y después de orientar. Sirve para volver a ver la conversación, no para hacer seguimiento. Aquí nace el número de desenredo | |
+| C11 | Consultar | `/consultar` | Volver a ver un enredo sin cuenta: número de desenredo y la llave | |
 | C12 | Menú lateral: páginas y mis enredos | las tres rayas | Enredo nuevo, los enredos anteriores (al tocar uno se abre su chat), enredo de comunidad, «tengo un número» y ayuda. Muestra los de este celular; los demás se traen con el número de desenredo | |
 | C13 | Enredo de comunidad | `/comunidad/nuevo` | Quién habla por el grupo y a cuántos afecta; después, la misma conversación | |
 | C14 | Página del enredo de comunidad | `/c/:numero` | Para compartir por enlace; quien llega se suma | |
@@ -65,10 +68,10 @@ La misma conversación, sin instalar nada.
 | W1 | Saludo y permiso | Desi se presenta y pide la autorización de datos con un botón | |
 | W2 | Cuenta tu enredo | Texto, nota de voz o foto; si falta algo, una pregunta con botones | P1 |
 | W3 | Tu plan | A quién le toca y los pasos: llamar, ubicación de la sede, la petición como documento | P2 |
-| W4 | Tu número de desenredo | Al guardar, el número y el enlace a la página del enredo | |
-| W5 | Seguimiento | La persona pregunta el estado, o Desi avisa una novedad | P5 |
+| W4 | Tu número de desenredo | Si la persona quiere guardarlo, el número y el enlace para volver a verlo | |
+| W5 | Confirmar y cerrar | Botón para confirmar antes de llamar o enviar. Al dar el paso, el enredo se cierra | |
 
-Palabras que entiende: `nuevo`, `mis enredos`, `estado`, `ayuda`.
+Palabras que entiende: `nuevo`, `mis enredos`, `ayuda`.
 
 ## 04 · Desenredo para asistentes
 
@@ -84,15 +87,27 @@ Un conector para quien ya usa un asistente. No tiene pantallas propias: son cinc
 
 ## Lo mínimo para que la historia cierre
 
-- **Ciudadano:** la conversación (C1 y C2) con sus burbujas (C5, C6, C7 y C15), y C10.
+- **Ciudadano:** la conversación (C1 y C2) con sus burbujas (C5, C6, C7 y C15), la confirmación (C17) y el cierre (C10).
 - **Gobierno:** G2, G3 y G4.
-- **WhatsApp:** W1 a W5, la misma conversación de punta a punta.
+- **WhatsApp:** W1 a W5, la misma conversación hasta confirmar y cerrar.
 
 ## Por decidir
 
 - **La llave para consultar.** En esta sesión se habló de celular y correo. Los [Acuerdos de identidad](../../docs/2026-12-12-acuerdos-identidad-y-datos.md) dicen cédula más número de desenredo, y advierten que celular y correo no son secretos.
-- **Cuándo se piden los datos.** Aquí van después de orientar, al guardar el enredo (C9), como recomiendan los Acuerdos.
+- **Guardar y consultar.** Si no hay seguimiento, ¿hace falta el número de desenredo (C9, C11), o basta la conversación en el celular?
 - **Mascota y símbolo.** El cóndor y el nudo: cuál va dónde.
+
+## Lo que choca con el repo
+
+La decisión «solo enrutamos, sin seguimiento» cambia cosas que hoy están escritas:
+
+| Dónde | Qué dice | Qué cambiaría |
+|---|---|---|
+| [brain/01, decisión 4](../01-decisiones.md) y [brain/02](../02-solucion-tecnica.md) | Cuatro capas; la cuarta es el seguimiento | Quedarían tres capas: a quién le toca, dónde queda y la petición lista |
+| [Historias de usuario, HU-04](../05-historias-usuario.md) | Consultar el siguiente paso y el seguimiento (P5) | Pasa a ser el cierre: enrutado, y lo que siga con la entidad |
+| [Acuerdos de identidad](../../docs/2026-12-12-acuerdos-identidad-y-datos.md) | Correo de Desenredo en copia para capturar la respuesta de la entidad | Ya no haría falta leer respuestas |
+
+Falta que el equipo lo confirme, sobre todo ingeniería, para no construir seguimiento.
 
 ## Vista completa
 
