@@ -121,6 +121,21 @@ export function aConsultorio(i, terminos = {}) {
   };
 }
 
+// ---------- Sedes por puerta (instituciones, no personas) ----------
+// Conciliadores en equidad y jueces de paz son personas: no se bajan.
+export const TIPOS_SEDE = [
+  ["comisaria_familia", /comisar/],
+  ["inspeccion_policia", /inspecc/],
+  ["centro_conciliacion", /centro de conciliaci/],
+  ["casa_justicia", /casa de justicia/],
+  ["juez", /juzgado (civil|promiscuo|de familia|de pequenas causas)/],
+];
+export function tipoSede(i) {
+  const t = norm(i.TipoInstitucion?.Label ?? i.TipoInstitucion ?? "");
+  if (/conciliador|juez de paz|jueces de paz/.test(t)) return null;
+  return TIPOS_SEDE.find(([, re]) => re.test(t))?.[0] ?? null;
+}
+
 // ---------- Descarga ----------
 async function pedir(url) {
   const r = await fetch(url, { headers: H });
@@ -175,6 +190,20 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   if (!Object.keys(terminos).length) console.warn(`Sin mapa de ubicaciones (${rutaTerminos}): los consultorios quedan sin municipio. Corre antes data/legalapp/scraper.mjs.`);
   const consultorios = (instituciones ?? []).filter(esConsultorio).map((i) => aConsultorio(i, terminos)).filter((c) => c.nombre && (c.direccion || c.telefono));
   writeFileSync(join(AQUI, "consultorios.json"), JSON.stringify({ _meta: { fuente: "LegalApp, lista Instituciones (tipo consultorio jurídico)", bajado: new Date().toISOString(), nota: "Verificar a mano los de la demo antes de mostrarlos." }, consultorios }, null, 1));
+  // Sedes: comisarías, inspecciones, centros de conciliación, casas de justicia y juzgados.
+  let todasInst = instituciones;
+  if (!desde) {
+    const selInst = "$select=Id,Title,TipoInstitucion,WorkAddress,PrimaryNumber,EMail,LegalApp_Horario,LegalApp_Departamento,Modified";
+    todasInst = [];
+    for (const f of ["Comisar", "Inspecc", "Centro de Concilia", "Casa de Justicia", "Juzgado"]) {
+      todasInst.push(...(await todas(`${BASE}/getbytitle('Instituciones')/items?${selInst}&$filter=substringof('${f}',TipoInstitucion)&$top=5000`).catch((e) => { console.warn(`sedes ${f}: ${e.message}`); return []; })));
+    }
+  }
+  const sedes = (todasInst ?? []).map((i) => ({ i, tipo: tipoSede(i) })).filter((x) => x.tipo)
+    .map(({ i, tipo }) => ({ tipo, ...aConsultorio(i, terminos) })).filter((c) => c.nombre && c.direccion && c.telefono);
+  writeFileSync(join(AQUI, "sedes.json"), JSON.stringify({ _meta: { fuente: "LegalApp, lista Instituciones (comisarías, inspecciones, centros de conciliación, casas de justicia, juzgados)", bajado: new Date().toISOString(), nota: "Sin conciliadores en equidad ni jueces de paz (son personas). Verificar a mano las de la demo." }, sedes }, null, 1));
+  const porTipo = {}; for (const s of sedes) porTipo[s.tipo] = (porTipo[s.tipo] ?? 0) + 1;
+  console.log(`sedes: ${sedes.length}`, porTipo, `(con municipio: ${sedes.filter((s) => s.municipio).length})`);
   const sinSecciones = rutas.filter((r) => Object.keys(r.secciones).length <= 1).map((r) => r.id);
   console.log(`rutas: ${rutas.length} (sin pestañas reconocidas: ${sinSecciones.join(", ") || "ninguna"}) · consultorios: ${consultorios.length} (con municipio: ${consultorios.filter((c) => c.municipio).length})`);
   if (!consultorios.length && instituciones?.length) {

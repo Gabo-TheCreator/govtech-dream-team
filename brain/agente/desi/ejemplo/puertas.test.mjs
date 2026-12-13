@@ -219,3 +219,20 @@ test("planes fijos: cada puerta tiene plan, pasan la guardia, ≤700, y se elige
   const r = await manejar({ texto: "Mi vecino pone música a todo volumen de madrugada", ubicacion_municipal: null, session_id: "plan1", request_id: "r", autorizacion_datos: false });
   assert.ok(r.cuerpo.mensajes.some((m) => m.startsWith("Tu plan, paso a paso:")), JSON.stringify(r.cuerpo.mensajes));
 });
+
+test("sedes: con ciudad se da la sede de la puerta; sin sedes para la puerta no se pregunta el municipio", async () => {
+  const la = await import("./legalapp.mjs");
+  const { manejar } = await import("../servicio/servidor.mjs");
+  const { PREGUNTA_SEDE } = await import("./motor-reglas.mjs");
+  la.usarDatos({ rutas: [], consultorios: [{ id: 1, nombre: "CONSULTORIO JURÍDICO DE LA UNIVERSIDAD EJEMPLO - TUNJA", direccion: "Calle 1 # 2-3 Tunja", telefono: "6087654321", municipio: "TUNJA" }], sedes: [] });
+  assert.equal(la.nombreCorto("CENTRO DE CONCILIACIÓN DEL CONSULTORIO JURÍDICO DE LA FACULTAD DE DERECHO DE LA UNIVERSIDAD EAFIT"), "Universidad Eafit");
+  const civil = { extraer: async () => ({ tema_principal: "civil_arriendo_deuda", seguridad_actual: "seguro", senal_peligro_actual: false, faltantes_decisivos: [], intencion: "orientacion", temporalidad: "reciente" }) };
+  const e = (texto, sid) => ({ texto, ubicacion_municipal: null, session_id: sid, request_id: "r", autorizacion_datos: false });
+  const conCiudad = await manejar(e("le presté plata a un vecino en Tunja y no me paga", "sd1"), { adaptador: civil });
+  assert.ok(conCiudad.cuerpo.mensajes.some((m) => /^Consultorio jurídico gratuito cerca de ti: Universidad Ejemplo - Tunja/.test(m)), JSON.stringify(conCiudad.cuerpo.mensajes));
+  // Comisaría sin sedes cargadas: no promete sede.
+  const fam = { extraer: async () => ({ tema_principal: "violencia_familiar", seguridad_actual: "seguro", senal_peligro_actual: false, faltantes_decisivos: [], intencion: "orientacion", temporalidad: "reciente" }) };
+  const sinSede = await manejar(e("mi esposo me pega, ya estoy donde mi mamá", "sd2"), { adaptador: fam });
+  assert.ok(!sinSede.cuerpo.mensajes.join("\n").includes(PREGUNTA_SEDE), JSON.stringify(sinSede.cuerpo.mensajes));
+  la.restaurar();
+});
