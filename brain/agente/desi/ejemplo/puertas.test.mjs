@@ -265,3 +265,39 @@ test("solicitud para el correo: petición formal por plan, sin el texto de Desi 
   const { planes } = await import("./planes.mjs");
   for (const p of planes()) assert.ok(p.peticion && !/tranqui/i.test(p.peticion), p.id);
 });
+
+test("riña en la vía entre dos conductores (no son vecinos): Inspección de Policía con su plan; vecinos y familia siguen por sus reglas", async () => {
+  const { decidir, esRinaEnVia } = await import("./motor-reglas.mjs");
+  const { normalizar } = await import("./riesgo.mjs");
+  const { planPara } = await import("./planes.mjs");
+  const relato = "Iba manejando y una camioneta me cerró, casi me hace chocar. Me bajé a reclamarle y terminamos insultándonos en plena vía. No hubo golpes ni choque.";
+  assert.ok(esRinaEnVia(normalizar(relato)));
+  for (const tema of ["desconocido", "otros", "peticiones", "denuncias_hurto_estafa", undefined]) {
+    const d = decidir({ tema_principal: tema, texto_original: relato, faltantes_decisivos: [], municipio_explicito: null, senal_peligro_actual: false });
+    assert.equal(d.puerta, "inspeccion_policia", String(tema));
+    assert.equal(d.ruta_id, "convivencia_rina_via_inspeccion", String(tema));
+    assert.equal(d.regla_id, "R04");
+    assert.match(d.base_legal.norma, /1801/);
+    assert.equal(d.base_legal.articulo, "27");
+  }
+  // Otras formas de contarlo.
+  for (const t of ["Otro conductor me pitó, se bajó del carro y me gritó de todo en el semáforo", "Un taxista me cerró y nos insultamos en la calle", "Un señor de una moto me insultó porque según él lo cerré"]) assert.ok(esRinaEnVia(normalizar(t)), t);
+  // Lo que NO es: vecinos, familia, un choque sin pelea, o algo sin carros.
+  for (const t of ["Mi vecino me cerró con el carro en el parqueadero y terminamos gritándonos", "Mi esposo me gritó e insultó en el carro", "Me chocaron el carro y el otro conductor no quiere pagar", "Mi jefe me gritó en la oficina"]) assert.ok(!esRinaEnVia(normalizar(t)), t);
+  const fam = decidir({ tema_principal: "proteccion_violencia_familiar", texto_original: "Un conductor me insultó, es mi ex pareja y me sigue en el carro", faltantes_decisivos: [], municipio_explicito: null, senal_peligro_actual: false });
+  assert.notEqual(fam.ruta_id, "convivencia_rina_via_inspeccion");
+  // Con peligro, manda la línea de emergencias.
+  const p0 = decidir({ tema_principal: "otros", texto_original: relato, faltantes_decisivos: [], municipio_explicito: null, senal_peligro_actual: true });
+  assert.equal(p0.urgencia, "P0");
+  // El plan es el de la vía, no el de ruido ni el de amenaza.
+  assert.equal(planPara("inspeccion_policia", relato).id, "inspeccion_rina_via");
+  assert.equal(planPara("inspeccion_policia", "música a todo volumen").id, "inspeccion_ruido");
+  assert.equal(planPara("inspeccion_policia", "mi vecino me amenazó con un machete").id, "inspeccion_amenaza");
+  // En el servicio: sale la puerta y el plan, aunque el clasificador no tenga tema.
+  const r = await manejar({ texto: relato, ubicacion_municipal: null, session_id: "via1", request_id: "rv", autorizacion_datos: false }, { adaptador: { extraer: async () => ({ tema_principal: "otros", municipio_explicito: null, senal_peligro_actual: false, faltantes_decisivos: [], tono: "molesto", contiene_datos_personales: false }) } });
+  const todo = r.cuerpo.mensajes.join("\n");
+  assert.equal(r.cuerpo.decision.puerta, "inspeccion_policia", todo);
+  assert.match(todo, /Inspección de Policía/);
+  assert.match(todo, /Tu plan, paso a paso:/);
+  assert.match(todo, /placa/);
+});
