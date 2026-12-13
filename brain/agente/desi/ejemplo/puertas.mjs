@@ -89,10 +89,10 @@ export function fuenteNorma(norma) {
   };
 }
 
-/** Una sola línea, discreta: «Base: Ley 2220 de 2022, art. 68 · <enlace>». */
+/** Una sola línea, sin enlace (Freddy y Juan, 13-dic): «Esto se basa en la Ley 2220 de 2022, art. 68.» */
 export function lineaBase(base) {
   if (!base) return null;
-  return `Base: ${base.norma}${base.articulo ? `, art. ${base.articulo}` : ""} · ${base.url}`;
+  return `Esto se basa en la ${base.norma}${base.articulo ? `, art. ${base.articulo}` : ""}.`;
 }
 
 /** «Lleva: a, b y c.» solo si hay lista con fuente; si no, nada. */

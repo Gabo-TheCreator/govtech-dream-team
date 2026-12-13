@@ -33,7 +33,7 @@ test("servicio: peligro -> mensaje de emergencia sin llamar al modelo", async ()
 
 test("servicio: los 80 casos dan un mensaje que pasa la guardia, sin PII del relato", async () => {
   for (const c of casos) {
-    const r = await manejar(entrada(c.relato));
+    const r = await manejar(entrada(c.relato, { session_id: `wa_${c.id}` })); // cada caso es una conversación nueva
     assert.equal(r.status, 200, c.id);
     const t = r.cuerpo.mensajes[0];
     assert.ok(revisarSalida(t, { urgencia: r.cuerpo.decision.urgencia, urlsPermitidas: [...t.matchAll(/https?:\/\/\S+/g)].map((m) => m[0]), numerosPermitidos: NUMEROS_CACHE }).fallas.filter((f) => !f.startsWith("url_")).length === 0, c.id);

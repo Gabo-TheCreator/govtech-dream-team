@@ -61,7 +61,7 @@ test("puertas: el municipio ya no frena la orientación; se pregunta después, s
   assert.equal(d.pregunta, PREGUNTA_SEDE);
 });
 
-test("puertas: toda decisión con puerta cumple el contrato y el mensaje lleva UNA línea de base con enlace", () => {
+test("puertas: toda decisión con puerta cumple el contrato y el mensaje menciona su norma en UNA línea, sin enlace", () => {
   const casos = [
     ext("civil_arriendo_deuda"), ext("familia_alimentos", { conciliacion_previa: "si" }), ext("proteccion_ninez"),
     ext("proteccion_violencia_familiar", { seguridad_actual: "seguro" }), ext("convivencia_ruido_vecinos", { intencion: "acuerdo" }),
@@ -73,7 +73,8 @@ test("puertas: toda decisión con puerta cumple el contrato y el mensaje lleva U
     assert.deepEqual(validar(d, ESQUEMA, ESQUEMA, "$", []), [], d.ruta_id);
     const m = armarMensaje(d);
     assert.equal(m.uso_plantilla, false, `${d.ruta_id}: ${m.fallas.join()}`);
-    assert.equal(m.texto.split("\n").filter((l) => l.startsWith("Base: ")).length, 1, d.ruta_id);
+    assert.equal(m.texto.split("\n").filter((l) => l.startsWith("Esto se basa en la Ley")).length, 1, d.ruta_id);
+    assert.doesNotMatch(m.texto, /https?:\/\//, "sin enlaces en el chat (Freddy y Juan, 13-dic)");
     assert.ok(m.texto.includes(lineaBase(d.base_legal)), d.ruta_id);
     assert.doesNotMatch(m.texto, /ARTÍCULO|«/, "sin citas largas");
   }
@@ -181,7 +182,22 @@ test("LegalApp: la ruta sale tal cual por secciones, ≤700 por mensaje, y el co
   assert.ok(r2.cuerpo.mensajes.includes(la.PREGUNTA_MUNICIPIO_CONSULTORIO), JSON.stringify(r2.cuerpo.mensajes));
   const r3 = await manejar(e("Kennedy", "la2"), { adaptador });
   assert.match(r3.cuerpo.mensajes[0], /Consultorio jurídico gratuito cerca de ti/);
-  la.usarDatos({ rutas: [], consultorios: [] });
+  la.restaurar();
+});
+
+test("consultorios reales: localidad de Bogotá → Bogotá; ciudad nombrada en la sede manda sobre el municipio inferido", async () => {
+  const la = await import("./legalapp.mjs");
+  la.restaurar();
+  if (!la.hayConsultorios()) return; // sin datos de LegalApp no hay nada que probar
+  const n = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const k = la.consultorioPara("Kennedy");
+  assert.ok(k && n(`${k.nombre} ${k.direccion} ${k.municipio}`).includes("bogota"), JSON.stringify(k));
+  for (const ciudad of ["Barranquilla", "Medellín", "Cartagena"]) {
+    const c = la.consultorioPara(`estoy en ${ciudad}`);
+    if (!c) continue;
+    const otras = ["barranquilla", "medellin", "cartagena", "bogota", "cali"].filter((x) => x !== n(ciudad));
+    assert.ok(!otras.some((x) => n(`${c.nombre} ${c.direccion}`).includes(x)), `${ciudad}: ${c.nombre} ${c.direccion}`);
+  }
 });
 
 test("planes fijos: cada puerta tiene plan, pasan la guardia, ≤700, y se eligen por el relato", async () => {
@@ -203,4 +219,35 @@ test("planes fijos: cada puerta tiene plan, pasan la guardia, ≤700, y se elige
   const { manejar } = await import("../servicio/servidor.mjs");
   const r = await manejar({ texto: "Mi vecino pone música a todo volumen de madrugada", ubicacion_municipal: null, session_id: "plan1", request_id: "r", autorizacion_datos: false });
   assert.ok(r.cuerpo.mensajes.some((m) => m.startsWith("Tu plan, paso a paso:")), JSON.stringify(r.cuerpo.mensajes));
+});
+
+test("sedes: con ciudad se da la sede de la puerta; sin sedes para la puerta no se pregunta el municipio", async () => {
+  const la = await import("./legalapp.mjs");
+  const { manejar } = await import("../servicio/servidor.mjs");
+  const { PREGUNTA_SEDE } = await import("./motor-reglas.mjs");
+  la.usarDatos({ rutas: [], consultorios: [{ id: 1, nombre: "CONSULTORIO JURÍDICO DE LA UNIVERSIDAD EJEMPLO - TUNJA", direccion: "Calle 1 # 2-3 Tunja", telefono: "6087654321", municipio: "TUNJA" }], sedes: [] });
+  assert.equal(la.nombreCorto("CENTRO DE CONCILIACIÓN DEL CONSULTORIO JURÍDICO DE LA FACULTAD DE DERECHO DE LA UNIVERSIDAD EAFIT"), "Universidad Eafit");
+  const civil = { extraer: async () => ({ tema_principal: "civil_arriendo_deuda", seguridad_actual: "seguro", senal_peligro_actual: false, faltantes_decisivos: [], intencion: "orientacion", temporalidad: "reciente" }) };
+  const e = (texto, sid) => ({ texto, ubicacion_municipal: null, session_id: sid, request_id: "r", autorizacion_datos: false });
+  const conCiudad = await manejar(e("le presté plata a un vecino en Tunja y no me paga", "sd1"), { adaptador: civil });
+  assert.ok(conCiudad.cuerpo.mensajes.some((m) => /^Consultorio jurídico gratuito cerca de ti: Universidad Ejemplo - Tunja/.test(m)), JSON.stringify(conCiudad.cuerpo.mensajes));
+  // Comisaría sin sedes cargadas: no promete sede.
+  const fam = { extraer: async () => ({ tema_principal: "violencia_familiar", seguridad_actual: "seguro", senal_peligro_actual: false, faltantes_decisivos: [], intencion: "orientacion", temporalidad: "reciente" }) };
+  const sinSede = await manejar(e("mi esposo me pega, ya estoy donde mi mamá", "sd2"), { adaptador: fam });
+  assert.ok(!sinSede.cuerpo.mensajes.join("\n").includes(PREGUNTA_SEDE), JSON.stringify(sinSede.cuerpo.mensajes));
+  la.restaurar();
+});
+
+test("ubicación: se pide compartirla; si el gateway la manda (ubicacion_municipal), sale la sede", async () => {
+  const la = await import("./legalapp.mjs");
+  const { manejar } = await import("../servicio/servidor.mjs");
+  la.usarDatos({ consultorios: [{ id: 1, nombre: "CONSULTORIO JURÍDICO DE LA UNIVERSIDAD EJEMPLO - TUNJA", direccion: "Calle 1 # 2-3 Tunja", telefono: "6087654321", municipio: "TUNJA" }], sedes: [] });
+  const civil = { extraer: async () => ({ tema_principal: "civil_arriendo_deuda", seguridad_actual: "seguro", senal_peligro_actual: false, faltantes_decisivos: [], intencion: "orientacion", temporalidad: "reciente" }) };
+  const sinUbic = await manejar({ texto: "le presté plata a un conocido y no me paga", ubicacion_municipal: null, session_id: "u1", request_id: "r", autorizacion_datos: false }, { adaptador: civil });
+  assert.match(sinUbic.cuerpo.mensajes[0], /¿Me compartes tu ubicación\? Así te digo cuál es el centro de conciliación gratuito más cercano/);
+  assert.doesNotMatch(sinUbic.cuerpo.mensajes.join("\n"), /Desenredo te orienta|https?:\/\//);
+  const conUbic = await manejar({ texto: "le presté plata a un conocido y no me paga", ubicacion_municipal: { municipio: "Tunja", fuente_dato: "autorizada" }, session_id: "u2", request_id: "r", autorizacion_datos: false }, { adaptador: civil });
+  assert.ok(conUbic.cuerpo.mensajes.some((m) => /Universidad Ejemplo - Tunja/.test(m)), JSON.stringify(conUbic.cuerpo.mensajes));
+  assert.doesNotMatch(conUbic.cuerpo.mensajes[0], /compartes tu ubicación/);
+  la.restaurar();
 });

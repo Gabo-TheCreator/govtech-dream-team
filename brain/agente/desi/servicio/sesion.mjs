@@ -11,7 +11,7 @@ const TTL_MS = 30 * 60 * 1000;
 const MAX = 10000;
 const SESIONES = new Map();
 
-export const PREGUNTA_VINCULO = "Qué bueno que estés a salvo. Para decirte a dónde ir: ¿quién te amenazó o te agredió? ¿Tu pareja o alguien de tu familia, un vecino u otra persona?";
+export const PREGUNTA_VINCULO = "Qué bueno que estés a salvo. Para decirte a dónde ir: ¿quién te amenazó o te agredió? ¿Tu pareja o alguien de tu familia, un vecino u otra persona? Si vuelves a estar en peligro, llama al 123.";
 
 export function recordar(sessionId, decision, etiquetas) {
   if (!sessionId) return;
@@ -60,7 +60,7 @@ function preguntarVinculo() {
     version_reglas: VERSION_REGLAS, ruta_id: null, regla_id: "R09", criticidad: "alta", urgencia: "PX",
     razon_codigo: "pregunta_vinculo", texto: "", pregunta: PREGUNTA_VINCULO,
     accion_primaria: { tipo: "pedir_dato", canal: { canal_target: "vinculo", etiqueta: "Quién fue", modo_accion: "instruccion", disponibilidad: null, origen_catalogo: "catalogo_oficial" } },
-    acciones_secundarias: [{ tipo: "reportar_en_curso", canal: c.canal }],
+    acciones_secundarias: [],
     estado_verificacion: "no_verificable", fuentes: [], atributos_servicio: {}, aviso_riesgo_primero: false,
   };
 }

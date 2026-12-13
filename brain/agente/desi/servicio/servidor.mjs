@@ -23,7 +23,9 @@ import { armarMensaje, mensajeDespues } from "./mensaje.mjs";
 import { enriquecerConCroma } from "../ejemplo/croma-cache.mjs";
 import { guionPolicia } from "./guion.mjs";
 import { planPara, mensajePlan } from "../ejemplo/planes.mjs";
-import { rutaPara, mensajesRuta, consultorioPara, textoConsultorio, hayConsultorios, PREGUNTA_MUNICIPIO_CONSULTORIO } from "../ejemplo/legalapp.mjs";
+import { rutaPara, mensajesRuta, consultorioPara, textoConsultorio, hayConsultorios, PREGUNTA_MUNICIPIO_CONSULTORIO, sedePara, haySedePara, textoSede, ciudadEn, preguntaUbicacion } from "../ejemplo/legalapp.mjs";
+import { PREGUNTA_SEDE } from "../ejemplo/motor-reglas.mjs";
+import { frasePuerta } from "../ejemplo/puertas.mjs";
 
 const ENTRADA = JSON.parse(readFileSync(new URL("../contratos/entrada.schema.json", import.meta.url), "utf8"));
 const MAX_BYTES = 16 * 1024; // un mensaje de WhatsApp cabe de sobra
@@ -67,11 +69,20 @@ export async function manejar(entrada, opts = {}) {
   // Continuar la conversación: si este mensaje solo no se entiende (R09) y viene después
   // de otro, se decide con el contexto anterior (solo etiquetas, nunca el relato).
   const antes = previo(entrada.session_id);
+  // Después de dar una puerta y preguntar el municipio, la persona solo dice dónde está:
+  // la sede de esa puerta en su ciudad (o que no hay una registrada), sin repetir todo.
+  const dondeAntes = `${entrada.texto} ${entrada.ubicacion_municipal?.municipio ?? ""} ${entrada.ubicacion_municipal?.localidad ?? ""}`;
+  if (antes?.puerta && base.regla_id === "R09" && base.urgencia !== "P0" && ciudadEn(dondeAntes)) {
+    const s = sedePara(antes.puerta, dondeAntes);
+    recordar(entrada.session_id, { urgencia: antes.urgencia, puerta: antes.puerta, razon_codigo: antes.razon }, antes.etiquetas);
+    const texto = s ? textoSede(s) : `No tengo registrada una sede de ${frasePuerta(antes.puerta)} en ese municipio. En la alcaldía o en la Personería te dicen dónde queda.`;
+    return { status: 200, cuerpo: { version_contrato: VERSION_CONTRATO, request_id: entrada.request_id, mensajes: [texto], decision: { ...logSeguro(base), puerta: antes.puerta, sede: !!s }, ms: Math.round(performance.now() - t0) } };
+  }
   // Después de "no tengo certeza", la persona dice su municipio o localidad: el consultorio
   // jurídico más cercano de la tabla fija (no se guarda el municipio en la sesión).
   const sinCerteza = (d) => d?.razon_codigo === "sin_certeza_remitir_persona" || d?.razon === "sin_certeza_remitir_persona";
   if (antes && sinCerteza(antes) && base.urgencia !== "P0" && !base.puerta) {
-    const c = consultorioPara(entrada.texto);
+    const c = consultorioPara(`${entrada.texto} ${entrada.ubicacion_municipal?.municipio ?? ""} ${entrada.ubicacion_municipal?.localidad ?? ""}`);
     if (c) {
       recordar(entrada.session_id, base, null);
       return { status: 200, cuerpo: { version_contrato: VERSION_CONTRATO, request_id: entrada.request_id, mensajes: [textoConsultorio(c)], decision: { ...logSeguro(base), remitio_persona: true, consultorio: true }, ms: Math.round(performance.now() - t0) } };
@@ -83,7 +94,15 @@ export async function manejar(entrada, opts = {}) {
   }
   recordar(entrada.session_id, base, etiquetas);
   const enBogota = /bogot/i.test(municipioDe(base) ?? etiquetas?.municipio_explicito ?? "");
-  const decision = enBogota ? enriquecerConCroma(base, opts.croma) : base;
+  let decision = enBogota ? enriquecerConCroma(base, opts.croma) : base;
+  // Sede de la puerta en la ciudad que la persona escribió (tabla fija de LegalApp). Si no hay
+  // sedes para esa puerta, no se pregunta el municipio "para darte la sede": no se promete de más.
+  const dondeEsta = `${entrada.texto} ${entrada.ubicacion_municipal?.municipio ?? ""} ${entrada.ubicacion_municipal?.localidad ?? ""}`;
+  const sede = decision.puerta && decision.urgencia !== "P0" ? sedePara(decision.puerta, dondeEsta) : null;
+  if (decision.pregunta === PREGUNTA_SEDE) {
+    // Se pide la ubicación (WhatsApp la comparte con permiso) y, si no, que la escriba.
+    decision = { ...decision, pregunta: sede || !haySedePara(decision.puerta) ? null : preguntaUbicacion(decision.puerta) };
+  }
   const m = armarMensaje(decision);
   const despues = mensajeDespues(decision);
   // Ruta de LegalApp tal cual, una vez elegida la puerta (no en emergencias).
@@ -93,7 +112,7 @@ export async function manejar(entrada, opts = {}) {
   // Sin certeza: el consultorio jurídico más cercano (si dijo dónde está) o la pregunta.
   let remision = null;
   if (sinCerteza(decision) && hayConsultorios()) {
-    const c = consultorioPara(entrada.texto);
+    const c = consultorioPara(dondeEsta);
     remision = c ? textoConsultorio(c) : PREGUNTA_MUNICIPIO_CONSULTORIO;
   }
   return {
@@ -101,7 +120,7 @@ export async function manejar(entrada, opts = {}) {
     cuerpo: {
       version_contrato: VERSION_CONTRATO,
       request_id: entrada.request_id,
-      mensajes: [m.texto, despues, ...literal, remision].filter(Boolean),
+      mensajes: [m.texto, despues, ...literal, sede ? textoSede(sede) : null, remision].filter(Boolean),
       decision: { ...logSeguro(decision), uso_plantilla: m.uso_plantilla, fallas_guardia: m.fallas },
       ms: Math.round(performance.now() - t0),
     },
