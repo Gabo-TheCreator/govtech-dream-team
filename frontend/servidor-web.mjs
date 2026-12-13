@@ -1,79 +1,71 @@
-// servidor-web.mjs — Desi como agente de DOS canales (WhatsApp + web).
+// servidor-web.mjs — Desi como agente de DOS canales (WhatsApp + web), MISMO comportamiento.
 //
-// Principio (decisión del equipo, 13-dic): Desi es UN solo agente con dos canales.
-// El cerebro (motor) es uno solo y vive en produccion (contenedor desi-motor). Este
-// archivo es el CANAL WEB: sirve la interfaz de Gabriel (frontend/referencia/) y, en vez
-// de importar una copia del motor, reenvia cada mensaje al MISMO motor de produccion por
-// HTTP, con el flag de canal "web". Asi el web y WhatsApp comparten exactamente el mismo
-// cerebro (mismos parches, mismas reglas) sin duplicar ni tocar el codigo del motor.
+// Principio (decisión del equipo, 13-dic): Desi es UN solo agente con dos canales. El
+// comportamiento refinado (saludo, contexto, reintento, 6 puertas, P0, enredos con poder y
+// consulta por cédula) vive en el CABLE jurismil. Para que la web se comporte IGUAL que
+// WhatsApp, este canal web reenvía cada mensaje al endpoint neutral de jurismil
+// (POST /v1/web/mensaje), que corre la misma máquina de estados y devuelve {mensajes, botones}.
+// Antes la web iba directo al desi-motor (solo orientación, sin enredos ni flujo); ahora pasa
+// por el mismo cerebro conversacional. No duplica lógica ni toca el motor.
 //
-// No modifica el servidor.mjs de Gabriel: reusa `crearServidor(opts)` pasandole un
-// `manejar` propio que hace el HTTP. Si el motor no responde, degrada con un mensaje claro.
+// No modifica el servidor.mjs de Gabriel: reusa `crearServidor(opts)` con un `manejar` propio.
 //
 // Arrancar:
-//   DESI_MOTOR_URL=http://desi-motor:8153 PORT=8790 node frontend/servidor-web.mjs
+//   DESI_WEB_URL=http://jurismil:8151/v1/web/mensaje PORT=8790 node frontend/servidor-web.mjs
 
 import { crearServidor } from "./servidor.mjs";
 
-const MOTOR = process.env.DESI_MOTOR_URL ?? "http://desi-motor:8153";
-const RUTA_MOTOR = MOTOR.replace(/\/$/, "") + "/v1/desi/procesar";
+const RUTA = (process.env.DESI_WEB_URL ?? "http://jurismil:8151/v1/web/mensaje");
 
-// Adaptador: traduce la `entrada` del frontend al contrato del motor de produccion,
-// hace el POST, y traduce la respuesta al shape que espera el servidor web
+// Adaptador: traduce la `entrada` del frontend al endpoint web de jurismil, hace el POST, y
+// traduce {mensajes, botones, decision} al shape que espera el servidor web
 // ({ status, cuerpo: { version_contrato, request_id, mensajes, decision, ms } }).
 async function manejarPorHTTP(entrada) {
   const t0 = Date.now();
-  // El flag de canal va en el HEADER (X-Desi-Canal), no en el body: el schema de entrada
-  // del motor es estricto (additionalProperties:false) y rechazaria un campo extra.
   const payload = {
     texto: entrada.texto,
-    ubicacion_municipal: entrada.ubicacion_municipal ?? null,
     session_id: entrada.session_id,
-    request_id: entrada.request_id,
     autorizacion_datos: entrada.autorizacion_datos === true,
   };
   let d;
   try {
-    const r = await fetch(RUTA_MOTOR, {
+    const r = await fetch(RUTA, {
       method: "POST",
-      headers: { "Content-Type": "application/json", "X-Desi-Contrato": "v1", "X-Desi-Canal": "web" },
+      headers: { "Content-Type": "application/json", "X-Desi-Canal": "web" },
       body: JSON.stringify(payload),
-      signal: AbortSignal.timeout(60000),
+      signal: AbortSignal.timeout(90000),
     });
-    if (!r.ok) {
-      return { status: 502, cuerpo: { error: "motor_no_disponible" } };
-    }
+    if (!r.ok) return { status: 502, cuerpo: { error: "motor_no_disponible" } };
     d = await r.json();
   } catch {
     return { status: 502, cuerpo: { error: "motor_no_disponible" } };
   }
-  // Mapear al contrato del frontend.
-  const mensajes = [];
-  if (d.texto) mensajes.push(d.texto);
-  if (d.pregunta) mensajes.push(d.pregunta);
+
+  const mensajes = Array.isArray(d.mensajes) ? d.mensajes.filter(Boolean) : [];
+  const dec = d.decision || {};
+  // botones de jurismil -> accion_primaria/acciones_secundarias que el frontend ya pinta.
+  //   link-botón: { id, label, abre }           -> abre tel:/https: al tocar.
+  //   reply-botón: { id, label } (sin abre)      -> envía su label como texto (hd_si, env_no…).
+  const acciones = (Array.isArray(d.botones) ? d.botones : []).map((b) => ({
+    tipo: b.abre ? "abrir_canal_oficial" : "responder",
+    canal: { canal_target: b.abre || b.id || "", etiqueta: b.label || "Abrir", modo_accion: b.abre ? "enlace" : "respuesta" },
+    abre: b.abre || null,
+    enviar_texto: b.abre ? null : (b.label || b.id || ""),
+  }));
   const decision = {
-    urgencia: d.urgencia ?? null,
-    regla_id: d.regla_id ?? null,
-    ruta_id: d.ruta_id ?? null,
-    puerta: d.puerta ?? null,
-    base_legal: d.base_legal ?? null,
-    accion_primaria: d.accion_primaria ?? null,
-    acciones_secundarias: d.acciones_secundarias ?? [],
-    atributos_servicio: d.atributos_servicio ?? null,
+    urgencia: dec.urgencia ?? null,
+    regla_id: dec.regla_id ?? null,
+    puerta: dec.puerta ?? null,
+    accion_primaria: acciones[0] || null,
+    acciones_secundarias: acciones.slice(1),
   };
   return {
     status: 200,
-    cuerpo: {
-      version_contrato: "v1",
-      request_id: entrada.request_id,
-      mensajes,
-      decision,
-      ms: Date.now() - t0,
-    },
+    cuerpo: { version_contrato: "v1", request_id: entrada.request_id, mensajes, decision, ms: Date.now() - t0 },
   };
 }
 
 const puerto = Number(process.env.PORT ?? 8790);
 crearServidor({ manejar: manejarPorHTTP }).listen(puerto, () => {
-  console.log(`[Desenredo web] canal web en http://localhost:${puerto} -> motor ${MOTOR}`);
+  console.log(`[Desenredo web] canal web en http://localhost:${puerto} -> ${RUTA}`);
 });

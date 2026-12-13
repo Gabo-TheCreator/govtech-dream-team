@@ -393,6 +393,12 @@
       return;
     }
     if (accion.abre) { abre(accion.abre); return; }   // lo urgente: el marcador se abre de una vez
+    if (accion.enviar_texto) {                        // boton de respuesta (Si autorizo, No enviar, poder…)
+      pon({ tipo: 'persona', texto: accion.canal && accion.canal.etiqueta ? accion.canal.etiqueta : accion.enviar_texto });
+      preguntaADesi({ tipo: 'texto', texto: accion.enviar_texto });
+      pinta();
+      return;
+    }
     if (accion.copia) copiaAlPortapapeles(pieza.borrador);
     if (accion.hecho) {                          // se hace de una vez y queda el aviso verde
       pon({ tipo: 'hecho', texto: accion.hecho });

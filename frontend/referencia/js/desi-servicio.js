@@ -118,12 +118,15 @@ var DesiServicio = (function () {
     var r = {
       tipo: accion.tipo || 'abrir_canal_oficial',
       canal: { canal_target: destino, etiqueta: c.etiqueta || 'Abrir', modo_accion: modo, disponibilidad: c.disponibilidad || null, origen_catalogo: c.origen_catalogo || null },
-      abre: null
+      abre: accion.abre || null,
+      enviar_texto: accion.enviar_texto || null   // boton de respuesta (Si autorizo, No enviar, poder…)
     };
-    if (/^https?:\/\//i.test(destino)) r.abre = destino;                 // enlace oficial / mapa
-    else if (/^\d{3}$/.test(destino) || /^\d{7,10}$/.test(destino)) r.abre = 'tel:' + destino; // teléfono
-    else if (modo === 'enlace') r.abre = destino;                         // ya es una URL en texto
-    return r.abre ? r : r;  // aunque no haya `abre`, el botón se pinta (ej. instrucción)
+    if (!r.abre) {
+      if (/^https?:\/\//i.test(destino)) r.abre = destino;                 // enlace oficial / mapa
+      else if (/^\d{3}$/.test(destino) || /^\d{7,10}$/.test(destino)) r.abre = 'tel:' + destino; // teléfono
+      else if (modo === 'enlace') r.abre = destino;                         // ya es una URL en texto
+    }
+    return r;  // aunque no haya `abre`, el botón se pinta (reply-boton usa enviar_texto)
   }
 
   function respuesta(decision, campos) {
