@@ -23,7 +23,7 @@ Web para celular, sin usuario ni contraseña. **Dos interfaces y nada más:** el
 |---|---|---|---|---|
 | C1 | Inicio: la conversación, vacía | `/` | Lo más limpio posible: Desi, «Cuéntame tu enredo» y el campo de texto con audio y adjuntar (imagen, video, audio o ubicación). Sin sugerencias | P1 |
 | C2 | La conversación, en curso | `/` (la misma pantalla) | Desi pregunta una cosa a la vez y responde con **burbujas accionables**: cada una trae su botón para llamar, ir o enviar | P1 |
-| C3 | Interfaz agéntica: hablar con Desi | `/` («Llamar», arriba a la derecha) | El segundo camino: ida y vuelta por voz. Lo dicho y los pasos quedan escritos en la conversación | |
+| C3 | Interfaz agéntica: hablar con Desi | `/` («Llamar», arriba a la derecha) | El segundo camino: ida y vuelta por voz. Tres controles y nada más: el menú, el botón para hablar y la equis para volver al chat. Lo dicho queda escrito en la conversación; un paso para tomar llega como una sola burbuja | |
 | C5 | El plan, como burbuja | `/` (dentro de la conversación) | A quién le toca, de dónde sale y los pasos, cada uno con su botón | P2 |
 | C6 | Burbuja: dónde queda | `/` (dentro de la conversación) | La sede competente más cercana, con mapa, horario, qué llevar, cómo llegar y llamar | P3 |
 | C7 | Burbuja: tu petición lista | `/` (dentro de la conversación) | El borrador; los cambios se le piden a Desi; se abre en el correo de la persona y ella lo envía | P4 |
