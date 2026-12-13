@@ -1,6 +1,6 @@
 # Navegación y pantallas de los cuatro productos
 
-**Estado: Propuesta de producto.** Sábado 12 de diciembre de 2026, 9:20 p. m. Sale de la sesión de producto de Gabriel y Juan Felipe. Falta que el equipo la confirme.
+**Estado: Propuesta de producto.** Sábado 12 de diciembre de 2026, 9:07 p. m. Sale de la sesión de producto de Gabriel y Juan Felipe. Falta que el equipo la confirme.
 
 El mapa completo, con un wireframe por pantalla: [`mapa-de-pantallas.html`](mapa-de-pantallas.html) (descargar y abrir con doble clic; tiene modo día y noche). Abajo va la misma vista como imagen.
 
