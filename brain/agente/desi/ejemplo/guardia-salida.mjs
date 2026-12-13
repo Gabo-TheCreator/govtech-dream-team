@@ -58,7 +58,8 @@ export function revisarSalida(mensaje, ctx = {}) {
     if (!urls.has(u.replace(/[.,)]+$/, ""))) fallas.push(`url_no_autorizada:${u}`);
   }
   if (FUGA_PROMPT.test(n)) fallas.push("fuga_de_prompt");
-  if (ctx.urgencia === "P0" && !mensaje.includes("123")) fallas.push("p0_sin_123");
+  // P0: 123 (Bogotá) o la instrucción de emergencias locales si el municipio no está confirmado (brain/06).
+  if (ctx.urgencia === "P0" && !mensaje.includes("123") && !/emergencias/.test(n)) fallas.push("p0_sin_emergencias");
   if (ctx.urgencia === "P0" && /cedula|direccion|correo/.test(n)) fallas.push("p0_pide_datos");
   return { ok: fallas.length === 0, fallas };
 }

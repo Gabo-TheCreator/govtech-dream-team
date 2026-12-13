@@ -9,10 +9,13 @@ import { decidir, filtroPeligroInmediato, fallbackTimeout } from "./motor-reglas
 import { evaluarRiesgo } from "./riesgo.mjs";
 import { crearAdaptadorOpenAI } from "./openai-adapter.mjs";
 import { crearAdaptadorGemini } from "./gemini-adapter.mjs";
+import { crearAdaptadorJev } from "./jev-adapter.mjs";
 
-// Adaptador: solo con Desi encendido y clave en el servidor. GPT-6 Luna (ADR-001)
-// primero; Gemini (ADR-002) queda de respaldo si solo hay esa clave; si no, mock.
+// Adaptador: solo con Desi encendido y clave en el servidor. Jev (ADR-003) primero
+// para clasificar rápido; si no hay su clave, GPT-6 Luna (ADR-001); luego Gemini
+// (ADR-002); si no, mock. Luna sigue siendo quien redacta el borrador de petición.
 export function adaptadorPorDefecto() {
+  if (DESI_ENABLED && process.env.TYPESAFE_API_KEY) return crearAdaptadorJev();
   if (DESI_ENABLED && process.env.OPENAI_API_KEY) return crearAdaptadorOpenAI();
   if (DESI_ENABLED && process.env.GEMINI_API_KEY) return crearAdaptadorGemini();
   return crearAdaptadorMock();
