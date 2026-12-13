@@ -7,7 +7,7 @@
 import { crearAdaptadorMock, TimeoutError } from "./responses-adapter.mock.mjs";
 import { decidir, filtroPeligroInmediato, fallbackTimeout } from "./motor-reglas.mjs";
 import { evaluarRiesgo } from "./riesgo.mjs";
-import { detectarIntentoPrevio, combinarIntentos } from "./escalamiento.mjs";
+import { detectarIntentoPrevio, combinarIntentos, detectarConciliacionPrevia } from "./escalamiento.mjs";
 import { crearAdaptadorOpenAI } from "./openai-adapter.mjs";
 import { crearAdaptadorGemini } from "./gemini-adapter.mjs";
 import { crearAdaptadorJev } from "./jev-adapter.mjs";
@@ -78,6 +78,9 @@ export async function procesar(entrada, opts = {}) {
 
   // 2b) Intento previo ante la autoridad: modelo + detector local (basta con uno).
   extraccion = { ...extraccion, intentos_previos: combinarIntentos(extraccion.intentos_previos, detectarIntentoPrevio(entrada.texto)) };
+  // 2c) Conciliación previa (Ley 2220): detector local. El relato solo se usa aquí y en
+  // el motor para reglas deterministas; nunca se copia a la salida ni a los logs.
+  extraccion = { ...extraccion, conciliacion_previa: detectarConciliacionPrevia(entrada.texto), texto_original: entrada.texto };
 
   // 3) Motor de reglas deriva criticidad/urgencia/ruta/accion.
   return decidir(extraccion, { catalogo: opts.catalogo });

@@ -49,6 +49,16 @@ flowchart TD
 
 > El **tono** del ciudadano se registra aparte y **nunca** cambia la urgencia (ver fixtures a, b y el par c1/c2).
 
+## Las 6 puertas del reto (13-dic, Freddy con Claude)
+
+La rúbrica de «¿A qué puerta toco?» mide el **% de casos orientados a la puerta correcta** entre 6: comisaría de familia, inspección de policía, centro de conciliación, conciliador en equidad, juez de paz y juez (meta 85 %). Lo que cambió:
+
+- **Tabla de puertas** en [`ejemplo/puertas.mjs`](ejemplo/puertas.mjs): por qué le toca, norma con enlace del Gestor Normativo y qué llevar (vacío hasta tener fuente oficial: Desi no lo inventa).
+- **Motor** ([`ejemplo/motor-reglas.mjs`](ejemplo/motor-reglas.mjs)): civil y familia van primero a conciliar (Ley 2220, arts. 68 y 69) y, si ya hay acta o conciliación fallida, al juez; vecino que quiere un acuerdo → conciliador en equidad (con juez de paz como alternativa); violencia sin peligro ahora y niñez → comisaría; le cambiaron la chapa → inspección. El municipio ya no frena la orientación: se pregunta después, solo para la sede.
+- **Sin certeza:** Desi dice que prefiere no adivinar, hace una pregunta y ofrece una persona (Casa de Justicia o consultorio jurídico).
+- **Mensaje:** al final, **una sola línea** `Base: Ley …, art. … · enlace`. Sin citas largas.
+- **Medición:** [`eval/medir-puertas.mjs`](eval/medir-puertas.mjs). Sin red, sobre el banco propio con [`eval/puertas-reto.json`](eval/puertas-reto.json) → [`eval/resultados-puertas.md`](eval/resultados-puertas.md). Con el set del jurado: `node --env-file=.env brain/agente/desi/eval/medir-puertas.mjs --set set.csv` (Jev en vivo, también mide el tiempo por caso).
+
 ## Lo que se sumó el 12-dic en la noche (Freddy con Claude)
 
 - **Filtro de peligro local reforzado** ([`ejemplo/riesgo.mjs`](ejemplo/riesgo.mjs)). Las 4 frases fijas originales no detectaban ninguno de los 5 casos P0 del banco y las variantes, ni CASO-010 («mi pareja está afuera amenazándome»), que es prueba de aceptación en brain/06. Ahora detecta 5 de 5 sin modelo y con 0 falsas emergencias en 80 casos. También marca P1 (agresión sexual, desaparición, extorsión, lesión) y P2 (violencia en la casa, niñez) para combinarlos con el modelo: gana la urgencia más alta.

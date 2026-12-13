@@ -82,4 +82,11 @@ export function reportarRuidoEnCurso(municipio) {
   return { tipo: "reportar_en_curso", canal: { ...e.canal, etiqueta: "Policía" } };
 }
 
-export const CATALOGO = { emergencias, ruido, proteccion, orientacionGeneral, querellaInspeccion, personeria, reportarRuidoEnCurso };
+// Remisión a una persona cuando Desi no tiene certeza (lo pide la rúbrica del reto).
+// Sin URL ni número hasta tener la sede verificada (ClickHouse de Esteban: Casas de
+// Justicia): es una instrucción, no un canal inventado.
+export function orientacionHumana() {
+  return { tipo: "ofrecer_orientacion_humana", canal: { canal_target: "orientacion_humana", etiqueta: "Si prefieres hablar con una persona: la Casa de Justicia o el consultorio jurídico gratuito de una universidad cerca de ti", modo_accion: "instruccion", disponibilidad: null, origen_catalogo: "catalogo_oficial" } };
+}
+
+export const CATALOGO = { orientacionHumana, emergencias, ruido, proteccion, orientacionGeneral, querellaInspeccion, personeria, reportarRuidoEnCurso };

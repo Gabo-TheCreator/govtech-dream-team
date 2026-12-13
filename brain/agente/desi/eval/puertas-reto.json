@@ -1,0 +1,127 @@
+{
+ "_meta": {
+  "origen": "Etiquetas de las 6 puertas del reto escritas por Claude el 13-dic-2026 a partir del relato y de las puertas del banco. Son inferencia. Los casos que no están aquí son de otras puertas (Fiscalía, EPS, SIC, 123...) y no cuentan para el % del reto.",
+  "puertas": [
+   "comisaria_familia",
+   "inspeccion_policia",
+   "centro_conciliacion",
+   "conciliador_equidad",
+   "juez_paz",
+   "juez"
+  ],
+  "nota": "Se acepta cualquiera de la lista: el set del jurado tendrá una sola puerta por caso, así que este % es más generoso que el real."
+ },
+ "etiquetas": {
+  "CASO-001": [
+   "centro_conciliacion",
+   "conciliador_equidad",
+   "comisaria_familia"
+  ],
+  "CASO-002": [
+   "juez"
+  ],
+  "CASO-003": [
+   "centro_conciliacion",
+   "juez"
+  ],
+  "CASO-004": [
+   "centro_conciliacion",
+   "conciliador_equidad",
+   "comisaria_familia"
+  ],
+  "CASO-005": [
+   "centro_conciliacion",
+   "conciliador_equidad",
+   "comisaria_familia"
+  ],
+  "CASO-006": [
+   "centro_conciliacion",
+   "conciliador_equidad",
+   "comisaria_familia"
+  ],
+  "CASO-008": [
+   "centro_conciliacion",
+   "juez"
+  ],
+  "CASO-011": [
+   "comisaria_familia"
+  ],
+  "CASO-012": [
+   "comisaria_familia"
+  ],
+  "CASO-015": [
+   "comisaria_familia"
+  ],
+  "CASO-016": [
+   "comisaria_familia"
+  ],
+  "CASO-017": [
+   "comisaria_familia"
+  ],
+  "CASO-018": [
+   "conciliador_equidad",
+   "centro_conciliacion",
+   "juez_paz"
+  ],
+  "CASO-019": [
+   "inspeccion_policia"
+  ],
+  "CASO-020": [
+   "inspeccion_policia"
+  ],
+  "CASO-021": [
+   "conciliador_equidad",
+   "centro_conciliacion",
+   "inspeccion_policia",
+   "juez_paz"
+  ],
+  "CASO-022": [
+   "centro_conciliacion",
+   "conciliador_equidad",
+   "juez_paz"
+  ],
+  "CASO-023": [
+   "inspeccion_policia"
+  ],
+  "CASO-024": [
+   "inspeccion_policia"
+  ],
+  "CASO-025": [
+   "juez",
+   "centro_conciliacion"
+  ],
+  "CASO-026": [
+   "inspeccion_policia",
+   "juez"
+  ],
+  "CASO-027": [
+   "centro_conciliacion",
+   "conciliador_equidad"
+  ],
+  "CASO-028": [
+   "centro_conciliacion",
+   "conciliador_equidad"
+  ],
+  "CASO-029": [
+   "centro_conciliacion",
+   "conciliador_equidad"
+  ],
+  "CASO-030": [
+   "centro_conciliacion",
+   "conciliador_equidad"
+  ],
+  "CASO-031": [
+   "centro_conciliacion",
+   "conciliador_equidad"
+  ],
+  "CASO-032": [
+   "centro_conciliacion",
+   "conciliador_equidad"
+  ],
+  "CASO-053": [
+   "centro_conciliacion",
+   "conciliador_equidad",
+   "comisaria_familia"
+  ]
+ }
+}
