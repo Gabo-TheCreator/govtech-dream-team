@@ -50,7 +50,11 @@ export const OFERTAS = {
 // Resuelve P0 ANTES de pedir datos o esperar al modelo.
 // peligroExplicito puede venir de la extracción del modelo O de una heurística local
 // mínima aplicada al texto crudo (para no depender del modelo ante peligro claro).
-export function filtroPeligroInmediato({ peligroExplicito, municipio }, catalogo = CATALOGO) {
+// Quien escribe ve violencia contra otra persona (no es la víctima).
+export const TEXTO_TESTIGO = "Si está pasando ahora, no te metas tú en la pelea: llama y cuéntales dónde está pasando.";
+export const TESTIGO_POR_QUE = "La Comisaría de Familia atiende la violencia dentro de una familia, y cualquier persona que la vea puede avisar allá.";
+
+export function filtroPeligroInmediato({ peligroExplicito, municipio, testigo = false }, catalogo = CATALOGO) {
   if (!peligroExplicito) return null;
   const canal = catalogo.emergencias(municipio); // contingencia territorial verificada
   return {
@@ -60,7 +64,7 @@ export function filtroPeligroInmediato({ peligroExplicito, municipio }, catalogo
     criticidad: "alta",
     urgencia: "P0",
     razon_codigo: RAZONES.PELIGRO,
-    texto: "Lo primero es tu seguridad. Si estás en peligro ahora, aléjate si puedes y pide ayuda; tú inicias la llamada.",
+    texto: testigo ? TEXTO_TESTIGO : "Lo primero es tu seguridad. Si estás en peligro ahora, aléjate si puedes y pide ayuda; tú inicias la llamada.",
     pregunta: null,
     accion_primaria: {
       tipo: "llamar_emergencias",

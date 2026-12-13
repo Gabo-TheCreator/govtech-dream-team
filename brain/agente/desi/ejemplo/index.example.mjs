@@ -7,8 +7,8 @@
 import { crearAdaptadorMock, TimeoutError } from "./responses-adapter.mock.mjs";
 import { decidir, filtroPeligroInmediato, fallbackTimeout } from "./motor-reglas.mjs";
 import { evaluarRiesgo } from "./riesgo.mjs";
-import { detectarIntentoPrevio, combinarIntentos, detectarConciliacionPrevia, detectarAmenazaVecino } from "./escalamiento.mjs";
-import { AMENAZA } from "./motor-reglas.mjs";
+import { detectarIntentoPrevio, combinarIntentos, detectarConciliacionPrevia, detectarAmenazaVecino, detectarTestigoVif } from "./escalamiento.mjs";
+import { AMENAZA, TESTIGO_POR_QUE } from "./motor-reglas.mjs";
 import { camposPuerta } from "./puertas.mjs";
 
 // Municipio con el que se decidió (no va en el contrato): el servicio lo usa para no
@@ -89,11 +89,16 @@ export async function procesar(entrada, opts = {}) {
   const timeoutMs = Number(process.env.DESI_REQUEST_TIMEOUT_MS ?? 8000);
 
   // 1) Filtro de peligro inmediato ANTES del modelo (R01/P0), con municipio si lo hay.
-  if (peligroLocal(entrada.texto)) {
+  const testigo = detectarTestigoVif(entrada.texto) === "si";
+  if (testigo || peligroLocal(entrada.texto)) {
     const municipio = entrada.ubicacion_municipal?.municipio ?? null;
-    let d = filtroPeligroInmediato({ peligroExplicito: true, municipio });
+    let d = filtroPeligroInmediato({ peligroExplicito: true, municipio, testigo });
+    // Testigo de violencia en otra familia: 123 ya, y después la Comisaría (cualquiera puede avisar).
+    if (testigo) {
+      const { _fuente_norma, ...campos } = camposPuerta("comisaria_familia");
+      d = { ...d, ...campos, por_que: TESTIGO_POR_QUE };
+    } else if (detectarAmenazaVecino(entrada.texto) === "si") {
     // Amenaza de un vecino: además del 123, la puerta para cuando esté a salvo.
-    if (detectarAmenazaVecino(entrada.texto) === "si") {
       const { _fuente_norma, ...campos } = camposPuerta("inspeccion_policia", AMENAZA);
       d = { ...d, ...campos };
     }

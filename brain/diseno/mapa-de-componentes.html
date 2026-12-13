@@ -222,7 +222,7 @@ table.cob.tx td:first-child{font-weight:800}
   <div>
     <p class="eyebrow">Desenredo · hackatón GovTech · actualizado el domingo 13 de diciembre de 2026 · wireframes de baja fidelidad</p>
     <h1>Cuatro pantallas y 22 componentes arman la aplicación del ciudadano</h1>
-    <p class="lede">Este mapa trae <b>solo las pantallas y las piezas con las que se arman</b>, sin las historias. Es el punto de partida para el sistema de diseño y para la mascota. Las doce historias de usuario están en el <a href="mapa-de-pantallas.html">mapa de pantallas</a>.</p>
+    <p class="lede">Este mapa trae <b>solo las pantallas y las piezas con las que se arman</b>, sin las historias. Es el punto de partida para el sistema de diseño. Las doce historias de usuario están en el <a href="mapa-de-pantallas.html">mapa de pantallas</a>.</p>
   </div>
   <button class="tema" id="tema" type="button">Día / noche</button>
 </header>
@@ -240,13 +240,12 @@ table.cob.tx td:first-child{font-weight:800}
   <div class="caja"><h3>Lo que ya hay para el sistema de diseño</h3><ul>
     <li><b>Colores, letra y tamaños.</b> Ya están propuestos en el sistema de diseño del repositorio. Este mapa usa esos colores.</li>
     <li><b>El logo,</b> el nudo que se suelta, ya está decidido y dibujado.</li>
-    <li><b>La mascota,</b> el cóndor, ya está decidida. Falta el estilo y el dibujo.</li>
+    <li><b>Desi es el logo.</b> No hay mascota ni avatar: se descartaron el 13 de diciembre para concentrarse en la aplicación.</li>
     <li><b>Falta:</b> los íconos, las ilustraciones y cada componente en su tamaño real. Aquí todo está a escala reducida: en el celular el texto va de 18 px y los botones de 48 px de alto.</li>
   </ul></div>
   <div class="caja"><h3>Por decidir</h3><ul>
-    <li><b>El estilo de arte del cóndor.</b> De ahí salen también los íconos y las ilustraciones.</li>
     <li><b>Hablar con Desi: pantalla aparte o un modo de la conversación.</b> Usa las mismas piezas en los dos casos. Recomendación: dejarla como pantalla, porque es la que le sirve a quien no lee o no escribe con facilidad.</li>
-    <li><b>Dónde entra el juego.</b> Recomendación: que el avance del enredo se vea como el nudo que se va soltando y que Desi celebre cada paso que da la persona. En lo urgente, nada de juego.</li>
+    <li><b>Dónde entra el movimiento.</b> Recomendación: que el avance del enredo se vea como el nudo del logo que se va soltando. En lo urgente, nada de adorno.</li>
     <li><b>Lo que es propuesta:</b> tres estados del campo para escribir y «Desi está respondiendo». No están en las historias.</li>
   </ul></div>
   <div class="caja"><h3>Los topes que salen de las doce historias</h3><ul>
@@ -345,10 +344,10 @@ var P=[
  {id:'C16',k:'ph',t:'Ayuda',r:'/ayuda',n:'Qué es, qué no hace y qué pasa con los datos. Se arma con la barra de arriba, títulos y texto.',b:[['top2','Ayuda'],['h','Qué hace Desenredo'],['p','Te orienta y te deja los pasos listos.'],['h','Qué no hace'],['p','No da asesoría jurídica, no envía por ti, no te representa, no hace seguimiento.'],['h','Tus datos'],['p','Qué guardamos y cómo borrarlos.']]}
  ]},
 
- {k:'Componentes · la base',t:'Lo que está en todas las pantallas',d:'Tres piezas que se ven siempre. Aquí vive la mascota.',c:[
+ {k:'Componentes · la base',t:'Lo que está en todas las pantallas',d:'Tres piezas que se ven siempre.',c:[
  {t:'Barra de arriba',u:'En las cuatro pantallas',n:'Tres variantes. Las tres rayas siempre abren el menú lateral. «Llamar» pasa a hablar con Desi.',b:[['p','En la conversación'],['top3','Desi'],['p','En una página'],['top2','Ayuda'],['p','Hablando con Desi'],['topm']]},
  {t:'Campo para escribir',u:'En la conversación',n:'Adjuntar, texto y audio. Cuatro estados. Solo el primero está en las historias: escribiendo, grabando y apagado son propuesta.',b:[['p','En reposo'],['cmp','Escribe tu enredo'],['p','Escribiendo'],['cmp2',['adjuntar','El vecino de arriba…','enviar']],['p','Grabando'],['cmp2',['cancelar','Grabando · 0:07','enviar']],['p','Apagado, antes de aceptar el aviso'],['cmp2',['adjuntar','Escribe tu enredo','audio'],'off']]},
- {t:'Desi, la mascota',u:'En la conversación vacía y al hablar con Desi',n:'El lugar del cóndor. Hoy es un círculo: falta decidir el estilo y dibujarlo. Más abajo está lo que cada pantalla le pide.',b:[['vacio',[['orb','Desi'],['h','Cuéntame tu enredo']]]]}
+ {t:'Desi',u:'En la conversación vacía y al hablar con Desi',n:'Desi es el logo del equipo, el nudo, tal cual. No hay mascota ni avatar: en el wireframe es un círculo y en el sistema de diseño ya es el símbolo.',b:[['vacio',[['orb','Desi'],['h','Cuéntame tu enredo']]]]}
  ]},
 
  {k:'Componentes · los mensajes',t:'Lo que va y lo que viene en la conversación',d:'Mensaje va, mensaje viene. O audio va, pista de audio viene: es la misma conversación.',c:[
@@ -391,16 +390,7 @@ var P=[
  {t:'Tarjeta de enredo y enlaces',u:'En el menú lateral',n:'Un enredo de la persona: su nombre, en qué va y cuándo. Al tocarla se abre su conversación. Debajo, los enlaces del menú.',b:[['box','Ruido del vecino','Enrutado · hoy'],['box','El río del resguardo','De comunidad · 42'],['lst',['Enredo de comunidad','Ayuda'],-1]]},
  {t:'Botón de hablar y de cerrar',u:'Al hablar con Desi',n:'El micrófono grande para hablar y la equis para volver al chat.',b:[['voz','Toca para hablar']]},
  {t:'Texto de apoyo',u:'En la conversación vacía y al final del plan',n:'Letra pequeña para lo que siempre debe estar a la vista.',b:[['p','Si estás en peligro ahora, llama al 123.'],['p','Desenredo te orienta. No es asesoría jurídica ni radica por ti.']]}
- ]},
-
- {k:'La mascota',a:'mascota',t:'Lo que las pantallas le piden al cóndor',d:'Para quien lo dibuje. Las dos primeras filas ya están en el wireframe; las otras son propuesta.',tab:{cols:['Dónde aparece','Tamaño','Qué hace ahí','De dónde sale'],rows:[
-  ['La conversación vacía','Grande, al centro','Saluda e invita a contar el enredo','Está en el wireframe'],
-  ['Hablar con Desi','Grande, al centro','Escucha, habla mientras suena la pista y pregunta antes de una acción','Está en el wireframe'],
-  ['Mientras Desi responde','Pequeña, en la conversación','Piensa','Propuesta'],
-  ['Cuando la persona da un paso','Pequeña, junto al aviso verde','Celebra','Propuesta'],
-  ['En lo urgente','No aparece','Ahí no hay juego: solo el botón rojo','Propuesta'],
-  ['Fuera de la aplicación','El que pida cada pieza','Perfil de WhatsApp, video e ilustraciones','Ya lo decidió el equipo']
- ]}}
+ ]}
  ]},
 {n:'02',t:'Aplicación del gobierno',p:'Web de escritorio para la entidad. Todavía no se ha repasado como la del ciudadano: las pantallas están tal como estaban en el mapa de pantallas.',
  nav:[['Menú lateral',['Panorama','Mapa','Enredos','Comunidades','Alertas','Rutas','Calidad','Ajustes']]],

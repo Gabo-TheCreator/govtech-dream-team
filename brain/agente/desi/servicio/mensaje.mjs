@@ -3,6 +3,7 @@
 // Todo dato concreto (canal, URL, número) sale de la decisión, que sale del catálogo;
 // nunca del modelo. El texto pasa por la guardia de salida; si falla, plantilla fija.
 
+import { TEXTO_TESTIGO } from "../ejemplo/motor-reglas.mjs";
 import { revisarSalida } from "../ejemplo/guardia-salida.mjs";
 import { lineaBase, lineaQueLlevar, frasePuerta } from "../ejemplo/puertas.mjs";
 
@@ -106,7 +107,9 @@ export function armarMensaje(decision) {
  */
 export function mensajeDespues(decision) {
   if (decision.urgencia !== "P0" || !decision.puerta || !decision.por_que) return null;
-  const texto = [`Cuando estés a salvo: ${decision.por_que.charAt(0).toLowerCase()}${decision.por_que.slice(1)}`, lineaBase(decision.base_legal)].filter(Boolean).join("\n\n");
+  const testigo = decision.texto === TEXTO_TESTIGO;
+  const cuerpo = testigo ? `Después: ${decision.por_que}` : `Cuando estés a salvo: ${decision.por_que.charAt(0).toLowerCase()}${decision.por_que.slice(1)}`;
+  const texto = [cuerpo, lineaBase(decision.base_legal)].filter(Boolean).join("\n\n");
   const r = revisarSalida(texto, { ...permitidosDe(decision), urgencia: "P3" });
   return r.ok ? texto : null;
 }

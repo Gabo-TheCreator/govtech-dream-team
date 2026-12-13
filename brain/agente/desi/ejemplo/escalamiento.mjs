@@ -50,6 +50,16 @@ export function detectarConciliacionPrevia(texto) {
 // físico es contrario a la convivencia → Inspección de Policía). Detector local.
 const VECINO = /\b(?:vecin\w*|el de (?:al lado|arriba|abajo|enfrente)|los de (?:al lado|arriba|abajo)|del (?:apto|apartamento|piso|lado))\b/;
 const AGRESION = /\b(?:amenaz\w*|machete\w*|cuchill\w*|pegar\w*|pego|golpe\w*|agred\w*|agresi\w*|pelea\w*|rina|chuzar|matar|tiro)\b/;
+// Testigo de violencia en otra familia ("mi vecino le está pegando a la mujer"): quien
+// escribe no es la víctima. Detector local.
+const TERCERO = /\b(?:vecin\w*|el de (?:al lado|arriba|abajo|enfrente)|la de (?:al lado|arriba|abajo|enfrente)|un senor|una senora|el senor|la senora)\b/;
+const PEGA_A = /\b(?:esta |estan )?(?:pegando|golpeando|cascando|maltratando|agrediendo|pegandole|golpeandole|le pega|les pega|la golpea|lo golpea|los golpea|las golpea|le da|maltrata)\b.{0,25}\b(?:mujer|esposa|novia|pareja|senora|esposo|marido|hij\w*|nin\w*|bebe|mama|mam[aá]|papa|pelad\w*|chin\w*|muchach\w*)\b/;
+/** "si" | "desconocido" */
+export function detectarTestigoVif(texto) {
+  const t = normalizar(texto ?? "");
+  return TERCERO.test(t) && PEGA_A.test(t) ? "si" : "desconocido";
+}
+
 /** "si" | "desconocido" */
 export function detectarAmenazaVecino(texto) {
   const t = normalizar(texto ?? "");
