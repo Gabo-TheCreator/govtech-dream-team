@@ -17,6 +17,7 @@ import { readFileSync } from "node:fs";
 import { procesar, logSeguro } from "../ejemplo/index.example.mjs";
 import { validar } from "../ejemplo/validador.mjs";
 import { armarMensaje } from "./mensaje.mjs";
+import { enriquecerConCroma } from "../ejemplo/croma-cache.mjs";
 
 const ENTRADA = JSON.parse(readFileSync(new URL("../contratos/entrada.schema.json", import.meta.url), "utf8"));
 const MAX_BYTES = 16 * 1024; // un mensaje de WhatsApp cabe de sobra
@@ -53,7 +54,8 @@ export async function manejar(entrada, opts = {}) {
   const t0 = performance.now();
   const errores = validar(entrada, ENTRADA, ENTRADA, "$", []);
   if (errores.length) return { status: 400, cuerpo: { error: "entrada_invalida" } };
-  const decision = await procesar(entrada, opts);
+  // Datos oficiales del caché de Croma (sin red); opts.croma permite inyectar otro caché en pruebas.
+  const decision = enriquecerConCroma(await procesar(entrada, opts), opts.croma);
   const m = armarMensaje(decision);
   return {
     status: 200,

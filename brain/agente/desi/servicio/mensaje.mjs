@@ -47,10 +47,30 @@ export function armarMensaje(decision) {
   if (decision.pregunta) partes.push(decision.pregunta);
   const fuente = decision.fuentes?.[0]?.url;
   if (fuente && !partes.some((p) => p.includes(fuente))) partes.push(`Fuente: ${fuente}`);
-  if (decision.urgencia !== "P0") partes.push(PIE);
-  const texto = partes.filter(Boolean).join("\n\n");
+  const pie = decision.urgencia !== "P0" ? [PIE] : [];
+  const ctx = { ...permitidosDe(decision), urgencia: decision.urgencia };
 
-  const r = revisarSalida(texto, { ...permitidosDe(decision), urgencia: decision.urgencia });
-  if (r.ok) return { texto, uso_plantilla: false, fallas: [] };
-  return { texto: plantillaFija(decision), uso_plantilla: true, fallas: r.fallas };
+  // Primero con los datos del caché de Croma (contacto y norma); si no cabe o la guardia
+  // los rechaza, sin ellos; y si aun así falla, la plantilla fija.
+  const extras = lineasCroma(decision);
+  const intentos = extras.length ? [[...partes, ...extras, ...pie], [...partes, ...pie]] : [[...partes, ...pie]];
+  let fallas = [];
+  for (const p of intentos) {
+    const texto = p.filter(Boolean).join("\n\n");
+    const r = revisarSalida(texto, ctx);
+    if (r.ok) return { texto, uso_plantilla: false, fallas: [] };
+    fallas = r.fallas;
+  }
+  return { texto: plantillaFija(decision), uso_plantilla: true, fallas };
+}
+
+/** Líneas con lo que vino del caché de Croma: contacto oficial (SIGEP) y norma citada. */
+export function lineasCroma(decision) {
+  if (decision.urgencia === "P0") return [];
+  const out = [];
+  const contacto = (decision.acciones_secundarias ?? []).find((a) => a.tipo === "orientar_sede" && a.canal?.modo_accion === "llamada_voluntaria");
+  if (contacto) out.push(`Contacto oficial: ${(contacto.canal.etiqueta ?? "").replace(/\s*\(tel[eé]fono oficial, SIGEP\)$/, "")}, tel. ${contacto.canal.canal_target}`);
+  const norma = (decision.fuentes ?? []).slice(1).find((f) => /Gestor Normativo/.test(f.organismo ?? ""));
+  if (norma) out.push(`Norma: ${norma.servicio ?? "ver texto oficial"}: ${norma.url}`);
+  return out;
 }
