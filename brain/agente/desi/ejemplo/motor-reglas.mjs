@@ -211,6 +211,15 @@ export function decidir(extraccion, { catalogo = CATALOGO } = {}) {
   if (esFamilia || tema === "civil_arriendo_deuda") {
     const art = esFamilia ? "69" : "68";
     const juez = esFamilia ? "un juez de familia" : "un juez civil";
+    // Restitución: el arrendatario no paga y el dueño quiere recuperar el inmueble → juez civil
+    // (proceso de restitución, Ley 1564 art. 384). Tabla de calibración, reglas A1/A1b.
+    if (!esFamilia && /\b(inquilin\w*|arrendatari\w*)\b.*\b(no (me )?paga\w*|dejo de pagar|sin pagar|no ha pagado)|\b(recuperar|me entregue|que me devuelva)\b.{0,20}\b(apartamento|apto|inmueble|local|casa|bodega)\b/.test(texto)) {
+      return puertaSinCanal("juez", {
+        ruta_id: "civil_restitucion", regla_id: "R05", criticidad: "media", urgencia: "P3",
+        razon_codigo: RAZONES.YA_CONCILIO,
+        texto: "Tranqui, esto tiene salida. Para recuperar el inmueble cuando el arrendatario no paga, el camino es un proceso de restitución ante un juez civil. No cambies la chapa ni saques sus cosas por tu cuenta. Un consultorio jurídico gratuito te puede ayudar con la demanda.",
+      }, extraccion, catalogo, { norma: { clave: "ley-1564-de-2012", articulo: "384" }, por_que: "recuperar un inmueble arrendado por falta de pago se decide en un proceso de restitución" });
+    }
     if (extraccion?.conciliacion_previa === "si") {
       return puertaSinCanal("juez", {
         ruta_id: esFamilia ? "familia_juez" : "civil_juez", regla_id: "R05", criticidad: "media", urgencia: "P3",
@@ -258,6 +267,32 @@ export function decidir(extraccion, { catalogo = CATALOGO } = {}) {
       razon_codigo: RAZONES.CONCILIAR_PRIMERO,
       texto: "Tranqui, esto tiene salida. Si lo que buscas es un acuerdo, el lugar es un Centro de Conciliación: un conciliador les ayuda a llegar a un arreglo y dejarlo por escrito.",
     }, extraccion, catalogo, { secundarias: [alternativa("conciliador_equidad", "Otra opción, gratis: un conciliador en equidad de tu comunidad")] });
+  }
+
+  // Capa de palabras clave (determinista) cuando el clasificador duda del tema: solo
+  // señales inequívocas del relato, amarradas a su norma. Si nada aplica, R09.
+  if (tema === "desconocido" || tema === "otros" || !tema) {
+    if (/\b(anden|andenes|espacio publico|invad\w* (?:el|la|los) (?:anden|calle|via|parque|anden\w*))\b/.test(texto)) {
+      return puertaSinCanal("inspeccion_policia", {
+        ruta_id: "espacio_publico_inspeccion", regla_id: "R04", criticidad: "baja", urgencia: "P3",
+        razon_codigo: RAZONES.PERTURBACION,
+        texto: "Tranqui, esto tiene salida. Ocupar el andén o el espacio público es un tema de convivencia: le toca a la Inspección de Policía.",
+      }, extraccion, catalogo, { norma: { clave: "ley-1801-de-2016", articulo: "140" }, por_que: "protege el espacio público, como los andenes" });
+    }
+    if (/\b(separar\w*|divorci\w*|union libre|union marital)\b/.test(texto)) {
+      return puertaSinCanal("centro_conciliacion", {
+        ruta_id: "familia_conciliacion", regla_id: "R05", criticidad: "baja", urgencia: "P3",
+        razon_codigo: RAZONES.CONCILIAR_PRIMERO,
+        texto: "Tranqui, esto tiene salida. Para separarse de mutuo acuerdo y dejar por escrito lo de los hijos y los bienes, el primer paso es un Centro de Conciliación. Si no hay acuerdo, sigue un juez de familia.",
+      }, extraccion, catalogo, { norma: { clave: "ley-2220-de-2022", articulo: "69" } });
+    }
+    if (/\bconcili(ar|acion|ador|emos)\b/.test(texto)) {
+      return puertaSinCanal("centro_conciliacion", {
+        ruta_id: "acuerdo_conciliacion", regla_id: "R05", criticidad: "baja", urgencia: "P3",
+        razon_codigo: RAZONES.CONCILIAR_PRIMERO,
+        texto: "Tranqui, esto tiene salida. La conciliación se hace en un Centro de Conciliación: un conciliador les ayuda a llegar a un acuerdo y dejarlo por escrito.",
+      }, extraccion, catalogo, { norma: { clave: "ley-2220-de-2022", articulo: null }, secundarias: [alternativa("conciliador_equidad", "Otra opción, gratis: un conciliador en equidad de tu comunidad")] });
+    }
   }
 
   // R09: falta dato decisivo o fuera de alcance → una sola pregunta, y salida a una persona.

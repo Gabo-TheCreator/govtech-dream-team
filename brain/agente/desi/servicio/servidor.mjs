@@ -22,6 +22,8 @@ import { validar } from "../ejemplo/validador.mjs";
 import { armarMensaje, mensajeDespues } from "./mensaje.mjs";
 import { enriquecerConCroma } from "../ejemplo/croma-cache.mjs";
 import { guionPolicia } from "./guion.mjs";
+import { planPara, mensajePlan } from "../ejemplo/planes.mjs";
+import { rutaPara, mensajesRuta, consultorioPara, textoConsultorio, hayConsultorios, PREGUNTA_MUNICIPIO_CONSULTORIO } from "../ejemplo/legalapp.mjs";
 
 const ENTRADA = JSON.parse(readFileSync(new URL("../contratos/entrada.schema.json", import.meta.url), "utf8"));
 const MAX_BYTES = 16 * 1024; // un mensaje de WhatsApp cabe de sobra
@@ -65,6 +67,16 @@ export async function manejar(entrada, opts = {}) {
   // Continuar la conversación: si este mensaje solo no se entiende (R09) y viene después
   // de otro, se decide con el contexto anterior (solo etiquetas, nunca el relato).
   const antes = previo(entrada.session_id);
+  // Después de "no tengo certeza", la persona dice su municipio o localidad: el consultorio
+  // jurídico más cercano de la tabla fija (no se guarda el municipio en la sesión).
+  const sinCerteza = (d) => d?.razon_codigo === "sin_certeza_remitir_persona" || d?.razon === "sin_certeza_remitir_persona";
+  if (antes && sinCerteza(antes) && base.urgencia !== "P0" && !base.puerta) {
+    const c = consultorioPara(entrada.texto);
+    if (c) {
+      recordar(entrada.session_id, base, null);
+      return { status: 200, cuerpo: { version_contrato: VERSION_CONTRATO, request_id: entrada.request_id, mensajes: [textoConsultorio(c)], decision: { ...logSeguro(base), remitio_persona: true, consultorio: true }, ms: Math.round(performance.now() - t0) } };
+    }
+  }
   if (antes && base.regla_id === "R09" && base.urgencia !== "P0") {
     const sigue = continuar(antes, entrada.texto);
     if (sigue) { base = sigue; etiquetas = { ...(antes.etiquetas ?? {}), municipio_explicito: municipioDe(base) ?? antes.etiquetas?.municipio_explicito ?? null }; }
@@ -74,12 +86,22 @@ export async function manejar(entrada, opts = {}) {
   const decision = enBogota ? enriquecerConCroma(base, opts.croma) : base;
   const m = armarMensaje(decision);
   const despues = mensajeDespues(decision);
+  // Ruta de LegalApp tal cual, una vez elegida la puerta (no en emergencias).
+  // Plan fijo (planes/planes.json) primero; si la puerta no tiene plan, la ruta de LegalApp tal cual.
+  const plan = decision.puerta && decision.urgencia !== "P0" ? mensajePlan(planPara(decision.puerta, entrada.texto)) : null;
+  const literal = plan ? [plan] : decision.puerta && decision.urgencia !== "P0" ? mensajesRuta(rutaPara(decision.puerta, entrada.texto)) : [];
+  // Sin certeza: el consultorio jurídico más cercano (si dijo dónde está) o la pregunta.
+  let remision = null;
+  if (sinCerteza(decision) && hayConsultorios()) {
+    const c = consultorioPara(entrada.texto);
+    remision = c ? textoConsultorio(c) : PREGUNTA_MUNICIPIO_CONSULTORIO;
+  }
   return {
     status: 200,
     cuerpo: {
       version_contrato: VERSION_CONTRATO,
       request_id: entrada.request_id,
-      mensajes: [m.texto, despues].filter(Boolean),
+      mensajes: [m.texto, despues, ...literal, remision].filter(Boolean),
       decision: { ...logSeguro(decision), uso_plantilla: m.uso_plantilla, fallas_guardia: m.fallas },
       ms: Math.round(performance.now() - t0),
     },

@@ -7,7 +7,7 @@
 import { crearAdaptadorMock, TimeoutError } from "./responses-adapter.mock.mjs";
 import { decidir, filtroPeligroInmediato, fallbackTimeout } from "./motor-reglas.mjs";
 import { evaluarRiesgo } from "./riesgo.mjs";
-import { detectarIntentoPrevio, combinarIntentos, detectarConciliacionPrevia, detectarAmenazaVecino, detectarTestigoVif } from "./escalamiento.mjs";
+import { detectarIntentoPrevio, combinarIntentos, detectarConciliacionPrevia, detectarAmenazaVecino, detectarTestigoVif, detectarAgresorFamiliar } from "./escalamiento.mjs";
 import { AMENAZA, TESTIGO_POR_QUE } from "./motor-reglas.mjs";
 import { camposPuerta } from "./puertas.mjs";
 
@@ -97,6 +97,10 @@ export async function procesar(entrada, opts = {}) {
     if (testigo) {
       const { _fuente_norma, ...campos } = camposPuerta("comisaria_familia");
       d = { ...d, ...campos, por_que: TESTIGO_POR_QUE };
+    } else if (detectarAgresorFamiliar(entrada.texto) === "si") {
+      // Pareja o familia: 123 ya, y cuando esté a salvo la Comisaría de Familia.
+      const { _fuente_norma, ...campos } = camposPuerta("comisaria_familia");
+      d = { ...d, ...campos };
     } else if (detectarAmenazaVecino(entrada.texto) === "si") {
     // Amenaza de un vecino: además del 123, la puerta para cuando esté a salvo.
       const { _fuente_norma, ...campos } = camposPuerta("inspeccion_policia", AMENAZA);
