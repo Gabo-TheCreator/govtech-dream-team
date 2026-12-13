@@ -74,6 +74,7 @@ figcaption code{font:12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:
 .wa .scr{background:var(--gris)}
 .scr .top{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--sec);border-bottom:1px solid var(--linea);padding-bottom:6px}
 .scr .top .dot{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--accion);flex:none}
+.scr .top .lnk{margin-left:auto;color:var(--accion);font-weight:800}
 .h{font-size:14.5px;font-weight:800;line-height:1.2}
 .p{font-size:12px;line-height:1.3;color:var(--sec)}
 .btn{background:var(--accion);color:var(--sobre-accion);font-size:12px;font-weight:800;text-align:center;border-radius:9px;padding:7px 6px}
@@ -110,7 +111,9 @@ figcaption code{font:12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:
 .tabs span.on{color:var(--accion)}
 .cmp{margin-top:auto;display:flex;gap:5px;align-items:center}
 .cmp .inp{flex:1;border-radius:999px}
-.cmp i{font-style:normal;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--accion);flex:none;font-size:9px;font-weight:800;color:var(--accion);display:flex;align-items:center;justify-content:center}
+.cmp i{font-style:normal;min-width:26px;height:26px;padding:0 5px;border-radius:13px;border:1.5px solid var(--accion);flex:none;font-size:9px;font-weight:800;color:var(--accion);display:flex;align-items:center;justify-content:center}
+.vacio{flex:1;display:flex;flex-direction:column;justify-content:center;gap:7px;text-align:center}
+.vacio .chips{justify-content:center}
 /* escritorio */
 .side{width:98px;border-right:1px solid var(--linea);padding:10px 8px;display:flex;flex-direction:column;gap:5px;flex:none}
 .side b{font-size:11.5px;font-weight:800;margin-bottom:4px}
@@ -177,7 +180,7 @@ footer{margin-top:22px;font-size:13px;color:var(--sec)}
 
 <section class="cierre">
   <div class="caja"><h3>Lo mínimo para que la historia cierre</h3><ul>
-    <li><b>Ciudadano:</b> inicio, conversación con Desi, urgente, tu plan, dónde queda, tu petición y en qué va.</li>
+    <li><b>Ciudadano:</b> la conversación con Desi (vacía y en curso), urgente, tu plan, dónde queda, tu petición y en qué va.</li>
     <li><b>Gobierno:</b> panorama, mapa de calor y la lista de enredos.</li>
     <li><b>WhatsApp:</b> la misma conversación de punta a punta, con el número de desenredo.</li>
   </ul></div>
@@ -202,6 +205,8 @@ function el(e){
   var k=e[0],a=e[1],b=e[2],c=e[3];
   switch(k){
     case 'top': return '<div class="top"><span class="dot"></span>'+T(a)+'</div>';
+    case 'top2': return '<div class="top"><span class="dot"></span>'+T(a)+'<span class="lnk">Menú</span></div>';
+    case 'vacio': return '<div class="vacio">'+a.map(el).join('')+'</div>';
     case 'h': return '<div class="h">'+T(a)+'</div>';
     case 'p': return '<div class="p">'+T(a)+'</div>';
     case 'btn': return '<div class="btn">'+T(a)+'</div>';
@@ -220,7 +225,7 @@ function el(e){
     case 'step': return '<div class="step"><i>'+T(a)+'</i><div><b>'+T(b)+'</b></div><u>'+T(c)+'</u></div>';
     case 'tl': return '<div class="tl">'+a.map(function(x){return '<div class="'+(x[2]?'on':'')+'"><b>'+T(x[0])+'</b>'+T(x[1])+'</div>'}).join('')+'</div>';
     case 'tabs': return '<div class="tabs">'+['Desi','Mis enredos','Ayuda'].map(function(x,i){return '<span class="'+(i===a?'on':'')+'">'+x+'</span>'}).join('')+'</div>';
-    case 'cmp': return '<div class="cmp"><div class="inp">'+T(a||'Escribe aquí')+'</div><i>foto</i><i>voz</i></div>';
+    case 'cmp': return '<div class="cmp"><div class="inp">'+T(a||'Escribe aquí')+'</div><i>foto</i><i>voz</i>'+(b?'<i>llamar</i>':'')+'</div>';
     case 'kpis': return '<div class="kpis">'+a.map(function(x){return '<div><b>'+T(x[0])+'</b>'+T(x[1])+'</div>'}).join('')+'</div>';
     case 'chart': return '<div class="chart">'+[30,45,38,60,52,74,66,88,70,95,80,62].map(function(v){return '<span style="height:'+v+'%"></span>'}).join('')+'</div>';
     case 'heat': var o='';for(var i=0;i<54;i++){o+='<span style="opacity:'+(0.08+((i*37)%11)/12).toFixed(2)+'"></span>'}return '<div class="heat">'+o+'</div>';
@@ -240,24 +245,24 @@ function frame(f){
 }
 var P=[
 {n:'01',t:'Aplicación del ciudadano',p:'Web para celular, sin usuario ni contraseña. Se conversa con Desi por texto, nota de voz, foto o video, o hablando como en una llamada.',
- nav:[['Entrar',['Inicio','Conversación o llamada','Tu plan','Dónde queda · Petición · Llamar','Guardar','En qué va']],['Volver',['Consultar','Mis enredos','En qué va']],['Comunidad',['Enredo de comunidad','Conversación','Página del enredo','Sumarme']]],
+ nav:[['Entrar',['Conversación vacía','Conversación o llamada','Tu plan','Dónde queda · Petición · Llamar','Guardar','En qué va']],['Menú',['Desi (enredo nuevo)','Mis enredos','Ayuda']],['Volver',['Consultar','Mis enredos','En qué va']],['Comunidad',['Enredo de comunidad','Conversación','Página del enredo','Sumarme']]],
  f:[
- {id:'C1',hu:'P1',k:'ph',t:'Inicio',r:'/',n:'Una sola pregunta y dos formas de responderla. Sin pedir datos.',b:[['top','Desenredo'],['orb','Desi'],['h','Cuéntame tu enredo'],['p','Te digo a qué puerta tocar y qué hacer, paso a paso.'],['btn','Escribirle a Desi'],['btn2','Hablar con Desi'],['p','Ya tengo un enredo · Es de mi comunidad'],['tabs',0]]},
- {id:'C2',hu:'P1',k:'ph',t:'Conversación con Desi',r:'/enredo/nuevo',n:'Desi baja el tono, pregunta una cosa a la vez y deja el enredo definido. Recibe texto, audio, foto y video.',b:[['top','Desi'],['m','El vecino lleva tres noches de fiesta y no he dormido'],['d','Qué desgaste. Eso tiene salida. ¿Está pasando ahora mismo?'],['chips',['Sí, ahora','No, pero se repite']],['m','Sí, ahora'],['d','Listo. Ya te armo los pasos.'],['cmp','Escribe o manda una nota de voz']]},
- {id:'C3',k:'ph',t:'Llamada con Desi',r:'/enredo/nuevo?modo=voz',n:'Ida y vuelta por voz, como una llamada. Lo dicho queda escrito y se puede pasar a texto.',b:[['top','En llamada con Desi'],['orb','Desi'],['h','Te escucho'],['p','«…y ya le dije dos veces y nada».'],['box','Desi','¿Vives en casa o en conjunto?'],['row',[['btn2','Pasar a texto'],['btnr','Colgar']]]]},
+ {id:'C1',hu:'P1',k:'ph',t:'Inicio: la conversación, vacía',r:'/',n:'Es la misma pantalla de la conversación, sin mensajes todavía. Se empieza ahí mismo: con el primer mensaje nace un enredo nuevo.',b:[['top2','Desi'],['vacio',[['orb','Desi'],['h','Cuéntame tu enredo'],['p','Escríbelo, mándalo en nota de voz o llámame.'],['chips',['El vecino hace ruido','No me pagan','Me robaron']]]],['p','Ya tengo un enredo · Es de mi comunidad'],['cmp','Escribe tu enredo',1]]},
+ {id:'C2',hu:'P1',k:'ph',t:'La conversación, en curso',r:'/ · la misma pantalla, ya con mensajes',n:'Desi baja el tono, pregunta una cosa a la vez y deja el enredo definido. Recibe texto, audio, foto y video.',b:[['top2','Desi'],['m','El vecino lleva tres noches de fiesta y no he dormido'],['d','Qué desgaste. Eso tiene salida. ¿Está pasando ahora mismo?'],['chips',['Sí, ahora','No, pero se repite']],['m','Sí, ahora'],['d','Listo. Ya te armo los pasos.'],['cmp','Escribe aquí',1]]},
+ {id:'C3',k:'ph',t:'Llamada con Desi',r:'/ · con el botón de llamar',n:'Ida y vuelta por voz, como una llamada. Se abre desde el botón de llamar de la conversación; lo dicho queda escrito ahí.',b:[['top','En llamada con Desi'],['orb','Desi'],['h','Te escucho'],['p','«…y ya le dije dos veces y nada».'],['box','Desi','¿Vives en casa o en conjunto?'],['row',[['btn2','Pasar a texto'],['btnr','Colgar']]]]},
  {id:'C4',hu:'P2',k:'ph',t:'Urgente',r:'estado, en cualquier pantalla',n:'Si hay riesgo para la vida, esto aparece antes que el plan.',b:[['top','Desi'],['al','Lo que cuentas es urgente. Primero tu seguridad.'],['btnr','Llamar al 123'],['btn2','Cuadrante más cercano'],['p','Estás a 400 m del CAI más cercano.'],['p','Cuando estés a salvo seguimos con lo demás.']]},
  {id:'C5',hu:'P2',k:'ph',t:'Tu plan',r:'/e/:numero',n:'El mapa de accionables. A quién le toca, por qué, de dónde sale, y cada paso llevado lo más lejos posible.',b:[['top','Tu enredo'],['box','Le toca a la Inspección de Policía','Ruido que afecta la convivencia. Ley 1801 de 2016.'],['step','1','Llamar al cuadrante','Llamar'],['step','2','Ir a la Inspección','Ver sede'],['step','3','Enviar tu petición','Ver'],['p','Orientación, no asesoría jurídica.'],['btn2','Guardar para seguirlo']]},
  {id:'C6',hu:'P3',k:'ph',t:'Dónde queda',r:'/e/:numero/sede',n:'Primero la sede que sí puede atender; entre esas, la más cercana.',b:[['top','Paso 2'],['map'],['h','Inspección 11B de Policía'],['p','Lun a vie, 7:00 a. m. a 4:00 p. m.'],['box','Qué llevar','Cédula, dirección del vecino, fechas del ruido.'],['row',[['btn','Cómo llegar'],['btn2','Llamar']]]]},
  {id:'C7',hu:'P4',k:'ph',t:'Tu petición lista',r:'/e/:numero/peticion',n:'El correo ya escrito con su caso. Se abre en su correo y la envía la persona.',b:[['top','Paso 3'],['h','Derecho de petición'],['box','Borrador','Señores Inspección 11B: solicito que se atienda…'],['p','Puedes cambiar lo que quieras.'],['btn','Abrir en mi correo'],['btn2','Copiar el texto'],['p','Desenredo no la envía por ti.']]},
  {id:'C8',k:'ph',t:'Llamar',r:'/e/:numero/llamada',n:'El número, el horario y qué decir. Un toque y marca.',b:[['top','Paso 1'],['h','Cuadrante 24 · Suba'],['p','Atiende las 24 horas.'],['box','Qué decir','«Llamo por ruido que no deja dormir, en la calle…»'],['btn','Llamar ahora'],['btn2','Ya llamé']]},
  {id:'C9',k:'ph',t:'Guardar tu enredo',r:'/e/:numero/guardar',n:'Los datos se piden después de orientar. Aquí nace el número de desenredo.',b:[['top','Guardar'],['h','Para seguirle la pista'],['inp','Tu celular'],['inp','Tu correo, si tienes'],['p','☐ Autorizo el uso de mis datos'],['btn','Guardar mi enredo'],['ok','Tu número de desenredo: D-7K3M9Q']]},
- {id:'C10',hu:'P5',k:'ph',t:'En qué va',r:'/e/:numero',n:'La misma página del plan, con la línea de tiempo. No simula respuestas que no han llegado.',b:[['top','D-7K3M9Q'],['h','Ruido del vecino'],['tl',[['Reportado','sáb 12, 4:10 a. m.',1],['Plan listo','3 pasos',1],['Petición enviada','dom 13',1],['Respuesta de la entidad','plazo de referencia: 15 días',0],['Desenredado','',0]]],['btn2','Hablar con Desi sobre esto'],['tabs',1]]},
- {id:'C11',k:'ph',t:'Consultar',r:'/consultar',n:'Entrada para volver sin cuenta. La llave exacta está por decidir.',b:[['top','Mis enredos'],['h','¿Ya tienes un enredo?'],['inp','Número de desenredo'],['inp','Tu llave (por decidir)'],['btn','Ver mi enredo'],['p','No tengo el número'],['tabs',1]]},
- {id:'C12',k:'ph',t:'Mis enredos',r:'/mis-enredos',n:'La lista, con los números tapados y el estado de cada uno.',b:[['top','Mis enredos'],['box','••••M9Q · Ruido del vecino','En marcha'],['box','••••2HX · Arriendo','Respondido'],['box','••••8TR · Basuras del barrio','De comunidad · 14 personas'],['btn2','Contar un enredo nuevo'],['tabs',1]]},
- {id:'C13',k:'ph',t:'Enredo de comunidad',r:'/comunidad/nuevo',n:'Mismo camino, pero dice quién habla por el grupo y a cuántos afecta.',b:[['top','Comunidad'],['h','¿De quién es el enredo?'],['inp','Junta, conjunto o barrio'],['inp','¿A cuántas personas afecta?'],['inp','Quién lo reporta'],['btn','Contarle a Desi'],['tabs',0]]},
+ {id:'C10',hu:'P5',k:'ph',t:'En qué va',r:'/e/:numero',n:'La misma página del plan, con la línea de tiempo. No simula respuestas que no han llegado.',b:[['top2','D-7K3M9Q'],['h','Ruido del vecino'],['tl',[['Reportado','sáb 12, 4:10 a. m.',1],['Plan listo','3 pasos',1],['Petición enviada','dom 13',1],['Respuesta de la entidad','plazo de referencia: 15 días',0],['Desenredado','',0]]],['btn2','Hablar con Desi sobre esto']]},
+ {id:'C11',k:'ph',t:'Consultar',r:'/consultar',n:'Entrada para volver sin cuenta. La llave exacta está por decidir.',b:[['top2','Mis enredos'],['h','¿Ya tienes un enredo?'],['inp','Número de desenredo'],['inp','Tu llave (por decidir)'],['btn','Ver mi enredo'],['p','No tengo el número']]},
+ {id:'C12',k:'ph',t:'Mis enredos',r:'/mis-enredos',n:'La lista, con los números tapados y el estado de cada uno.',b:[['top2','Mis enredos'],['box','••••M9Q · Ruido del vecino','En marcha'],['box','••••2HX · Arriendo','Respondido'],['box','••••8TR · Basuras del barrio','De comunidad · 14 personas'],['btn2','Contar un enredo nuevo']]},
+ {id:'C13',k:'ph',t:'Enredo de comunidad',r:'/comunidad/nuevo',n:'Mismo camino, pero dice quién habla por el grupo y a cuántos afecta.',b:[['top2','Comunidad'],['h','¿De quién es el enredo?'],['inp','Junta, conjunto o barrio'],['inp','¿A cuántas personas afecta?'],['inp','Quién lo reporta'],['btn','Contarle a Desi']]},
  {id:'C14',k:'ph',t:'Página del enredo de comunidad',r:'/c/:numero',n:'Para compartir por enlace. Quien llega se suma con un toque.',b:[['top','De comunidad'],['h','No pasa el camión de la basura'],['p','Barrio El Rincón · 14 personas se han sumado'],['box','Le toca a','La empresa de aseo y la alcaldía local.'],['btn','A mí también'],['btn2','Compartir'],['p','Ver los pasos del grupo']]},
  {id:'C15',hu:'P2',k:'ph',t:'Sin certeza y fuera de alcance',r:'estado',n:'Dos salidas honestas: remitir a una persona, o decir que eso no lo orienta.',b:[['top','Desi'],['d','No tengo certeza de a quién le toca. Prefiero no adivinar.'],['box','Habla con una persona','Casa de Justicia de Suba, a 1,2 km.'],['btn','Cómo llegar'],['d','Con eso no te puedo orientar, pero sí con enredos de convivencia, arriendo, deudas…']]},
- {id:'C16',k:'ph',t:'Ayuda',r:'/ayuda',n:'Qué es, qué no hace y qué pasa con los datos.',b:[['top','Ayuda'],['h','Qué hace Desenredo'],['p','Te orienta y te deja los pasos listos.'],['h','Qué no hace'],['p','No da asesoría jurídica, no envía por ti, no te representa.'],['h','Tus datos'],['p','Qué guardamos y cómo borrarlos.'],['tabs',2]]}
+ {id:'C16',k:'ph',t:'Ayuda',r:'/ayuda',n:'Qué es, qué no hace y qué pasa con los datos.',b:[['top2','Ayuda'],['h','Qué hace Desenredo'],['p','Te orienta y te deja los pasos listos.'],['h','Qué no hace'],['p','No da asesoría jurídica, no envía por ti, no te representa.'],['h','Tus datos'],['p','Qué guardamos y cómo borrarlos.']]}
  ]},
 {n:'02',t:'Aplicación del gobierno',p:'Web de escritorio para la entidad, con ingreso institucional. Ve todos los enredos sin datos personales y los convierte en mapas y alertas.',
  nav:[['Menú',['Panorama','Mapa','Enredos','Comunidades','Alertas','Rutas','Calidad','Ajustes']],['Bajar',['Enredos','Un enredo']]],

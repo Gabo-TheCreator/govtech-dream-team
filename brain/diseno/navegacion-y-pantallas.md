@@ -17,13 +17,13 @@ Reportado → Aclarado con Desi → Con plan → En marcha → Respondido → De
 
 ## 01 · Aplicación del ciudadano
 
-Web para celular, sin usuario ni contraseña. Se conversa con Desi por texto, nota de voz, foto o video, o hablando como en una llamada. Menú de abajo: **Desi · Mis enredos · Ayuda**.
+Web para celular, sin usuario ni contraseña. Se conversa con Desi por texto, nota de voz, foto o video, o hablando como en una llamada. Menú, arriba a la derecha: **Desi (enredo nuevo) · Mis enredos · Ayuda**.
 
 | # | Pantalla | Ruta | Qué hace | HU |
 |---|---|---|---|---|
-| C1 | Inicio | `/` | Una pregunta, «Cuéntame tu enredo», y dos formas de responder: escribir o hablar | P1 |
-| C2 | Conversación con Desi | `/enredo/nuevo` | Desi baja el tono, pregunta una cosa a la vez y deja el enredo definido | P1 |
-| C3 | Llamada con Desi | `/enredo/nuevo?modo=voz` | Ida y vuelta por voz; lo dicho queda escrito | |
+| C1 | Inicio: la conversación, vacía | `/` | Es la misma pantalla de la conversación, sin mensajes. Se empieza ahí mismo: con el primer mensaje nace un enredo nuevo | P1 |
+| C2 | La conversación, en curso | `/` (la misma pantalla) | Desi baja el tono, pregunta una cosa a la vez y deja el enredo definido | P1 |
+| C3 | Llamada con Desi | `/` (botón de llamar) | Ida y vuelta por voz; se abre desde la conversación y lo dicho queda escrito ahí | |
 | C4 | Urgente | estado | Si hay riesgo para la vida: llamar al 123 o al cuadrante, antes que el plan | P2 |
 | C5 | Tu plan | `/e/:numero` | A quién le toca, por qué, de dónde sale, y los pasos con su botón | P2 |
 | C6 | Dónde queda | `/e/:numero/sede` | La sede competente más cercana, horario, qué llevar, llamar y cómo llegar | P3 |
