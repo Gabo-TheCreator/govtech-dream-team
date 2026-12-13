@@ -164,7 +164,7 @@ Un conector para quien ya usa un asistente. No tiene pantallas propias: son cinc
 
 ### La cédula · decisión de producto (domingo 13 de diciembre, 12:43 a. m.)
 
-Gabriel y Juan Felipe. Reemplaza la propuesta de las 12:35 a. m. Falta que la confirmen ingeniería y el abogado.
+Gabriel y Juan Felipe. Reemplaza la propuesta de las 12:35 a. m. Falta cuadrarla con ingeniería: hoy Desi pide nombre y cédula solo al radicar (regla G16 de sus [guardrails](../agente/desi/guardrails.md)).
 
 - **Lo urgente va por la vía rápida y queda 100 % anónimo.** Desi no pide nada: muestra el 123 y ya. Solo después, y si la persona quiere, el enredo se asocia a su cédula (historia 1, paso 3).
 - **Al resto, Desi le pide la cédula,** para dejar el enredo a nombre de alguien (C25). La pide conversando y después de orientar, para no frenar la respuesta. Si ya venía en el relato, no la pregunta.
@@ -178,7 +178,7 @@ Gabriel y Juan Felipe. Reemplaza la propuesta de las 12:35 a. m. Falta que la co
 - **«Si sigues usando el servicio, aceptas» no se recomienda.** La guía del equipo lo dice con la norma leída: la autorización debe ser previa, expresa e informada, por un medio que se pueda consultar después, y el silencio nunca vale (Ley 1581, arts. 3 y 9; Decreto 1377, art. 7). Un toque en «Acepto» deja esa prueba; seguir escribiendo, no.
 - **El 123 se ve desde antes de aceptar.** Nadie en peligro tiene que aceptar nada para ver a quién llamar.
 - **Lo sensible se autoriza en el momento, también en la conversación.** Si la persona cuenta algo de salud o de violencia, Desi le pide ese permiso ahí, como dice el paso 4 de la guía. Si dice que no, igual se le da la puerta. Así no hace falta una segunda casilla al inicio.
-- **Diferencia con la guía:** la guía pide una pantalla de aviso antes del chat, con dos casillas sin marcar. Aquí es un mensaje de Desi con un botón. Que eso sea suficiente lo confirma el abogado.
+- **Diferencia con la guía:** la guía pide una pantalla de aviso antes del chat, con dos casillas sin marcar. Aquí es un mensaje de Desi con un botón. Que eso sea suficiente lo confirma Juan Felipe, como abogado del equipo.
 - Con la cédula en el flujo, el texto del aviso tiene que decir para qué se pide.
 
 ## Por decidir
@@ -199,8 +199,9 @@ La decisión «solo enrutamos, sin seguimiento» cambia cosas que hoy están esc
 | [brain/01, decisión 4](../01-decisiones.md) y [brain/02](../02-solucion-tecnica.md) | Cuatro capas; la cuarta es el seguimiento | Quedarían tres capas: a quién le toca, dónde queda y la petición lista |
 | [Historias de usuario, HU-04](../05-historias-usuario.md) | Consultar el siguiente paso y el seguimiento (P5) | Pasa a ser «vuelve a la misma conversación»: sin seguimiento del trámite, pero con el chat abierto |
 | [Acuerdos de identidad](../../docs/2026-12-12-acuerdos-identidad-y-datos.md) | Correo de Desenredo en copia para capturar la respuesta de la entidad; consulta con cédula y número de desenredo | Ya no haría falta leer respuestas, y no hay pantalla de consultar |
-| [Guía de habeas data](../../docs/2026-12-13-habeas-data-paso-a-paso.md) | Para la demo: orientar sin pedir cédula, nombre ni celular, y no guardar el relato | Sigue la diferencia. Decisión de producto: lo urgente queda anónimo y al resto Desi le pide la cédula, después de orientar. Y la conversación queda guardada. Falta que lo vea el abogado |
+| [Guía de habeas data](../../docs/2026-12-13-habeas-data-paso-a-paso.md) | Para la demo: orientar sin pedir cédula, nombre ni celular, y no guardar el relato | Sigue la diferencia. Decisión de producto: lo urgente queda anónimo y al resto Desi le pide la cédula, después de orientar. Y la conversación queda guardada. Lo confirma Juan Felipe, como abogado del equipo |
 | [brain/06, taxonomía](../06-taxonomia-y-ruteo.md) | No pedir nombre, fecha de nacimiento ni cédula para orientar | Se respeta: la cédula se pide después del plan, nunca para orientar |
+| [Guardrails de Desi, G16](../agente/desi/guardrails.md) | Datos solo cuando hacen falta: nombre y cédula solo al radicar. Ya está construido así | La decisión de producto pide la cédula a todo enredo que no sea urgente, después del plan, y dice que la petición no tiene que llevarla. Coinciden en que va después de orientar; falta cuadrar el momento con ingeniería |
 | [Consenso, alcance de la demo](../../docs/2026-12-12-consenso-final.md) | Casos de comunidad en el roadmap | Aquí la historia 12 está diseñada; falta decidir si se construye para la demo |
 
 Falta que el equipo lo confirme, sobre todo ingeniería, para no construir seguimiento.
