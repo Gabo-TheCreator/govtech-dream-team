@@ -8,37 +8,59 @@ Las etiquetas **P1 a P5** son las pantallas de las [historias de usuario](../05-
 
 ## El ciclo de vida de un enredo
 
-Reportado → Aclarado con Desi → Con plan → **Cerrado**.
+Reportado → Aclarado con Desi → Con plan → **Enrutado**.
 
-- **Solo enrutamos.** Desenredo no hace seguimiento ni acompañamiento del proceso. El enredo se cierra cuando la persona da el paso y queda enrutada; lo que siga es directo con la entidad. (Decisión de producto de la sesión del sábado en la noche; ver «Lo que choca con el repo», abajo.)
+- **Solo enrutamos.** Desenredo no hace seguimiento ni acompañamiento del proceso con la entidad. (Decisión de producto de la sesión del sábado en la noche; ver «Lo que choca con el repo», abajo.)
+- **La conversación queda abierta.** Nada de «caso cerrado»: la persona puede volver a ese mismo chat, pedir más información o contar qué pasó, y Desi sigue con el contexto que ya tiene.
+- **Se guarda solo.** El enredo nace con el primer mensaje; no hay botón de guardar ni pantalla de consultar.
 - **Confirmar antes de actuar.** Toda acción con efecto en el mundo que no se puede deshacer, como llamar o enviar, se confirma con un botón, en el chat y en la conversación hablada.
 - **Urgente** es una burbuja en la conversación; puede aparecer en cualquier momento y va antes que todo.
 - **Sin certeza:** Desi no adivina, remite a una persona.
-- **Individual o de comunidad:** el mismo ciclo.
 
 ## 01 · Aplicación del ciudadano
 
-Web para celular, sin usuario ni contraseña. **Dos interfaces y nada más:** el chat, donde Desi responde con burbujas que traen sus botones, y la agéntica, donde se habla con Desi como en una llamada. Lo más limpia posible: entre menos botones, mejor. **Navegación:** menú de tres rayas arriba a la izquierda, que abre un panel lateral con las páginas y los enredos anteriores (son conversaciones). Sin barra de pestañas.
+Web para celular, sin usuario ni contraseña. **Dos interfaces y nada más:** el chat, donde Desi responde con burbujas que traen sus botones, y la agéntica, donde se habla con Desi como en una llamada. Lo más limpia posible: entre menos botones, mejor.
+
+**Navegación:** menú de tres rayas arriba a la izquierda, que abre un panel lateral con las páginas y los enredos de la persona (son conversaciones). Sin barra de pestañas.
+
+Está organizada en dos historias de usuario y un grupo de piezas comunes.
+
+### Historia 1 · Un enredo individual: el vecino con la música a todo volumen
+
+| Paso | # | Pantalla | Ruta | Qué pasa | HU |
+|---|---|---|---|---|---|
+| 1 | C1 | Llega: la conversación, vacía | `/` | Desi, «Cuéntame tu enredo» y el campo de texto con audio y adjuntar. Con el primer mensaje el enredo se crea y se guarda solo | P1 |
+| 2 | C2 | Cuenta su enredo | `/` (la misma pantalla) | Desi baja el tono y pregunta una cosa a la vez. Recibe texto, audio, imagen, video o ubicación | P1 |
+| 3 | C5 | Recibe el plan, como burbuja | `/` (dentro de la conversación) | A quién le toca, de dónde sale y los pasos, cada uno con su botón | P2 |
+| 4 | C17 | Da el paso: confirma antes de actuar | `/` (dentro de la conversación) | Burbuja de confirmación antes de llamar o enviar: «Sí, llamar» o «Ahora no» | |
+| 5 | C10 | Vuelve a la misma conversación | `/` (el mismo chat) | Ya quedó enrutada, pero puede volver, pedir más información o contar qué pasó; Desi sigue con el contexto | |
+
+### Historia 2 · Un enredo de comunidad: el pliego de la junta
+
+La entrada se parte en dos: **crear** un enredo al que otros se van a sumar, o **sumarse** a uno que ya existe.
+
+| Camino | # | Pantalla | Ruta | Qué pasa |
+|---|---|---|---|---|
+| Entrada | C13 | Crear o sumarme | `/comunidad` (desde el menú lateral) | Dos botones: crear uno para mi comunidad, o sumarme a uno que ya existe |
+| Crear | C19 | Cuenta el enredo y adjunta el pliego | `/` (la misma conversación) | Se adjunta el pliego de peticiones; Desi lo lee y pregunta lo que falte |
+| Crear | C20 | El plan del pliego, por entidad | `/` (dentro de la conversación) | El pliego no va a una sola puerta: cada petición se enruta a la entidad que le toca, con sus acciones |
+| Crear | C14 | Invita a su comunidad | `/` (dentro de la conversación) | Desi entrega el enlace para compartir y muestra cuántos se han sumado |
+| Sumarme | C21 | Un enredo que ya existe | `/c/:numero` (llega por el enlace) | Ve de qué se trata y se suma con un botón |
+| Sumarme | C22 | Lo veo desde mi cuenta | `/` (en «Mis enredos») | El enredo de la comunidad aparece entre los suyos: ve el plan y su ciclo de vida, y puede preguntarle a Desi |
+
+### Piezas comunes a las dos historias
 
 | # | Pantalla | Ruta | Qué hace | HU |
 |---|---|---|---|---|
-| C1 | Inicio: la conversación, vacía | `/` | Lo más limpio posible: Desi, «Cuéntame tu enredo» y el campo de texto con audio y adjuntar (imagen, video, audio o ubicación). Sin sugerencias. **Con el primer mensaje el enredo se crea y se guarda solo** | P1 |
-| C2 | La conversación, en curso | `/` (la misma pantalla) | Desi pregunta una cosa a la vez y responde con **burbujas accionables**: cada una trae su botón para llamar, ir o enviar | P1 |
-| C3 | Interfaz agéntica: hablar con Desi | `/` («Llamar», arriba a la derecha) | El segundo camino: ida y vuelta por voz. Tres controles y nada más: el menú, el botón para hablar y la equis para volver al chat. Lo dicho queda escrito en la conversación; un paso para tomar llega como una sola burbuja | |
-| C5 | El plan, como burbuja | `/` (dentro de la conversación) | A quién le toca, de dónde sale y los pasos, cada uno con su botón | P2 |
+| C3 | Interfaz agéntica: hablar con Desi | `/` («Llamar», arriba a la derecha) | Ida y vuelta por voz. Tres controles: el menú, el botón para hablar y la equis para volver al chat | |
+| C18 | Confirmar antes de actuar, hablando | `/` (interfaz agéntica) | Un solo botón para confirmar antes de llamar o enviar | |
 | C6 | Burbuja: dónde queda | `/` (dentro de la conversación) | La sede competente más cercana, con mapa, horario, qué llevar, cómo llegar y llamar | P3 |
 | C7 | Burbuja: tu petición lista | `/` (dentro de la conversación) | El borrador; los cambios se le piden a Desi; se abre en el correo de la persona y ella lo envía | P4 |
-| C17 | Confirmar antes de actuar, en el chat | `/` (dentro de la conversación) | Burbuja de confirmación antes de llamar o enviar: «Sí, llamar» o «Ahora no» | |
-| C18 | Confirmar antes de actuar, hablando | `/` (interfaz agéntica) | Lo mismo por voz: un solo botón para confirmar | |
-| C10 | Cierre: ya quedaste enrutado | `/` (dentro de la conversación) | Al dar el paso, el enredo se cierra. Lo que siga se averigua directo con la entidad | |
-| C11 | Consultar | `/consultar` | Abrir en otro celular un enredo que ya existe: número de desenredo y la llave | |
-| C12 | Menú lateral: páginas y mis enredos | las tres rayas | Enredo nuevo, los enredos anteriores (al tocar uno se abre su chat), enredo de comunidad, «tengo un número» y ayuda. Muestra los de este celular; los demás se traen con el número de desenredo | |
-| C13 | Enredo de comunidad | `/comunidad/nuevo` | Quién habla por el grupo y a cuántos afecta; después, la misma conversación | |
-| C14 | Página del enredo de comunidad | `/c/:numero` | Para compartir por enlace; quien llega se suma | |
-| C15 | Otras burbujas de Desi | `/` (dentro de la conversación) | Lo urgente (va primero y en rojo, con llamar al 123 y al cuadrante), cuando no tiene certeza y cuando el tema no es de justicia | P2 |
+| C15 | Otras burbujas de Desi | `/` (dentro de la conversación) | Lo urgente (va primero y en rojo), cuando no tiene certeza y cuando el tema no es de justicia | P2 |
+| C12 | Menú lateral: páginas y mis enredos | las tres rayas | Enredo nuevo, los enredos de la persona (propios y de comunidad), enredo de comunidad y ayuda | |
 | C16 | Ayuda | `/ayuda` | Qué es, qué no hace y qué pasa con los datos | |
 
-La C9 (Guardar) se eliminó: guardar es automático, no una opción. La C4 (Urgente) y la C8 (Llamar) se eliminaron como pantallas: lo urgente es una burbuja y llamar es un botón que marca directo. El plan (C5), la sede (C6) y la petición (C7) ya no son páginas: son burbujas dentro de la conversación. Los códigos no se renumeran.
+Se eliminaron como pantallas: C4 (Urgente, ahora es una burbuja), C8 (Llamar, es un botón que marca directo), C9 (Guardar, es automático) y C11 (Consultar, no va). Los códigos no se renumeran.
 
 ## 02 · Aplicación del gobierno
 
@@ -68,7 +90,7 @@ La misma conversación, sin instalar nada.
 | W2 | Cuenta tu enredo | Texto, nota de voz o foto; si falta algo, una pregunta con botones | P1 |
 | W3 | Tu plan | A quién le toca y los pasos: llamar, ubicación de la sede, la petición como documento | P2 |
 | W4 | Tu número de desenredo | El enredo se guarda solo desde el primer mensaje; Desi entrega el número y el enlace para volver a verlo | |
-| W5 | Confirmar y cerrar | Botón para confirmar antes de llamar o enviar. Al dar el paso, el enredo se cierra | |
+| W5 | Confirmar antes de actuar | Botón para confirmar antes de llamar o enviar. Después la conversación sigue abierta, con su contexto | |
 
 Palabras que entiende: `nuevo`, `mis enredos`, `ayuda`.
 
@@ -86,13 +108,13 @@ Un conector para quien ya usa un asistente. No tiene pantallas propias: son cinc
 
 ## Lo mínimo para que la historia cierre
 
-- **Ciudadano:** la conversación (C1 y C2) con sus burbujas (C5, C6, C7 y C15), la confirmación (C17) y el cierre (C10).
+- **Ciudadano:** la historia 1 completa (C1, C2, C5, C17 y C10) y, de la historia 2, crear con pliego y el plan por entidad (C13, C19 y C20).
 - **Gobierno:** G2, G3 y G4.
-- **WhatsApp:** W1 a W5, la misma conversación hasta confirmar y cerrar.
+- **WhatsApp:** W1 a W5, la misma conversación hasta confirmar la acción.
 
 ## Por decidir
 
-- **La llave para consultar.** En esta sesión se habló de celular y correo. Los [Acuerdos de identidad](../../docs/2026-12-12-acuerdos-identidad-y-datos.md) dicen cédula más número de desenredo, y advierten que celular y correo no son secretos.
+- **Cómo vuelve la persona a sus enredos en otro celular**, ahora que no hay pantalla de consultar.
 - **Permiso de datos y contacto.** El enredo se guarda solo desde el primer mensaje. Falta decidir cómo se da el permiso de datos (los [Acuerdos](../../docs/2026-12-12-acuerdos-identidad-y-datos.md) hablan de un check antes del primer mensaje) y cuándo se pide el contacto.
 - **Mascota y símbolo.** El cóndor y el nudo: cuál va dónde.
 
@@ -103,8 +125,9 @@ La decisión «solo enrutamos, sin seguimiento» cambia cosas que hoy están esc
 | Dónde | Qué dice | Qué cambiaría |
 |---|---|---|
 | [brain/01, decisión 4](../01-decisiones.md) y [brain/02](../02-solucion-tecnica.md) | Cuatro capas; la cuarta es el seguimiento | Quedarían tres capas: a quién le toca, dónde queda y la petición lista |
-| [Historias de usuario, HU-04](../05-historias-usuario.md) | Consultar el siguiente paso y el seguimiento (P5) | Pasa a ser el cierre: enrutado, y lo que siga con la entidad |
-| [Acuerdos de identidad](../../docs/2026-12-12-acuerdos-identidad-y-datos.md) | Correo de Desenredo en copia para capturar la respuesta de la entidad | Ya no haría falta leer respuestas |
+| [Historias de usuario, HU-04](../05-historias-usuario.md) | Consultar el siguiente paso y el seguimiento (P5) | Pasa a ser «vuelve a la misma conversación»: sin seguimiento del trámite, pero con el chat abierto |
+| [Acuerdos de identidad](../../docs/2026-12-12-acuerdos-identidad-y-datos.md) | Correo de Desenredo en copia para capturar la respuesta de la entidad; consulta con cédula y número de desenredo | Ya no haría falta leer respuestas, y no hay pantalla de consultar |
+| [Consenso, alcance de la demo](../../docs/2026-12-12-consenso-final.md) | Casos de comunidad en el roadmap | Aquí la historia 2 está diseñada; falta decidir si se construye para la demo |
 
 Falta que el equipo lo confirme, sobre todo ingeniería, para no construir seguimiento.
 
