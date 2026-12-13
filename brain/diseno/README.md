@@ -13,6 +13,8 @@ Diagramas **estáticos y editables** de las cuatro pantallas principales de la d
 
 - **[`navegacion-y-pantallas.md`](navegacion-y-pantallas.md)** y **[`mapa-de-pantallas.html`](mapa-de-pantallas.html)** — Propuesta de producto: rutas, navegación y un wireframe por pantalla de los cuatro productos (aplicación del ciudadano, aplicación del gobierno, Desi por WhatsApp y Desenredo para asistentes).
 
+- **[`historias-de-usuario-doce-enredos.md`](historias-de-usuario-doce-enredos.md)** — Propuesta de producto: las doce historias de usuario de los doce enredos de prueba, qué burbujas usa cada uno y lo que cambia frente al mapa anterior. La aplicación del ciudadano queda en cuatro pantallas y diez burbujas.
+
 - **[`sistema/`](sistema/README.md)** — Sistema de diseño de Desenredo v0.1 (**propuesta**): logo, tokens de color y tipografía, reglas de uso y voz.
 
 ## Reglas de estos mockups
