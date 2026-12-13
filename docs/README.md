@@ -12,6 +12,7 @@ tags: [indice]
 
 - [Producto: casos de prueba, pantallas y requisitos](producto-casos-de-prueba-y-requisitos.md): las 11 historias que contamos en la planificación, lo que además va a probar el jurado, las 12 pantallas que salen de ahí y la lista de cumplimiento del hackatón.
 - [Lo que sabemos hasta ahora](2026-12-12-insights-de-las-dos-reuniones.md): qué pide el reto, qué producto definimos, piezas A a J y cruce con el jurado. Empezar aquí.
+- [Insights del feedback del juez](2026-12-13-insights-feedback-del-juez.md): qué aprobó, qué pidió cambiar antes de entregar (si Desenredo envía el correo por la persona necesita un poder) y la idea de negocio que dejó.
 - [Consenso del equipo](2026-12-12-consenso-final.md): lo decidido, lo que choca entre documentos y lo pendiente.
 - [Acuerdos de identidad y datos (12-dic, 8 p. m.)](2026-12-12-acuerdos-identidad-y-datos.md): cédula como llave, WhatsApp como identidad, consulta con cédula y número de desenredo, copia al correo de Desenredo, cóndor; riesgos.
 - [Alineación del repo (12-dic, 7:30 p. m.)](2026-12-12-alineacion-del-repo.md): qué subió cada quien, qué choca con Desenredo por WhatsApp y qué falta definir.
@@ -23,6 +24,7 @@ tags: [indice]
 - [Apertura del track de Justicia](transcripciones/2026-12-12-apertura-reto-justicia.md): lo que dijeron jurados y mentores, limpio, para citar frases.
 - [Planificación del equipo, por tema](transcripciones/2026-12-12-planificacion-por-tema.md): la reunión de 1:00 a 2:05 p. m. ordenada por tema.
 - [Conversación con el jurado del Ministerio de Justicia](transcripciones/2026-12-12-conversacion-jurado-minjusticia.md): Juan le presenta la idea a Gabriel (15 min, Whisper con hablantes). Reemplaza al `.txt` del celular para citar.
+- [Feedback del juez sobre la demo](transcripciones/2026-12-13-feedback-del-juez-minjusticia.md): la reunión del domingo 13 con Gabriel, del Ministerio de Justicia (23 min, transcripción automática con hablantes sin verificar).
 
 ## Referencia
 
