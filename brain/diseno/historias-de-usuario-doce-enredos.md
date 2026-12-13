@@ -11,7 +11,7 @@
 - **Dos pantallas dejaron de serlo:** la entrada de comunidad (C13) y «sumarme» (C21) ahora son la misma conversación.
 - **Los doce enredos se escribieron sobre la versión anterior del mapa.** Aquí cambian tres cosas: no hay «guardar tu enredo» (C9), no hay «en qué va» (C10) y los tres botones fijos pasan a ser una línea. El detalle está en [«Lo que cambia»](#lo-que-cambia-frente-a-los-doce-enredos-escritos).
 - **Main no tenía las decisiones del sábado en la noche.** «Solo enrutamos», «se guarda solo» y las dos historias quedaron en la rama después de que se mezcló el PR 16. Entran con este PR.
-- **Conocer a la persona se hace en el chat** (decisión del domingo, 12:27 a. m.). Desi arma la ficha con lo que la persona cuenta y solo pide la cédula, conversando y después del plan (C25). Choca con la guía de habeas data del equipo, que recomienda una demo sin cédula.
+- **Conocer a la persona se hace en el chat** (decisión del domingo). Desi arma la ficha con lo que la persona cuenta. **Lo urgente queda 100 % anónimo;** al resto Desi le pide la cédula, conversando y después del plan (C25). El detalle y la recomendación para el aviso de datos están en [navegación y pantallas](navegacion-y-pantallas.md#la-cédula-y-el-aviso-de-datos).
 - **Por decidir, Gabriel y Juan Felipe:** «¿te sirvió?» en una línea o en tres botones, si llamar al 123 pide una segunda confirmación, y la cédula frente a la guía de habeas data.
 
 ---
@@ -54,8 +54,8 @@ Cada una dice quién es la persona, qué quiere y para qué; qué ve, en orden; 
 
 **Como** persona que está en peligro ahora, **quiero** ver de una vez a quién llamar, **para** pedir ayuda sin tener que contar nada más.
 
-- **Ve:** la burbuja urgente, con un solo botón.
-- **Queda lista cuando:** la burbuja sale primero y sin pedir datos; sale igual si lo demás falla; ese turno no trae plan ni preguntas; cuando la persona vuelve a escribir, sigue como la historia 2.
+- **Ve:** la burbuja urgente, con un solo botón → ya a salvo, dónde queda la Comisaría → después, si quiere, deja el enredo a su nombre.
+- **Queda lista cuando:** va por la vía rápida y queda anónimo; la burbuja sale primero y sin pedir datos; sale igual si lo demás falla; ese turno no trae plan ni preguntas; cuando la persona vuelve a escribir, sigue como la historia 2.
 
 ### 2 · La cuota y los gritos, ya a salvo
 
@@ -75,7 +75,7 @@ Cada una dice quién es la persona, qué quiere y para qué; qué ve, en orden; 
 
 **Como** vecino que no puede dormir, **quiero** saber qué hacer ahora y qué hacer para que no se repita, **para** resolverlo sin pelear con el vecino.
 
-- **Ve:** cuenta su enredo y Desi pregunta la localidad → plan de tres pasos → deja su cédula en el chat → confirmar antes de llamar → dónde queda la Inspección → vuelve a la misma conversación cuando el ruido se repite. La petición lista, si la quiere.
+- **Ve:** cuenta su enredo y Desi pregunta la localidad → plan de tres pasos → Desi le pide la cédula → confirmar antes de llamar → dónde queda la Inspección → vuelve a la misma conversación cuando el ruido se repite. La petición lista, si la quiere.
 - **Queda lista cuando:** llamar a la Policía sale como burbuja normal, no roja; la llamada se confirma con un botón; la sede es la que le toca por localidad, no la más cercana.
 - Es el **recorrido completo de un enredo individual.**
 
@@ -165,7 +165,7 @@ Los doce enredos citan las pantallas C1 a C16 que estaban en main. El mapa cambi
 
 | En los doce enredos | En el mapa de hoy | Por qué |
 |---|---|---|
-| C9, «guardar tu enredo», con datos opcionales al final | No existe. El enredo nace con el primer mensaje | Se guarda solo. El único dato que se pide es la cédula, en el chat y después del plan |
+| C9, «guardar tu enredo», con datos opcionales al final | No existe. El enredo nace con el primer mensaje | Se guarda solo. Desi pide la cédula en el chat, después del plan; lo urgente queda anónimo |
 | C10, «en qué va», con el estado «En marcha» | No existe. La persona vuelve a la misma conversación; el último estado es «Enrutado» | Solo enrutamos |
 | Aviso el día 15 hábil si la entidad no responde | No va en la aplicación. El plazo se dice en el plan, con su artículo | Solo enrutamos |
 | Tres botones fijos debajo de cada respuesta | Una línea, «¿Te sirvió?». Solo el «No» abre los motivos y «quiero hablar con una persona» | Menos botones. Por decidir |
@@ -189,5 +189,5 @@ El contrato v1 ya trae casi todo: el texto, una pregunta, una acción primaria y
 
 - **«¿Te sirvió?» en una línea, o los tres botones fijos** del [flujo en dos vías](../../docs/2026-12-12-flujo-comunicacion-dos-vias.md). El mapa trae la línea.
 - **Llamar al 123 sin segunda confirmación.** El mapa lo trae así: el botón rojo abre el marcador de una vez. Las demás llamadas y los envíos sí se confirman.
-- **La cédula frente a la guía de habeas data.** La [guía](../../docs/2026-12-13-habeas-data-paso-a-paso.md) recomienda que la demo no pida cédula ni guarde el relato, y advierte del riesgo de atar a una cédula el relato de una víctima de violencia. El mapa la pide en el chat, después del plan, y no en lo urgente. Falta decidir si es obligatoria o se puede decir «ahora no», si se pide en enredos de violencia y qué texto de autorización va antes del primer mensaje.
+- **El aviso de datos:** un mensaje de Desi con un botón dentro de la conversación (recomendación), en vez de la pantalla con dos casillas de la guía de habeas data. Y qué cuenta como urgente para quedar anónimo. Está en [navegación y pantallas](navegacion-y-pantallas.md#la-cédula-y-el-aviso-de-datos).
 - Las cinco decisiones que ya trae el documento de los doce enredos, entre ellas el nombre de la inspección. El mapa dice «Inspección de Policía».
