@@ -17,7 +17,7 @@ Reportado → Aclarado con Desi → Con plan → En marcha → Respondido → De
 
 ## 01 · Aplicación del ciudadano
 
-Web para celular, sin usuario ni contraseña. Se conversa con Desi por texto, nota de voz, foto o video, o hablando como en una llamada. Menú, arriba a la derecha: **Desi (enredo nuevo) · Mis enredos · Ayuda**.
+Web para celular, sin usuario ni contraseña. Se conversa con Desi por texto, nota de voz, foto o video, o hablando como en una llamada. **Navegación:** menú de tres rayas arriba a la izquierda, que abre un panel lateral con las páginas y los enredos anteriores (son conversaciones). Sin barra de pestañas.
 
 | # | Pantalla | Ruta | Qué hace | HU |
 |---|---|---|---|---|
@@ -32,7 +32,7 @@ Web para celular, sin usuario ni contraseña. Se conversa con Desi por texto, no
 | C9 | Guardar tu enredo | `/e/:numero/guardar` | Datos y autorización, después de orientar. Aquí nace el número de desenredo | |
 | C10 | En qué va | `/e/:numero` | La línea de tiempo del enredo | P5 |
 | C11 | Consultar | `/consultar` | Volver sin cuenta: número de desenredo y la llave | |
-| C12 | Mis enredos | `/mis-enredos` | La lista, con los números tapados y el estado | |
+| C12 | Menú lateral: páginas y mis enredos | las tres rayas | Enredo nuevo, los enredos anteriores (al tocar uno se abre su chat), enredo de comunidad, «tengo un número» y ayuda. Muestra los de este celular; los demás se traen con el número de desenredo | |
 | C13 | Enredo de comunidad | `/comunidad/nuevo` | Quién habla por el grupo y a cuántos afecta; después, la misma conversación | |
 | C14 | Página del enredo de comunidad | `/c/:numero` | Para compartir por enlace; quien llega se suma | |
 | C15 | Sin certeza y fuera de alcance | estado | Remitir a una persona, o decir que eso no lo orienta | P2 |
@@ -40,7 +40,7 @@ Web para celular, sin usuario ni contraseña. Se conversa con Desi por texto, no
 
 ## 02 · Aplicación del gobierno
 
-Web de escritorio para la entidad, con ingreso institucional. Ve los enredos sin datos personales. Menú lateral: **Panorama · Mapa · Enredos · Comunidades · Alertas · Rutas · Calidad · Ajustes**.
+Web de escritorio para la entidad, con ingreso institucional. Ve los enredos sin datos personales. **Navegación:** el mismo patrón del ciudadano. Las tres rayas, arriba a la izquierda, abren el panel lateral: **Panorama · Mapa · Enredos · Comunidades · Alertas · Rutas · Calidad · Ajustes**, y lo que se abrió hace poco.
 
 | # | Pantalla | Ruta | Qué hace |
 |---|---|---|---|
@@ -54,6 +54,7 @@ Web de escritorio para la entidad, con ingreso institucional. Ve los enredos sin
 | G8 | Rutas | `/admin/rutas` | La tabla que decide a quién le toca, con su norma y quién la validó |
 | G9 | Calidad de Desi | `/admin/calidad` | Cuánto acierta, medido con casos de prueba |
 | G10 | Ajustes y exportar | `/admin/ajustes` | Personas y roles, y la salida a Excel |
+| G11 | Menú lateral | las tres rayas | Las páginas y los enredos abiertos hace poco |
 
 ## 03 · Desi por WhatsApp
 
