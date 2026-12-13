@@ -27,6 +27,12 @@ async function manejarPorHTTP(entrada) {
     session_id: entrada.session_id,
     autorizacion_datos: entrada.autorizacion_datos === true,
   };
+  // Geolocalizacion del navegador (solo si la persona dio permiso). El front la pasa en
+  // entrada.coords = {lat,lng}. Es exclusivo de la web (WhatsApp no da coords). jurismil la
+  // usa para armar el link de mapa a la sede mas cercana; nunca se guarda sin consentimiento.
+  if (entrada.coords && typeof entrada.coords.lat === "number" && typeof entrada.coords.lng === "number") {
+    payload.coords = { lat: entrada.coords.lat, lng: entrada.coords.lng };
+  }
   let d;
   try {
     const r = await fetch(RUTA, {
