@@ -23,8 +23,9 @@ La fuente de verdad del ruteo es [`../../06-taxonomia-y-ruteo.md`](../../06-taxo
 | [`eval/`](eval/casos.test.mjs) | Los 60 casos del banco con respuesta esperada + 20 variantes de contraste, dentro del GATE. Etiquetas = propuesta, a revisar. | **Ejecutable** |
 | [`adr/ADR-002-modelo-gemini.md`](adr/ADR-002-modelo-gemini.md) | Gemini como respaldo (adaptador listo, no elegido). | Respaldo |
 | [`adr/ADR-003-clasificador-jev.md`](adr/ADR-003-clasificador-jev.md) | Jev (TypeSafe) clasifica con preguntas sí/no + umbral + tabla de reglas; Luna solo redacta. | Aceptado, sin medir latencia |
+| [`croma/`](croma/README.md) | Precarga de Croma (normas del Gestor Normativo y contactos SIGEP) a un caché versionado; Desi lo lee sin red. Script para correr en el Mac con `CROMA_API_KEY`. | **Ejecutable** (probado con respuestas simuladas; falta la corrida real) |
 | [`guardrails.md`](guardrails.md) | 15 reglas: qué responde y qué no, dónde vive cada una y cómo se prueba. | Propuesta |
-| [`seguridad.md`](seguridad.md) | Inyección de instrucciones, identidad, Ley 1581, logs, abuso. | Propuesta (validar con abogado) |
+| [`seguridad.md`](seguridad.md) | Inyección de instrucciones, identidad, Ley 1581, logs, abuso. | Propuesta |
 | [`conversacion.md`](conversacion.md) | Personalidad de Desi (tú, cercano, empatía de una línea, al grano) y plantillas de WhatsApp. | Decidido el tono; plantillas propuesta |
 
 ## Flujo de decisión
@@ -66,7 +67,7 @@ Pendientes que salen de esto: el contrato de extracción no tiene campo para «f
 3. **Implementar el adaptador real** de Responses API con la misma interfaz que `ejemplo/responses-adapter.mock.mjs`, respetando ADR-001 (`store:false`, `OPENAI_API_KEY` solo servidor, `text.format` strict compatible con `contratos/extraccion.schema.json`).
 4. **Catálogo verificado:** reemplazar `ejemplo/catalogo.mjs` por consultas **SOLO LECTURA y parametrizadas** a `cai_publicos` (ClickHouse). Nunca `cai_candidatos_osm`.
 5. **Mantener `DESI_ENABLED=false`** hasta que el GATE pase con el adaptador real sobre los 8 fixtures (y los que agregues).
-6. **No** conectar Croma/Firecrawl desde el chat: solo ingestión pública supervisada, fuera del camino crítico, validada con Adela antes.
+6. **No** conectar Croma/Firecrawl desde el chat: solo ingestión pública supervisada, fuera del camino crítico. Croma ya entra así: precarga una vez a [`croma/cache.json`](croma/README.md) y Desi lee solo el caché.
 
 ## Ownership de Freddy
 

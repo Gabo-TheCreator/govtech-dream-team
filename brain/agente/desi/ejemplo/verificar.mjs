@@ -189,3 +189,5 @@ import "./gemini-adapter.test.mjs"; // adaptador Gemini con fetch falso
 import "./openai-adapter.test.mjs"; // adaptador GPT-6 Luna con fetch falso
 import "../servicio/servidor.test.mjs"; // servicio HTTP /v1/desi/procesar
 import "./jev-adapter.test.mjs"; // clasificador Jev (TypeSafe) con fetch falso
+import "../croma/precargar.test.mjs"; // Croma: precarga con respuestas simuladas + caché en Desi
+import "./escalamiento.test.mjs"; // escalamiento "la policía ya vino" + datos solo cuando hacen falta

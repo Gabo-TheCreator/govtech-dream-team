@@ -49,7 +49,7 @@ Estructura: Ciudad y fecha / Señores / Asunto / Hechos (numerados) /
 Petición (numerada) / Fundamento / Notificaciones / Firma.
 Al pie, esta línea fija: "Favor responder con copia a {correo_desenredo}."
 No afirmes que la persona tiene derecho a un resultado. No pongas plazos de
-respuesta: los agrega el sistema con su fuente (validar con abogado).
+respuesta: los agrega el sistema con su fuente.
 ```
 
-Por qué los marcadores [I]: los datos personales **no viajan al modelo**. El modelo redacta con marcadores y el servidor pone la cédula y la dirección al final, ya en el documento que ve solo la persona. Menos datos en un tercero es lo que pide la Ley 1581 (validar con abogado) y es lo que va a preguntar Johanna.
+Por qué los marcadores [I]: los datos personales **no viajan al modelo**. El modelo redacta con marcadores y el servidor pone la cédula y la dirección al final, ya en el documento que ve solo la persona. Menos datos en un tercero es lo que pide la Ley 1581 y es lo que va a preguntar Johanna.

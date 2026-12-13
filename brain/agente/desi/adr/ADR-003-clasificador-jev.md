@@ -40,6 +40,7 @@ pero es generación de texto, más lenta, y su certeza no se ve.
 | R-J6 | peligro `si` y no "a salvo" | `senal_peligro_actual = true` → R01 |
 | R-J7 | datos personales `abierta` | se trata como PII (más cuidado) |
 | R-J8 | menor con probabilidad baja | `desconocido`, nunca `no`: no mencionarlo no prueba que no haya |
+| R-J9 | ya acudió a la autoridad con certeza | `intentos_previos = si` → escalamiento (querella); si no, `desconocido` |
 
 También se agregó al motor la regla **R09a**: si la seguridad quedó en duda, Desi
 pregunta antes de mandar el caso a una puerta de baja urgencia. Aplica a todos los
@@ -73,6 +74,6 @@ no calidad de clasificación.
 - Jev no extrae `subtipos`, `hechos_observables` ni `tono` (quedan vacíos o `null`);
   el motor actual no los usa para decidir.
 - Revisar con TypeSafe dónde procesan y cuánto guardan los relatos (Ley 1581:
-  transferencia internacional). **Validar con abogado.**
+  transferencia internacional).
 - El filtro local de riesgo (`riesgo.mjs`) sigue corriendo ANTES de Jev: si Jev
   falla o tarda, los P0 explícitos no dependen de él.

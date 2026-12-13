@@ -1,0 +1,854 @@
+{
+ "_nota": "Qué se precarga de Croma. Normas: hoja Fuentes de docs/base-nivel2-a-que-puerta-toco-2026-12-12.xlsx (artículos de la hoja Base) + normas que usa Desi (artículos = propuesta). Entidades: SIGEP; debe_contener = palabras que el nombre oficial debe tener para aceptar el resultado sin revisión.",
+ "normas": [
+  {
+   "clave": "ley-142-de-1994",
+   "nombre": "Ley 142 de 1994",
+   "tipo": "ley",
+   "numero": "142",
+   "anio": 1994,
+   "gestor_i": "2752",
+   "articulos": [
+    "79",
+    "152",
+    "153",
+    "154",
+    "159"
+   ],
+   "usada_por": [
+    "N2-001",
+    "N2-002"
+   ]
+  },
+  {
+   "clave": "decreto-1369-de-2020",
+   "nombre": "Decreto 1369 de 2020",
+   "tipo": "decreto",
+   "numero": "1369",
+   "anio": 2020,
+   "gestor_i": "143509",
+   "articulos": [
+    "1"
+   ],
+   "usada_por": [
+    "N2-002"
+   ]
+  },
+  {
+   "clave": "ley-715-de-2001",
+   "nombre": "Ley 715 de 2001",
+   "tipo": "ley",
+   "numero": "715",
+   "anio": 2001,
+   "gestor_i": "4452",
+   "articulos": [
+    "5",
+    "6",
+    "7",
+    "43",
+    "44",
+    "76"
+   ],
+   "usada_por": [
+    "N2-003",
+    "N2-009",
+    "N2-010",
+    "N2-011"
+   ]
+  },
+  {
+   "clave": "decreto-381-de-2012",
+   "nombre": "Decreto 381 de 2012",
+   "tipo": "decreto",
+   "numero": "381",
+   "anio": 2012,
+   "gestor_i": "66321",
+   "articulos": [
+    "2",
+    "6"
+   ],
+   "usada_por": [
+    "N2-004",
+    "N2-018"
+   ]
+  },
+  {
+   "clave": "decreto-0223-de-2023",
+   "nombre": "Decreto 0223 de 2023",
+   "tipo": "decreto",
+   "numero": "0223",
+   "anio": 2023,
+   "gestor_i": "204303",
+   "articulos": [],
+   "usada_por": []
+  },
+  {
+   "clave": "ley-1610-de-2013",
+   "nombre": "Ley 1610 de 2013",
+   "tipo": "ley",
+   "numero": "1610",
+   "anio": 2013,
+   "gestor_i": "51147",
+   "articulos": [
+    "1",
+    "3"
+   ],
+   "usada_por": [
+    "N2-005",
+    "N2-007"
+   ]
+  },
+  {
+   "clave": "decreto-ley-4108-de-2011",
+   "nombre": "Decreto Ley 4108 de 2011",
+   "tipo": "decreto ley",
+   "numero": "4108",
+   "anio": 2011,
+   "gestor_i": "44622",
+   "articulos": [
+    "5",
+    "6"
+   ],
+   "usada_por": [
+    "N2-005",
+    "N2-006"
+   ]
+  },
+  {
+   "clave": "decreto-1080-de-2021",
+   "nombre": "Decreto 1080 de 2021",
+   "tipo": "decreto",
+   "numero": "1080",
+   "anio": 2021,
+   "gestor_i": "170746",
+   "articulos": [
+    "3",
+    "4",
+    "19"
+   ],
+   "usada_por": [
+    "N2-008"
+   ]
+  },
+  {
+   "clave": "ley-1122-de-2007",
+   "nombre": "Ley 1122 de 2007",
+   "tipo": "ley",
+   "numero": "1122",
+   "anio": 2007,
+   "gestor_i": "22600",
+   "articulos": [
+    "36",
+    "38",
+    "41"
+   ],
+   "usada_por": [
+    "N2-008"
+   ]
+  },
+  {
+   "clave": "decreto-2269-de-2023",
+   "nombre": "Decreto 2269 de 2023",
+   "tipo": "decreto",
+   "numero": "2269",
+   "anio": 2023,
+   "gestor_i": "227750",
+   "articulos": [
+    "3"
+   ],
+   "usada_por": [
+    "N2-011"
+   ]
+  },
+  {
+   "clave": "decreto-3573-de-2011",
+   "nombre": "Decreto 3573 de 2011",
+   "tipo": "decreto",
+   "numero": "3573",
+   "anio": 2011,
+   "gestor_i": "64920",
+   "articulos": [
+    "2",
+    "3"
+   ],
+   "usada_por": [
+    "N2-012"
+   ]
+  },
+  {
+   "clave": "decreto-376-de-2020",
+   "nombre": "Decreto 376 de 2020",
+   "tipo": "decreto",
+   "numero": "376",
+   "anio": 2020,
+   "gestor_i": "109154",
+   "articulos": [
+    "1"
+   ],
+   "usada_por": [
+    "N2-012"
+   ]
+  },
+  {
+   "clave": "ley-99-de-1993",
+   "nombre": "Ley 99 de 1993",
+   "tipo": "ley",
+   "numero": "99",
+   "anio": 1993,
+   "gestor_i": "297",
+   "articulos": [
+    "31",
+    "72"
+   ],
+   "usada_por": [
+    "N2-013",
+    "N2-014"
+   ]
+  },
+  {
+   "clave": "ley-685-de-2001",
+   "nombre": "Ley 685 de 2001",
+   "tipo": "ley",
+   "numero": "685",
+   "anio": 2001,
+   "gestor_i": "9202",
+   "articulos": [
+    "306"
+   ],
+   "usada_por": [
+    "N2-015"
+   ]
+  },
+  {
+   "clave": "decreto-4134-de-2011",
+   "nombre": "Decreto 4134 de 2011",
+   "tipo": "decreto",
+   "numero": "4134",
+   "anio": 2011,
+   "gestor_i": "44599",
+   "articulos": [
+    "3",
+    "4"
+   ],
+   "usada_por": [
+    "N2-016"
+   ]
+  },
+  {
+   "clave": "decreto-714-de-2012",
+   "nombre": "Decreto 714 de 2012",
+   "tipo": "decreto",
+   "numero": "714",
+   "anio": 2012,
+   "gestor_i": "68361",
+   "articulos": [
+    "3"
+   ],
+   "usada_por": [
+    "N2-017"
+   ]
+  },
+  {
+   "clave": "decreto-2363-de-2015",
+   "nombre": "Decreto 2363 de 2015",
+   "tipo": "decreto",
+   "numero": "2363",
+   "anio": 2015,
+   "gestor_i": "67314",
+   "articulos": [
+    "3",
+    "4"
+   ],
+   "usada_por": [
+    "N2-019",
+    "N2-020"
+   ]
+  },
+  {
+   "clave": "decreto-2353-de-2019",
+   "nombre": "Decreto 2353 de 2019",
+   "tipo": "decreto",
+   "numero": "2353",
+   "anio": 2019,
+   "gestor_i": "104632",
+   "articulos": [],
+   "usada_por": [
+    "N2-021"
+   ]
+  },
+  {
+   "clave": "decreto-ley-2893-de-2011",
+   "nombre": "Decreto Ley 2893 de 2011",
+   "tipo": "decreto ley",
+   "numero": "2893",
+   "anio": 2011,
+   "gestor_i": "64476",
+   "articulos": [
+    "13",
+    "14",
+    "19"
+   ],
+   "usada_por": [
+    "N2-022",
+    "N2-032"
+   ]
+  },
+  {
+   "clave": "decreto-714-de-2024",
+   "nombre": "Decreto 714 de 2024",
+   "tipo": "decreto",
+   "numero": "714",
+   "anio": 2024,
+   "gestor_i": "241056",
+   "articulos": [],
+   "usada_por": []
+  },
+  {
+   "clave": "decreto-ley-3571-de-2011",
+   "nombre": "Decreto Ley 3571 de 2011",
+   "tipo": "decreto ley",
+   "numero": "3571",
+   "anio": 2011,
+   "gestor_i": "66356",
+   "articulos": [
+    "1",
+    "2"
+   ],
+   "usada_por": [
+    "N2-023"
+   ]
+  },
+  {
+   "clave": "decreto-4165-de-2011",
+   "nombre": "Decreto 4165 de 2011",
+   "tipo": "decreto",
+   "numero": "4165",
+   "anio": 2011,
+   "gestor_i": "44678",
+   "articulos": [
+    "3",
+    "4",
+    "12"
+   ],
+   "usada_por": [
+    "N2-024"
+   ]
+  },
+  {
+   "clave": "decreto-1292-de-2021",
+   "nombre": "Decreto 1292 de 2021",
+   "tipo": "decreto",
+   "numero": "1292",
+   "anio": 2021,
+   "gestor_i": "172490",
+   "articulos": [
+    "1",
+    "2",
+    "19"
+   ],
+   "usada_por": [
+    "N2-025"
+   ]
+  },
+  {
+   "clave": "ley-2200-de-2022",
+   "nombre": "Ley 2200 de 2022",
+   "tipo": "ley",
+   "numero": "2200",
+   "anio": 2022,
+   "gestor_i": "177869",
+   "articulos": [
+    "4"
+   ],
+   "usada_por": [
+    "N2-026",
+    "N2-032"
+   ]
+  },
+  {
+   "clave": "decreto-1985-de-2013",
+   "nombre": "Decreto 1985 de 2013",
+   "tipo": "decreto",
+   "numero": "1985",
+   "anio": 2013,
+   "gestor_i": "66707",
+   "articulos": [
+    "2",
+    "3"
+   ],
+   "usada_por": [
+    "N2-027"
+   ]
+  },
+  {
+   "clave": "ley-1801-de-2016",
+   "nombre": "Ley 1801 de 2016",
+   "tipo": "ley",
+   "numero": "1801",
+   "anio": 2016,
+   "gestor_i": "80538",
+   "articulos": [
+    "27",
+    "33",
+    "53",
+    "206",
+    "223"
+   ],
+   "usada_por": [
+    "N2-028",
+    "N2-029",
+    "desi:R04 convivencia/ruido"
+   ]
+  },
+  {
+   "clave": "ley-1551-de-2012",
+   "nombre": "Ley 1551 de 2012",
+   "tipo": "ley",
+   "numero": "1551",
+   "anio": 2012,
+   "gestor_i": "48267",
+   "articulos": [
+    "29"
+   ],
+   "usada_por": []
+  },
+  {
+   "clave": "decreto-003-de-2021",
+   "nombre": "Decreto 003 de 2021",
+   "tipo": "decreto",
+   "numero": "003",
+   "anio": 2021,
+   "gestor_i": "154406",
+   "articulos": [],
+   "usada_por": [
+    "N2-029"
+   ]
+  },
+  {
+   "clave": "ley-136-de-1994",
+   "nombre": "Ley 136 de 1994",
+   "tipo": "ley",
+   "numero": "136",
+   "anio": 1994,
+   "gestor_i": "329",
+   "articulos": [
+    "91",
+    "178"
+   ],
+   "usada_por": [
+    "N2-029",
+    "N2-030"
+   ]
+  },
+  {
+   "clave": "decreto-25-de-2014",
+   "nombre": "Decreto 25 de 2014",
+   "tipo": "decreto",
+   "numero": "25",
+   "anio": 2014,
+   "gestor_i": "68763",
+   "articulos": [
+    "15"
+   ],
+   "usada_por": [
+    "N2-031",
+    "N2-033"
+   ]
+  },
+  {
+   "clave": "decreto-ley-262-de-2000",
+   "nombre": "Decreto Ley 262 de 2000",
+   "tipo": "decreto ley",
+   "numero": "262",
+   "anio": 2000,
+   "gestor_i": "40618",
+   "articulos": [
+    "7"
+   ],
+   "usada_por": [
+    "N2-031"
+   ]
+  },
+  {
+   "clave": "decreto-1152-de-2022",
+   "nombre": "Decreto 1152 de 2022",
+   "tipo": "decreto",
+   "numero": "1152",
+   "anio": 2022,
+   "gestor_i": "189147",
+   "articulos": [],
+   "usada_por": []
+  },
+  {
+   "clave": "ley-1755-de-2015",
+   "nombre": "Ley 1755 de 2015",
+   "tipo": "ley",
+   "numero": "1755",
+   "anio": 2015,
+   "gestor_i": "65334",
+   "articulos": [
+    "13",
+    "14",
+    "21"
+   ],
+   "usada_por": [
+    "N2-034",
+    "desi:derecho de petición"
+   ]
+  },
+  {
+   "clave": "decreto-626-de-2026",
+   "nombre": "Decreto 626 de 2026",
+   "tipo": "decreto",
+   "numero": "626",
+   "anio": 2026,
+   "gestor_i": "276816",
+   "articulos": [
+    "1",
+    "35"
+   ],
+   "usada_por": [
+    "N2-035"
+   ]
+  },
+  {
+   "clave": "decreto-987-de-2012",
+   "nombre": "Decreto 987 de 2012",
+   "tipo": "decreto",
+   "numero": "987",
+   "anio": 2012,
+   "gestor_i": "66335",
+   "articulos": [
+    "1",
+    "2"
+   ],
+   "usada_por": [
+    "N2-036"
+   ]
+  },
+  {
+   "clave": "ley-2126-de-2021",
+   "nombre": "Ley 2126 de 2021",
+   "tipo": "ley",
+   "numero": "2126",
+   "anio": 2021,
+   "gestor_i": null,
+   "articulos": [],
+   "usada_por": [
+    "desi:R03 comisarías de familia"
+   ]
+  },
+  {
+   "clave": "ley-820-de-2003",
+   "nombre": "Ley 820 de 2003",
+   "tipo": "ley",
+   "numero": "820",
+   "anio": 2003,
+   "gestor_i": null,
+   "articulos": [],
+   "usada_por": [
+    "desi:arriendo"
+   ]
+  },
+  {
+   "clave": "ley-1098-de-2006",
+   "nombre": "Ley 1098 de 2006",
+   "tipo": "ley",
+   "numero": "1098",
+   "anio": 2006,
+   "gestor_i": null,
+   "articulos": [],
+   "usada_por": [
+    "desi:niñez"
+   ]
+  },
+  {
+   "clave": "ley-1257-de-2008",
+   "nombre": "Ley 1257 de 2008",
+   "tipo": "ley",
+   "numero": "1257",
+   "anio": 2008,
+   "gestor_i": null,
+   "articulos": [],
+   "usada_por": [
+    "desi:violencias contra la mujer"
+   ]
+  }
+ ],
+ "entidades": [
+  {
+   "clave": "alcaldia-mayor-bogota",
+   "query": "alcaldia mayor de bogota",
+   "municipality": "Bogotá",
+   "debe_contener": [
+    "alcaldia",
+    "bogota"
+   ]
+  },
+  {
+   "clave": "secretaria-gobierno-bogota",
+   "query": "secretaria distrital de gobierno",
+   "municipality": "Bogotá",
+   "debe_contener": [
+    "secretaria",
+    "gobierno"
+   ]
+  },
+  {
+   "clave": "secretaria-seguridad-bogota",
+   "query": "secretaria distrital de seguridad convivencia y justicia",
+   "municipality": "Bogotá",
+   "debe_contener": [
+    "seguridad",
+    "justicia"
+   ]
+  },
+  {
+   "clave": "personeria-bogota",
+   "query": "personeria de bogota",
+   "municipality": "Bogotá",
+   "debe_contener": [
+    "personeria"
+   ]
+  },
+  {
+   "clave": "secretaria-integracion-social-bogota",
+   "query": "secretaria distrital de integracion social",
+   "municipality": "Bogotá",
+   "debe_contener": [
+    "integracion",
+    "social"
+   ]
+  },
+  {
+   "clave": "secretaria-mujer-bogota",
+   "query": "secretaria distrital de la mujer",
+   "municipality": "Bogotá",
+   "debe_contener": [
+    "mujer"
+   ]
+  },
+  {
+   "clave": "secretaria-salud-bogota",
+   "query": "secretaria distrital de salud",
+   "municipality": "Bogotá",
+   "debe_contener": [
+    "salud"
+   ]
+  },
+  {
+   "clave": "secretaria-educacion-bogota",
+   "query": "secretaria educacion",
+   "municipality": "Bogotá",
+   "debe_contener": [
+    "educacion"
+   ]
+  },
+  {
+   "clave": "car-cundinamarca",
+   "query": "corporacion autonoma regional de cundinamarca",
+   "municipality": null,
+   "debe_contener": [
+    "autonoma",
+    "cundinamarca"
+   ]
+  },
+  {
+   "clave": "policia-nacional",
+   "query": "direccion general de la policia nacional",
+   "municipality": null,
+   "debe_contener": [
+    "direccion",
+    "general",
+    "policia"
+   ]
+  },
+  {
+   "clave": "fiscalia",
+   "query": "fiscalia general de la nacion",
+   "municipality": null,
+   "debe_contener": [
+    "fiscalia"
+   ]
+  },
+  {
+   "clave": "icbf",
+   "query": "instituto colombiano de bienestar familiar",
+   "municipality": null,
+   "debe_contener": [
+    "bienestar",
+    "familiar"
+   ]
+  },
+  {
+   "clave": "defensoria-del-pueblo",
+   "query": "defensoria del pueblo",
+   "municipality": null,
+   "debe_contener": [
+    "defensoria",
+    "pueblo"
+   ]
+  },
+  {
+   "clave": "procuraduria-general-de-la-nacion",
+   "query": "procuraduria general de la nacion",
+   "municipality": null,
+   "debe_contener": [
+    "procuraduria",
+    "general",
+    "nacion"
+   ]
+  },
+  {
+   "clave": "ministerio-del-interior",
+   "query": "ministerio del interior",
+   "municipality": null,
+   "debe_contener": [
+    "ministerio",
+    "interior"
+   ]
+  },
+  {
+   "clave": "ministerio-del-trabajo",
+   "query": "ministerio del trabajo",
+   "municipality": null,
+   "debe_contener": [
+    "ministerio",
+    "trabajo"
+   ]
+  },
+  {
+   "clave": "superintendencia-de-servicios-publicos-domiciliarios",
+   "query": "superintendencia de servicios publicos domiciliarios",
+   "municipality": null,
+   "debe_contener": [
+    "superintendencia",
+    "servicios",
+    "publicos"
+   ]
+  },
+  {
+   "clave": "ministerio-de-minas-y-energia",
+   "query": "ministerio de minas y energia",
+   "municipality": null,
+   "debe_contener": [
+    "ministerio",
+    "minas",
+    "energia"
+   ]
+  },
+  {
+   "clave": "ministerio-de-vivienda-ciudad-y-territorio",
+   "query": "ministerio de vivienda ciudad y territorio",
+   "municipality": null,
+   "debe_contener": [
+    "ministerio",
+    "vivienda",
+    "ciudad"
+   ]
+  },
+  {
+   "clave": "ministerio-de-ambiente-y-desarrollo-sostenible",
+   "query": "ministerio de ambiente y desarrollo sostenible",
+   "municipality": null,
+   "debe_contener": [
+    "ministerio",
+    "ambiente",
+    "desarrollo"
+   ]
+  },
+  {
+   "clave": "autoridad-nacional-de-licencias-ambientales",
+   "query": "autoridad nacional de licencias ambientales",
+   "municipality": null,
+   "debe_contener": [
+    "autoridad",
+    "licencias",
+    "ambientales"
+   ]
+  },
+  {
+   "clave": "agencia-nacional-de-tierras",
+   "query": "agencia nacional de tierras",
+   "municipality": null,
+   "debe_contener": [
+    "agencia",
+    "tierras"
+   ]
+  },
+  {
+   "clave": "agencia-nacional-de-mineria",
+   "query": "agencia nacional de mineria",
+   "municipality": null,
+   "debe_contener": [
+    "agencia",
+    "mineria"
+   ]
+  },
+  {
+   "clave": "agencia-nacional-de-hidrocarburos",
+   "query": "agencia nacional de hidrocarburos",
+   "municipality": null,
+   "debe_contener": [
+    "agencia",
+    "hidrocarburos"
+   ]
+  },
+  {
+   "clave": "ministerio-de-agricultura-y-desarrollo-rural",
+   "query": "ministerio de agricultura y desarrollo rural",
+   "municipality": null,
+   "debe_contener": [
+    "ministerio",
+    "agricultura",
+    "desarrollo"
+   ]
+  },
+  {
+   "clave": "agencia-nacional-de-infraestructura",
+   "query": "agencia nacional de infraestructura",
+   "municipality": null,
+   "debe_contener": [
+    "agencia",
+    "infraestructura"
+   ]
+  },
+  {
+   "clave": "instituto-nacional-de-vias",
+   "query": "instituto nacional de vias",
+   "municipality": null,
+   "debe_contener": [
+    "instituto",
+    "vias"
+   ]
+  },
+  {
+   "clave": "superintendencia-nacional-de-salud",
+   "query": "superintendencia nacional de salud",
+   "municipality": null,
+   "debe_contener": [
+    "superintendencia",
+    "salud"
+   ]
+  },
+  {
+   "clave": "ministerio-de-educacion-nacional",
+   "query": "ministerio de educacion nacional",
+   "municipality": null,
+   "debe_contener": [
+    "ministerio",
+    "educacion"
+   ]
+  },
+  {
+   "clave": "departamento-administrativo-para-la-prosperidad-social",
+   "query": "departamento administrativo para la prosperidad social",
+   "municipality": null,
+   "debe_contener": [
+    "departamento",
+    "administrativo",
+    "prosperidad"
+   ]
+  }
+ ]
+}

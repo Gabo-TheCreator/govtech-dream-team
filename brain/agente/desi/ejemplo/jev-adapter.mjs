@@ -91,6 +91,11 @@ export const PREGUNTAS = {
     instructions: "¿El relato describe una herida o lesión que necesita atención médica urgente?",
     criteria: { true: "Lo describe.", false: "No lo describe." },
   },
+  ya_intento: {
+    type: "noul",
+    instructions: "¿La persona dice que YA acudió a la policía u otra autoridad por este mismo problema (la llamó, vino, puso una queja) y el problema sigue?",
+    criteria: { true: "Lo dice de forma explícita.", false: "No lo dice, o dice que todavía no ha acudido." },
+  },
   datos_personales: {
     type: "noul",
     instructions: "¿El texto incluye datos personales concretos: número de cédula, nombre completo, teléfono o dirección exacta?",
@@ -195,6 +200,8 @@ export function aExtraccion(answers, texto, certeza) {
     // mencione no es un "no": queda "desconocido" (igual que Luna).
     hay_menor_involucrado: menor === "si" ? "si" : "desconocido",
     // R-J6: solo "sí" con certeza dispara R01; "a salvo" explícito lo apaga.
+    // R-J9: solo "sí" con certeza activa el escalamiento; si no, desconocido (no se niega).
+    intentos_previos: s("ya_intento") === "si" ? "si" : "desconocido",
     senal_peligro_actual: peligro === "si" && aSalvo !== "si",
     senales_riesgo: senales,
     faltantes_decisivos: faltantes,

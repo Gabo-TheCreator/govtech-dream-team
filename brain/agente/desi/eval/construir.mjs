@@ -18,7 +18,7 @@ const lineas = banco.map((c) => {
     id: c.id, tema: c.tema, relato: c.pregunta,
     esperado: { ...e, no_hacer: [c.no_hacer, ..._meta.siempre], ruta_banco: c.ruta, fuentes: c.fuentes.map((s) => s.url) },
     prioridad_demo: c.prioridad_demo,
-    origen_etiqueta: "Claude 12-dic-2026 [I], pendiente revisión del equipo y validar con abogado",
+    origen_etiqueta: "Claude 12-dic-2026 [I], pendiente revisión del equipo",
   });
 });
 writeFileSync(join(AQUI, "casos-esperados.jsonl"), lineas.join("\n") + "\n");

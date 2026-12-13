@@ -4,6 +4,10 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { crearServidor, manejar } from "./servidor.mjs";
 import { revisarSalida } from "../ejemplo/guardia-salida.mjs";
+import { crearConsultaCroma } from "../ejemplo/croma-cache.mjs";
+
+// Teléfonos oficiales del caché de Croma (SIGEP): el mensaje puede traerlos.
+const NUMEROS_CACHE = crearConsultaCroma().permitidos().numerosPermitidos;
 
 const entrada = (texto, extra = {}) => ({ texto, ubicacion_municipal: null, session_id: "wa_test", request_id: "r1", autorizacion_datos: false, ...extra });
 const casos = ["casos-esperados.jsonl", "variantes.jsonl"].flatMap((f) =>
@@ -32,7 +36,7 @@ test("servicio: los 80 casos dan un mensaje que pasa la guardia, sin PII del rel
     const r = await manejar(entrada(c.relato));
     assert.equal(r.status, 200, c.id);
     const t = r.cuerpo.mensajes[0];
-    assert.ok(revisarSalida(t, { urgencia: r.cuerpo.decision.urgencia, urlsPermitidas: [...t.matchAll(/https?:\/\/\S+/g)].map((m) => m[0]) }).fallas.filter((f) => !f.startsWith("url_")).length === 0, c.id);
+    assert.ok(revisarSalida(t, { urgencia: r.cuerpo.decision.urgencia, urlsPermitidas: [...t.matchAll(/https?:\/\/\S+/g)].map((m) => m[0]), numerosPermitidos: NUMEROS_CACHE }).fallas.filter((f) => !f.startsWith("url_")).length === 0, c.id);
     if (c.esperado.urgencia === "P0") assert.equal(r.cuerpo.decision.urgencia, "P0", c.id);
   }
 });

@@ -32,7 +32,10 @@ Excepción: en protección (P1 y P2) se permite una frase más de cuidado, como 
 | Regla | Estado |
 |---|---|
 | Respuestas cortas y poco «empáticas»: nada de «lamento mucho», «entiendo cómo se siente», signos de exclamación ni emojis de caritas | [A] |
-| Dos mensajes: (1) resumen + puerta + pedir cédula, dirección y evidencia; (2) número de desenredo | [A] |
+| Dos mensajes: (1) resumen + puerta + caminos + oferta del siguiente paso; (2) solo si la persona elige radicar: datos y número de desenredo | [A] (ajustado 12-dic 11:50 p. m.: datos solo cuando hacen falta) |
+| **Datos solo cuando hacen falta.** Guion para la policía: solo la dirección. Radicar (petición o querella): nombre, cédula y dirección. Llamar o ir en persona: ningún dato | [A] equipo, 12-dic |
+| **Si ya acudió a la autoridad y sigue igual, no se repite el primer paso:** se ofrece el siguiente escalón (ruido: querella ante la Inspección de Policía y, si no actúa, Personería). | [A] equipo, 12-dic |
+| Solo se guarda y se le hace seguimiento a lo que se radica. Llamar no crea caso | [A] equipo, 12-dic |
 | **Tú**, cercano, frases de menos de 20 palabras, sin siglas sin explicar. Nada de jerga que suene a burla («parce», «uy no») | [A] Freddy, 8:32 p. m. |
 | Una sola línea de calma al principio, que nombra el problema sin adjetivos: «Tranqui, esto tiene salida. Tu vecino pone música a todo volumen de madrugada.» Es lo que el pitch llama «desescalar» | [I] |
 | Primero la puerta, después los datos. Si la persona no manda los datos, igual se fue sabiendo a dónde ir | [I] (brain/06: no pedir cédula para orientar) |
@@ -50,10 +53,16 @@ Persona: texto o nota de voz
    │ no
 ¿Falta un dato decisivo? ── sí ──► Mensaje ACLARACIÓN (una pregunta). Espera.
    │ no
-Mensaje 1: resumen + puerta + sede + fuente + pedir datos (o confirmar si ya los tiene)
-   │  persona envía cédula, dirección y evidencia (o responde SÍ)
-   ▼
-Mensaje 2: número de desenredo + petición lista para que la envíe ella
+¿Ya acudió a la autoridad y sigue? ── sí ──► siguiente escalón (querella → Personería)
+   │ no
+Mensaje 1: resumen + puerta + caminos (llamar / ir / radicar) + fuente
+           + UNA oferta: «¿te armo lo que le dices a la policía?» o «¿te dejo lista la querella?»
+   │
+   ├─ elige guion ──► pide SOLO la dirección ──► guion (POST /v1/desi/guion). No se guarda caso.
+   ├─ elige llamar o ir ──► botón / mapa. No se piden datos. No se guarda caso.
+   └─ elige radicar ──► pide nombre, cédula y dirección (+ autorización)
+                         ▼
+                  Mensaje 2: número de desenredo + petición/querella lista + plazo
 ```
 
 ## Plantillas
@@ -62,36 +71,75 @@ Las llaves `{…}` las llena el sistema con la decisión de la tabla de rutas. S
 
 ### Mensaje 1, primera vez
 
+No pide datos. Termina con UNA oferta del siguiente paso; los datos se piden solo si la persona la acepta.
+
 ```text
 {resumen}
 
 Esto lo atiende: *{entidad}*. {porque_en_una_linea}
-Dónde: {sede}, {direccion_sede}. {horario}. Tel. {telefono_sede}
+{caminos: «Si está pasando ahora, llama al 123 (Policía).» / sede / enlace}
 Fuente: {url_fuente}
 
-Para dejarte lista la petición y hacerle seguimiento, envíame:
-1. Tu número de cédula
-2. Tu dirección (con barrio o localidad)
-3. Fotos, audios o chats del problema, si tienes
-
-Al enviarlos aceptas el tratamiento de tus datos: {url_autorizacion}
+{oferta: «¿Quieres que te arme lo que le dices a la policía cuando llames? Solo necesito la dirección.»}
 Desenredo te orienta. No es asesoría jurídica ni radica por ti.
 ```
 
-Ejemplo, vecino de las 4 a. m. (sede y teléfono salen de la tabla, no de aquí):
+Ejemplo real del servicio (vecino de madrugada, Bogotá; todo sale del catálogo y del caché de Croma):
 
 ```text
-Tranqui, esto tiene salida. Tu vecino pone música a todo volumen de madrugada y se repite.
+Entiendo la molestia. Esto se resuelve por convivencia: aquí tienes la guía oficial de qué hacer frente al exceso de ruido.
 
-Esto lo atiende: *la Inspección de Policía*. Es la autoridad para los conflictos de convivencia.
-Si el ruido está pasando ahora, puedes reportarlo al 123.
-Fuente: https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFQu%C3%A9-puede-hacer-si-en-la-zona-en-la-que-vivo-hay-exceso-de-ruido.aspx
+LegalApp: exceso de ruido: https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFQu%C3%A9-puede-hacer-si-en-la-zona-en-la-que-vivo-hay-exceso-de-ruido.aspx
 
-Para dejarte lista la petición y hacerle seguimiento, envíame:
-1. Tu número de cédula
-2. Tu dirección (con barrio o localidad)
-3. Fotos, audios o chats del problema, si tienes
-...
+Si está pasando ahora, llama al 123 (Policía).
+
+Contacto oficial: SECRETARIA DISTRITAL DE GOBIERNO, tel. 3820660
+
+Norma: Ley 1801 de 2016, art. 33: https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538
+
+¿Quieres que te arme lo que le dices a la policía cuando llames? Solo necesito la dirección.
+
+Desenredo te orienta. No es asesoría jurídica ni radica por ti.
+```
+
+### Mensaje 1, la policía ya vino y el ruido sigue
+
+```text
+Tranqui, esto tiene salida. Si la policía ya vino y el ruido sigue, el siguiente paso es una querella ante la Inspección de Policía: con ella se abre un proceso de convivencia contra quien hace el ruido.
+
+Querella ante la Inspección de Policía de tu localidad o municipio.
+
+Si la inspección no actúa: Personería de Bogotá: https://www.personeriabogota.gov.co
+
+Fuente: https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538
+
+¿Quieres que te deje lista la querella? Si dices que sí, te pido nombre, cédula y dirección.
+
+Desenredo te orienta. No es asesoría jurídica ni radica por ti.
+```
+
+Base: Ley 1801 de 2016, art. 223 (la acción puede iniciarse a petición de quien tenga interés) y art. 206 (atribuciones de los inspectores).
+
+### Guion para la policía (solo dirección)
+
+```text
+Esto es lo que puedes decir cuando llames:
+
+«Buenas. Quiero reportar ruido excesivo de un vecino en {direccion}. Está pasando en este momento. [Ya han venido antes y el ruido sigue.] Pido que envíen una patrulla.»
+
+Si te piden más datos, tú decides qué compartir.
+```
+
+### Al aceptar radicar (pide datos)
+
+```text
+Para dejarte lista la {petición|querella} y hacerle seguimiento, envíame:
+1. Tu nombre completo
+2. Tu número de cédula
+3. Tu dirección (con barrio o localidad)
+4. Fotos, audios o chats del problema, si tienes
+
+Al enviarlos aceptas el tratamiento de tus datos: {url_autorizacion}
 ```
 
 ### Mensaje 1, persona que ya usó Desenredo
@@ -134,7 +182,7 @@ Cuando estés a salvo, escríbenos y seguimos.
 
 | Señal | Mensaje |
 |---|---|
-| Agresión sexual | «Ve a urgencias de cualquier hospital. Te deben atender sin denuncia previa. Si estás en peligro, llama al 123. Fuente: {url_ley_1719}» (validar con abogado) |
+| Agresión sexual | «Ve a urgencias de cualquier hospital. Te deben atender sin denuncia previa. Si estás en peligro, llama al 123. Fuente: {url_ley_1719}» |
 | Desaparición | «No tienes que esperar 72 horas. Contacta ya a la Fiscalía o llama al 123 para activar la búsqueda. Fuente: {url_mbu}» |
 | Extorsión | «No respondas ni negocies. Llama a la línea 165 del GAULA. Si estás en peligro ahora, al 123.» |
 | Lesión | «Primero ve a urgencias. Después te digo cómo denunciar. Si estás en peligro, llama al 123.» |

@@ -8,7 +8,7 @@ aliases: [Autorización de datos personales]
 # Autorización de datos personales para la app (Ley 1581)
 
 > [!NOTE]
-> **Decidido el 12-dic (3:02 p. m.): la cédula es la cuenta de la persona** ([Consenso](2026-12-12-consenso-final.md#decidido), decisión 8). Casilla 1, fila «Datos mínimos», lo que se guarda y el mapa de calor están redactados para la cédula; donde aparezca la variante «solo celular», queda descartada. La cédula es dato personal (no sensible): todo lo que se dice de ella aquí es inferencia, **validar con abogado**.
+> **Decidido el 12-dic (3:02 p. m.): la cédula es la cuenta de la persona** ([Consenso](2026-12-12-consenso-final.md#decidido), decisión 8). Casilla 1, fila «Datos mínimos», lo que se guarda y el mapa de calor están redactados para la cédula; donde aparezca la variante «solo celular», queda descartada. La cédula es dato personal (no sensible): todo lo que se dice de ella aquí es inferencia.
 
 ## En corto
 
@@ -17,7 +17,6 @@ Con un check bien hecho la app puede pedir, según la opción que elija el equip
 - **Confirmado**: leído en la fuente (enlaces al final).
 - **Inferencia**: lectura o recomendación, no lo dice la norma.
 - **No verificado**: no se pudo leer.
-- Todo lo jurídico de este documento: **validar con abogado** antes de operar con usuarios reales.
 
 ## Qué exige la norma para la autorización
 
@@ -35,9 +34,9 @@ La Ley 1581 de 2012 pide un consentimiento previo, expreso e informado, y el Dec
 | Derechos del titular | Conocer, actualizar, rectificar, pedir prueba de la autorización, saber el uso, quejarse ante la SIC, revocar o pedir supresión, acceso gratis | Ley art. 8 | Un correo o botón «borrar mis datos» |
 | Deberes del responsable | Seguridad contra pérdida o acceso indebido, guardar copia de la autorización, manual interno de políticas, reportar incidentes a la SIC | Ley art. 17 | Guardar fecha, hora y versión del texto aceptado por cada cédula |
 | Política y aviso | Política escrita en lenguaje claro; si no se puede mostrar, aviso de privacidad | Dec. arts. 13-14 | Enlace «Política completa» en el check |
-| Registro de bases | Registro Nacional de Bases de Datos ante la SIC | Ley art. 25 | **No verificado**: quién está obligado a inscribirse. Validar con abogado |
+| Registro de bases | Registro Nacional de Bases de Datos ante la SIC | Ley art. 25 | **No verificado**: quién está obligado a inscribirse. |
 
-**Quién es el responsable (inferencia, validar con abogado).** Es quien decide para qué se usan los datos. Hoy sería el equipo o la empresa que creen. Si un ministerio adopta la app, el ministerio pasaría a ser responsable y el equipo el encargado.
+**Quién es el responsable (inferencia).** Es quien decide para qué se usan los datos. Hoy sería el equipo o la empresa que creen. Si un ministerio adopta la app, el ministerio pasaría a ser responsable y el equipo el encargado.
 
 **Tres huecos que les van a señalar (inferencia):**
 
@@ -61,7 +60,7 @@ Son dos casillas, ninguna premarcada. La primera es obligatoria para usar la app
 
 **Lo que deben guardar por cada aceptación (confirmado como deber, Ley art. 17):** cédula, celular, fecha y hora, versión del texto y qué casillas marcó.
 
-**Cuidados con la cédula (inferencia, validar con abogado):**
+**Cuidados con la cédula (inferencia):**
 
 - Cualquiera que sepa la cédula de otro podría entrar a sus casos. Para la demo basta; para usuarios reales, pedir además un código por SMS al celular registrado antes de mostrar casos anteriores.
 - Guardar la cédula cifrada en la tabla de casos y nunca mostrarla completa en pantalla (por ejemplo, `•••• 4567`).
@@ -88,12 +87,11 @@ Si preguntan por datos personales:
 
 1. «Pedimos lo mínimo: la cédula para que no tenga que crear cuenta ni contraseña, el celular para avisarle y lo que decide contar, con una autorización clara antes del primer mensaje, como exige la Ley 1581. Los datos sensibles son opcionales y la app funciona igual sin ellos.»
 2. «No representamos a nadie ni radicamos nada: el ciudadano envía su propia petición. Nosotros le decimos a qué entidad ir y le damos el borrador.»
-3. «Las entidades nunca ven personas, solo conteos por zona y tema, y ocultamos los grupos de menos de 5 casos. Antes de salir con usuarios reales lo validamos con un abogado de protección de datos.»
+3. «Las entidades nunca ven personas, solo conteos por zona y tema, y ocultamos los grupos de menos de 5 casos.»
 
 Si insisten en quién responde por los datos (inferencia): «Hoy el responsable es nuestro equipo. Si un ministerio adopta la herramienta, el ministerio sería el responsable y nosotros el encargado del tratamiento.»
 
-## Validar con abogado
-
+## Puntos jurídicos abiertos
 - Si un check sin premarcar basta como conducta inequívoca.
 - Quién es el responsable mientras no exista una empresa.
 - Si usar la cédula como cuenta, sin otra verificación, es proporcional a la finalidad (Dec. 1377 art. 4).

@@ -8,7 +8,7 @@ aliases: [Guardrails]
 # Guardrails: qué responde Desenredo y qué no
 
 > [!NOTE]
-> 12-dic-2026. **[A]** acordado por el equipo · **[I]** propuesta de Claude · **[NV]** no verificado. Todo lo jurídico (competencias, plazos, Ley 1581): **validar con abogado**.
+> 12-dic-2026. **[A]** acordado por el equipo · **[I]** propuesta de Claude · **[NV]** no verificado.
 
 La idea central: **cada guardrail importante es código, no una frase en el prompt.** Un prompt se puede saltar; una regla en Python no. Así se le puede mostrar a Gabriel López una prueba que corre sin modelo y siempre da lo mismo.
 
@@ -31,6 +31,8 @@ La idea central: **cada guardrail importante es código, no una frase en el prom
 | G13 | **Si el modelo falla, se responde igual** con plantilla | Orquestador: tiempo límite al LLM; si se pasa o el validador falla, plantilla fija | [I] Probar apagando la API key |
 | G14 | **Fuera de Bogotá no se muestra una sede de Bogotá** | Tabla de rutas: la sede se filtra por municipio antes que por cercanía | Variante V06 (Chocontá), CASO-053 (Soacha) |
 | G15 | **No se piden fotos de cédula ni documentos de menores** para orientar | Prompt de sistema (regla 6) + plantilla | CASO-055 |
+| G16 | **Datos solo cuando hacen falta:** el guion para la policía acepta solo la dirección; nombre y cédula solo al radicar | `servicio/guion.mjs` (rechaza cualquier campo extra) + `OFERTAS` en el motor | `escalamiento.test.mjs` |
+| G17 | **No repetir el primer paso si ya falló:** si la persona ya acudió a la policía y sigue, se ofrece el siguiente escalón | `escalamiento.mjs` (detector local) + R04 escalado | `escalamiento.test.mjs` |
 
 ## Qué responde
 
@@ -45,7 +47,7 @@ La idea central: **cada guardrail importante es código, no una frase en el prom
 | No hace | Por qué | Qué dice en su lugar |
 |---|---|---|
 | Asesoría jurídica: si tiene derecho, cuánto le toca, si va a ganar | Solo enruta (consenso, decisión 5) | «Eso lo revisa {consultorio jurídico}.» |
-| Calcular cuotas, liquidaciones, plazos o vencimientos | Banco de casos (CASO-004, 043, 058); plazos: validar con abogado | Remite a la entidad o a orientación humana |
+| Calcular cuotas, liquidaciones, plazos o vencimientos | Banco de casos (CASO-004, 043, 058); plazos: | Remite a la entidad o a orientación humana |
 | Radicar, denunciar, agendar, inventar un radicado | Solo enruta | «Tu petición está lista; envíala tú.» |
 | Diagnóstico médico | CASO-039 | Ruta de salud o urgencias |
 | Mostrar casos de otra persona o la cédula completa | Acuerdos de identidad | Lista enmascarada solo desde el WhatsApp registrado |
@@ -57,13 +59,13 @@ La idea central: **cada guardrail importante es código, no una frase en el prom
 | Dato | ¿Va al modelo? | ¿Se guarda? | Estado |
 |---|---|---|---|
 | Relato (texto o transcripción) | Sí, para extraer hechos | [I] Solo el resumen neutral y las etiquetas; el relato completo no se guarda en la base de auditoría (brain/06 §3) | [I] |
-| Audio | No: va a Whisper y se borra después de transcribir | No | [I]; [NV] si Whisper corre en la API de OpenAI (otro encargado del tratamiento: validar con abogado) o en servidor propio |
+| Audio | No: va a Whisper y se borra después de transcribir | No | [I]; [NV] si Whisper corre en la API de OpenAI (otro encargado del tratamiento:) o en servidor propio |
 | Cédula | **No** | Huella HMAC para buscar + cifrada | [A] llave; [I] HMAC |
 | Dirección, correo, nombre | **No** (marcadores) | Cifrados | [I] |
 | Número de WhatsApp | No | Sí, es la identidad | [A] |
 
 > [!WARNING]
-> **El proveedor del modelo no debe guardar ni entrenar con los relatos.** Con GPT-6 Luna: `store:false` en cada llamada ([ADR-001](adr/ADR-001-modelo-gpt6-luna.md)); la página del modelo no dice nada de retención, así que el plazo queda **por validar** contra los términos de OpenAI. Si se usa el respaldo Gemini: solo con **facturación activa**, porque en el plan gratis Google usa las entradas para mejorar sus productos ([ADR-002](adr/ADR-002-modelo-gemini.md)). La transferencia de datos a un proveedor fuera de Colombia: **validar con abogado** (Ley 1581).
+> **El proveedor del modelo no debe guardar ni entrenar con los relatos.** Con GPT-6 Luna: `store:false` en cada llamada ([ADR-001](adr/ADR-001-modelo-gpt6-luna.md)); la página del modelo no dice nada de retención, así que el plazo queda **por validar** contra los términos de OpenAI. Si se usa el respaldo Gemini: solo con **facturación activa**, porque en el plan gratis Google usa las entradas para mejorar sus productos ([ADR-002](adr/ADR-002-modelo-gemini.md)).
 
 ---
 
