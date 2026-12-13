@@ -16,6 +16,7 @@
 | `riesgo.mjs` | Filtro de riesgo local (P0/P1/P2) antes del modelo; `combinar()` solo sube urgencia. | ✅ |
 | `guardia-salida.mjs` | Revisa todo texto antes de WhatsApp (promesas, números/URLs fuera del catálogo, cédula, fuga de prompt). | ✅ |
 | `openai-adapter.mjs` | Adaptador **real** GPT-6 Luna (Responses API, strict, `store:false`). | ✅ con fetch falso; falta llamada real |
+| `jev-adapter.mjs` | Clasificador **Jev** (TypeSafe): preguntas sí/no + umbral + tabla de reglas (ADR-003). | ✅ con fetch falso; falta llamada real |
 | `gemini-adapter.mjs` | Adaptador de respaldo Gemini (ADR-002). | ✅ con fetch falso |
 | `probar-modelo.mjs` | Una llamada real con un relato sintético: `node --env-file=.env brain/agente/desi/ejemplo/probar-modelo.mjs`. | Requiere clave |
 | `prompt-redactor.es-CO.md` | Prompt del redactor (resumen de una línea + borrador de petición con marcadores). | Documento |

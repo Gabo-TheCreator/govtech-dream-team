@@ -22,6 +22,7 @@ La fuente de verdad del ruteo es [`../../06-taxonomia-y-ruteo.md`](../../06-taxo
 | [`servicio/`](servicio/README.md) | Servicio HTTP `POST /v1/desi/procesar` que llama el gateway de WhatsApp. Sin dependencias. | **Ejecutable** |
 | [`eval/`](eval/casos.test.mjs) | Los 60 casos del banco con respuesta esperada + 20 variantes de contraste, dentro del GATE. Etiquetas = propuesta, a revisar. | **Ejecutable** |
 | [`adr/ADR-002-modelo-gemini.md`](adr/ADR-002-modelo-gemini.md) | Gemini como respaldo (adaptador listo, no elegido). | Respaldo |
+| [`adr/ADR-003-clasificador-jev.md`](adr/ADR-003-clasificador-jev.md) | Jev (TypeSafe) clasifica con preguntas sí/no + umbral + tabla de reglas; Luna solo redacta. | Aceptado, sin medir latencia |
 | [`guardrails.md`](guardrails.md) | 15 reglas: qué responde y qué no, dónde vive cada una y cómo se prueba. | Propuesta |
 | [`seguridad.md`](seguridad.md) | Inyección de instrucciones, identidad, Ley 1581, logs, abuso. | Propuesta (validar con abogado) |
 | [`conversacion.md`](conversacion.md) | Personalidad de Desi (tú, cercano, empatía de una línea, al grano) y plantillas de WhatsApp. | Decidido el tono; plantillas propuesta |
@@ -50,6 +51,7 @@ flowchart TD
 ## Lo que se sumó el 12-dic en la noche (Freddy con Claude)
 
 - **Filtro de peligro local reforzado** ([`ejemplo/riesgo.mjs`](ejemplo/riesgo.mjs)). Las 4 frases fijas originales no detectaban ninguno de los 5 casos P0 del banco y las variantes, ni CASO-010 («mi pareja está afuera amenazándome»), que es prueba de aceptación en brain/06. Ahora detecta 5 de 5 sin modelo y con 0 falsas emergencias en 80 casos. También marca P1 (agresión sexual, desaparición, extorsión, lesión) y P2 (violencia en la casa, niñez) para combinarlos con el modelo: gana la urgencia más alta.
+- **Clasificador Jev** ([`ejemplo/jev-adapter.mjs`](ejemplo/jev-adapter.mjs), ADR-003): preguntas fijas sí/no y de opción, umbral `DESI_JEV_CERTEZA`, tabla de reglas R-J1–R-J7 hacia el mismo contrato. Va primero si hay `TYPESAFE_API_KEY`. Probado con `fetch` falso; **falta medir latencia real** con `probar-modelo.mjs`.
 - **Adaptador real de GPT-6 Luna** ([`ejemplo/openai-adapter.mjs`](ejemplo/openai-adapter.mjs)) con la interfaz del mock: `store:false`, strict derivado del contrato, validación local y fallback ante timeout o salida inválida. Probado con `fetch` falso; **falta una llamada real**: `node --env-file=.env brain/agente/desi/ejemplo/probar-modelo.mjs`.
 - **Guardia de salida** ([`ejemplo/guardia-salida.mjs`](ejemplo/guardia-salida.mjs)) para todo texto que vaya a WhatsApp: bloquea promesas («radicamos»), teléfonos y URLs fuera del catálogo, cédula completa, consejos prohibidos y fuga del prompt.
 - **Prompt del redactor** ([`ejemplo/prompt-redactor.es-CO.md`](ejemplo/prompt-redactor.es-CO.md)): solo la línea de resumen y el borrador de petición, con `[CÉDULA]` y `[DIRECCIÓN]` como marcadores para que esos datos no lleguen al modelo.
