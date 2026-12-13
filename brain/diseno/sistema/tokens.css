@@ -1,0 +1,58 @@
+/* Desenredo · tokens de diseño v0.1 (PROPUESTA, ver README.md de esta carpeta) */
+:root {
+  /* Marca */
+  --dz-tinta: #14283A;
+  --dz-marfil: #F8F7F2;
+  --dz-blanco: #FFFFFF;
+  --dz-amarillo: #FCD116;      /* solo en el logo */
+  --dz-azul-bandera: #003893;  /* solo en el logo */
+  --dz-rojo-bandera: #CE1126;  /* solo en el logo; no usar en la interfaz */
+
+  /* Interfaz */
+  --dz-accion: #3366CC;        /* botones y enlaces; texto blanco encima = 5,4:1 */
+  --dz-accion-presionado: #284FA0;
+  --dz-acento: #007BFF;        /* solo decorativo o texto grande: 4,0:1 sobre blanco, no pasa AA en texto normal */
+  --dz-fondo: #F8F7F2;
+  --dz-superficie: #FFFFFF;
+  --dz-texto: #14283A;
+  --dz-texto-secundario: #4A5A68;
+  --dz-borde: #D0D5DA;
+  --dz-foco: #14283A;
+
+  /* Estados (siempre con ícono y texto, nunca solo color) */
+  --dz-peligro: #B3261E;
+  --dz-peligro-fondo: #FDECEA;
+  --dz-advertencia-texto: #6B4E00;
+  --dz-advertencia-fondo: #FFF3CD;
+  --dz-confirmado: #1E6B3A;
+  --dz-confirmado-fondo: #E6F4EA;
+  --dz-sin-confirmar: #4A5A68;
+  --dz-sin-confirmar-fondo: #EEF0F2;
+
+  /* Tipografía */
+  --dz-fuente: "Nunito", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --dz-peso-texto: 600;
+  --dz-peso-titulo: 800;
+  --dz-texto-xs: 14px;
+  --dz-texto-s: 16px;
+  --dz-texto-m: 18px;   /* cuerpo en móvil */
+  --dz-texto-l: 22px;
+  --dz-texto-xl: 28px;
+  --dz-texto-xxl: 36px;
+  --dz-interlinea: 1.45;
+
+  /* Espaciado y forma */
+  --dz-esp-1: 4px;
+  --dz-esp-2: 8px;
+  --dz-esp-3: 12px;
+  --dz-esp-4: 16px;
+  --dz-esp-5: 24px;
+  --dz-esp-6: 32px;
+  --dz-esp-7: 48px;
+  --dz-radio-s: 8px;
+  --dz-radio-m: 12px;
+  --dz-radio-pastilla: 999px;
+  --dz-toque-minimo: 48px;
+  --dz-foco-contorno: 3px solid var(--dz-foco);
+  --dz-foco-separacion: 2px;
+}
