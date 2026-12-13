@@ -6,7 +6,7 @@ Es un deck de negocio: cuenta el problema, la solución, para quién es y el mod
 - **[`2026-12-13_103605_desenredo-deck-v5.pdf`](2026-12-13_103605_desenredo-deck-v5.pdf)** — el deck en PDF, para leer o enviar.
 - **[`2026-12-13_103605_desenredo-deck-v5.html`](2026-12-13_103605_desenredo-deck-v5.html)** — el deck para presentar. Se abre con doble clic; flechas para pasar, G muestra el guion, H deja la pantalla limpia para grabar; tiene modo día y noche.
 - **[`2026-12-13_103605_desenredo-guion-v5.md`](2026-12-13_103605_desenredo-guion-v5.md)** — lo que se dice en cada lámina, con palabras y segundos. Son 291 palabras, cerca de 1:56.
-- **[`2026-12-13_115028_desenredo-guion-de-locucion-v3.md`](2026-12-13_115028_desenredo-guion-de-locucion-v3.md)** — **el guion del video (1:57):** el texto de la voz por bloques para pegar en ElevenLabs, la línea de tiempo y qué pieza pone cada quien.
+- **[`2026-12-13_120358_desenredo-guion-de-locucion-v4.md`](2026-12-13_120358_desenredo-guion-de-locucion-v4.md)** — **el guion del video (1:57):** el texto de la voz por bloques para pegar en ElevenLabs, la línea de tiempo y qué pieza pone cada quien.
 - **[`2026-12-13_evaluacion-del-deck.md`](2026-12-13_evaluacion-del-deck.md)** — la evaluación externa de la versión anterior, en tres rondas.
 
 ## Las siete láminas
