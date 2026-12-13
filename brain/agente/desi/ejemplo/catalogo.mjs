@@ -49,4 +49,37 @@ export function orientacionGeneral() {
   };
 }
 
-export const CATALOGO = { emergencias, ruido, proteccion, orientacionGeneral };
+const LEY_1801 = "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538";
+
+// Ruido que sigue después de que la policía ya vino: querella ante la Inspección de
+// Policía (Ley 1801 de 2016, art. 223: la acción puede iniciarse "a petición de la
+// persona que tenga interés"; art. 206: los inspectores conocen de comportamientos
+// contrarios a la tranquilidad). Texto leído en el Gestor Normativo vía caché de Croma
+// (13-dic).
+export function querellaInspeccion() {
+  return {
+    ruta_id: "convivencia_querella_inspeccion",
+    canal: { canal_target: "querella_inspeccion_policia", etiqueta: "Querella ante la Inspección de Policía de tu localidad o municipio", modo_accion: "instruccion", disponibilidad: null, origen_catalogo: "catalogo_oficial" },
+    fuente: { url: LEY_1801, organismo: "Función Pública — Gestor Normativo", territorio: "Colombia", servicio: "Ley 1801 de 2016, arts. 206 y 223 (proceso verbal abreviado)", fecha_consulta: "2026-12-13", estado: "verificada" },
+  };
+}
+
+// Personería: Ministerio Público que vigila a la inspección si no actúa (supuesto de la
+// base nivel 2 de Juan). En Bogotá, web oficial vía SIGEP/Croma;
+// en otro municipio, instrucción sin URL (no se inventa).
+export function personeria(municipio) {
+  const esBogota = (municipio ?? "").toLowerCase().includes("bogot");
+  return esBogota
+    ? { tipo: "orientar_sede", canal: { canal_target: "https://www.personeriabogota.gov.co", etiqueta: "Si la inspección no actúa: Personería de Bogotá", modo_accion: "enlace", disponibilidad: null, origen_catalogo: "catalogo_oficial" } }
+    : { tipo: "orientar_sede", canal: { canal_target: "personeria_municipal", etiqueta: "Si la inspección no actúa: Personería de tu municipio", modo_accion: "instruccion", disponibilidad: null, origen_catalogo: "catalogo_oficial" } };
+}
+
+// Reportar ruido en curso: en Bogotá, la Línea 123 (incluye Policía). Fuera de Bogotá
+// sin municipio confirmado no se da número.
+export function reportarRuidoEnCurso(municipio) {
+  const e = emergencias(municipio);
+  if (e.ruta_id !== "emergencias_bogota_123") return null;
+  return { tipo: "reportar_en_curso", canal: { ...e.canal, etiqueta: "Policía" } };
+}
+
+export const CATALOGO = { emergencias, ruido, proteccion, orientacionGeneral, querellaInspeccion, personeria, reportarRuidoEnCurso };

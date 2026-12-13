@@ -2,6 +2,8 @@
 // Servicio HTTP de Desi: el destino del gateway de WhatsApp de Esteban (PR 17).
 //   POST /v1/desi/procesar   cuerpo = contratos/entrada.schema.json
 //     -> 200 { version_contrato, mensajes: [texto], decision: {log sin PII}, ms }
+//   POST /v1/desi/guion      cuerpo = { request_id, direccion, reiterado? }
+//     -> 200 { version_contrato, request_id, mensajes: [guion] }   (solo dirección; ver guion.mjs)
 //   GET  /salud              -> 200 { ok: true }
 // Sin dependencias (node:http). No persiste nada. No envía a WhatsApp: devuelve los
 // mensajes para que el gateway los envíe (el gateway es quien conoce el número).
@@ -17,6 +19,8 @@ import { readFileSync } from "node:fs";
 import { procesar, logSeguro } from "../ejemplo/index.example.mjs";
 import { validar } from "../ejemplo/validador.mjs";
 import { armarMensaje } from "./mensaje.mjs";
+import { enriquecerConCroma } from "../ejemplo/croma-cache.mjs";
+import { guionPolicia } from "./guion.mjs";
 
 const ENTRADA = JSON.parse(readFileSync(new URL("../contratos/entrada.schema.json", import.meta.url), "utf8"));
 const MAX_BYTES = 16 * 1024; // un mensaje de WhatsApp cabe de sobra
@@ -53,7 +57,8 @@ export async function manejar(entrada, opts = {}) {
   const t0 = performance.now();
   const errores = validar(entrada, ENTRADA, ENTRADA, "$", []);
   if (errores.length) return { status: 400, cuerpo: { error: "entrada_invalida" } };
-  const decision = await procesar(entrada, opts);
+  // Datos oficiales del caché de Croma (sin red); opts.croma permite inyectar otro caché en pruebas.
+  const decision = enriquecerConCroma(await procesar(entrada, opts), opts.croma);
   const m = armarMensaje(decision);
   return {
     status: 200,
@@ -67,17 +72,32 @@ export async function manejar(entrada, opts = {}) {
   };
 }
 
+/** Guion para la policía: solo con la dirección. Nada de esto se loguea. */
+export function manejarGuion(cuerpo) {
+  const ok = cuerpo && typeof cuerpo === "object" && typeof cuerpo.request_id === "string" && cuerpo.request_id.length <= 120
+    && (cuerpo.reiterado === undefined || typeof cuerpo.reiterado === "boolean")
+    && Object.keys(cuerpo).every((k) => ["request_id", "direccion", "reiterado"].includes(k));
+  const g = ok ? guionPolicia({ direccion: cuerpo.direccion, reiterado: cuerpo.reiterado }) : null;
+  if (!g) return { status: 400, cuerpo: { error: "entrada_invalida" } };
+  return { status: 200, cuerpo: { version_contrato: VERSION_CONTRATO, request_id: cuerpo.request_id, mensajes: [g.texto] } };
+}
+
 export function crearServidor(opts = {}) {
   return createServer(async (req, res) => {
     try {
       if (req.method === "GET" && req.url === "/salud") return json(res, 200, { ok: true });
-      if (req.method !== "POST" || req.url !== "/v1/desi/procesar") return json(res, 404, { error: "no_existe" });
+      const rutas = ["/v1/desi/procesar", "/v1/desi/guion"];
+      if (req.method !== "POST" || !rutas.includes(req.url)) return json(res, 404, { error: "no_existe" });
       if (!tokenOk(req)) return json(res, 401, { error: "token" });
       let entrada;
       try {
         entrada = JSON.parse(await leerCuerpo(req));
       } catch (e) {
         return json(res, e.status ?? 400, { error: e.status ? "cuerpo_grande" : "json_invalido" });
+      }
+      if (req.url === "/v1/desi/guion") {
+        const g = manejarGuion(entrada);
+        return json(res, g.status, g.cuerpo); // sin log: el cuerpo trae la dirección
       }
       const r = await manejar(entrada, opts);
       // Log operacional sin relato ni PII.

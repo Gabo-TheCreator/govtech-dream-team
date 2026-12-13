@@ -43,9 +43,9 @@ Configuración [I]: temperatura 0 en el extractor, 0,3 en el redactor; tiempo l�
 | Riesgo | Detalle | Qué hacer |
 |---|---|---|
 | **Plan gratis** | En el plan gratis Google usa las entradas y salidas para mejorar sus productos, puede haber revisión humana, y los términos dicen «no envíe información sensible, confidencial o personal». [C] [Términos adicionales](https://ai.google.dev/gemini-api/terms), vigentes desde el 23-mar-2026 | **Facturación activa** en el proyecto de la API key. En el plan pago no se usan para entrenar; se guardan un tiempo limitado solo para detectar abusos. [C] |
-| **Edad** | Los términos piden 18 años para usar la API y prohíben apps dirigidas a menores de 18. [C] | Desenredo no se dirige a menores. Si un menor escribe, se enruta igual (ICBF 141); **validar con abogado** |
+| **Edad** | Los términos piden 18 años para usar la API y prohíben apps dirigidas a menores de 18. [C] | Desenredo no se dirige a menores. Si un menor escribe, se enruta igual (ICBF 141) |
 | **Uso profesional** | Los términos dicen que el servicio es para fines profesionales o de negocio. [C] | Desenredo es un servicio, no uso personal. OK [I] |
-| **Transferencia internacional** | Los relatos salen de Colombia a Google | Decirlo en la autorización de datos y **validar con abogado** (Ley 1581) |
+| **Transferencia internacional** | Los relatos salen de Colombia a Google | Decirlo en la autorización de datos (Ley 1581) |
 | **JSON válido pero equivocado** | Garantía solo sintáctica [C] | Validar `enum` y combinar con el filtro de riesgo determinista |
 
 ## Audio: Whisper o Gemini

@@ -7,6 +7,7 @@
 import { crearAdaptadorMock, TimeoutError } from "./responses-adapter.mock.mjs";
 import { decidir, filtroPeligroInmediato, fallbackTimeout } from "./motor-reglas.mjs";
 import { evaluarRiesgo } from "./riesgo.mjs";
+import { detectarIntentoPrevio, combinarIntentos } from "./escalamiento.mjs";
 import { crearAdaptadorOpenAI } from "./openai-adapter.mjs";
 import { crearAdaptadorGemini } from "./gemini-adapter.mjs";
 import { crearAdaptadorJev } from "./jev-adapter.mjs";
@@ -75,8 +76,11 @@ export async function procesar(entrada, opts = {}) {
     throw e;
   }
 
+  // 2b) Intento previo ante la autoridad: modelo + detector local (basta con uno).
+  extraccion = { ...extraccion, intentos_previos: combinarIntentos(extraccion.intentos_previos, detectarIntentoPrevio(entrada.texto)) };
+
   // 3) Motor de reglas deriva criticidad/urgencia/ruta/accion.
-  return decidir(extraccion);
+  return decidir(extraccion, { catalogo: opts.catalogo });
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {

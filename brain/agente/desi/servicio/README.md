@@ -13,6 +13,7 @@ curl -s localhost:8787/v1/desi/procesar -H 'Content-Type: application/json' \
 
 | | |
 |---|---|
+| Guion | `POST /v1/desi/guion`, cuerpo `{ request_id, direccion, reiterado? }` (cualquier otro campo → 400). Devuelve `{ mensajes: [guion] }`. Solo dirección: no se pide nombre ni cédula para esto. No se loguea |
 | Entrada | `POST /v1/desi/procesar`, cuerpo = [`contratos/entrada.schema.json`](../contratos/entrada.schema.json) (lo mismo que arma `desi.AEntrada` en el gateway). Máximo 16 KB |
 | Salida 200 | `{ version_contrato: "v1", request_id, mensajes: [texto], decision: {regla_id, urgencia, ruta_id, uso_plantilla, …}, ms }` |
 | Errores | 400 entrada inválida · 401 token · 404 ruta · 413 cuerpo grande · 500 interno (sin detalle: puede traer eco del relato) |

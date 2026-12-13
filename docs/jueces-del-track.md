@@ -75,7 +75,7 @@ aliases: [Jueces del track]
 1. **Abrir con la persona y su caso** (el vecino a las 4 a. m.), no con la tecnología.
 2. **Mostrar una respuesta con su fuente**: «Esto lo atiende la inspección de policía [ruta de LegalApp / artículo de la Ley 1801, enlace]». Le habla directo a Gabriel.
 3. **Una diapositiva de arquitectura**: el LLM entiende y redacta; una **tabla de rutas determinista** (escrita a partir de LegalApp) decide la entidad; datos abiertos y Croma dan la sede. Decir que el LLM no inventa la entidad.
-4. **Una línea de «qué no hace»**: no da asesoría legal, no representa, no cambia la prioridad de la entidad; las competencias se validan con abogado.
+4. **Una línea de «qué no hace»**: no da asesoría legal, no representa, no cambia la prioridad de la entidad.
 5. **Camino de adopción para Johanna**: quién lo usaría mañana (Ministerio de Justicia sobre LegalApp, casas de justicia, personerías) y el puente con su reto: un problema cotidiano bien enrutado es un proceso que no llega a un despacho.
 6. **Repo público con pruebas** de la tabla de rutas (por ejemplo: «ruido de noche en Bogotá» → entidad esperada).
 
