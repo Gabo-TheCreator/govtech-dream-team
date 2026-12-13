@@ -10,9 +10,14 @@ const nombreEnTexto = (id) => (frasePuerta(id) ?? "\u0000").replace(/^(?:la|un|e
 
 const PIE = "Desenredo te orienta. No es asesoría jurídica ni radica por ti.";
 
+// Los enlaces genéricos de LegalApp no se muestran en el chat (Freddy, 13-dic): la
+// persona necesita a dónde ir y por qué, no un portal. Siguen en la decisión para la app.
+const ES_PORTAL_GENERICO = /LegalApp/i;
+
 function lineaCanal(accion) {
   const c = accion?.canal;
   if (!c || accion.tipo === "pedir_dato") return null; // la pregunta ya pide el dato
+  if (ES_PORTAL_GENERICO.test(c.canal_target ?? "")) return null;
   if (accion.tipo === "reportar_en_curso" && c.modo_accion === "llamada_voluntaria") return `Si está pasando ahora, llama al ${c.canal_target}${c.etiqueta ? ` (${c.etiqueta})` : ""}.`;
   if (c.modo_accion === "llamada_voluntaria") return `Llama al ${c.canal_target}${c.etiqueta ? ` (${c.etiqueta})` : ""}.`;
   if (c.modo_accion === "enlace") return `${c.etiqueta ?? "Canal oficial"}: ${c.canal_target}`;
@@ -67,9 +72,9 @@ export function armarMensaje(decision) {
   const llevar = p0 ? null : lineaQueLlevar(decision.que_llevar);
   const base = p0 ? null : lineaBase(decision.base_legal);
   const url0 = decision.fuentes?.[0]?.url;
-  const fuente = url0 && url0 !== decision.base_legal?.url && url0 !== decision.accion_primaria?.canal?.canal_target ? `Fuente: ${url0}` : null;
+  const fuente = !p0 && url0 && !ES_PORTAL_GENERICO.test(url0) && !/gestornormativo/.test(url0) && url0 !== decision.base_legal?.url && url0 !== decision.accion_primaria?.canal?.canal_target ? `Fuente: ${url0}` : null;
   // La pregunta (el siguiente paso que se ofrece) va al final, justo antes del pie.
-  const pie = [decision.pregunta, p0 ? null : PIE];
+  const pie = [decision.pregunta, p0 ? (decision.puerta ? null : "Cuando estés a salvo, escríbeme y vemos qué sigue.") : PIE];
   const ctx = { ...permitidosDe(decision), urgencia: decision.urgencia };
 
   // De más completo a más corto, hasta que quepa y pase la guardia. La base legal y el
@@ -93,6 +98,17 @@ export function armarMensaje(decision) {
     fallas = r.fallas;
   }
   return { texto: plantillaFija(decision), uso_plantilla: true, fallas };
+}
+
+/**
+ * Segundo mensaje tras un P0 cuando ya se sabe la puerta (p. ej. amenaza de un vecino):
+ * a dónde ir cuando esté a salvo, con la base en una línea. null si no aplica.
+ */
+export function mensajeDespues(decision) {
+  if (decision.urgencia !== "P0" || !decision.puerta || !decision.por_que) return null;
+  const texto = [`Cuando estés a salvo: ${decision.por_que.charAt(0).toLowerCase()}${decision.por_que.slice(1)}`, lineaBase(decision.base_legal)].filter(Boolean).join("\n\n");
+  const r = revisarSalida(texto, { ...permitidosDe(decision), urgencia: "P3" });
+  return r.ok ? texto : null;
 }
 
 /** Líneas con lo que vino del caché de Croma: contacto oficial (SIGEP) y norma citada. */

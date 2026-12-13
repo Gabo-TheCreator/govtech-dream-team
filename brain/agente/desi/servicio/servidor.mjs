@@ -16,9 +16,9 @@
 import { createServer } from "node:http";
 import { timingSafeEqual } from "node:crypto";
 import { readFileSync } from "node:fs";
-import { procesar, logSeguro } from "../ejemplo/index.example.mjs";
+import { procesar, logSeguro, municipioDe } from "../ejemplo/index.example.mjs";
 import { validar } from "../ejemplo/validador.mjs";
-import { armarMensaje } from "./mensaje.mjs";
+import { armarMensaje, mensajeDespues } from "./mensaje.mjs";
 import { enriquecerConCroma } from "../ejemplo/croma-cache.mjs";
 import { guionPolicia } from "./guion.mjs";
 
@@ -58,14 +58,18 @@ export async function manejar(entrada, opts = {}) {
   const errores = validar(entrada, ENTRADA, ENTRADA, "$", []);
   if (errores.length) return { status: 400, cuerpo: { error: "entrada_invalida" } };
   // Datos oficiales del caché de Croma (sin red); opts.croma permite inyectar otro caché en pruebas.
-  const decision = enriquecerConCroma(await procesar(entrada, opts), opts.croma);
+  // Los contactos del caché son de entidades de Bogotá: solo si la persona está en Bogotá.
+  const base = await procesar(entrada, opts);
+  const enBogota = /bogot/i.test(municipioDe(base) ?? "");
+  const decision = enBogota ? enriquecerConCroma(base, opts.croma) : base;
   const m = armarMensaje(decision);
+  const despues = mensajeDespues(decision);
   return {
     status: 200,
     cuerpo: {
       version_contrato: VERSION_CONTRATO,
       request_id: entrada.request_id,
-      mensajes: [m.texto],
+      mensajes: [m.texto, despues].filter(Boolean),
       decision: { ...logSeguro(decision), uso_plantilla: m.uso_plantilla, fallas_guardia: m.fallas },
       ms: Math.round(performance.now() - t0),
     },

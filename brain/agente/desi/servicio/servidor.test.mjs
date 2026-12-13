@@ -55,7 +55,8 @@ test("http: contrato, salud, errores y token", async () => {
     assert.equal(ok.status, 200);
     assert.equal(b.version_contrato, "v1");
     assert.equal(b.decision.regla_id, "R04");
-    assert.match(b.mensajes[0], /LegalApp/);
+    assert.doesNotMatch(b.mensajes[0], /LegalApp/, "sin portales genéricos en el chat (Freddy, 13-dic)");
+    assert.match(b.mensajes[0], /Inspección de Policía/);
     assert.equal((await post(base, "{no json")).status, 400);
     assert.equal((await post(base, { texto: "" })).status, 400);
     assert.equal((await post(base, "x".repeat(20000))).status, 413);

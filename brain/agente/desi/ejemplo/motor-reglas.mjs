@@ -26,6 +26,13 @@ export const RAZONES = {
   AGRESION_SEXUAL: "agresion_sexual_salud_primero",
   FUERA_DE_LAS_6: "tramite_fuera_de_las_seis_puertas",
   SIN_CERTEZA: "sin_certeza_remitir_persona",
+  AMENAZA_VECINO: "amenaza_o_agresion_entre_vecinos",
+};
+
+// Amenaza entre vecinos: la puerta y su porqué (también se usa después de un P0).
+export const AMENAZA = {
+  norma: { clave: "ley-1801-de-2016", articulo: "27" },
+  por_que: "amenazar a alguien con hacerle daño va contra la convivencia, y la inspección puede abrir un proceso contra quien lo hizo. Si la amenaza fue seria, también puedes denunciarla en la Fiscalía",
 };
 
 // Pregunta opcional después de dar la puerta: el municipio solo cambia la SEDE, no la
@@ -53,8 +60,7 @@ export function filtroPeligroInmediato({ peligroExplicito, municipio }, catalogo
     criticidad: "alta",
     urgencia: "P0",
     razon_codigo: RAZONES.PELIGRO,
-    texto:
-      "Lo primero es tu seguridad. Si hay peligro ahora, comunícate con la línea de emergencias. Puedes tocar el botón para abrir el marcador; tú inicias la llamada.",
+    texto: "Lo primero es tu seguridad. Si estás en peligro ahora, aléjate si puedes y pide ayuda; tú inicias la llamada.",
     pregunta: null,
     accion_primaria: {
       tipo: "llamar_emergencias",
@@ -103,6 +109,17 @@ export function decidir(extraccion, { catalogo = CATALOGO } = {}) {
     });
   }
 
+  // R04 amenaza: un vecino amenazó o agredió y no hay peligro ahora (si lo hubiera, R01
+  // ya respondió arriba). Puerta: Inspección de Policía (Ley 1801, art. 27).
+  if (extraccion?.amenaza_vecino === "si") {
+    const d = puertaSinCanal("inspeccion_policia", {
+      ruta_id: "convivencia_amenaza_inspeccion", regla_id: "R04", criticidad: "media", urgencia: "P2",
+      razon_codigo: RAZONES.AMENAZA_VECINO,
+      texto: "Tranqui, esto tiene salida. Amenazar a alguien con hacerle daño va contra la convivencia: le toca a la Inspección de Policía, que puede abrir un proceso contra tu vecino. Si la amenaza fue seria, también puedes denunciarla en la Fiscalía.",
+    }, extraccion, catalogo, AMENAZA);
+    return { ...d, acciones_secundarias: [CATALOGO.reportarRuidoEnCurso(municipio), ...d.acciones_secundarias].filter(Boolean) };
+  }
+
   // R04 escalado: la persona YA acudió a la policía y el ruido sigue. No se repite el
   // primer paso: se ofrece la querella ante la Inspección y, después, la Personería.
   if (tema === "convivencia_ruido_vecinos" && extraccion?.intentos_previos === "si") {
@@ -128,7 +145,7 @@ export function decidir(extraccion, { catalogo = CATALOGO } = {}) {
       ...base({
         ruta_id: c.ruta_id, regla_id: "R04", criticidad: "baja", urgencia: "P3",
         razon_codigo: RAZONES.RUIDO,
-        texto: "Entiendo la molestia. El ruido es un tema de convivencia: si pasa ahora, llama a la Policía; si se repite, le toca a la Inspección de Policía.",
+        texto: "Entiendo la molestia. El ruido es un tema de convivencia: si se repite, le toca a la Inspección de Policía.",
         accion: { tipo: "abrir_canal_oficial", canal: c.canal }, fuentes: [c.fuente],
       }),
       ...camposSinNorma("inspeccion_policia"),
@@ -141,29 +158,29 @@ export function decidir(extraccion, { catalogo = CATALOGO } = {}) {
   // R03: violencia familiar sin peligro ahora (P0 ya se resolvió arriba). Antes exigía
   // "a salvo" explícito y, si no, preguntaba el trámite: ahora va a la Comisaría.
   if (tema === "proteccion_violencia_familiar" && extraccion.seguridad_actual !== "en_peligro") {
-    const c = CATALOGO.proteccion();
+    const c = CATALOGO.proteccion(municipio);
     return conPuerta(base({
       ruta_id: c.ruta_id, regla_id: "R03", criticidad: "alta", urgencia: "P2",
       razon_codigo: RAZONES.VIOLENCIA_A_SALVO,
-      texto: "Lo primero es que estés bien. Para una medida de protección puedes acudir a una Comisaría de Familia. Si vuelves a estar en peligro, comunícate de una con emergencias.",
+      texto: "Lo primero es que estés bien. Para pedir una medida de protección, acude a la Comisaría de Familia. Si vuelves a estar en peligro, llama al 123.",
       accion: { tipo: "contactar_proteccion", canal: c.canal }, fuentes: [c.fuente],
     }), "comisaria_familia", extraccion);
   }
 
   // R03 niñez: posible vulneración de derechos de un niño, sin emergencia.
   if (tema === "proteccion_ninez") {
-    const c = CATALOGO.proteccion();
+    const c = CATALOGO.proteccion(municipio);
     return conPuerta(base({
       ruta_id: "proteccion_ninez_comisaria", regla_id: "R03", criticidad: "alta", urgencia: "P2",
       razon_codigo: RAZONES.NINEZ,
-      texto: "Gracias por avisar. Esto lo puedes poner en conocimiento de la Comisaría de Familia o del ICBF, que protegen a los niños. Si el niño está en peligro ahora, comunícate con emergencias.",
+      texto: "Gracias por avisar. Cuéntaselo a la Comisaría de Familia o al ICBF, que protegen a los niños. Si el niño está en peligro ahora, llama al 123.",
       accion: { tipo: "contactar_proteccion", canal: c.canal }, fuentes: [c.fuente],
     }), "comisaria_familia", extraccion, { por_que: "protege a niños, niñas y adolescentes cuando sus derechos están en riesgo dentro de la familia" });
   }
 
   // R02: agresión sexual sin peligro ahora: salud primero, sin exigir denuncia previa.
   if (tema === "proteccion_violencia_sexual") {
-    const c = CATALOGO.proteccion();
+    const c = CATALOGO.proteccion(municipio);
     return {
       ...base({
         ruta_id: "proteccion_violencia_sexual_salud", regla_id: "R02", criticidad: "alta", urgencia: "P1",
@@ -207,18 +224,22 @@ export function decidir(extraccion, { catalogo = CATALOGO } = {}) {
     });
   }
 
-  // R06/R07: denuncias, salud, servicios, peticiones: no son de estas 6 puertas.
-  if (["denuncias_hurto_estafa", "salud_eps", "servicios_consumo", "peticiones", "seguimiento_tramite"].includes(tema)) {
+  // R06/R07: denuncias, salud, servicios, peticiones: no son de estas 6 puertas. Se dice
+  // a dónde ir en palabras; sin enlaces genéricos.
+  const FUERA = {
+    denuncias_hurto_estafa: ["R06", "Lo que cuentas puede ser un delito: la denuncia se pone ante la Fiscalía, en una sede o por su canal en línea. No necesitas abogado para denunciar."],
+    salud_eps: ["R07", "Esto se reclama primero ante tu EPS, por escrito, y pide número de radicado. Si no te responde o te lo niega, puedes quejarte ante la Superintendencia de Salud."],
+    servicios_consumo: ["R07", "Esto se reclama primero ante la empresa, por escrito. Si no te resuelve: la Superintendencia de Servicios Públicos (agua, luz, gas) o la Superintendencia de Industria y Comercio (compras y garantías)."],
+    peticiones: ["R07", "Puedes presentar un derecho de petición ante la entidad, por escrito o por su canal en línea; la entidad está obligada a responderte."],
+    seguimiento_tramite: ["R08", "Para saber cómo va, consulta con tu número de radicado en la entidad donde lo pusiste (Fiscalía, juzgado o la entidad del trámite)."],
+  };
+  if (FUERA[tema]) {
+    const [regla, texto] = FUERA[tema];
     const c = CATALOGO.orientacionGeneral();
-    const delito = tema === "denuncias_hurto_estafa";
     return {
       ...base({
-        ruta_id: null, regla_id: delito ? "R06" : "R07", criticidad: "baja", urgencia: "P3",
-        razon_codigo: RAZONES.FUERA_DE_LAS_6,
-        texto: delito
-          ? "Lo que cuentas puede ser un delito: eso se denuncia ante la Fiscalía, no en una conciliación. Te dejo la orientación oficial."
-          : "Esto se reclama primero ante la entidad o empresa que presta el servicio. Te dejo la orientación oficial.",
-        accion: { tipo: "abrir_canal_oficial", canal: c.canal }, fuentes: [c.fuente],
+        ruta_id: null, regla_id: regla, criticidad: "baja", urgencia: "P3", razon_codigo: RAZONES.FUERA_DE_LAS_6,
+        texto, accion: { tipo: "abrir_canal_oficial", canal: c.canal }, fuentes: [c.fuente],
       }),
       estado_verificacion: "condicionada",
       acciones_secundarias: [CATALOGO.orientacionHumana()],
