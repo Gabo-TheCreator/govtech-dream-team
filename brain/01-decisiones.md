@@ -20,6 +20,7 @@ Convención: **Decidido** (acordado por el equipo o leído en fuente oficial) ·
 | 10 | Pitch: «aplicación para desescalar», no «de quejas». | [Consenso, decisión 10](../docs/2026-12-12-consenso-final.md#decidido) |
 | 11 | **Entrega: domingo 13 antes de la 1:00 p. m.** Video obligatorio de máximo 2 min, link obligatorio, pitch deck opcional (se hace). Confirmado el 12-dic en la página oficial. | [README, «Entrega»](../README.md) · [Consenso, decisión 11](../docs/2026-12-12-consenso-final.md#decidido) |
 | 12 | **Identificador de la persona: cédula**, como cuenta sin registro ni contraseña, decidido en las reuniones del equipo. Sin foto de la cédula (mete fricción). | [Autorización de datos](../docs/autorizacion-datos-personales.md) · [Consenso, decisión 8 y «Lo que choca»](../docs/2026-12-12-consenso-final.md) |
+| 13 | **Marca: el logo es el nudo y la mascota es el cóndor.** El logo es el símbolo tricolor de un trazo, «un nudo que se suelta» ([sistema de diseño](diseno/sistema/README.md)). El cóndor es la mascota (protege; autoridad y justicia): se usa en el video, en el perfil de WhatsApp y en las ilustraciones, y no reemplaza al logo. Decidido por Freddy el 13-dic a las 12:36 a. m. | [Acuerdos de identidad](../docs/2026-12-12-acuerdos-identidad-y-datos.md) |
 
 > Nota sobre la decisión 12: documentos anteriores (`docs/`) la dejan registrada como abierta entre cédula y celular; el equipo la cerró en reunión a favor de **cédula**. Las recomendaciones técnicas sobre cómo manejar la cédula con cuidado siguen en [02-solucion-tecnica.md](02-solucion-tecnica.md) y en la [Autorización de datos](../docs/autorizacion-datos-personales.md).
 
@@ -31,7 +32,7 @@ Convención: **Decidido** (acordado por el equipo o leído en fuente oficial) ·
 | Radicar por la persona | La app abre el correo ya escrito y la persona pulsa enviar, para que no haya representación. | [Consenso, «Lo que choca»](../docs/2026-12-12-consenso-final.md) |
 | Rutas | Escribir a mano 8 a 10 rutas citando LegalApp, porque LegalApp no tiene API pública verificada para la competencia. | [Fuentes de datos, fila 1](../docs/fuentes-de-datos-croma.md) · [LegalApp](../docs/legalapp-datos-y-huecos.md) |
 | Cédula en la demo | Recomendación técnica: no almacenar la cédula en la demo (o guardarla cifrada y nunca completa en pantalla); validar la identidad con código SMS antes de mostrar casos anteriores; no prometer verificación contra la Registraduría. | [Autorización de datos, «Cuidados con la cédula»](../docs/autorizacion-datos-personales.md) |
-| Marca y sistema de diseño | Nombre «Desenredo», símbolo tricolor de un trazo, azul `#3366CC` para la interfaz. Tipografía, lema y línea de respaldo siguen abiertos. | [Sistema de diseño](diseno/sistema/README.md) |
+| Marca y sistema de diseño | Nombre «Desenredo», azul `#3366CC` para la interfaz. El logo (nudo) y la mascota (cóndor) ya están decididos (decisión 13). Tipografía, lema y línea de respaldo siguen abiertos. | [Sistema de diseño](diseno/sistema/README.md) |
 
 ## Pendiente de decidir o verificar
 

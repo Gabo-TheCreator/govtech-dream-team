@@ -18,7 +18,7 @@ aliases: [Acuerdos de identidad]
 - **La cédula es la llave.** La primera vez la persona da sus datos. Desde el segundo desenredo ya no los repite: se le muestran sus datos guardados y se le pregunta si quiere actualizarlos. [A]
 - **Para ver un caso completo se piden dos cosas: la cédula y el número de desenredo.** Con la cédula sola solo se ve la lista de casos con el número tapado (`****1234`). [A]
 - **El correo de Desenredo va en copia** de cada petición, para capturar lo que responda la entidad. [A]
-- **Mascota y logo: el cóndor**, porque protege y representa autoridad y justicia. [A] Choca con el logo que ya está en `main` (ver §5).
+- **El logo es el nudo y la mascota es el cóndor**, porque protege y representa autoridad y justicia. [A] Lo decidió Freddy el 13-dic a las 12:36 a. m. (ver §5).
 
 ## 1. Datos que se piden y cuándo
 
@@ -64,7 +64,7 @@ El número de desenredo se le envía a la persona por WhatsApp apenas se crea el
 
 | Tema | En el repo | Lo acordado | Qué falta |
 |---|---|---|---|
-| **Logo** | `main` ya tiene el sistema de diseño v0.1 ([brain/diseno/sistema](../brain/diseno/sistema/README.md), PR 14): «un nudo que se suelta», tricolor, marcado como **elegido por Esteban**. El PR 13 de Esteban trae otra marca | Cóndor | Que el equipo elija **una**. [I] Opción: cóndor como mascota (WhatsApp, video) y el nudo como símbolo de la marca. O cambiar el símbolo por el cóndor |
+| **Logo** | `main` tiene el nudo tricolor ([brain/diseno/sistema](../brain/diseno/sistema/README.md), PR 14). El PR 13 de Esteban trae otra marca | **Resuelto (13-dic, 12:36 a. m.):** el logo es el nudo de `brain/diseno/sistema` y el cóndor es la mascota | Dibujar el cóndor. Ajustar el PR 13 a esa marca |
 | **Seguimiento** | PR 13 de Esteban: seguimiento **local en el dispositivo** | En el servidor, con cédula y número de desenredo | Ajustar el flujo P6 del PR 13 |
 | **Guardar la cédula** | [brain/02](../brain/02-solucion-tecnica.md): «no almacenar la cédula en la demo si no es imprescindible» | Se guarda: es la llave | Actualizar brain/02 con la forma de guardarla (riesgo 5) |
 | **Canal** | Consenso y brain/02: «chat web en la demo, WhatsApp en el roadmap» | WhatsApp es la puerta principal | Actualizar el alcance de la demo. Ver [Alineación del repo](2026-12-12-alineacion-del-repo.md) |
@@ -72,7 +72,7 @@ El número de desenredo se le envía a la persona por WhatsApp apenas se crea el
 ## 6. Pendiente
 
 - [ ] Registro obligatorio u opcional (ver riesgo 8).
-- [ ] Logo: el cóndor o el nudo, y quién lo dibuja.
+- [x] Logo: el nudo; mascota: el cóndor (13-dic). Falta quién dibuja el cóndor.
 - [ ] Con qué proveedor de correo se lee la bandeja de respuestas, y si acepta el `+` en la dirección. [NV]
 - [ ] Si el jurado puede escribirle al número de WhatsApp de la demo sin estar registrado. [NV]
 - [ ] Texto de autorización actualizado y revisado por Juan.
