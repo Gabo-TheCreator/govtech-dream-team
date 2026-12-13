@@ -15,6 +15,16 @@ import { camposPuerta } from "./puertas.mjs";
 // mostrar contactos de Bogotá a quien no dijo que está en Bogotá.
 const MUNICIPIO = new WeakMap();
 export const municipioDe = (decision) => MUNICIPIO.get(decision) ?? null;
+// Etiquetas de la extracción (nunca el relato) para continuar la conversación.
+const ETIQUETAS = new WeakMap();
+export const etiquetasDe = (decision) => ETIQUETAS.get(decision) ?? null;
+const etiquetar = (ex) => ({
+  tema_principal: ex.tema_principal, intencion: ex.intencion ?? null, temporalidad: ex.temporalidad ?? "desconocido",
+  seguridad_actual: ex.seguridad_actual ?? "desconocido", hay_menor_involucrado: ex.hay_menor_involucrado ?? "desconocido",
+  intentos_previos: ex.intentos_previos ?? "desconocido", conciliacion_previa: ex.conciliacion_previa ?? "desconocido",
+  amenaza_vecino: ex.amenaza_vecino ?? "desconocido", municipio_explicito: ex.municipio_explicito ?? null,
+  senal_peligro_actual: false, faltantes_decisivos: [], contiene_datos_personales: false,
+});
 import { crearAdaptadorOpenAI } from "./openai-adapter.mjs";
 import { crearAdaptadorGemini } from "./gemini-adapter.mjs";
 import { crearAdaptadorJev } from "./jev-adapter.mjs";
@@ -27,6 +37,17 @@ export function adaptadorPorDefecto() {
   if (DESI_ENABLED && process.env.OPENAI_API_KEY) return crearAdaptadorOpenAI();
   if (DESI_ENABLED && process.env.GEMINI_API_KEY) return crearAdaptadorGemini();
   return crearAdaptadorMock();
+}
+
+// Respaldo: si el primero falla (clave mala, red, 5xx), se prueba el siguiente con clave.
+// Nunca se devuelve un 500 por culpa del modelo: si todos fallan, se orienta sin inventar.
+function adaptadoresDeRespaldo() {
+  if (!DESI_ENABLED) return [];
+  const l = [];
+  if (process.env.TYPESAFE_API_KEY) l.push(crearAdaptadorJev);
+  if (process.env.OPENAI_API_KEY) l.push(crearAdaptadorOpenAI);
+  if (process.env.GEMINI_API_KEY) l.push(crearAdaptadorGemini);
+  return l.slice(1).map((f) => f());
 }
 
 const DESI_ENABLED = (process.env.DESI_ENABLED ?? "false") === "true";
@@ -77,6 +98,7 @@ export async function procesar(entrada, opts = {}) {
       d = { ...d, ...campos };
     }
     MUNICIPIO.set(d, municipio);
+    ETIQUETAS.set(d, etiquetar({ tema_principal: "desconocido", amenaza_vecino: detectarAmenazaVecino(entrada.texto), municipio_explicito: municipio }));
     return d;
   }
 
@@ -85,9 +107,14 @@ export async function procesar(entrada, opts = {}) {
   try {
     extraccion = await adaptador.extraer({ texto: entrada.texto, signalTimeoutMs: timeoutMs });
   } catch (e) {
-    // Timeout o salida inválida del modelo -> fallback sin inventar.
-    if (e instanceof TimeoutError || e?.code === "extraccion_invalida") return fallbackTimeout();
-    throw e;
+    // Solo el código del error, nunca el mensaje (puede traer eco del relato).
+    console.error(JSON.stringify({ evento: "desi_modelo_error", adaptador: adaptador.nombre ?? null, code: e?.code ?? e?.name ?? "desconocido", status: e?.status ?? null }));
+    for (const otro of opts.adaptador ? [] : adaptadoresDeRespaldo()) {
+      try { extraccion = await otro.extraer({ texto: entrada.texto, signalTimeoutMs: timeoutMs }); break; }
+      catch (e2) { console.error(JSON.stringify({ evento: "desi_modelo_error", adaptador: otro.nombre ?? null, code: e2?.code ?? e2?.name ?? "desconocido", status: e2?.status ?? null })); }
+    }
+    // Timeout, salida inválida, clave mala o red caída -> orientar sin inventar (nunca 500).
+    if (!extraccion) return fallbackTimeout();
   }
 
   // 2b) Intento previo ante la autoridad: modelo + detector local (basta con uno).
@@ -100,6 +127,7 @@ export async function procesar(entrada, opts = {}) {
   // 3) Motor de reglas deriva criticidad/urgencia/ruta/accion.
   const d = decidir(extraccion, { catalogo: opts.catalogo });
   MUNICIPIO.set(d, extraccion.municipio_explicito ?? null);
+  ETIQUETAS.set(d, etiquetar(extraccion));
   return d;
 }
 

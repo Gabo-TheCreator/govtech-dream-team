@@ -67,3 +67,41 @@ test("http: contrato, salud, errores y token", async () => {
     assert.equal((await post(base, entrada("hola"), { "X-Desi-Token": "secreto" })).status, 200);
   }, { DESI_SERVICE_TOKEN: "secreto" });
 });
+
+// Conversación después de una emergencia (13-dic): Desi no se queda en "llama al 123".
+import { olvidarTodo } from "./sesion.mjs";
+const charla = async (sid, ...textos) => {
+  const out = [];
+  for (const t of textos) out.push((await manejar(entrada(t, { session_id: sid }))).cuerpo);
+  return out;
+};
+
+test("sesión: P0 -> 'ya estoy a salvo' pregunta quién fue, sin repetir el 123", async () => {
+  olvidarTodo();
+  const [p0, sigue] = await charla("wa_s1", "mi novio está afuera y me va a matar", "ya estoy a salvo, que hago");
+  assert.equal(p0.decision.urgencia, "P0");
+  assert.equal(sigue.decision.razon_codigo, "pregunta_vinculo");
+  assert.match(sigue.mensajes[0], /quién te amenazó/);
+  assert.equal((sigue.mensajes[0].match(/123/g) ?? []).length, 1, "un solo 123");
+});
+
+test("sesión: P0 -> a salvo -> 'mi novio' lleva a la Comisaría de Familia", async () => {
+  olvidarTodo();
+  const [, , fin] = await charla("wa_s2", "mi novio está afuera y me va a matar", "ya estoy a salvo", "mi novio");
+  assert.equal(fin.decision.puerta, "comisaria_familia");
+  assert.match(fin.mensajes.join("\n"), /Comisar/);
+});
+
+test("sesión: machete del vecino -> a salvo lleva a la Inspección (art. 27)", async () => {
+  olvidarTodo();
+  const [p0, fin] = await charla("wa_s3", "mi vecino me quiere dar machete, que puedo hacerr", "ya estoy a salvo");
+  assert.equal(p0.mensajes.length, 2);
+  assert.equal(fin.decision.puerta, "inspeccion_policia");
+  assert.match(fin.mensajes.join("\n"), /Inspección de Policía/);
+});
+
+test("sesión: sin contexto previo, 'ya estoy a salvo' no inventa una puerta", async () => {
+  olvidarTodo();
+  const [r] = await charla("wa_s4", "ya estoy a salvo");
+  assert.ok(!r.decision.puerta);
+});
