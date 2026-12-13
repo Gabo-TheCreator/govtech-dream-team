@@ -18,3 +18,6 @@ Thumbs.db
 .cache/
 dist/
 build/
+
+# Cualquier otro archivo de credenciales (p. ej. Desenredo.env)
+*.env

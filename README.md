@@ -129,6 +129,14 @@ Lo que la demo necesita y para cuándo. El reparto y la forma de construirlo son
 - [Agente Desi: arquitectura, guardrails, seguridad, tono y evaluación](brain/agente/desi/README.md)
 - [Índice de todos los documentos](docs/README.md)
 
+## Seguridad del repo
+
+Las claves van solo en `.env`, que Git ignora. Cada persona activa una vez el filtro que bloquea commits con claves:
+
+```sh
+git config core.hooksPath .githooks
+```
+
 ## Entrega
 
 Domingo 13 de diciembre antes de la 1:00 p. m.: video de máximo 2 minutos (obligatorio), enlace del producto (obligatorio) y pitch deck (opcional; lo hacemos). **Confirmado el 12 de diciembre en la página oficial del evento:** «Las entregas cierran el domingo a las 13:00». La versión de las 9:50 a. m. era de una agenda anterior.
