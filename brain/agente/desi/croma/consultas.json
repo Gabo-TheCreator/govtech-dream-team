@@ -638,7 +638,7 @@
   },
   {
    "clave": "secretaria-educacion-bogota",
-   "query": "secretaria de educacion del distrito",
+   "query": "secretaria educacion",
    "municipality": "Bogotá",
    "debe_contener": [
     "educacion"
@@ -655,11 +655,12 @@
   },
   {
    "clave": "policia-nacional",
-   "query": "policia nacional",
+   "query": "direccion general de la policia nacional",
    "municipality": null,
    "debe_contener": [
-    "policia",
-    "nacional"
+    "direccion",
+    "general",
+    "policia"
    ]
   },
   {
