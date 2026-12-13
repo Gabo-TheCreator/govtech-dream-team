@@ -68,7 +68,7 @@ export function decidir(extraccion) {
     return base({
       ruta_id: c.ruta_id, regla_id: "R04", criticidad: "baja", urgencia: "P3",
       razon_codigo: RAZONES.RUIDO,
-      texto: "Esto no es una emergencia médica, pero puedes reportarlo por el canal oficial de convivencia.",
+      texto: "Entiendo la molestia. Esto se resuelve por convivencia: aquí tienes la guía oficial de qué hacer frente al exceso de ruido.",
       accion: { tipo: "abrir_canal_oficial", canal: c.canal }, fuentes: [c.fuente],
     });
   }

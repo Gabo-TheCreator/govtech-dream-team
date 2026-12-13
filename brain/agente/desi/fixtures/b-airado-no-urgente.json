@@ -32,7 +32,7 @@
     "criticidad": "baja",
     "urgencia": "P3",
     "razon_codigo": "hecho_en_curso_no_critico",
-    "texto": "Entiendo la molestia, llevar días sin dormir cansa a cualquiera. Esto no es una emergencia médica, pero sí puedes reportarlo por el canal oficial de convivencia. Aquí está la guía de qué puedes hacer frente al exceso de ruido.",
+    "texto": "Entiendo la molestia, llevar días sin dormir cansa a cualquiera. Esto se resuelve por convivencia: aquí tienes la guía oficial de qué hacer frente al exceso de ruido.",
     "pregunta": null,
     "accion_primaria": {
       "tipo": "abrir_canal_oficial",
