@@ -104,3 +104,19 @@ test("riesgo: amenaza con arma sin la palabra 'ahora' es P0 (13-dic, prueba de F
   for (const t of ["mi vecino me quiere dar machete, que puedo hacerr", "El vecino dijo que me iba a meter un tiro"]) assert.equal(evaluarRiesgo(t).nivel, "P0", t);
   for (const t of ["Me quiero meter a un curso de cocina", "le voy a dar plata a mi hermana"]) assert.equal(evaluarRiesgo(t).nivel, null, t);
 });
+
+import { manejar } from "../servicio/servidor.mjs";
+import { CASOS } from "../eval/probar-12.mjs";
+test("12 casos: puerta esperada, 123 siempre en P0, sin LegalApp genérico, amenaza → inspección", async () => {
+  const esperada = { 2: "inspeccion_policia", 3: "centro_conciliacion", 4: "comisaria_familia", 5: "centro_conciliacion", 6: "juez", 7: "conciliador_equidad", 8: "inspeccion_policia", 9: "comisaria_familia" };
+  for (const c of CASOS) {
+    const r = await manejar({ texto: c.texto, ubicacion_municipal: null, session_id: "t", request_id: `t${c.id}` }, { adaptador: { extraer: async () => c.ext } });
+    const todo = r.cuerpo.mensajes.join("\n");
+    assert.doesNotMatch(todo, /LegalApp|policia\.gov\.co/, `caso ${c.id}`);
+    if (esperada[c.id]) assert.equal(r.cuerpo.decision.puerta, esperada[c.id], `caso ${c.id}`);
+  }
+  const machete = await manejar({ texto: CASOS[0].texto, session_id: "t", request_id: "m" }, { adaptador: { extraer: async () => { throw new Error("no debía llamarse"); } } });
+  assert.equal(machete.cuerpo.decision.urgencia, "P0");
+  assert.match(machete.cuerpo.mensajes[0], /Llama al 123/);
+  assert.match(machete.cuerpo.mensajes[1], /Inspección de Policía[\s\S]*art\. 27/);
+});

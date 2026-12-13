@@ -2,7 +2,7 @@
 
 > **Ojo:** las reglas se ajustaron mirando estos mismos casos y las etiquetas aceptan varias puertas, así que este número es optimista. El que cuenta es el del set del jurado (modo `--set`).
 
-- Fecha: 2026-12-13T07:55:52.480Z · modo: sin red, respuestas de Jev guardadas (13-dic 3:59 UTC) · umbral de certeza de Jev: 0.7
+- Fecha: 2026-12-13T08:28:56.745Z · modo: sin red, respuestas de Jev guardadas (13-dic 3:59 UTC) · umbral de certeza de Jev: 0.7
 - Puerta correcta = la puerta que Desi da en el **primer mensaje** está entre las aceptadas.
 
 | Métrica | Valor |

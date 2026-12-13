@@ -45,3 +45,13 @@ export function detectarConciliacionPrevia(texto) {
   const t = normalizar(texto ?? "");
   return YA_CONCILIO.some((re) => re.test(t)) ? "si" : "desconocido";
 }
+
+// Amenaza o agresión de un vecino (Ley 1801 de 2016, art. 27: amenazar con causar un daño
+// físico es contrario a la convivencia → Inspección de Policía). Detector local.
+const VECINO = /\b(?:vecin\w*|el de (?:al lado|arriba|abajo|enfrente)|los de (?:al lado|arriba|abajo)|del (?:apto|apartamento|piso|lado))\b/;
+const AGRESION = /\b(?:amenaz\w*|machete\w*|cuchill\w*|pegar\w*|pego|golpe\w*|agred\w*|agresi\w*|pelea\w*|rina|chuzar|matar|tiro)\b/;
+/** "si" | "desconocido" */
+export function detectarAmenazaVecino(texto) {
+  const t = normalizar(texto ?? "");
+  return VECINO.test(t) && AGRESION.test(t) ? "si" : "desconocido";
+}

@@ -33,7 +33,7 @@ test("motor: ruido por primera vez -> guía + 123 en Bogotá + oferta de guion (
   assert.doesNotMatch(d.pregunta, /c[eé]dula|nombre/i);
   assert.ok(d.acciones_secundarias.some((a) => a.tipo === "reportar_en_curso" && a.canal.canal_target === "123"));
   const fuera = decidir({ ...RUIDO, municipio_explicito: null });
-  assert.equal(fuera.acciones_secundarias.length, 0, "sin municipio no se da número");
+  assert.equal(fuera.acciones_secundarias[0].canal.canal_target, "123", "el 123 es nacional: se da aunque no sepamos el municipio");
 });
 
 test("motor: la policía ya vino -> querella ante la Inspección y luego Personería", () => {

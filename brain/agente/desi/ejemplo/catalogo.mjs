@@ -7,21 +7,17 @@
 export const VERSION_REGLAS = "v0.1";
 const FECHA = "2026-12-12";
 
-// Contingencia territorial: 123 en Bogotá. Si el municipio no está confirmado,
-// NO se muestra un número de otra ciudad: se da instrucción de emergencias locales.
+// Emergencias: el 123 es la línea de emergencias en todo el país (decisión de Freddy,
+// 13-dic 3:26 a. m.). Se muestra siempre, sepamos o no el municipio: nadie en peligro
+// tiene que contestar dónde está para ver a quién llamar.
 export function emergencias(municipio) {
   const esBogota = (municipio ?? "").toLowerCase().includes("bogot");
-  if (esBogota) {
-    return {
-      ruta_id: "emergencias_bogota_123",
-      canal: { canal_target: "123", etiqueta: "Línea 123 Bogotá", modo_accion: "llamada_voluntaria", disponibilidad: "24/7", origen_catalogo: "contingencia_territorial" },
-      fuente: { url: "https://bogota.gov.co/servicios/linea-123", organismo: "Alcaldía de Bogotá", territorio: "Bogotá", servicio: "Línea de emergencias 123", fecha_consulta: FECHA, estado: "verificada" },
-    };
-  }
   return {
-    ruta_id: "emergencias_locales_sin_municipio",
-    canal: { canal_target: "emergencias_locales", etiqueta: "Emergencias locales de tu municipio", modo_accion: "instruccion", disponibilidad: null, origen_catalogo: "contingencia_territorial" },
-    fuente: { url: "https://www.policia.gov.co/", organismo: "Policía Nacional", territorio: "Colombia", servicio: "Emergencias", fecha_consulta: FECHA, estado: "verificada" },
+    ruta_id: esBogota ? "emergencias_bogota_123" : "emergencias_123",
+    canal: { canal_target: "123", etiqueta: "Línea de emergencias", modo_accion: "llamada_voluntaria", disponibilidad: "24/7", origen_catalogo: "contingencia_territorial" },
+    fuente: esBogota
+      ? { url: "https://bogota.gov.co/servicios/linea-123", organismo: "Alcaldía de Bogotá", territorio: "Bogotá", servicio: "Línea de emergencias 123", fecha_consulta: FECHA, estado: "verificada" }
+      : { url: "https://www.policia.gov.co/", organismo: "Policía Nacional", territorio: "Colombia", servicio: "Línea 123", fecha_consulta: FECHA, estado: "verificada" },
   };
 }
 
@@ -33,7 +29,16 @@ export function ruido() {
   };
 }
 
-export function proteccion() {
+// Protección: el enlace de canales es de Bogotá; fuera de Bogotá (o sin municipio) se
+// da la instrucción de la Comisaría de Familia, sin enlace de otra ciudad.
+export function proteccion(municipio) {
+  if (!(municipio ?? "").toLowerCase().includes("bogot")) {
+    return {
+      ruta_id: "proteccion_comisaria_familia",
+      canal: { canal_target: "comisaria_familia", etiqueta: null, modo_accion: "instruccion", disponibilidad: null, origen_catalogo: "catalogo_oficial" },
+      fuente: { url: "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=168066", organismo: "Función Pública — Gestor Normativo", territorio: "Colombia", servicio: "Ley 2126 de 2021", fecha_consulta: "2026-12-13", estado: "verificada" },
+    };
+  }
   return {
     ruta_id: "proteccion_comisaria_familia",
     canal: { canal_target: "https://bogota.gov.co/mi-ciudad/seguridad/canales-de-atencion-bogota-para-atencion-mujeres-en-peligro-y-riesgo", etiqueta: "Canales de protección — Bogotá", modo_accion: "enlace", disponibilidad: null, origen_catalogo: "catalogo_oficial" },
@@ -78,7 +83,6 @@ export function personeria(municipio) {
 // sin municipio confirmado no se da número.
 export function reportarRuidoEnCurso(municipio) {
   const e = emergencias(municipio);
-  if (e.ruta_id !== "emergencias_bogota_123") return null;
   return { tipo: "reportar_en_curso", canal: { ...e.canal, etiqueta: "Policía" } };
 }
 

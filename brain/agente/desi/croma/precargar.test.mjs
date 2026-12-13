@@ -233,7 +233,9 @@ test("croma en el servicio HTTP: el mensaje de ruido trae el contacto oficial de
   const { cache } = await cacheSimulado();
   const extraccionRuido = { tema_principal: "convivencia_ruido_vecinos", faltantes_decisivos: [], senal_peligro_actual: false };
   const adaptador = { extraer: async () => extraccionRuido };
-  const r = await manejar({ texto: "el vecino tiene música a todo volumen", session_id: "s", request_id: "r" }, { adaptador, croma: crearConsultaCroma(cache) });
+  const r = await manejar({ texto: "el vecino tiene música a todo volumen", ubicacion_municipal: { municipio: "Bogotá", fuente_dato: "declarada" }, session_id: "s", request_id: "r" }, { adaptador, croma: crearConsultaCroma(cache) });
+  const fuera = await manejar({ texto: "el vecino tiene música a todo volumen", session_id: "s", request_id: "r" }, { adaptador, croma: crearConsultaCroma(cache) });
+  assert.doesNotMatch(fuera.cuerpo.mensajes[0], /Contacto oficial/, "sin municipio no se muestran contactos de Bogotá");
   assert.equal(r.status, 200);
   assert.equal(r.cuerpo.decision.regla_id, "R04");
   assert.match(r.cuerpo.mensajes[0], /Contacto oficial: .*tel\. 6013387000/);

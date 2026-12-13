@@ -7,7 +7,14 @@
 import { crearAdaptadorMock, TimeoutError } from "./responses-adapter.mock.mjs";
 import { decidir, filtroPeligroInmediato, fallbackTimeout } from "./motor-reglas.mjs";
 import { evaluarRiesgo } from "./riesgo.mjs";
-import { detectarIntentoPrevio, combinarIntentos, detectarConciliacionPrevia } from "./escalamiento.mjs";
+import { detectarIntentoPrevio, combinarIntentos, detectarConciliacionPrevia, detectarAmenazaVecino } from "./escalamiento.mjs";
+import { AMENAZA } from "./motor-reglas.mjs";
+import { camposPuerta } from "./puertas.mjs";
+
+// Municipio con el que se decidió (no va en el contrato): el servicio lo usa para no
+// mostrar contactos de Bogotá a quien no dijo que está en Bogotá.
+const MUNICIPIO = new WeakMap();
+export const municipioDe = (decision) => MUNICIPIO.get(decision) ?? null;
 import { crearAdaptadorOpenAI } from "./openai-adapter.mjs";
 import { crearAdaptadorGemini } from "./gemini-adapter.mjs";
 import { crearAdaptadorJev } from "./jev-adapter.mjs";
@@ -62,10 +69,14 @@ export async function procesar(entrada, opts = {}) {
 
   // 1) Filtro de peligro inmediato ANTES del modelo (R01/P0), con municipio si lo hay.
   if (peligroLocal(entrada.texto)) {
-    const d = filtroPeligroInmediato({
-      peligroExplicito: true,
-      municipio: entrada.ubicacion_municipal?.municipio ?? null,
-    });
+    const municipio = entrada.ubicacion_municipal?.municipio ?? null;
+    let d = filtroPeligroInmediato({ peligroExplicito: true, municipio });
+    // Amenaza de un vecino: además del 123, la puerta para cuando esté a salvo.
+    if (detectarAmenazaVecino(entrada.texto) === "si") {
+      const { _fuente_norma, ...campos } = camposPuerta("inspeccion_policia", AMENAZA);
+      d = { ...d, ...campos };
+    }
+    MUNICIPIO.set(d, municipio);
     return d;
   }
 
@@ -83,10 +94,13 @@ export async function procesar(entrada, opts = {}) {
   extraccion = { ...extraccion, intentos_previos: combinarIntentos(extraccion.intentos_previos, detectarIntentoPrevio(entrada.texto)) };
   // 2c) Conciliación previa (Ley 2220): detector local. El relato solo se usa aquí y en
   // el motor para reglas deterministas; nunca se copia a la salida ni a los logs.
-  extraccion = { ...extraccion, conciliacion_previa: detectarConciliacionPrevia(entrada.texto), texto_original: entrada.texto };
+  extraccion = { ...extraccion, conciliacion_previa: detectarConciliacionPrevia(entrada.texto), amenaza_vecino: detectarAmenazaVecino(entrada.texto), texto_original: entrada.texto };
+  if (!extraccion.municipio_explicito && entrada.ubicacion_municipal?.municipio) extraccion.municipio_explicito = entrada.ubicacion_municipal.municipio;
 
   // 3) Motor de reglas deriva criticidad/urgencia/ruta/accion.
-  return decidir(extraccion, { catalogo: opts.catalogo });
+  const d = decidir(extraccion, { catalogo: opts.catalogo });
+  MUNICIPIO.set(d, extraccion.municipio_explicito ?? null);
+  return d;
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) {
