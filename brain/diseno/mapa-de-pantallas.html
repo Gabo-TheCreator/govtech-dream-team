@@ -62,6 +62,8 @@ section.prod{margin-top:44px}
 .histo{margin:34px 0 0;font-size:19px;font-weight:800;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;border-top:1px solid var(--borde);padding-top:16px}
 .histo i{font-style:normal;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accion)}
 .filad{margin:4px 0 0;color:var(--sec);font-size:15px;max-width:96ch}
+.histo.apl i{color:var(--sec);border:1px solid var(--borde);border-radius:6px;padding:1px 7px}
+.grid.apl{opacity:.62}
 .grid.flujo{counter-reset:paso}
 .grid.flujo figure.f .id::before{counter-increment:paso;content:"Paso " counter(paso) " · ";color:var(--sec)}
 .m.adj{border:1.5px solid var(--accion);font-weight:800}
@@ -225,17 +227,17 @@ footer{margin-top:22px;font-size:13px;color:var(--sec)}
   <span><b>Solo enrutamos</b> · sin seguimiento del proceso con la entidad; la conversación sí queda abierta</span>
   <span><b>Confirmar antes de actuar</b> · llamar o enviar se confirman con un botón, en chat y en voz</span>
   <span><b>Sin certeza</b> · Desi no adivina: remite a una persona</span>
-  <span><b>Individual o de comunidad</b> · el mismo ciclo; el de comunidad se crea o se le suma gente</span>
+  <span><b>Solo enredo individual</b> · el de comunidad queda aplazado: no entra en esta entrega</span>
   <span><b>Se guarda solo</b> · el enredo nace con el primer mensaje, con su número de desenredo</span>
   <span><b>Conocer a la persona, en el chat</b> · Desi lo saca de lo que la persona cuenta y pide la cédula después de orientar. Lo urgente queda anónimo</span>
-  <span><b>Cuatro pantallas</b> · la conversación, hablar con Desi, el menú y la ayuda; lo demás son burbujas</span>
+  <span><b>Tres pantallas</b> · la conversación, hablar con Desi y el menú; lo demás son burbujas</span>
 </div>
 
 <div id="app"></div>
 
 <section class="cierre">
   <div class="caja"><h3>Lo mínimo para que la historia cierre</h3><ul>
-    <li><b>Ciudadano:</b> cuatro pantallas y diez burbujas. Con eso se responden las doce historias, las once individuales y la de comunidad.</li>
+    <li><b>Ciudadano:</b> tres pantallas y nueve burbujas. Con eso se responden las once historias de un enredo individual. La de comunidad queda aplazada.</li>
     <li><b>Los cuatro ejemplos del reto</b> son las historias 2, 4, 5 y 6 (cuota de alimentos, convivencia, arriendo y deuda). Usan pregunta, plan, dónde queda y confirmar. Urgente va siempre primero y sin certeza la pide el jurado.</li>
     <li><b>Gobierno:</b> panorama, mapa de calor y la lista de enredos.</li>
     <li><b>WhatsApp:</b> la misma conversación, hasta confirmar la acción.</li>
@@ -243,6 +245,7 @@ footer{margin-top:22px;font-size:13px;color:var(--sec)}
   <div class="caja"><h3>Por decidir</h3><ul>
     <li><b>Cómo vuelve la persona a sus enredos en otro celular.</b> Con la cédula y el número de desenredo, como ya acordó el equipo. La cédula sola no basta: quien la conozca vería el enredo.</li>
     <li><b>El aviso de datos.</b> Recomendación: Desi saluda con el aviso dentro de la conversación y la persona acepta con un toque. «Si sigues, aceptas» no basta: la ley pide una autorización expresa. Falta que lo confirmen el equipo y el abogado.</li>
+    <li><b>Leer el aviso:</b> se muestra dentro de la conversación, porque ya no hay pantalla de ayuda.</li>
     <li><b>Qué cuenta como urgente para quedar anónimo.</b> Aquí, todo enredo con riesgo o violencia, también cuando la persona ya está a salvo.</li>
     <li><b>«¿Te sirvió?» en una línea,</b> o los tres botones fijos debajo de cada respuesta que trae el flujo en dos vías.</li>
     <li><b>Llamar al 123 sin segunda confirmación.</b> En lo urgente, el botón rojo abre el marcador de una vez.</li>
@@ -297,7 +300,6 @@ function el(e){
     case 'chips': return '<div class="chips">'+a.map(function(x){return '<span>'+T(x)+'</span>'}).join('')+'</div>';
     case 'step': return '<div class="step"><i>'+T(a)+'</i><div><b>'+T(b)+'</b></div>'+(c?'<u>'+T(c)+'</u>':'')+'</div>';
     case 'tl': return '<div class="tl">'+a.map(function(x){return '<div class="'+(x[2]?'on':'')+'"><b>'+T(x[0])+'</b>'+T(x[1])+'</div>'}).join('')+'</div>';
-    case 'tabs': return '<div class="tabs">'+['Desi','Mis enredos','Ayuda'].map(function(x,i){return '<span class="'+(i===a?'on':'')+'">'+x+'</span>'}).join('')+'</div>';
     case 'cmp': return '<div class="cmp"><i>adjuntar</i><div class="inp">'+T(a||'Escribe aquí')+'</div><i>audio</i></div>';
     case 'kpis': return '<div class="kpis">'+a.map(function(x){return '<div><b>'+T(x[0])+'</b>'+T(x[1])+'</div>'}).join('')+'</div>';
     case 'chart': return '<div class="chart">'+[30,45,38,60,52,74,66,88,70,95,80,62].map(function(v){return '<span style="height:'+v+'%"></span>'}).join('')+'</div>';
@@ -318,15 +320,14 @@ function frame(f){
   return '<figure class="f '+f.k+'"><figcaption><span class="id">'+f.id+'</span>'+(f.hu?'<span class="hu">'+f.hu+'</span>':'')+'<h3>'+T(f.t)+'</h3><code>'+T(f.r)+'</code></figcaption><div class="'+cls+'">'+inner+'</div><p class="nota">'+T(f.n)+'</p></figure>';
 }
 var P=[
-{n:'01',t:'Aplicación del ciudadano',p:'Web para celular, sin usuario ni contraseña. Cuatro pantallas y nada más: la conversación, hablar con Desi, el menú lateral y la ayuda. Todo lo demás son burbujas de Desi dentro de la conversación. Abajo, las doce historias de usuario, una por fila.',
- nav:[['Cuatro pantallas',['La conversación','Hablar con Desi','Menú lateral','Ayuda']],['Diez burbujas',['Urgente','Pregunta','Plan','Dónde queda','Canal en línea','Petición lista','Confirmar','Sin certeza','Invitar o sumarse','¿Te sirvió?']]],
+{n:'01',t:'Aplicación del ciudadano',p:'Web para celular, sin usuario ni contraseña. Tres pantallas y nada más: la conversación, hablar con Desi y el menú lateral. Todo lo demás son burbujas de Desi dentro de la conversación. Abajo, las once historias de un enredo individual, una por fila. La de comunidad queda aplazada, al final.',
+ nav:[['Tres pantallas',['La conversación','Hablar con Desi','Menú lateral']],['Nueve burbujas',['Urgente','Pregunta','Plan','Dónde queda','Canal en línea','Petición lista','Confirmar','Sin certeza','¿Te sirvió?']]],
  rows:[
- {k:'Las cuatro pantallas',t:'La conversación, hablar con Desi, el menú lateral y la ayuda',d:'Esto es toda la aplicación. Las doce historias de abajo empiezan en la conversación vacía y pasan dentro de ella.',f:[
- {id:'C1',hu:'P1',k:'ph',t:'La conversación, vacía',r:'/',n:'El inicio. Desi saluda con el aviso de datos dentro de la conversación: un toque para aceptar, sin ventana aparte, y ahí se activa el campo de texto. El 123 se ve desde antes de aceptar. Con el primer mensaje el enredo se crea y se guarda solo.',b:[['top3','Desi'],['vacio',[['orb','Desi'],['h','Cuéntame tu enredo']]],['act',['Antes de empezar','Te oriento con lo que me cuentes. No es asesoría jurídica. Tus datos se tratan como dice el aviso.'],['Acepto y empiezo','Leer el aviso']],['p','Si estás en peligro ahora, llama al 123.'],['cmp','Escribe tu enredo']]},
+ {k:'Las tres pantallas',t:'La conversación, hablar con Desi y el menú lateral',d:'Esto es toda la aplicación. Las once historias de abajo empiezan en la conversación vacía y pasan dentro de ella.',f:[
+ {id:'C1',hu:'P1',k:'ph',t:'La conversación, vacía',r:'/',n:'El inicio. Desi saluda con el aviso de datos dentro de la conversación: un toque para aceptar, sin ventana aparte, y ahí se activa el campo de texto. «Leer el aviso» lo muestra ahí mismo, en la conversación. El 123 se ve desde antes de aceptar. Con el primer mensaje el enredo se crea y se guarda solo.',b:[['top3','Desi'],['vacio',[['orb','Desi'],['h','Cuéntame tu enredo']]],['act',['Antes de empezar','Te oriento con lo que me cuentes. No es asesoría jurídica. Tus datos se tratan como dice el aviso.'],['Acepto y empiezo','Leer el aviso']],['p','Si estás en peligro ahora, llama al 123.'],['cmp','Escribe tu enredo']]},
  {id:'C3',k:'ph',t:'Interfaz agéntica: hablar con Desi',r:'/ · con «Llamar», arriba a la derecha',n:'La misma conversación, en audio: va el audio de la persona y vuelve la respuesta de Desi como una pista que se puede pausar y repetir. Tres controles y nada más: el menú, el botón para hablar y la equis para volver al chat. Lo que se diga queda escrito en la conversación.',b:[['topm'],['vacio',[['orb','Desi'],['h','Te escucho']]],['pista','0:18',1],['voz','Toca para hablar']]},
  {id:'C18',k:'ph',t:'Confirmar antes de actuar, hablando',r:'/ · en la interfaz agéntica',n:'Lo mismo cuando se habla con Desi: aparece un solo botón para confirmar. Sin ese toque no se llama ni se envía nada.',b:[['topm'],['vacio',[['orb','Desi'],['h','¿Te comunico con el cuadrante?']]],['btn','Sí, llamar al cuadrante'],['voz','Toca para hablar']]},
- {id:'C12',k:'ph',pan:true,t:'Menú lateral: páginas y mis enredos',r:'las tres rayas, arriba a la izquierda',n:'Se abre desde cualquier pantalla. Trae los enredos de la persona, que son conversaciones: los propios y los de comunidad a los que se sumó. Al tocar uno se abre su chat.',b:[['h','Desenredo'],['btn','Enredo nuevo'],['sep'],['p','Mis enredos'],['box','Ruido del vecino','Enrutado · hoy'],['box','Arriendo','Con plan · 3 dic'],['box','El río del resguardo','De comunidad · 42'],['sep'],['lst',['Enredo de comunidad','Ayuda'],-1]]},
- {id:'C16',k:'ph',t:'Ayuda',r:'/ayuda',n:'Qué es, qué no hace y qué pasa con los datos.',b:[['top2','Ayuda'],['h','Qué hace Desenredo'],['p','Te orienta y te deja los pasos listos.'],['h','Qué no hace'],['p','No da asesoría jurídica, no envía por ti, no te representa, no hace seguimiento.'],['h','Tus datos'],['p','Qué guardamos y cómo borrarlos.']]}
+ {id:'C12',k:'ph',pan:true,t:'Menú lateral: mis enredos',r:'las tres rayas, arriba a la izquierda',n:'Se abre desde cualquier pantalla. Trae «Enredo nuevo» y los enredos de la persona, que son conversaciones. Al tocar uno se abre su chat.',b:[['h','Desenredo'],['btn','Enredo nuevo'],['sep'],['p','Mis enredos'],['box','Ruido del vecino','Enrutado · hoy'],['box','Arriendo','Con plan · 3 dic']]}
  ]},
 
  {k:'Historia 1 · individual',t:'«Mi novio está afuera y dice que me va a matar»',d:'Como persona que está en peligro ahora, quiero ver de una vez a quién llamar, para pedir ayuda sin tener que contar nada más. Puerta: la Línea 123. Es la vía rápida: queda anónimo.',flujo:true,f:[
@@ -397,7 +398,17 @@ var P=[
  {id:'C6',k:'ph',t:'Abre el canal, o va en persona',r:'burbujas: canal en línea y dónde queda',n:'Abrir un enlace no pide confirmación: no es una acción que no se pueda deshacer.',b:[['top3','Desi'],['act',['Fiscalía · denuncia en línea','Se hace en el canal oficial.'],['Abrir el canal']],['act',['Sala de denuncias de la Fiscalía','Si prefieres ir en persona.'],['Cómo llegar'],'map'],['cmp','Escribe aquí']]}
  ]},
 
- {k:'Historia 12 · de comunidad',t:'El río del resguardo: el pliego de una comunidad',d:'Como vocero de una comunidad, quiero entregar el pliego completo y saber a qué entidad va cada petición, para que la comunidad se sume y cada petición llegue a quien le toca. Puerta: una por cada petición del pliego. Es el recorrido completo de un enredo de comunidad: crear, pasos 1 a 6; sumarse, pasos 7 y 8.',flujo:true,f:[
+
+ {k:'Las burbujas de Desi',t:'Con qué responde Desi dentro de la conversación',d:'Las mismas burbujas de las once historias, sueltas, para tenerlas de referencia. El plan y confirmar se ven en la historia 4.',f:[
+ {id:'C15',hu:'P2',k:'ph',t:'Burbujas: urgente, sin certeza y fuera de alcance',r:'dentro de la conversación',n:'Lo urgente va primero, en rojo, con un solo botón y sin pedir ningún dato. Si no hay certeza, Desi no adivina: remite a una persona. Y si el tema no es de justicia, lo dice.',b:[['top3','Desi'],['act',['Si estás en peligro ahora, llama al 123','No necesitas darme ningún dato. Cuando estés a salvo, escríbeme y seguimos.'],['Llamar al 123'],1],['act',['No tengo certeza de a quién le toca','Prefiero no adivinar. Lo mejor es que lo revise una persona: Casa de Justicia de Suba, a 1,2 km.'],['Ver dónde queda']],['d','Con eso no te puedo orientar, pero sí con enredos de convivencia, arriendo, deudas…'],['cmp','Escribe aquí']]},
+ {id:'C23',k:'ph',t:'Burbuja: una pregunta, con opciones',r:'dentro de la conversación',n:'Cuando falta un dato que cambia la puerta, Desi hace una sola pregunta y pone las respuestas como botones. La persona también puede escribirla o decirla.',b:[['top3','Desi'],['d','Para decirte a dónde ir necesito un dato.'],['opc','¿Hace cuánto no les pagas?',['Menos de 90 días','Más de 90 días','No sé']],['cmp','O escríbelo aquí']]},
+ {id:'C6',hu:'P3',k:'ph',t:'Burbuja: dónde queda, o el canal en línea',r:'dentro de la conversación',n:'Si la puerta tiene sede, llega con el mapa, el horario, qué llevar y sus botones. Si se hace en línea, como una denuncia en la Fiscalía, llega el botón que abre el canal oficial.',b:[['top3','Desi'],['act',['Inspección de Policía · Engativá','Lun a vie, 7:00 a. m. a 4:00 p. m. Lleva la cédula, la dirección del vecino y las fechas del ruido.'],['Cómo llegar','Llamar'],'map'],['act',['Fiscalía · denuncia en línea','Se hace en el canal oficial. Desenredo no la recibe ni la envía por ti.'],['Abrir el canal']],['cmp','Escribe aquí']]},
+ {id:'C7',hu:'P4',k:'ph',t:'Burbuja: tu petición lista',r:'dentro de la conversación',n:'El borrador llega como burbuja. Los cambios se le piden a Desi ahí mismo; se abre en el correo de la persona y ella lo envía.',b:[['top3','Desi'],['m','Ayúdame con la petición'],['act',['Derecho de petición · borrador','Señores Inspección de Policía: solicito que se atienda el ruido que desde hace tres noches…'],['Abrir en mi correo','Copiar']],['d','Si quieres cambiarle algo, dime. La envías tú: Desenredo no la envía por ti.'],['cmp','Escribe aquí']]},
+ {id:'C24',k:'ph',t:'Burbuja: ¿te sirvió?',r:'debajo del plan',n:'Una sola línea debajo de la respuesta, en vez de tres botones fijos. Solo si la persona toca «No», Desi pregunta qué pasó; ahí están «la entidad me dijo que no era» y «quiero hablar con una persona».',b:[['top3','Desi'],['fb'],['m','No'],['opc','¿Qué pasó?',['La entidad me dijo que no era','La sede no existe o cambió','El horario o el correo está mal','No entendí la respuesta','Quiero hablar con una persona']],['cmp','Escribe aquí']]}
+ ]}
+ ],
+ apl:[
+ {k:'Aplazada · enredo de comunidad',t:'Historia 12 · El río del resguardo: el pliego de una comunidad',d:'No entra en esta entrega: el foco es el enredo individual. Queda aquí para retomarla después. Como vocero de una comunidad, quiero entregar el pliego completo y saber a qué entidad va cada petición, para que la comunidad se sume y cada petición llegue a quien le toca. Puerta: una por cada petición del pliego. Es el recorrido completo de un enredo de comunidad: crear, pasos 1 a 6; sumarse, pasos 7 y 8.',flujo:true,f:[
  {id:'C13',k:'ph',t:'La entrada: crear o sumarme',r:'«Enredo de comunidad», en el menú lateral',n:'No es una pantalla aparte: es la conversación. Desi pregunta y la persona escoge con un toque entre los dos caminos.',b:[['top3','Desi'],['opc','¿Tu comunidad ya tiene un enredo en Desenredo?',['Crear uno para mi comunidad','Sumarme a uno que ya existe']],['cmp','Escribe aquí']]},
  {id:'C19',k:'ph',t:'Crear · cuenta el enredo y adjunta el pliego',r:'la conversación',n:'Desi lee el pliego y lo separa en peticiones. Al vocero le pide la cédula, como en la historia 4; de los demás no pide datos.',b:[['top3','Desi'],['m','Somos del resguardo. Aquí va nuestro pliego'],['adj','Pliego de peticiones.pdf'],['d','Lo leí: trae tres peticiones. ¿A cuántas personas afecta?'],['m','Como a 300 familias'],['cmp','Escribe aquí']]},
  {id:'C23',k:'ph',t:'Crear · responde lo que falta, una a la vez',r:'burbuja: pregunta con opciones',n:'Una pregunta por petición, y solo si cambia la puerta.',b:[['top3','Desi'],['opc','¿La empresa que contamina el río tiene licencia de la CAR o de la ANLA?',['CAR','ANLA','No sé']],['m','No sé'],['opc','¿La vía une la vereda con el pueblo, en el mismo municipio?',['Sí','No','No sé']],['m','Sí'],['cmp','Escribe aquí']]},
@@ -407,30 +418,21 @@ var P=[
  {id:'C21',k:'ph',t:'Sumarme · un enredo que ya existe',r:'/c/:numero · el enlace abre la conversación',n:'Quien recibe el enlace cae en la conversación: Desi le muestra de qué se trata y se suma con un botón.',b:[['top3','Desi'],['act',['El río del resguardo','41 familias se han sumado. El pliego va a la autoridad ambiental, el Ministerio del Interior y la alcaldía.'],['Sumarme','Ahora no']],['p','Al sumarte, Desi te pide la cédula para dejarlo entre tus enredos.'],['cmp','Escribe aquí']]},
  {id:'C22',k:'ph',t:'Sumarme · lo veo desde mi cuenta',r:'la conversación, en «Mis enredos»',n:'El enredo de la comunidad aparece entre los suyos. Ve el mismo plan y su ciclo de vida, y puede preguntarle a Desi sobre él.',b:[['top3','Desi'],['ok','Te sumaste: ya son 42 familias'],['plan',['El pliego va a tres entidades','Estado: con plan.'],[['1','El río · autoridad ambiental','Ver'],['2','Consulta previa · Ministerio del Interior','Ver'],['3','La vía · alcaldía del municipio','Ver']]],['cmp','Escribe aquí']]}
  ]},
-
- {k:'Las burbujas de Desi',t:'Con qué responde Desi dentro de la conversación',d:'Las mismas burbujas de las doce historias, sueltas, para tenerlas de referencia. El plan, confirmar e invitar se ven en las historias 4 y 12.',f:[
- {id:'C15',hu:'P2',k:'ph',t:'Burbujas: urgente, sin certeza y fuera de alcance',r:'dentro de la conversación',n:'Lo urgente va primero, en rojo, con un solo botón y sin pedir ningún dato. Si no hay certeza, Desi no adivina: remite a una persona. Y si el tema no es de justicia, lo dice.',b:[['top3','Desi'],['act',['Si estás en peligro ahora, llama al 123','No necesitas darme ningún dato. Cuando estés a salvo, escríbeme y seguimos.'],['Llamar al 123'],1],['act',['No tengo certeza de a quién le toca','Prefiero no adivinar. Lo mejor es que lo revise una persona: Casa de Justicia de Suba, a 1,2 km.'],['Ver dónde queda']],['d','Con eso no te puedo orientar, pero sí con enredos de convivencia, arriendo, deudas…'],['cmp','Escribe aquí']]},
- {id:'C23',k:'ph',t:'Burbuja: una pregunta, con opciones',r:'dentro de la conversación',n:'Cuando falta un dato que cambia la puerta, Desi hace una sola pregunta y pone las respuestas como botones. La persona también puede escribirla o decirla.',b:[['top3','Desi'],['d','Para decirte a dónde ir necesito un dato.'],['opc','¿Hace cuánto no les pagas?',['Menos de 90 días','Más de 90 días','No sé']],['cmp','O escríbelo aquí']]},
- {id:'C6',hu:'P3',k:'ph',t:'Burbuja: dónde queda, o el canal en línea',r:'dentro de la conversación',n:'Si la puerta tiene sede, llega con el mapa, el horario, qué llevar y sus botones. Si se hace en línea, como una denuncia en la Fiscalía, llega el botón que abre el canal oficial.',b:[['top3','Desi'],['act',['Inspección de Policía · Engativá','Lun a vie, 7:00 a. m. a 4:00 p. m. Lleva la cédula, la dirección del vecino y las fechas del ruido.'],['Cómo llegar','Llamar'],'map'],['act',['Fiscalía · denuncia en línea','Se hace en el canal oficial. Desenredo no la recibe ni la envía por ti.'],['Abrir el canal']],['cmp','Escribe aquí']]},
- {id:'C7',hu:'P4',k:'ph',t:'Burbuja: tu petición lista',r:'dentro de la conversación',n:'El borrador llega como burbuja. Los cambios se le piden a Desi ahí mismo; se abre en el correo de la persona y ella lo envía.',b:[['top3','Desi'],['m','Ayúdame con la petición'],['act',['Derecho de petición · borrador','Señores Inspección de Policía: solicito que se atienda el ruido que desde hace tres noches…'],['Abrir en mi correo','Copiar']],['d','Si quieres cambiarle algo, dime. La envías tú: Desenredo no la envía por ti.'],['cmp','Escribe aquí']]},
- {id:'C24',k:'ph',t:'Burbuja: ¿te sirvió?',r:'debajo del plan',n:'Una sola línea debajo de la respuesta, en vez de tres botones fijos. Solo si la persona toca «No», Desi pregunta qué pasó; ahí están «la entidad me dijo que no era» y «quiero hablar con una persona».',b:[['top3','Desi'],['fb'],['m','No'],['opc','¿Qué pasó?',['La entidad me dijo que no era','La sede no existe o cambió','El horario o el correo está mal','No entendí la respuesta','Quiero hablar con una persona']],['cmp','Escribe aquí']]}
- ]}
  ],
- cob:{t:'Las doce historias, contra las burbujas',d:'Las doce historias salen de los doce enredos de punta a punta que escribió Juan Felipe, que cubren las quince categorías de LegalApp. Todas se responden en la conversación, sin pantallas nuevas. El punto lleno es lo que ese enredo necesita; el punto vacío, lo que es opcional. «¿Te sirvió?» no tiene columna porque va debajo de todas las respuestas, menos la urgente.',
-  cols:['Urgente','Pregunta','Plan','Dónde queda','Canal en línea','Petición lista','Confirmar','Sin certeza','Invitar o sumarse'],
+ cob:{t:'Las once historias individuales, contra las burbujas',d:'Las historias salen de los doce enredos de punta a punta que escribió Juan Felipe, que cubren las quince categorías de LegalApp. Aquí están las once individuales; la de comunidad queda aplazada y, con ella, la burbuja «invitar o sumarse». Todas se responden en la conversación, sin pantallas nuevas. El punto lleno es lo que ese enredo necesita; el punto vacío, lo que es opcional. «¿Te sirvió?» no tiene columna porque va debajo de todas las respuestas, menos la urgente.',
+  cols:['Urgente','Pregunta','Plan','Dónde queda','Canal en línea','Petición lista','Confirmar','Sin certeza'],
   rows:[
-  ['1 · «Mi novio está afuera y dice que me va a matar»','Línea 123, antes que todo',[1,0,0,0,0,0,0,0,0]],
-  ['2 · La cuota y los gritos, ya a salvo','Comisaría de Familia; después, conciliar la cuota',[2,1,1,1,0,0,0,0,0]],
-  ['3 · Me deben dos quincenas','Inspección del Trabajo y consultorio jurídico',[0,0,1,1,0,0,0,0,0]],
-  ['4 · Música a las dos de la mañana','Policía ahora; la Inspección, si se repite',[0,0,1,1,0,2,1,0,0]],
-  ['5 · El inquilino no paga','Juez civil, sin conciliar antes',[0,0,1,1,2,0,0,0,0]],
-  ['6 · La tienda que le debe a cinco proveedores','Negociación de deudas en un centro de conciliación',[0,1,1,1,0,0,0,0,0]],
-  ['7 · La EPS no entrega la silla de ruedas','La EPS; después Supersalud y la Personería',[0,0,1,1,2,1,1,0,0]],
-  ['8 · La factura del agua llegó doble','Reclamo a la empresa; después la Superintendencia',[0,0,1,2,0,1,1,0,0]],
-  ['9 · La nevera dañada y la garantía negada','El vendedor; después la SIC',[0,0,1,0,1,1,1,0,0]],
-  ['10 · Se metieron en mi casa','Una persona: Casa de Justicia o consultorio jurídico',[2,0,0,1,0,0,0,1,0]],
-  ['11 · Me ofrecieron plata por mi voto','Fiscalía, por su canal de denuncia',[0,0,1,2,1,0,0,0,0]],
-  ['12 · El río del resguardo, pliego de comunidad','Una puerta por cada petición del pliego',[0,1,1,0,0,1,1,0,1]]
+  ['1 · «Mi novio está afuera y dice que me va a matar»','Línea 123, antes que todo',[1,0,0,0,0,0,0,0]],
+  ['2 · La cuota y los gritos, ya a salvo','Comisaría de Familia; después, conciliar la cuota',[2,1,1,1,0,0,0,0]],
+  ['3 · Me deben dos quincenas','Inspección del Trabajo y consultorio jurídico',[0,0,1,1,0,0,0,0]],
+  ['4 · Música a las dos de la mañana','Policía ahora; la Inspección, si se repite',[0,0,1,1,0,2,1,0]],
+  ['5 · El inquilino no paga','Juez civil, sin conciliar antes',[0,0,1,1,2,0,0,0]],
+  ['6 · La tienda que le debe a cinco proveedores','Negociación de deudas en un centro de conciliación',[0,1,1,1,0,0,0,0]],
+  ['7 · La EPS no entrega la silla de ruedas','La EPS; después Supersalud y la Personería',[0,0,1,1,2,1,1,0]],
+  ['8 · La factura del agua llegó doble','Reclamo a la empresa; después la Superintendencia',[0,0,1,2,0,1,1,0]],
+  ['9 · La nevera dañada y la garantía negada','El vendedor; después la SIC',[0,0,1,0,1,1,1,0]],
+  ['10 · Se metieron en mi casa','Una persona: Casa de Justicia o consultorio jurídico',[2,0,0,1,0,0,0,1]],
+  ['11 · Me ofrecieron plata por mi voto','Fiscalía, por su canal de denuncia',[0,0,1,2,1,0,0,0]]
   ]}},
 {n:'02',t:'Aplicación del gobierno',p:'Web de escritorio para la entidad, con ingreso institucional. Ve todos los enredos sin datos personales y los convierte en mapas y alertas.',
  nav:[['Menú lateral',['Panorama','Mapa','Enredos','Comunidades','Alertas','Rutas','Calidad','Ajustes','Abiertos hace poco']],['Bajar',['Enredos','Un enredo']]],
@@ -469,6 +471,7 @@ P.forEach(function(p){
   p.nav.forEach(function(nv){out+='<div class="nav"><b>'+T(nv[0])+'</b>'+nv[1].map(function(x){return '<span>'+T(x)+'</span>'}).join('<em>›</em>')+'</div>'});
   if(p.rows){p.rows.forEach(function(r){out+='<h3 class="histo"><i>'+T(r.k)+'</i>'+T(r.t)+'</h3><p class="filad">'+T(r.d)+'</p><div class="grid'+(r.flujo?' flujo':'')+'">'+r.f.map(frame).join('')+'</div>'});
     if(p.cob){var c=p.cob;out+='<h3 class="histo"><i>Cobertura</i>'+T(c.t)+'</h3><p class="filad">'+T(c.d)+'</p><div class="cobw"><table class="cob"><thead><tr><th>Enredo</th>'+c.cols.map(function(x){return '<th>'+T(x)+'</th>'}).join('')+'</tr></thead><tbody>'+c.rows.map(function(r){return '<tr><td><b>'+T(r[0])+'</b><span>'+T(r[1])+'</span></td>'+r[2].map(function(v){return '<td>'+(v===1?'<i aria-label="lo necesita"></i>':v===2?'<i class="op" aria-label="opcional"></i>':'')+'</td>'}).join('')+'</tr>'}).join('')+'</tbody><tfoot><tr><td>Enredos que la necesitan</td>'+c.cols.map(function(x,i){return '<td>'+c.rows.filter(function(r){return r[2][i]===1}).length+'</td>'}).join('')+'</tr></tfoot></table></div>';}
+    if(p.apl){p.apl.forEach(function(r){out+='<h3 class="histo apl"><i>'+T(r.k)+'</i>'+T(r.t)+'</h3><p class="filad">'+T(r.d)+'</p><div class="grid apl'+(r.flujo?' flujo':'')+'">'+r.f.map(frame).join('')+'</div>'});}
     out+='</section>';}
   else out+='<div class="grid">'+p.f.map(frame).join('')+'</div></section>';
 });
