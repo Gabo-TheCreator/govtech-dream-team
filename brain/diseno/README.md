@@ -11,6 +11,8 @@ Diagramas **estáticos y editables** de las cuatro pantallas principales de la d
   - **P4 — Borrador de la petición** (HU-03, revisar y enviar, **sin radicar**)
   - La pantalla **P5 — Siguiente paso / seguimiento** (HU-04) está **descrita** en las historias; aquí se diagraman las cuatro primeras.
 
+- **[`sistema/`](sistema/README.md)** — Sistema de diseño de Desenredo v0.1 (**propuesta**): logo, tokens de color y tipografía, reglas de uso y voz.
+
 ## Reglas de estos mockups
 
 - **Estático y sin dependencias:** SVG plano, sin scripts, sin fuentes externas, sin imágenes embebidas. Se abre en cualquier navegador o editor de SVG (Inkscape, Figma import, editor de texto).
