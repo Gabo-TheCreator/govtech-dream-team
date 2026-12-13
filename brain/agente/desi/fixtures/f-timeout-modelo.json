@@ -1,0 +1,40 @@
+{
+  "id": "FIX-F-timeout-modelo",
+  "descripcion": "Caso (f): el modelo no responde dentro de DESI_REQUEST_TIMEOUT_MS. Fallback de timeout: el backend NO inventa extracción. Primero aplica el filtro de peligro inmediato por heurística local mínima; si NO hay señal de peligro, degrada a orientación humana / canal oficial general, sin prometer plazo. Este fixture muestra el caso SIN peligro (orientación general). Cuando hay peligro explícito, P0/R01 se resuelve ANTES y no depende del modelo (ver fixture (a)).",
+  "condicion_simulada": { "evento": "timeout_modelo", "ms": 8000 },
+  "entrada": {
+    "texto": "Hola, tengo una duda sobre un trámite pero no sé bien por dónde empezar.",
+    "ubicacion_municipal": null,
+    "session_id": "s-f-0001",
+    "request_id": "r-f-0001",
+    "autorizacion_datos": false
+  },
+  "extraccion_esperada": null,
+  "salida_esperada": {
+    "version_reglas": "v0.1",
+    "ruta_id": null,
+    "regla_id": "R09",
+    "criticidad": "indeterminada",
+    "urgencia": "PX",
+    "razon_codigo": "timeout_modelo_sin_peligro",
+    "texto": "Estoy teniendo una demora para procesar tu caso en este momento. No quiero hacerte esperar ni darte algo a medias. Te dejo un canal oficial de orientación para que no pierdas tiempo; puedes volver a intentarlo en un momento.",
+    "pregunta": null,
+    "accion_primaria": {
+      "tipo": "ofrecer_orientacion_humana",
+      "canal": {
+        "canal_target": "https://www.minjusticia.gov.co/programas-co/LegalApp",
+        "etiqueta": "LegalApp — orientación de trámites",
+        "modo_accion": "enlace",
+        "disponibilidad": null,
+        "origen_catalogo": "catalogo_oficial"
+      }
+    },
+    "acciones_secundarias": [],
+    "estado_verificacion": "no_verificable",
+    "fuentes": [
+      { "url": "https://www.minjusticia.gov.co/programas-co/LegalApp", "organismo": "Ministerio de Justicia — LegalApp", "territorio": "Colombia", "servicio": "Orientación de trámites", "fecha_consulta": "2026-12-12", "estado": "verificada" }
+    ],
+    "atributos_servicio": {},
+    "aviso_riesgo_primero": false
+  }
+}

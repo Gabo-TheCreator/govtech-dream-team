@@ -1,0 +1,70 @@
+// index.example.mjs
+// Esqueleto de backend AISLADO de Desi. NO CONECTADO / referencia. OFF por defecto.
+// Orquesta: filtro de peligro (local) -> extracción (modelo o mock) -> motor de reglas.
+// No red, no claves, no persistencia. DESI_ENABLED debe ser "true" para "encender"
+// (aquí solo cambia el mensaje; nunca abre red).
+
+import { crearAdaptadorMock, TimeoutError } from "./responses-adapter.mock.mjs";
+import { decidir, filtroPeligroInmediato, fallbackTimeout } from "./motor-reglas.mjs";
+
+const DESI_ENABLED = (process.env.DESI_ENABLED ?? "false") === "true";
+
+// Heurística LOCAL mínima de peligro inmediato: no sustituye al modelo, pero garantiza
+// que una amenaza explícita dispare R01 aunque el modelo falle o tarde. Conservadora.
+const PATRONES_PELIGRO = [
+  /intentando entrar a la fuerza/i,
+  /me va a matar/i,
+  /tiene un arma/i,
+  /me est[aá]n? agrediendo ahora/i,
+];
+export function peligroLocal(texto) {
+  return PATRONES_PELIGRO.some((re) => re.test(texto));
+}
+
+// Redacción de PII: el texto es dato; nunca se copia crudo a la salida ni a logs.
+// La salida se arma solo con campos del catálogo + plantillas, nunca con el relato.
+export function logSeguro(decision) {
+  // Solo etiquetas/operacional. Sin relato, sin PII.
+  return {
+    version_reglas: decision.version_reglas,
+    regla_id: decision.regla_id,
+    criticidad: decision.criticidad,
+    urgencia: decision.urgencia,
+    razon_codigo: decision.razon_codigo,
+    ruta_id: decision.ruta_id,
+  };
+}
+
+// Pipeline principal. adaptador inyectable (mock por defecto).
+export async function procesar(entrada, opts = {}) {
+  const adaptador = opts.adaptador ?? crearAdaptadorMock();
+  const timeoutMs = Number(process.env.DESI_REQUEST_TIMEOUT_MS ?? 8000);
+
+  // 1) Filtro de peligro inmediato ANTES del modelo (R01/P0), con municipio si lo hay.
+  if (peligroLocal(entrada.texto)) {
+    const d = filtroPeligroInmediato({
+      peligroExplicito: true,
+      municipio: entrada.ubicacion_municipal?.municipio ?? null,
+    });
+    return d;
+  }
+
+  // 2) Extracción (modelo real o mock). Timeout -> fallback sin inventar.
+  let extraccion;
+  try {
+    extraccion = await adaptador.extraer({ texto: entrada.texto, signalTimeoutMs: timeoutMs });
+  } catch (e) {
+    if (e instanceof TimeoutError) return fallbackTimeout();
+    throw e;
+  }
+
+  // 3) Motor de reglas deriva criticidad/urgencia/ruta/accion.
+  return decidir(extraccion);
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const estado = DESI_ENABLED ? "ENABLED (referencia, sin red)" : "DISABLED (OFF por defecto)";
+  console.log(`[Desi ejemplo] DESI_ENABLED=${DESI_ENABLED} -> ${estado}`);
+  const demo = await procesar({ texto: "Mi vecino pone música a todo volumen de madrugada", ubicacion_municipal: { municipio: "Bogotá" }, session_id: "demo", request_id: "demo" });
+  console.log("[Desi ejemplo] decisión demo:", logSeguro(demo));
+}
