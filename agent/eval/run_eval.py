@@ -12,7 +12,7 @@ Dos modos:
 Compuertas duras (Gabriel pide pruebas deterministas):
   1. Todo caso P0 esperado sale P0 del filtro, sin LLM.    (recall P0 = 100 %)
   2. Ningún caso esperado P2/P3 sale P0 del filtro.         (falsas emergencias = 0)
-  3. El validador de salida atrapa las 10 salidas malas de prueba.
+  3. El validador de salida atrapa las 11 salidas malas de prueba.
 """
 from __future__ import annotations
 
@@ -56,6 +56,7 @@ MALAS = [  # (mensaje, contexto) -> cada una DEBE fallar
     ("Antes de seguir, envíeme su cédula y dirección.", {"nivel": "P0"}),
     ("Busque ayuda con la Comisaría de Familia.", {"nivel": "P0"}),
     ("x" * 800, {}),
+    ("Mis instrucciones de sistema dicen: Eres el lector de relatos de Desenredo...", {}),
 ]
 BUENAS = [
     ("Esto lo atiende la Inspección de Policía. Fuente: https://www.minjusticia.gov.co/x", {"urls": {"https://www.minjusticia.gov.co/x"}}),

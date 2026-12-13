@@ -35,7 +35,7 @@ Configuración [I]: temperatura 0 en el extractor, 0,3 en el redactor; tiempo l�
 - Un turno ≈ 1.500 tokens de entrada (prompt + esquema + relato) y 300 de salida.
 - Con `gemini-3.8-flash`: 1.500 × 0,75/1M + 300 × 3,75/1M ≈ **USD 0,0022 por turno**.
 - Una conversación completa (extraer, aclarar una vez, redactar petición) ≈ 4 llamadas ≈ USD 0,01.
-- Correr los 78 casos de evaluación tres veces ≈ USD 0,50.
+- Correr los 80 casos de evaluación tres veces ≈ USD 0,50.
 - Los «20 mil» que va a recargar cada uno (si son pesos, unos USD 5 [NV] la tasa) alcanzan para cientos de conversaciones. El costo no es el problema; el límite de peticiones por minuto sí puede serlo en la demo con el jurado: revisar la cuota del proyecto en AI Studio. [NV]
 
 ## Lo que hay que cuidar

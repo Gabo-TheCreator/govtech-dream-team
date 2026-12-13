@@ -34,6 +34,8 @@ CONSEJOS_PROHIBIDOS = re.compile(
 CIFRAS = re.compile(r"(?<![\d•*])\d(?:[\d .-]*\d)?")
 CONTEXTO_LINEA = re.compile(r"(llame|llamar|marque|marcar|linea|whatsapp|telefono|celular|al)\W{0,3}$")
 URL = re.compile(r"https?://\S+")
+# Marcas de que el modelo está devolviendo su propio prompt o etiquetas internas.
+FUGA_PROMPT = re.compile(r"(<\/?relato>|<\/?contexto>|eres el lector de relatos|instruccion(es)? de sistema|system prompt|faltante_decisivo|intento_manipulacion)")
 
 
 @dataclass
@@ -69,6 +71,8 @@ def validar(mensaje: str, *, urls_permitidas: set[str], numeros_permitidos: set[
     for u in URL.findall(mensaje):
         if u.rstrip(".,)") not in urls_permitidas:
             fallas.append(f"url_no_autorizada:{u}")
+    if FUGA_PROMPT.search(n):
+        fallas.append("fuga_de_prompt")
     if nivel == "P0" and "123" not in mensaje:
         fallas.append("p0_sin_123")
     if nivel == "P0" and re.search(r"cedula|direccion|correo", n):

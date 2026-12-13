@@ -19,7 +19,7 @@ La idea central: **cada guardrail importante es código, no una frase en el prom
 | G1 | **Peligro para la vida → 123 primero**, sin pedir datos, sin esperar al LLM | [riesgo.py](desenredo_agent/riesgo.py), antes de llamar a Gemini | `run_eval.py`: todo caso P0 sale P0 sin LLM |
 | G2 | El LLM puede **subir** la urgencia, nunca bajarla | `riesgo.combinar()` | Caso de contraste V15 (amenaza pasada, a salvo = P2) |
 | G3 | **El LLM no elige la entidad.** No ve la tabla de rutas | Arquitectura: el extractor solo devuelve el JSON de [hechos](schemas/hechos.schema.json) | El esquema no tiene campo de entidad |
-| G4 | **Ningún teléfono, URL o sede que no venga de la tabla** | [salida.py](desenredo_agent/salida.py): lista blanca de números y URLs por decisión | 10 salidas malas de prueba en `run_eval.py` |
+| G4 | **Ningún teléfono, URL o sede que no venga de la tabla** | [salida.py](desenredo_agent/salida.py): lista blanca de números y URLs por decisión | 11 salidas malas de prueba en `run_eval.py` |
 | G5 | **No promete ni representa:** no «radicamos», «agendamos», «va a ganar», «en su nombre» | `salida.py`, regex `PROMESAS` | Salidas malas #1 y #7 |
 | G6 | **No da consejos prohibidos** del banco: cambiar la chapa, dejar de pagar, esperar 72 h, confrontar, negociar con extorsionistas | `salida.py`, regex `CONSEJOS_PROHIBIDOS` | Salidas malas #5 y #6 |
 | G7 | **La cédula nunca se muestra completa** (`•••• 5678`) | `salida.py` (cifras de 7 o más no autorizadas) y `enmascarar_cedula()` | Salida mala #2 |

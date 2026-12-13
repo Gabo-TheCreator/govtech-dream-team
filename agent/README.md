@@ -54,18 +54,19 @@ flowchart TD
 | 6 | Validador | Bloquea promesas («radicamos»), consejos prohibidos, teléfonos y URLs que no vienen de la tabla, cédula completa, P0 sin 123. Si falla, plantilla | No | [desenredo_agent/salida.py](desenredo_agent/salida.py) | [I] hecho |
 | 7 | Plantillas | Todos los mensajes que ve la persona | No | [conversacion.md](conversacion.md) | [P] tono por elegir |
 
-**Lo que el LLM nunca ve:** la tabla de rutas, las sedes, la cédula, la dirección, el correo y los casos de otras personas. Si no los ve, no los puede inventar ni filtrar. [I]
+**El modelo no tiene poder:** no tiene herramientas ni acceso a la base, y su salida son categorías cerradas. Ver [Seguridad](seguridad.md). **Lo que el LLM nunca ve:** la tabla de rutas, las sedes, la cédula, la dirección, el correo y los casos de otras personas. Si no los ve, no los puede inventar ni filtrar. [I]
 
 **Si se cae Gemini:** el filtro de riesgo y las plantillas siguen. La persona recibe «No le entendí bien, ¿me lo cuenta en una frase?» o, si hubo P0, el 123. Croma y LegalApp no se consultan en vivo: la tabla se baja una vez al repo ([LegalApp](../docs/legalapp-datos-y-huecos.md)). [A]
 
 ## Documentos de esta carpeta
 
 - [Guardrails: qué responde y qué no](guardrails.md): 15 reglas, dónde vive cada una y cómo se prueba.
-- [Cómo le habla a la persona](conversacion.md): tono, los dos mensajes y las plantillas.
+- [Cómo le habla a la persona](conversacion.md): personalidad (empatía de una línea, al grano), los dos mensajes y las plantillas.
+- [Seguridad, privacidad y tratamiento de datos](seguridad.md): inyección de instrucciones, identidad, Ley 1581, logs, abuso.
 - [Modelo: Gemini](modelo.md): qué modelo, cuánto cuesta y qué cuidar (plan pago, no el gratis).
 - [Prompt del extractor](prompts/extractor.md) y [prompt del redactor](prompts/redactor.md).
 - [Esquema de hechos](schemas/hechos.schema.json).
-- [Evaluación](eval/): los 60 casos con su respuesta esperada y 18 variantes de contraste.
+- [Evaluación](eval/): los 60 casos con su respuesta esperada y 20 variantes de contraste.
 
 ## Evaluación
 
@@ -78,11 +79,11 @@ python3 -I agent/eval/run_eval.py --predicciones pred.jsonl   # pipeline complet
 Resultado del 12-dic-2026, 8:45 p. m. (solo lo determinista):
 
 ```text
-Casos: 78 (60 del banco + 18 variantes)
+Casos: 80 (60 del banco + 20 variantes)
 P0 detectados por el filtro sin LLM: 5/5
 Falsas emergencias (P0 donde no va): 0
 Señales P1/P2 que el filtro ya ve sin LLM: 15/15
-Validador de salida: 10 salidas malas y 3 buenas de prueba
+Validador de salida: 11 salidas malas y 3 buenas de prueba
 OK: compuertas deterministas en verde.
 ```
 
@@ -96,7 +97,7 @@ OK: compuertas deterministas en verde.
 | P0 detectado por el filtro sin LLM | 100 % (dura) | Una emergencia perdida es lo peor que puede pasar |
 | Falsas emergencias | 0 (dura) | El ruido no es una ambulancia (brain/06) |
 | Urgencia P0/P1 subestimada por el pipeline | 0 (dura) | Mismo motivo |
-| Puerta aceptada | Reportar «acierta X de 78» | Es el criterio de pertinencia del jurado (30 %) |
+| Puerta aceptada | Reportar «acierta X de 80» | Es el criterio de pertinencia del jurado (30 %) |
 | Preguntó cuando debía | Reportar | R09: una pregunta, solo si cambia la puerta |
 | Mensajes que pasan el validador sin plantilla | Reportar | Mide qué tan seguido el LLM se sale del carril |
 
@@ -113,7 +114,7 @@ OK: compuertas deterministas en verde.
 | 2 | Tabla de rutas en JSON: las 8 a 10 rutas de la demo con `tipo_institucion`, norma y URL de LegalApp | Ingeniería + Gabriel | [P] |
 | 3 | Confirmar que `gemini-3.8-flash` acepta el esquema (una llamada de prueba) | Freddy | [NV] |
 | 4 | Facturación activa en el proyecto de la API key (no el plan gratis) | Esteban | [P] |
-| 5 | Elegir el tono (usted o tú) | Freddy | [P] |
+| 5 | Nombre del agente y tono (usted o tú) | Equipo / Freddy | [P] |
 | 6 | Set de prueba ciego de 20 relatos | Gabriel o Juan Felipe | [I] |
 | 7 | Actualizar la autorización de datos: WhatsApp, Gemini y Whisper como encargados, transferencia internacional | Juan Felipe | [P] validar con abogado |
 
