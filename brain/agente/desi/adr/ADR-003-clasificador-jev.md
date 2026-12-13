@@ -74,6 +74,6 @@ no calidad de clasificación.
 - Jev no extrae `subtipos`, `hechos_observables` ni `tono` (quedan vacíos o `null`);
   el motor actual no los usa para decidir.
 - Revisar con TypeSafe dónde procesan y cuánto guardan los relatos (Ley 1581:
-  transferencia internacional). **Validar con abogado.**
+  transferencia internacional).
 - El filtro local de riesgo (`riesgo.mjs`) sigue corriendo ANTES de Jev: si Jev
   falla o tarda, los P0 explícitos no dependen de él.

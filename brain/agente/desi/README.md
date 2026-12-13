@@ -25,7 +25,7 @@ La fuente de verdad del ruteo es [`../../06-taxonomia-y-ruteo.md`](../../06-taxo
 | [`adr/ADR-003-clasificador-jev.md`](adr/ADR-003-clasificador-jev.md) | Jev (TypeSafe) clasifica con preguntas sí/no + umbral + tabla de reglas; Luna solo redacta. | Aceptado, sin medir latencia |
 | [`croma/`](croma/README.md) | Precarga de Croma (normas del Gestor Normativo y contactos SIGEP) a un caché versionado; Desi lo lee sin red. Script para correr en el Mac con `CROMA_API_KEY`. | **Ejecutable** (probado con respuestas simuladas; falta la corrida real) |
 | [`guardrails.md`](guardrails.md) | 15 reglas: qué responde y qué no, dónde vive cada una y cómo se prueba. | Propuesta |
-| [`seguridad.md`](seguridad.md) | Inyección de instrucciones, identidad, Ley 1581, logs, abuso. | Propuesta (validar con abogado) |
+| [`seguridad.md`](seguridad.md) | Inyección de instrucciones, identidad, Ley 1581, logs, abuso. | Propuesta |
 | [`conversacion.md`](conversacion.md) | Personalidad de Desi (tú, cercano, empatía de una línea, al grano) y plantillas de WhatsApp. | Decidido el tono; plantillas propuesta |
 
 ## Flujo de decisión

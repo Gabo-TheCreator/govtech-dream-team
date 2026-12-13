@@ -377,7 +377,7 @@ function informe({ meta, resultados }, casos, previo) {
   L.push(`- Regenerar solo el informe, sin red: \`node brain/agente/desi/eval/medir-jev.mjs --reusar\``);
   L.push(`- Modelo: \`${meta.modelo}\`; umbral de certeza: ${meta.certeza}; concurrencia: ${meta.concurrencia}; reintentos: ${meta.reintentos}; timeout por llamada: ${meta.timeout_ms} ms; Node ${meta.node}.`);
   L.push(`- Pipeline medido: \`procesar()\` de \`ejemplo/index.example.mjs\` (filtro local de peligro -> Jev -> motor de reglas) con el adaptador real. Crudos en \`eval/resultados-jev.jsonl\`.`);
-  L.push(`- Etiquetas del banco: son inferencia de Claude (12-dic-2026), pendientes de revisión del equipo y de abogado (ver \`etiquetas.json\`). Medir contra ellas hereda ese error.`);
+  L.push(`- Etiquetas del banco: son inferencia de Claude (12-dic-2026), pendientes de revisión del equipo (ver \`etiquetas.json\`). Medir contra ellas hereda ese error.`);
   L.push("");
   L.push(`Marcas: **[M]** = confirmado (medido en esta corrida); **[I]** = inferencia (mía, sin prueba).`);
   L.push("");
@@ -443,7 +443,7 @@ function informe({ meta, resultados }, casos, previo) {
   L.push("");
   L.push(`- Las reglas R-J1..R-J8, R09a y el filtro local se afinaron mirando estos mismos casos: los números son optimistas (ver advertencia).`);
   L.push(`- Una sola corrida por caso: la variación de Jev entre llamadas idénticas no está medida.`);
-  L.push(`- Las etiquetas \`esperado\` son inferencia de Claude, no validadas por abogado.`);
+  L.push(`- Las etiquetas \`esperado\` son inferencia de Claude, pendientes de revisión del equipo.`);
   L.push(`- Los temas del banco no coinciden 1 a 1 con los 13 temas de Jev; el mapa es mío.`);
   L.push("");
   L.push(previo ?? `${MARCA_MANUAL}\n`);

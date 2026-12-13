@@ -55,7 +55,7 @@ const LEY_1801 = "https://www.funcionpublica.gov.co/eva/gestornormativo/norma.ph
 // Policía (Ley 1801 de 2016, art. 223: la acción puede iniciarse "a petición de la
 // persona que tenga interés"; art. 206: los inspectores conocen de comportamientos
 // contrarios a la tranquilidad). Texto leído en el Gestor Normativo vía caché de Croma
-// (13-dic). Competencia y pasos: VALIDAR CON ABOGADO.
+// (13-dic).
 export function querellaInspeccion() {
   return {
     ruta_id: "convivencia_querella_inspeccion",
@@ -65,7 +65,7 @@ export function querellaInspeccion() {
 }
 
 // Personería: Ministerio Público que vigila a la inspección si no actúa (supuesto de la
-// base nivel 2 de Juan; validar con abogado). En Bogotá, web oficial vía SIGEP/Croma;
+// base nivel 2 de Juan). En Bogotá, web oficial vía SIGEP/Croma;
 // en otro municipio, instrucción sin URL (no se inventa).
 export function personeria(municipio) {
   const esBogota = (municipio ?? "").toLowerCase().includes("bogot");

@@ -8,7 +8,7 @@ aliases: [Seguridad del agente]
 # Seguridad, privacidad y tratamiento de datos del agente
 
 > [!NOTE]
-> 12-dic-2026, 9:00 p. m., a pedido de Freddy. **[A]** acordado · **[I]** propuesta de Claude · **[NV]** no verificado · **[P]** pendiente. Todo lo de Ley 1581 y Decreto 1377: **validar con abogado**. Complementa [Guardrails](guardrails.md) y los [acuerdos de identidad](../../../docs/2026-12-12-acuerdos-identidad-y-datos.md).
+> 12-dic-2026, 9:00 p. m., a pedido de Freddy. **[A]** acordado · **[I]** propuesta de Claude · **[NV]** no verificado · **[P]** pendiente. Complementa [Guardrails](guardrails.md) y los [acuerdos de identidad](../../../docs/2026-12-12-acuerdos-identidad-y-datos.md).
 
 ## El principio
 
@@ -38,16 +38,16 @@ aliases: [Seguridad del agente]
 
 | Principio | Cómo lo cumple el agente | Estado |
 |---|---|---|
-| **Autorización previa** | Antes de pedir la cédula, el mensaje 1 enlaza la autorización y la persona acepta al enviar sus datos. Orientarse (capas 1 y 2) no pide datos | [I] validar con abogado si «al enviarlos acepta» basta o hace falta un SÍ explícito |
+| **Autorización previa** | Antes de pedir la cédula, el mensaje 1 enlaza la autorización y la persona acepta al enviar sus datos. Orientarse (capas 1 y 2) no pide datos | [I] si «al enviarlos acepta» basta o hace falta un SÍ explícito |
 | **Finalidad** | Datos solo para armar la petición y el seguimiento. No se usan para entrenar modelos (`store:false` en OpenAI; con Gemini, solo plan pago) | [C] términos de Gemini; [I] el resto |
 | **Mínimo necesario** | No se pide foto de cédula, fecha de nacimiento ni datos de menores. Dirección solo si la petición la necesita | [A] |
 | **Datos de terceros** | El vecino, la expareja: el resumen neutral los quita; el relato completo no se guarda en auditoría | [I] |
-| **Datos sensibles** (salud, violencia, vida sexual) | Se tratan solo si la persona los cuenta, con la casilla de sensibles de la [autorización](../../../docs/autorizacion-datos-personales.md). No se guardan en el mapa de calor salvo como categoría agregada | [I] validar con abogado |
+| **Datos sensibles** (salud, violencia, vida sexual) | Se tratan solo si la persona los cuenta, con la casilla de sensibles de la [autorización](../../../docs/autorizacion-datos-personales.md). No se guardan en el mapa de calor salvo como categoría agregada | [I] |
 | **Seguridad** | Cédula: huella HMAC (clave en `.env`) para buscar + copia cifrada. Nombre, dirección y correo cifrados. Llaves fuera del repo | [I] |
 | **Encargados** | Meta (WhatsApp), OpenAI (GPT-6 Luna; Google si se usa el respaldo Gemini), quien corra Whisper, el proveedor de correo y el hosting. Nombrarlos en la autorización | [P] actualizar autorización |
-| **Transferencia internacional** | Los relatos salen de Colombia hacia Google y Meta | [P] validar con abogado |
+| **Transferencia internacional** | Los relatos salen de Colombia hacia Google y Meta | [P] |
 | **Derechos del titular** | Comandos por WhatsApp: `MIS DATOS` (ver), `ACTUALIZAR`, `BORRAR MIS DATOS` (borra datos y casos; deja solo el conteo anónimo) | [I] |
-| **Conservación** | Relato y evidencia: se borran a los 90 días del último mensaje del caso. Auditoría: solo etiquetas, regla y tiempos | [I] el plazo lo define el equipo; validar con abogado |
+| **Conservación** | Relato y evidencia: se borran a los 90 días del último mensaje del caso. Auditoría: solo etiquetas, regla y tiempos | [I] el plazo lo define el equipo |
 | **Mapa de calor** | Solo agregados por zona grande y categoría; celdas con menos de 5 casos ocultas | [A] |
 
 ## 4. Lo que nunca va a un log
@@ -64,7 +64,7 @@ Cédula, nombre, dirección, correo, número de WhatsApp completo, relato, trans
 
 ## 6. Menores
 
-Los términos de la API de Gemini (respaldo) piden 18 años y prohíben apps dirigidas a menores. [C] [Términos](https://ai.google.dev/gemini-api/terms) Los de OpenAI: [NV], revisarlos. Desenredo no se dirige a menores. Si escribe un niño o una niña en riesgo, el filtro lo enruta al 141 o al 123 sin pasar por Gemini si es P0. **Validar con abogado.** [I]
+Los términos de la API de Gemini (respaldo) piden 18 años y prohíben apps dirigidas a menores. [C] [Términos](https://ai.google.dev/gemini-api/terms) Los de OpenAI: [NV], revisarlos. Desenredo no se dirige a menores. Si escribe un niño o una niña en riesgo, el filtro lo enruta al 141 o al 123 sin pasar por Gemini si es P0. [I]
 
 ---
 

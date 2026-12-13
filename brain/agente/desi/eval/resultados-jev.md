@@ -7,7 +7,7 @@
 - Regenerar solo el informe, sin red: `node brain/agente/desi/eval/medir-jev.mjs --reusar`
 - Modelo: `jev-latest`; umbral de certeza: 0.7; concurrencia: 4; reintentos: 2; timeout por llamada: 8000 ms; Node v26.7.0.
 - Pipeline medido: `procesar()` de `ejemplo/index.example.mjs` (filtro local de peligro -> Jev -> motor de reglas) con el adaptador real. Crudos en `eval/resultados-jev.jsonl`.
-- Etiquetas del banco: son inferencia de Claude (12-dic-2026), pendientes de revisión del equipo y de abogado (ver `etiquetas.json`). Medir contra ellas hereda ese error.
+- Etiquetas del banco: son inferencia de Claude (12-dic-2026), pendientes de revisión del equipo (ver `etiquetas.json`). Medir contra ellas hereda ese error.
 
 Marcas: **[M]** = confirmado (medido en esta corrida); **[I]** = inferencia (mía, sin prueba).
 
@@ -179,7 +179,7 @@ Un caso falla si ocurre alguno de: P0 perdido, falsa emergencia, urgencia bajó,
 
 - Las reglas R-J1..R-J8, R09a y el filtro local se afinaron mirando estos mismos casos: los números son optimistas (ver advertencia).
 - Una sola corrida por caso: la variación de Jev entre llamadas idénticas no está medida.
-- Las etiquetas `esperado` son inferencia de Claude, no validadas por abogado.
+- Las etiquetas `esperado` son inferencia de Claude, pendientes de revisión del equipo.
 - Los temas del banco no coinciden 1 a 1 con los 13 temas de Jev; el mapa es mío.
 
 <!-- LECTURA-MANUAL -->

@@ -10,7 +10,7 @@ aliases: [Acuerdos de identidad]
 > [!NOTE]
 > Sale de la conversación técnica de producto del sábado 12 de diciembre, entre las 7:00 y las 8:00 p. m., que Freddy compartió transcrita. Está escrito el mismo día a las 8:15 p. m.
 >
-> **[A]** acordado en esa conversación · **[I]** recomendación o inferencia de Claude, que el equipo no ha decidido · **[NV]** no verificado. Todo lo jurídico, incluidos la Ley 1581, los plazos y si la entidad puede responder a una copia: **validar con abogado**.
+> **[A]** acordado en esa conversación · **[I]** recomendación o inferencia de Claude, que el equipo no ha decidido · **[NV]** no verificado. 
 
 ## En corto
 
@@ -53,10 +53,10 @@ El número de desenredo se le envía a la persona por WhatsApp apenas se crea el
 |---|---|---|---|
 | 1 | **Un alias de correo por persona** | Crear buzones o alias con el nombre de cada persona, más su gestión, no cabe en 24 horas. Además pone nombres de personas en direcciones de correo | **Un solo buzón** de Desenredo. El número de desenredo va en el **asunto** («Desenredo D-7K3M9Q») y, si el proveedor lo permite, en la dirección con un `+` (`seguimiento+D7K3M9Q@…`). [NV] Que el proveedor de correo acepte el `+` |
 | 2 | **«Correo y número» para ver todos los casos** | El correo y el teléfono no son secretos: los conocen la familia, el vecino y cualquier formulario. Escribirlos en una página web no prueba nada | Ver la lista completa **solo dentro de WhatsApp y desde el número registrado**: ahí el remitente sí lo verifica WhatsApp. En la web, nada o solo la lista con el número tapado. El contenido siempre pide cédula y número de desenredo |
-| 3 | **La copia a Desenredo funciona solo si la entidad colabora** | La entidad suele responder al correo del peticionario o por su propio sistema, con su propio número de radicado. Nada la obliga a copiar a un tercero. **Validar con abogado** | Presentarlo como **mejor esfuerzo**. En la app y en el pitch: «si la entidad responde con copia, lo verás aquí». Además, dejar que la persona **reenvíe** la respuesta al WhatsApp de Desenredo |
+| 3 | **La copia a Desenredo funciona solo si la entidad colabora** | La entidad suele responder al correo del peticionario o por su propio sistema, con su propio número de radicado. Nada la obliga a copiar a un tercero. | Presentarlo como **mejor esfuerzo**. En la app y en el pitch: «si la entidad responde con copia, lo verás aquí». Además, dejar que la persona **reenvíe** la respuesta al WhatsApp de Desenredo |
 | 4 | **Número de desenredo fácil de adivinar** | Si es seguido (`0001`, `0002`), quien tenga una cédula puede probar números | Código aleatorio de 6 a 8 caracteres sin letras que se confundan (sin O, 0, I ni 1). Limitar los intentos por número de WhatsApp |
-| 5 | **Guardar la cédula y la dirección** | Son datos personales. Si hay una filtración, son lo más delicado. Ley 1581: pedir solo lo necesario. **Validar con abogado** | Buscar la cédula por una **huella con clave** (HMAC) y guardar el resto **cifrado**. Pedir la dirección solo si la petición la necesita. En pantalla, la cédula siempre tapada (`•••• 4567`) |
-| 6 | **Autorización de datos desactualizada** | El texto actual de [autorización](autorizacion-datos-personales.md) no menciona WhatsApp (Meta procesa los mensajes) ni la lectura del buzón de respuestas | Actualizar el texto del check: canal WhatsApp, copia y lectura de las respuestas, y cuánto tiempo se guardan. **Validar con abogado** |
+| 5 | **Guardar la cédula y la dirección** | Son datos personales. Si hay una filtración, son lo más delicado. Ley 1581: pedir solo lo necesario. | Buscar la cédula por una **huella con clave** (HMAC) y guardar el resto **cifrado**. Pedir la dirección solo si la petición la necesita. En pantalla, la cédula siempre tapada (`•••• 4567`) |
+| 6 | **Autorización de datos desactualizada** | El texto actual de [autorización](autorizacion-datos-personales.md) no menciona WhatsApp (Meta procesa los mensajes) ni la lectura del buzón de respuestas | Actualizar el texto del check: canal WhatsApp, copia y lectura de las respuestas, y cuánto tiempo se guardan. |
 | 7 | **La palabra «radicado»** | En la conversación se usó «número de radicado» o «número de proceso». En Colombia esas palabras suenan a número oficial de una entidad, y Desenredo solo enruta | En la app, el código y el pitch: **«número de desenredo»**. «Radicado» queda solo para el número que da la entidad |
 | 8 | **Que el registro sea obligatorio** | En la conversación quedó abierta la pregunta de si es obligatorio u opcional. Cada paso de más hace que la gente abandone | **Opcional para orientarse** (capas 1 y 2, sin datos) y **necesario solo para la petición y el seguimiento** (capas 3 y 4) |
 
@@ -75,7 +75,7 @@ El número de desenredo se le envía a la persona por WhatsApp apenas se crea el
 - [ ] Logo: el cóndor o el nudo, y quién lo dibuja.
 - [ ] Con qué proveedor de correo se lee la bandeja de respuestas, y si acepta el `+` en la dirección. [NV]
 - [ ] Si el jurado puede escribirle al número de WhatsApp de la demo sin estar registrado. [NV]
-- [ ] Texto de autorización actualizado y revisado: **validar con abogado**.
+- [ ] Texto de autorización actualizado y revisado por Juan.
 
 ---
 

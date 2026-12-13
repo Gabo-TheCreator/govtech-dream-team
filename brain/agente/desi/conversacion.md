@@ -34,7 +34,7 @@ Excepción: en protección (P1 y P2) se permite una frase más de cuidado, como 
 | Respuestas cortas y poco «empáticas»: nada de «lamento mucho», «entiendo cómo se siente», signos de exclamación ni emojis de caritas | [A] |
 | Dos mensajes: (1) resumen + puerta + caminos + oferta del siguiente paso; (2) solo si la persona elige radicar: datos y número de desenredo | [A] (ajustado 12-dic 11:50 p. m.: datos solo cuando hacen falta) |
 | **Datos solo cuando hacen falta.** Guion para la policía: solo la dirección. Radicar (petición o querella): nombre, cédula y dirección. Llamar o ir en persona: ningún dato | [A] equipo, 12-dic |
-| **Si ya acudió a la autoridad y sigue igual, no se repite el primer paso:** se ofrece el siguiente escalón (ruido: querella ante la Inspección de Policía y, si no actúa, Personería). Validar con abogado | [A] equipo, 12-dic |
+| **Si ya acudió a la autoridad y sigue igual, no se repite el primer paso:** se ofrece el siguiente escalón (ruido: querella ante la Inspección de Policía y, si no actúa, Personería). | [A] equipo, 12-dic |
 | Solo se guarda y se le hace seguimiento a lo que se radica. Llamar no crea caso | [A] equipo, 12-dic |
 | **Tú**, cercano, frases de menos de 20 palabras, sin siglas sin explicar. Nada de jerga que suene a burla («parce», «uy no») | [A] Freddy, 8:32 p. m. |
 | Una sola línea de calma al principio, que nombra el problema sin adjetivos: «Tranqui, esto tiene salida. Tu vecino pone música a todo volumen de madrugada.» Es lo que el pitch llama «desescalar» | [I] |
@@ -118,7 +118,7 @@ Fuente: https://www.funcionpublica.gov.co/eva/gestornormativo/norma.php?i=80538
 Desenredo te orienta. No es asesoría jurídica ni radica por ti.
 ```
 
-Base: Ley 1801 de 2016, art. 223 (la acción puede iniciarse a petición de quien tenga interés) y art. 206 (atribuciones de los inspectores). **Validar con abogado.**
+Base: Ley 1801 de 2016, art. 223 (la acción puede iniciarse a petición de quien tenga interés) y art. 206 (atribuciones de los inspectores).
 
 ### Guion para la policía (solo dirección)
 
@@ -182,7 +182,7 @@ Cuando estés a salvo, escríbenos y seguimos.
 
 | Señal | Mensaje |
 |---|---|
-| Agresión sexual | «Ve a urgencias de cualquier hospital. Te deben atender sin denuncia previa. Si estás en peligro, llama al 123. Fuente: {url_ley_1719}» (validar con abogado) |
+| Agresión sexual | «Ve a urgencias de cualquier hospital. Te deben atender sin denuncia previa. Si estás en peligro, llama al 123. Fuente: {url_ley_1719}» |
 | Desaparición | «No tienes que esperar 72 horas. Contacta ya a la Fiscalía o llama al 123 para activar la búsqueda. Fuente: {url_mbu}» |
 | Extorsión | «No respondas ni negocies. Llama a la línea 165 del GAULA. Si estás en peligro ahora, al 123.» |
 | Lesión | «Primero ve a urgencias. Después te digo cómo denunciar. Si estás en peligro, llama al 123.» |

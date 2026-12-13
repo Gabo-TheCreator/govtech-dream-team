@@ -10,7 +10,7 @@ aliases: [Alineación del repo]
 > [!NOTE]
 > Corte: sábado 12 de diciembre de 2026, 7:30 p. m. (Bogotá). Lectura de `main` y de todas las ramas con trabajo sin mergear: `ds/desenredo-sistema-diseno` (Esteban, PR 13), `Juan` (Juan Felipe, sin PR), `mapa-de-accion-sobre-el-producto` (Gabriel, PR 7) y `freddy` (PR 11).
 >
-> **[C]** escrito en el repo o confirmado en fuente · **[F]** lo dijo Freddy hoy y todavía **no** está en el repo · **[I]** inferencia de Claude · **[NV]** no verificado. Lo jurídico: **validar con abogado**.
+> **[C]** escrito en el repo o confirmado en fuente · **[F]** lo dijo Freddy hoy y todavía **no** está en el repo · **[I]** inferencia de Claude · **[NV]** no verificado.
 
 ## En corto
 
@@ -61,7 +61,7 @@ aliases: [Alineación del repo]
 | **Pantallas** | Producto de Gabriel: 12 pantallas (A a L) | brain/05: P1 a P5; diseño de Esteban: P1 a P6 con otros nombres | Una sola lista. Si el canal es WhatsApp, la mayoría se vuelven mensajes, no pantallas |
 | **Urgencia** | Producto historia 4: «cuadrante de policía más cercano» | brain/06 R04: «no recomendar un número de cuadrante sin evidencia» | Quedarse con brain/06: 123 sí, cuadrante solo con fuente |
 | **Nombre** | Todo el repo: «¿A qué puerta toco?» | Rama de diseño: «Desenredo» | Desenredo es el producto; «¿A qué puerta toco?» es el reto. Ajustar README |
-| **API de LegalApp** | [brain/02](../brain/02-solucion-tecnica.md) y consenso: «LegalApp no tiene API pública verificada; escribir 8 a 10 rutas a mano» | [LegalApp: datos y huecos](legalapp-datos-y-huecos.md): «sí tiene API abierta» (REST de SharePoint, sin sesión, consultada el 12-dic) [C] | Corregir brain/02: la API existe para leer rutas e instituciones. Lo que no da es la **competencia** validada; eso sigue siendo regla propia (validar con abogado). Encaja con «búsqueda clásica sobre las rutas de LegalApp» |
+| **API de LegalApp** | [brain/02](../brain/02-solucion-tecnica.md) y consenso: «LegalApp no tiene API pública verificada; escribir 8 a 10 rutas a mano» | [LegalApp: datos y huecos](legalapp-datos-y-huecos.md): «sí tiene API abierta» (REST de SharePoint, sin sesión, consultada el 12-dic) [C] | Corregir brain/02: la API existe para leer rutas e instituciones. Lo que no da es la **competencia** validada; eso sigue siendo regla propia. Encaja con «búsqueda clásica sobre las rutas de LegalApp» |
 | **Mapa de acción** | README en `main` | PR 7 de Gabriel lo rehízo | Revisar y mergear el PR 7 para que haya una sola versión |
 
 ### 3.2 Entre el repo y lo que se decidió hoy [F]
@@ -83,11 +83,11 @@ En orden de lo que más bloquea.
 1. **Canal y link del jurado.** ¿WhatsApp solo, o WhatsApp más una página web? ¿Con qué número y proveedor (Meta Cloud API, Twilio u otro)? ¿El jurado puede escribirle sin estar registrado? **[NV]**
 2. **¿Hay LLM en algún punto?** Si la búsqueda es clásica: ¿quién entiende el lenguaje coloquial, quién redacta el derecho de petición? Opciones: plantillas fijas por ruta (sin LLM) o LLM solo para redactar (la regla sigue decidiendo).
 3. **Cuándo se pide la cédula.** brain/06 dice «no pedir cédula para orientar». [I] Pedirla solo al guardar el seguimiento o al armar la petición, nunca antes de dar la puerta.
-4. **Cómo se guarda la cédula y el número de caso** (huella con clave, cifrado, cuánto tiempo). **Validar con abogado** la autorización de datos para WhatsApp: Meta procesa los mensajes.
+4. **Cómo se guarda la cédula y el número de caso** (huella con clave, cifrado, cuánto tiempo). la autorización de datos para WhatsApp: Meta procesa los mensajes.
 5. **Qué se hace con el sistema de diseño de Esteban** si el canal principal es WhatsApp: ¿página web de respaldo para el jurado, o solo marca para el video y el deck?
 6. **Qué base de rutas usa la búsqueda:** el banco de 60 casos de `brain/casisticas`, la base nivel 2 de Juan Felipe (conflictos sociales) o rutas de LegalApp escritas a mano. Hoy son tres fuentes separadas.
 7. **Qué entidad opera Desenredo después del hackatón** y cómo se dice en el pitch «paga el Estado».
-8. Pendientes viejos que siguen abiertos: palabra única (caso o reporte), cuándo se hace público el repo, quién sube la entrega, validar las rutas con el mentor abogado.
+8. Pendientes viejos que siguen abiertos: palabra única (caso o reporte), cuándo se hace público el repo, quién sube la entrega.
 
 ## 5. Para dejar el repo al día
 

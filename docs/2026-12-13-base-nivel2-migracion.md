@@ -60,4 +60,3 @@ consulta previa, N2-023 vivienda, N2-031 acuerdos incumplidos), 2 «Por verifica
 - «Trámite SUIT» está vacío en 34 de 36 filas (normal: SUIT solo registra trámites).
 - Solo las filas «Verificada en texto» deberían rutear en producción; las parciales y
   «Por verificar» deben salir marcadas como no verificadas.
-- Lo jurídico (competencias y supuestos de Cerebro): **validar con abogado.**
