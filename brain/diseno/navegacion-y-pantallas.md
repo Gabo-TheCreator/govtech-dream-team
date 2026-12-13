@@ -30,27 +30,30 @@ Web para celular, sin usuario ni contraseña. **Cuatro pantallas y nada más:** 
 | Menú lateral | las tres rayas | Enredo nuevo, mis enredos, enredo de comunidad y ayuda |
 | Ayuda | `/ayuda` | Qué es, qué no hace y qué pasa con los datos |
 
-El mapa la muestra en dos historias de usuario, las burbujas de Desi y las otras tres pantallas. Los recuadros de las dos historias son momentos de la misma conversación, no pantallas distintas.
+El mapa la muestra así: las cuatro pantallas, las **doce historias de usuario, una fila por historia,** y las burbujas de Desi. Los recuadros de cada historia son momentos de la misma conversación, no pantallas distintas.
 
-### Historia 1 · Un enredo individual: el vecino con la música a todo volumen
+### El enredo individual, paso a paso (historia 4 del mapa: música a las dos de la mañana)
 
-| Paso | # | Momento | Ruta | Qué pasa | HU |
-|---|---|---|---|---|---|
-| 1 | C1 | Llega: la conversación, vacía | `/` | Desi, «Cuéntame tu enredo» y el campo de texto con audio y adjuntar. Con el primer mensaje el enredo se crea y se guarda solo | P1 |
-| 2 | C2 | Cuenta su enredo | `/` (la misma pantalla) | Desi baja el tono y pregunta una cosa a la vez. Recibe texto, audio, imagen, video o ubicación | P1 |
-| 3 | C5 | Recibe el plan, como burbuja | `/` (dentro de la conversación) | A quién le toca, de dónde sale y los pasos, cada uno con su botón. Debajo, la línea «¿Te sirvió?» | P2 |
-| 4 | C17 | Da el paso: confirma antes de actuar | `/` (dentro de la conversación) | Burbuja de confirmación antes de llamar o enviar: «Sí, llamar» o «Ahora no» | |
-| 5 | C10 | Vuelve a la misma conversación | `/` (el mismo chat) | Ya quedó enrutada, pero puede volver, pedir más información o contar qué pasó; Desi sigue con el contexto | |
+| Paso | # | Momento | Qué pasa | HU |
+|---|---|---|---|---|
+| 0 | C1 | Llega: la conversación, vacía | Desi, «Cuéntame tu enredo» y el campo de texto con audio y adjuntar. Con el primer mensaje el enredo se crea y se guarda solo | P1 |
+| 1 | C2 | Cuenta su enredo | Desi baja el tono y pregunta una cosa a la vez, solo lo que falta. Recibe texto, audio, imagen, video o ubicación | P1 |
+| 2 | C5 | Recibe el plan, como burbuja | A quién le toca, de dónde sale y los pasos, cada uno con su botón. Debajo, la línea «¿Te sirvió?» | P2 |
+| 3 | C17 | Da el paso: confirma antes de llamar | Burbuja de confirmación antes de llamar o enviar: «Sí, llamar» o «Ahora no» | |
+| 4 | C6 | Ve dónde queda la Inspección | La sede que le toca por localidad, con mapa, horario y qué llevar | P3 |
+| 5 | C10 | Vuelve a la misma conversación | Ya quedó enrutado, pero puede volver, pedir más información o contar qué pasó; Desi sigue con el contexto | |
 
-### Historia 2 · Un enredo de comunidad: el pliego de la junta
+### El enredo de comunidad, paso a paso (historia 12 del mapa: el río del resguardo)
 
 No tiene pantallas propias: pasa en la misma conversación. La entrada se parte en dos: **crear** un enredo al que otros se van a sumar, o **sumarse** a uno que ya existe.
 
 | Camino | # | Momento | Ruta | Qué pasa |
 |---|---|---|---|---|
 | Entrada | C13 | Crear o sumarme | `/` («Enredo de comunidad», en el menú lateral) | Desi pregunta y la persona escoge con un toque: crear uno para mi comunidad, o sumarme a uno que ya existe |
-| Crear | C19 | Cuenta el enredo y adjunta el pliego | `/` (la misma conversación) | Se adjunta el pliego de peticiones; Desi lo lee y pregunta lo que falte |
+| Crear | C19 | Cuenta el enredo y adjunta el pliego | `/` (la misma conversación) | Se adjunta el pliego de peticiones; Desi lo lee y lo separa en peticiones |
+| Crear | C23 | Responde lo que falta, una a la vez | `/` (dentro de la conversación) | Una pregunta por petición, y solo si cambia la puerta |
 | Crear | C20 | El plan del pliego, por entidad | `/` (dentro de la conversación) | El pliego no va a una sola puerta: cada petición se enruta a la entidad que le toca, con sus acciones |
+| Crear | C7, C17 | Una petición lista por entidad | `/` (dentro de la conversación) | Cada petición se abre en el correo y la envía la comunidad, con confirmación |
 | Crear | C14 | Invita a su comunidad | `/` (dentro de la conversación) | Desi entrega el enlace para compartir y muestra cuántos se han sumado |
 | Sumarme | C21 | Un enredo que ya existe | `/c/:numero` (el enlace abre la conversación) | Desi le muestra de qué se trata y se suma con un botón |
 | Sumarme | C22 | Lo veo desde mi cuenta | `/` (en «Mis enredos») | El enredo de la comunidad aparece entre los suyos: ve el plan y su ciclo de vida, y puede preguntarle a Desi |
@@ -85,9 +88,24 @@ Cada respuesta es un texto corto y, si hace falta, una de estas diez burbujas. S
 
 Se eliminaron como pantallas: C4 (Urgente, ahora es una burbuja), C8 (Llamar, es un botón que marca directo), C9 (Guardar, es automático) y C11 (Consultar, no va). C13 y C21 siguen, pero como momentos de la conversación. Los códigos no se renumeran.
 
-### Los doce enredos de prueba
+### Las doce historias de usuario
 
-Los [doce enredos de punta a punta](../casisticas/doce-enredos-de-punta-a-punta.md) se responden todos con estas cuatro pantallas y diez burbujas. La historia de usuario de cada uno y la tabla de qué burbujas usa están en [`historias-de-usuario-doce-enredos.md`](historias-de-usuario-doce-enredos.md).
+Los [doce enredos de punta a punta](../casisticas/doce-enredos-de-punta-a-punta.md) se responden todos con estas cuatro pantallas y diez burbujas. En el mapa cada uno es una fila, dibujada paso a paso con los mismos wireframes. La historia de usuario de cada uno y la tabla de qué burbujas usa están en [`historias-de-usuario-doce-enredos.md`](historias-de-usuario-doce-enredos.md).
+
+| # | Historia | Puerta | Pasos en el mapa |
+|---|---|---|---|
+| 1 | «Mi novio está afuera y dice que me va a matar» | Línea 123 | 2 |
+| 2 | La cuota y los gritos, ya a salvo (ejemplo del reto: cuota de alimentos) | Comisaría de Familia; después, conciliar la cuota | 4 |
+| 3 | Me deben dos quincenas | Inspección del Trabajo y consultorio jurídico | 2 |
+| 4 | Música a las dos de la mañana (ejemplo del reto: convivencia) | Policía ahora; la Inspección, si se repite | 5 |
+| 5 | El inquilino no paga (ejemplo del reto: arriendo) | Juez civil, sin conciliar antes | 3 |
+| 6 | La tienda que le debe a cinco proveedores (ejemplo del reto: deuda) | Negociación de deudas en un centro de conciliación | 3 |
+| 7 | La EPS no entrega la silla de ruedas | La EPS; después Supersalud y la Personería | 4 |
+| 8 | La factura del agua llegó doble | Reclamo a la empresa; después la Superintendencia | 3 |
+| 9 | La nevera dañada y la garantía negada | El vendedor; después la SIC | 3 |
+| 10 | Se metieron en mi casa | Una persona: Casa de Justicia o consultorio jurídico | 2 |
+| 11 | Me ofrecieron plata por mi voto | Fiscalía, por su canal de denuncia | 2 |
+| 12 | El río del resguardo, pliego de comunidad | Una puerta por cada petición del pliego | 8 |
 
 ## 02 · Aplicación del gobierno
 
@@ -135,8 +153,8 @@ Un conector para quien ya usa un asistente. No tiene pantallas propias: son cinc
 
 ## Lo mínimo para que la historia cierre
 
-- **Ciudadano:** cuatro pantallas y diez burbujas. Con eso se responden los doce enredos de prueba, los individuales y el de comunidad.
-- **Los cuatro ejemplos del reto** (arriendo, deuda, cuota de alimentos y convivencia) usan pregunta, plan, dónde queda y confirmar. Urgente va siempre primero y sin certeza la pide el jurado.
+- **Ciudadano:** cuatro pantallas y diez burbujas. Con eso se responden las doce historias, las once individuales y la de comunidad.
+- **Los cuatro ejemplos del reto** son las historias 2, 4, 5 y 6 (cuota de alimentos, convivencia, arriendo y deuda). Usan pregunta, plan, dónde queda y confirmar. Urgente va siempre primero y sin certeza la pide el jurado.
 - **Gobierno:** G2, G3 y G4.
 - **WhatsApp:** W1 a W5, la misma conversación hasta confirmar la acción.
 

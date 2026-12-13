@@ -5,6 +5,7 @@
 ## Lo que hay que saber
 
 - **Las pantallas que ya tenemos alcanzan para los doce enredos.** No hace falta ninguna pantalla nueva.
+- **Cada historia está dibujada en el [mapa](mapa-de-pantallas.html), una fila por historia,** con los mismos wireframes y burbujas: se ve paso a paso cómo queda cada una.
 - **La aplicación del ciudadano son cuatro pantallas:** la conversación, hablar con Desi, el menú lateral y la ayuda. Todo lo demás son burbujas de Desi dentro de la conversación.
 - **Faltaban tres burbujas y ya están en el mapa:** la pregunta con opciones (C23), el canal en línea (en C6) y «¿te sirvió?» (C24).
 - **Dos pantallas dejaron de serlo:** la entrada de comunidad (C13) y «sumarme» (C21) ahora son la misma conversación.
@@ -46,7 +47,7 @@ Una respuesta de Desi es un texto corto y, si hace falta, una de estas burbujas.
 
 ## Las doce historias
 
-Cada una dice quién es la persona, qué quiere y para qué; qué ve, en orden; y cuándo queda lista.
+Cada una dice quién es la persona, qué quiere y para qué; qué ve, en orden; y cuándo queda lista. En el mapa cada historia es una fila con el mismo número. Las historias 2, 4, 5 y 6 son los cuatro ejemplos de la página del reto.
 
 ### 1 · «Mi novio está afuera y dice que me va a matar»
 
@@ -73,9 +74,9 @@ Cada una dice quién es la persona, qué quiere y para qué; qué ve, en orden; 
 
 **Como** vecino que no puede dormir, **quiero** saber qué hacer ahora y qué hacer para que no se repita, **para** resolverlo sin pelear con el vecino.
 
-- **Ve:** plan de tres pasos → confirmar antes de llamar → dónde queda la Inspección → petición lista, si la quiere.
+- **Ve:** cuenta su enredo y Desi pregunta la localidad → plan de tres pasos → confirmar antes de llamar → dónde queda la Inspección → vuelve a la misma conversación cuando el ruido se repite. La petición lista, si la quiere.
 - **Queda lista cuando:** llamar a la Policía sale como burbuja normal, no roja; la llamada se confirma con un botón; la sede es la que le toca por localidad, no la más cercana.
-- Es la **historia 1** del mapa.
+- Es el **recorrido completo de un enredo individual.**
 
 ### 5 · El inquilino no paga
 
@@ -133,7 +134,7 @@ Cada una dice quién es la persona, qué quiere y para qué; qué ve, en orden; 
 
 - **Ve:** la entrada de comunidad, crear o sumarme → adjunta el pliego → preguntas, una a la vez → plan con una puerta por petición → una petición lista por entidad → confirmar antes de enviar → invitar a la comunidad.
 - **Queda lista cuando:** Desi separa el pliego en peticiones; cada una trae su puerta, su norma y si está verificada; quien llega por el enlace se suma con un botón y lo ve entre sus enredos.
-- Es la **historia 2** del mapa.
+- Es el **recorrido completo de un enredo de comunidad:** crear, y después sumarse por el enlace.
 
 ## Qué burbujas usa cada enredo
 
