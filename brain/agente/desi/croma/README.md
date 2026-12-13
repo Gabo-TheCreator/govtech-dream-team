@@ -58,7 +58,7 @@ Al final imprime **qué quedó para revisar a mano**: normas que no encontró o 
 - `crearConsultaCroma().articulo("ley-1755-de-2015", "13")` devuelve el texto oficial del artículo con su enlace, para citarlo en el borrador.
 - Latitud y longitud quedan en el caché para el mapa del frontend.
 
-Qué ruta usa qué (en `RUTA_A_CROMA`, **propuesta; validar con abogado**):
+Qué ruta usa qué (en `RUTA_A_CROMA`, propuesta para que Juan la revise):
 
 | Ruta del motor | Entidad (SIGEP) | Norma |
 |---|---|---|
