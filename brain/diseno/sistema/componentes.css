@@ -174,16 +174,18 @@
 /* Separador */
 .dz-separador { width: 100%; height: 0; margin: 4px 0; border: 0; border-top: 1px solid var(--dz-linea); }
 
-/* El lugar de Desi. Hoy es un círculo; aquí entra la mascota (un <svg> o <img> adentro). */
+/* Desi es el símbolo del equipo, tal cual, sobre marfil en día y en noche (regla del logo:
+   el tricolor va solo sobre marfil o blanco). No hay mascota ni avatar. */
 .dz-desi {
   display: inline-flex; align-items: center; justify-content: center; flex: none; position: relative;
-  border-radius: 50%; border: 2px solid var(--dz-accion); background: var(--dz-accion-suave); color: var(--dz-accion);
+  border-radius: 50%; border: 2px solid var(--dz-accion); background: #F8F7F2; color: var(--dz-accion);
   font-weight: var(--dz-peso-titulo); line-height: 1;
 }
 .dz-desi--s { width: 32px; height: 32px; font-size: 0; }
 .dz-desi--m { width: 74px; height: 74px; font-size: var(--dz-texto-s); }
 .dz-desi--l { width: 160px; height: 160px; font-size: var(--dz-texto-l); }
-.dz-desi > svg, .dz-desi > img { width: 100%; height: 100%; border-radius: 50%; }
+.dz-desi > svg, .dz-desi > img { display: block; width: 100%; height: 100%; border-radius: 50%; }
+.dz-desi--l > svg { animation: dz-respira 4.8s ease-in-out infinite; }  /* propuesta: respira despacio */
 .dz-desi--escucha::after {
   content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 2px solid var(--dz-accion);
   animation: dz-halo 1.8s var(--dz-curva) infinite;
@@ -369,6 +371,7 @@ button.dz-paso:active, button.dz-paso.es-presionado { border-color: var(--dz-acc
 @keyframes dz-entra { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 @keyframes dz-entra-tarjeta { from { opacity: 0; transform: translateY(14px) scale(.96); } to { opacity: 1; transform: none; } }
 @keyframes dz-punto { 0%, 60%, 100% { transform: translateY(0); opacity: .45; } 30% { transform: translateY(-5px); opacity: 1; } }
+@keyframes dz-respira { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
 @keyframes dz-halo { from { transform: scale(1); opacity: .7; } to { transform: scale(1.35); opacity: 0; } }
 @keyframes dz-avanza { from { width: 0; } to { width: 100%; } }
 @keyframes dz-traza { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
@@ -412,4 +415,5 @@ button.dz-paso:active, button.dz-paso.es-presionado { border-color: var(--dz-acc
 /* Quien pidió menos movimiento no ve ninguna animación */
 @media (prefers-reduced-motion: reduce) {
   [class*="dz-"], [class*="dz-"]::before, [class*="dz-"]::after { animation: none !important; transition: none !important; }
+  .dz-desi > svg { animation: none !important; }
 }

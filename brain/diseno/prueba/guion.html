@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guion de la prueba · Desenredo</title>
+<style>
+:root { --fondo:#F8F7F2; --sup:#FFFFFF; --tinta:#14283A; --sec:#4A5A68; --borde:#D0D5DA; --accion:#0943B5; --suave:#E5ECF8; --cita:#FFFAE8; --cita-borde:#FECC2F; --no:#A80521; --no-fondo:#FBE9EC; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --fondo:#0E1A26; --sup:#15273A; --tinta:#EEF2F6; --sec:#9FB0C0; --borde:#2C4258; --accion:#8FB4FF; --suave:#1B3152; --cita:#2E2A14; --cita-borde:#C9A227; --no:#FF9A92; --no-fondo:#3A1A17; } }
+:root[data-theme="dark"] { --fondo:#0E1A26; --sup:#15273A; --tinta:#EEF2F6; --sec:#9FB0C0; --borde:#2C4258; --accion:#8FB4FF; --suave:#1B3152; --cita:#2E2A14; --cita-borde:#C9A227; --no:#FF9A92; --no-fondo:#3A1A17; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fondo); color: var(--tinta); font: 600 19px/1.5 "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+.wrap { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+header { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; }
+.eyebrow { margin: 0 0 6px; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--sec); }
+h1 { margin: 0 0 10px; font-size: clamp(26px, 6vw, 36px); line-height: 1.15; font-weight: 800; letter-spacing: -.01em; }
+.lede { margin: 0; color: var(--sec); }
+button.tema { flex: none; min-height: 48px; padding: 0 16px; border: 1px solid var(--borde); border-radius: 999px; background: var(--sup); color: var(--tinta); font: inherit; font-size: 15px; cursor: pointer; }
+section { margin-top: 28px; padding: 18px 18px 20px; background: var(--sup); border: 1px solid var(--borde); border-radius: 16px; }
+h2 { display: flex; align-items: baseline; gap: 10px; margin: 0 0 10px; font-size: 22px; line-height: 1.2; font-weight: 800; }
+h2 i { flex: none; font-style: normal; font-size: 14px; color: var(--accion); }
+p { margin: 0 0 10px; } p:last-child { margin-bottom: 0; }
+ul, ol { margin: 0; padding-left: 22px; } li { margin: 0 0 8px; } li:last-child { margin-bottom: 0; }
+.di { margin: 0; padding: 14px 16px; border-left: 5px solid var(--cita-borde); border-radius: 10px; background: var(--cita); font-size: 21px; line-height: 1.45; }
+.di + .di { margin-top: 10px; }
+.rot { display: block; margin: 0 0 6px; font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--sec); }
+.no { padding: 12px 16px; border-radius: 10px; background: var(--no-fondo); }
+.no b { color: var(--no); }
+.nota { font-size: 16px; color: var(--sec); }
+a { color: var(--accion); font-weight: 800; }
+code { font: 600 15px/1.3 ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--suave); padding: 1px 6px; border-radius: 6px; overflow-wrap: anywhere; }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div>
+    <p class="eyebrow">Desenredo · prueba con una persona · unos 15 minutos</p>
+    <h1>Queremos saber qué escoge sola: escribir o hablar</h1>
+    <p class="lede">Esta guía es para ti. La persona solo ve el <a href="prueba.html">prototipo</a>. Lee en voz alta lo que está en amarillo; lo demás es para ti.</p>
+  </div>
+  <button class="tema" id="tema" type="button">Día / noche</button>
+</header>
+
+<section>
+  <h2><i>1</i>Antes de empezar</h2>
+  <ul>
+    <li>Abre <a href="prueba.html">prueba.html</a> en el computador o en el celular, con el volumen alto.</li>
+    <li>La primera vez que alguien toca el micrófono, el navegador pide permiso. Acéptalo. Si no lo da, la prueba sigue igual: el audio se simula y no sale ningún error.</li>
+    <li>Pruébala tú una vez, de principio a fin, antes de que llegue la persona. Al final toca «Ver registro» y «Borrar los registros guardados», para que ella sea la participante 1.</li>
+    <li>Los colores y el avatar son provisionales. Para ver otra paleta, agrega <code>?paleta=bandera</code> o <code>?paleta=oficial</code> al final de la dirección.</li>
+    <li>Lo que responde Desi es siempre lo mismo, diga lo que diga la persona. Es un recorrido armado, no la Desi de verdad.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><i>2</i>Lo que le dices</h2>
+  <p class="di">«Gracias por el ratico. Estamos haciendo una aplicación que le ayuda a una persona a saber a dónde ir cuando tiene un problema, como una pelea con un vecino o una deuda. No te estamos probando a ti: estamos probando la aplicación. No hay respuestas malas. Si algo no se entiende, es culpa nuestra, y eso es justo lo que queremos saber. Ve diciendo en voz alta lo que piensas. No voy a guardar tu nombre ni nada tuyo; solo voy a anotar qué funcionó y qué no. ¿Te parece?»</p>
+</section>
+
+<section>
+  <h2><i>3</i>La historia</h2>
+  <p class="di">«Imagínate esto. Son las dos de la mañana. El vecino de arriba tiene la música a todo volumen, otra vez. Ya subiste a pedirle que le bajara y se rio. Mañana madrugas. Estás cansado, con rabia, y no sabes a quién acudir. Alguien te contó de esta aplicación. Aquí la tienes.»</p>
+</section>
+
+<section>
+  <h2><i>4</i>La tarea</h2>
+  <p class="di">«Úsala como la usarías esa noche. Yo no te voy a ayudar: haz de cuenta que no estoy.»</p>
+  <p class="nota" style="margin-top:10px">Entrégale el celular o el computador con la pantalla de inicio, donde están los dos botones. No le digas cuál tocar.</p>
+</section>
+
+<section>
+  <h2><i>5</i>Qué no hacer</h2>
+  <div class="no">
+    <ul>
+      <li><b>No expliques</b> la pantalla.</li>
+      <li><b>No señales</b> botones.</li>
+      <li><b>No defiendas</b> el diseño.</li>
+      <li><b>No llenes</b> los silencios: si se queda pensando, espera.</li>
+    </ul>
+  </div>
+  <p style="margin-top:10px">Si pregunta «¿qué hago?», responde: <b>«¿Tú qué harías?»</b></p>
+</section>
+
+<section>
+  <h2><i>6</i>Qué mirar</h2>
+  <ul>
+    <li>Qué tocó primero, escribir o hablar, y cuánto dudó.</li>
+    <li>Si leyó o no leyó lo que le respondió Desi.</li>
+    <li>Dónde se detuvo.</li>
+    <li>Con qué palabras contó el problema. Anótalas: sirven para Desi.</li>
+    <li>Si hablándole al celular se sintió incómodo.</li>
+    <li>Si entendió que la aplicación no llama por él: él confirma y él llama.</li>
+  </ul>
+</section>
+
+<section>
+  <h2><i>7</i>La segunda vuelta</h2>
+  <p>Cuando termine con la forma que escogió, toca tú <b>«Probar de la otra forma»</b> (arriba del celular en el computador; abajo en el celular) y dile:</p>
+  <p class="di">«Ahora haz lo mismo, pero de la otra forma.»</p>
+</section>
+
+<section>
+  <h2><i>8</i>Preguntas de cierre</h2>
+  <ol>
+    <li>¿Cuál de las dos formas preferiste, escribir o hablar? ¿Por qué?</li>
+    <li>Con lo que te respondió, ¿qué harías ahora mismo? <span class="nota">Si dice llamar a la Policía o ir a la Inspección, entendió.</span></li>
+    <li>¿Hubo algo que no entendiste, o alguna palabra rara?</li>
+    <li>¿Le creerías a lo que te dijo? ¿Qué te haría confiar más?</li>
+    <li>Esa noche, a las dos de la mañana, ¿la usarías de verdad? ¿Escribiendo o hablando?</li>
+    <li>Si pudieras cambiarle una sola cosa, ¿cuál sería?</li>
+  </ol>
+</section>
+
+<section>
+  <h2><i>9</i>Al final</h2>
+  <ul>
+    <li>Dile que la sede, el horario y el teléfono eran de ejemplo, y dale las gracias.</li>
+    <li>Toca <b>«Terminar»</b>. La pantalla le pregunta cuál prefirió: que responda ella.</li>
+    <li>Después toca <b>«Ver registro»</b> y <b>«Copiar registro»</b>, y pégalo donde lleves las notas.</li>
+    <li>Para la siguiente persona, <b>«Nueva prueba»</b>.</li>
+  </ul>
+  <p class="nota" style="margin-top:10px">El registro guarda solo cuentas y tiempos: qué escogió primero, cuánto tardó, hasta dónde llegó y qué prefirió. No guarda nada de lo que la persona escribió o dijo, ni su nombre. Las grabaciones de voz se borran al terminar.</p>
+</section>
+
+<section>
+  <h2><i>10</i>Cómo leer el resultado</h2>
+  <ul>
+    <li>Con una sola persona esto <b>no es una prueba A/B</b> con validez estadística. Es una prueba de preferencia y de comprensión.</li>
+    <li>Lo que más vale: qué escogió sin que nadie le dijera, si entendió qué hacer, y sus palabras.</li>
+    <li>Con cinco personas ya se ve un patrón. Por eso el prototipo sortea en cada prueba cuál botón sale primero y lo anota.</li>
+  </ul>
+</section>
+</div>
+<script>
+(function () {
+  var raiz = document.documentElement;
+  document.getElementById('tema').addEventListener('click', function () {
+    var t = raiz.getAttribute('data-theme');
+    if (!t) t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    raiz.setAttribute('data-theme', t === 'dark' ? 'light' : 'dark');
+  });
+})();
+</script>
+</body>
+</html>
