@@ -343,6 +343,7 @@ button.dz-paso:active, button.dz-paso.es-presionado { border-color: var(--dz-acc
   background: var(--dz-superficie); border-right: 1px solid var(--dz-linea); box-shadow: var(--dz-sombra);
 }
 .dz-menu__rotulo { margin: 4px 0 0; font-size: var(--dz-texto-s); font-weight: var(--dz-peso-titulo); color: var(--dz-texto-secundario); }
+.dz-menu__borrar { margin-top: 4px; }
 
 /* Conversación vacía */
 .dz-vacio { flex: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px 16px; text-align: center; }

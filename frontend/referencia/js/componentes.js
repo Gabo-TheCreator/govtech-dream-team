@@ -274,7 +274,7 @@ var Componentes = (function () {
     return '<div class="dz-vacio">' + Desi({ tamano: 'l' }) + '<h2 class="dz-titulo">' + limpio(p.titulo) + '</h2></div>';
   }
 
-  /* MenuLateral({ enredos, actual, modo }) · enredos: [{ id, nombre, detalle }]; actual: el id del que
+  /* MenuLateral({ enredos, actual, modo, borrable, confirmaBorrar }) · enredos: [{ id, nombre, detalle }]; actual: el id del que
      está abierto; modo: 'dia' o 'noche', para el cambio de tema que va al final */
   function MenuLateral(p) {
     return '<div class="dz-capa">' +
@@ -286,6 +286,11 @@ var Componentes = (function () {
         (p.enredos || []).map(function (e) {
           return TarjetaDeEnredo({ nombre: e.nombre, detalle: e.detalle, actual: e.id === p.actual, dato: e.id });
         }).join('') +
+        /* Borrar el enredo abierto (solo uno guardado). El primer toque pregunta, el segundo borra */
+        (p.borrable ? '<div class="dz-menu__borrar">' + Boton({
+          texto: p.confirmaBorrar ? 'Toca otra vez para borrarlo' : 'Borrar este enredo',
+          variante: p.confirmaBorrar ? 'peligro' : 'secundario', bloque: true, accion: 'borrar-enredo'
+        }) + '</div>' : '') +
         CambioDeTema({ modo: p.modo }) +
       '</nav>' +
       '<button type="button" class="dz-capa__velo" aria-label="Cerrar el menú"' + alTocar('cerrar-menu') + '></button>' +

@@ -7,7 +7,7 @@ import vm from "node:vm";
 import { manejar } from "../../brain/agente/desi/servicio/servidor.mjs";
 
 const RAIZ = new URL("../../", import.meta.url);
-const ctx = { console, URL, Response, crypto, location: { href: "https://artefacto.test/" }, performance, structuredClone, setTimeout, clearTimeout };
+const ctx = { console, URL, Response, crypto, location: { href: "https://artefacto.test/" }, Headers, performance, structuredClone, setTimeout, clearTimeout };
 ctx.globalThis = ctx;
 vm.createContext(ctx);
 vm.runInContext(readFileSync(new URL("frontend/referencia/js/desi-local.js", RAIZ), "utf8"), ctx);
@@ -15,7 +15,7 @@ const casos = readFileSync(new URL("brain/agente/desi/eval/casos-esperados.jsonl
 const clave = (x) => JSON.stringify([x.mensajes, x.solicitud, x.decision?.urgencia, x.decision?.puerta, x.decision?.regla_id]);
 
 test("api/salud responde que Desi está, en local", async () => {
-  assert.deepEqual(await (await ctx.fetch("api/salud")).json(), { ok: true, desi: true, local: true });
+  assert.deepEqual(await (await ctx.fetch("api/salud")).json(), { ok: true, desi: true, conversaciones: true, local: true });
 });
 
 test("api/desi rechaza una entrada mala", async () => {

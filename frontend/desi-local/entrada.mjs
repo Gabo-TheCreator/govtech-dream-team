@@ -10,6 +10,18 @@
 // Desi corre con sus reglas y planes fijos (sin modelo): process.env está vacío, así que
 // adaptadorPorDefecto() cae al clasificador de respaldo. Nada sale de la página.
 import { manejar } from "../../brain/agente/desi/servicio/servidor.mjs";
+import { crearConversaciones, RE_DUENO } from "../conversaciones.mjs";
+
+// «Mis enredos» en el localStorage de este navegador (o en memoria si no se puede).
+const memoria = new Map();
+const conversaciones = crearConversaciones({
+  leer(dueno) {
+    try { const x = localStorage.getItem("desenredo-enredos-" + dueno); return x ? JSON.parse(x) : null; } catch { return memoria.get(dueno) ?? null; }
+  },
+  escribir(dueno, datos) {
+    try { localStorage.setItem("desenredo-enredos-" + dueno, JSON.stringify(datos)); } catch { memoria.set(dueno, datos); }
+  },
+});
 
 const MAX_TEXTO = 8000;
 
@@ -51,12 +63,26 @@ const fetchOriginal = globalThis.fetch ? globalThis.fetch.bind(globalThis) : nul
 globalThis.fetch = async function (recurso, opciones = {}) {
   const url = typeof recurso === "string" || recurso instanceof URL ? recurso : recurso?.url;
   const ruta = rutaDe(url);
-  if (/(^|\/)api\/salud$/.test(ruta)) return respuesta(200, { ok: true, desi: true, local: true });
+  if (/(^|\/)api\/salud$/.test(ruta)) return respuesta(200, { ok: true, desi: true, conversaciones: true, local: true });
+  const dueno = String(new Headers(opciones.headers ?? recurso?.headers ?? {}).get("x-desenredo-dueno") ?? "");
   if (/(^|\/)api\/desi$/.test(ruta)) {
     let cuerpo;
     try { cuerpo = JSON.parse(opciones.body ?? (await recurso.text?.()) ?? ""); } catch { return respuesta(400, { error: "json_invalido" }); }
     const r = await preguntar(cuerpo);
+    if (r.status === 200 && RE_DUENO.test(dueno) && cuerpo.autorizacion_datos === true) {
+      try { await conversaciones.registrar(dueno, cuerpo.session_id, cuerpo.texto, r.cuerpo); } catch { /* guardar no tumba la respuesta */ }
+    }
     return respuesta(r.status, r.cuerpo);
+  }
+  const enredo = /(?:^|\/)api\/conversaciones(?:\/([^/]+))?$/.exec(ruta);
+  if (enredo) {
+    if (!RE_DUENO.test(dueno)) return respuesta(400, { error: "dueno" });
+    const metodo = String(opciones.method ?? "GET").toUpperCase();
+    const id = enredo[1] ? decodeURIComponent(enredo[1]) : null;
+    if (!id) return metodo === "GET" ? respuesta(200, { conversaciones: await conversaciones.listar(dueno) }) : respuesta(405, { error: "metodo" });
+    if (metodo === "GET") { const c = await conversaciones.leer(dueno, id); return c ? respuesta(200, c) : respuesta(404, { error: "no_existe" }); }
+    if (metodo === "DELETE") return (await conversaciones.borrar(dueno, id)) ? respuesta(200, { ok: true }) : respuesta(404, { error: "no_existe" });
+    return respuesta(405, { error: "metodo" });
   }
   if (!fetchOriginal) throw new TypeError("fetch no disponible");
   return fetchOriginal(recurso, opciones);

@@ -3,12 +3,17 @@
 FROM node:22-alpine
 WORKDIR /app
 # Solo necesitamos el frontend (sirve referencia/ y el adaptador). Sin dependencias npm.
-COPY frontend/servidor.mjs frontend/servidor-web.mjs ./frontend/
+COPY frontend/servidor.mjs frontend/servidor-web.mjs frontend/conversaciones.mjs ./frontend/
 COPY frontend/referencia ./frontend/referencia
 # El servidor.mjs de Gabriel importa el motor del repo en el tope (aunque el canal web no
 # lo usa: reenvia por HTTP al desi-motor). Copiamos brain/ para que el import resuelva.
 COPY brain ./brain
 RUN chown -R node:node /app && chmod -R a+rX /app
+# «Mis enredos» (conversaciones guardadas con el aviso aceptado). Montar como volumen para que
+# sobrevivan al redespliegue:  docker run -v desenredo-conversaciones:/datos ...
+RUN mkdir -p /datos && chown node:node /datos && chmod 700 /datos
+ENV DESENREDO_DATOS_DIR=/datos
+VOLUME ["/datos"]
 USER node
 ENV PORT=8790
 ENV DESI_MOTOR_URL=http://desi-motor:8153

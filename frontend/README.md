@@ -72,6 +72,8 @@ node --env-file-if-exists=.env frontend/servidor.mjs
 
 Abre `http://localhost:8790`. Es un solo proceso: sirve `referencia/` y le pasa cada mensaje a Desi por `manejar`, la lógica sin HTTP que exporta su servicio. No toca ningún archivo de Desi. Con las claves en `.env` y `DESI_ENABLED=true` usa el modelo; sin claves responde con sus reglas (hoy, ruido y violencia; lo demás cae en «no tengo certeza»). Abierta con doble clic, la aplicación sigue con el guion.
 
+**Mis enredos.** Con el aviso aceptado, cada conversación queda guardada y aparece en el menú, también después de recargar o cerrar el navegador. Al abrirla se ve tal cual y se puede seguir escribiendo; también se puede borrar. Se guarda en `frontend/.conversaciones/` (fuera de git), por un identificador al azar del navegador, sin cédula ni celular. Detalle en [`conversaciones.mjs`](conversaciones.mjs) y en [`DESPLIEGUE-WEB.md`](DESPLIEGUE-WEB.md). Sin servidor (artefacto, [`desi-local/`](desi-local/README.md)) se guarda en el navegador.
+
 En pantallas anchas es la misma interfaz, acomodada: el menú fijo a la izquierda y la conversación en una columna central. El detalle está en `referencia/LEEME.md`.
 
 ## Lo que hace falta de ingeniería
@@ -79,7 +81,7 @@ En pantallas anchas es la misma interfaz, acomodada: el menú fijo a la izquierd
 - Que la respuesta de Desi traiga las acciones, los pasos del plan y las opciones de las preguntas. Hoy la interfaz le da forma al texto que llega; con las acciones pinta los botones de cada una y el mapa.
 - Publicarla en una dirección con conexión segura (hoy corre en la máquina de quien la levanta). El servidor que une la interfaz con Desi ya está: `servidor.mjs`.
 - Decidir cómo se pasa la voz a texto. Hoy lo hace el reconocimiento del navegador (en Chrome manda el audio a Google) y la respuesta se lee con la voz del aparato.
-- Guardar los enredos, si se quiere que el menú sirva entre sesiones.
+- Llevar «Mis enredos» a la base de producción (hoy, archivos JSON en el servidor web) y unirlo con el número de enredo.
 
 ## Lo que hay que saber de la referencia
 

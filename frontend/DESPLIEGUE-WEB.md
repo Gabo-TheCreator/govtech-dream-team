@@ -38,3 +38,12 @@ Web y WhatsApp comparten exactamente el mismo motor. No hay dos cerebros.
 - Histórico de conversaciones en la web (compartir sesion con el flujo de enredos).
 - Recibir/renderizar audios e imagenes por la web (hoy la interfaz es de texto).
 - El flujo de enredos (consentimiento, correo) tambien por web.
+
+## «Mis enredos»: conversaciones guardadas (13-dic, Freddy)
+- `servidor.mjs` guarda cada turno (texto de la persona + respuesta de Desi) **solo si aceptó el aviso de datos**,
+  agrupado por un identificador al azar del navegador (cabecera `X-Desenredo-Dueno`, sin cédula ni celular).
+  Rutas: `GET /api/conversaciones`, `GET /api/conversaciones/<id>`, `DELETE /api/conversaciones/<id>`.
+- Como `servidor-web.mjs` reusa `crearServidor`, el canal web de producción lo trae al reconstruir la imagen.
+- Se guarda en `DESENREDO_DATOS_DIR` (en la imagen, `/datos`): un JSON por navegador, con nombre SHA-256.
+  **Montar `/datos` como volumen** (`-v desenredo-conversaciones:/datos`), o se pierden al redesplegar.
+- El relato nunca va a los registros. Para pasarlo a ClickHouse después, basta otro `almacen` con `leer`/`escribir`.

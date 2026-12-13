@@ -343,10 +343,14 @@
   function pintaElMenu() {
     var fijo = menuFijo();
     var visible = estado.menuAbierto || fijo;
-    var firma = visible ? ['abierto', fijo, estado.enredo, estado.modo, fuente.real ? 'servicio' : 'guion'].join('|') : 'cerrado';
+    var version = fuente.versionDeEnredos ? fuente.versionDeEnredos() : 0;
+    var firma = visible ? ['abierto', fijo, estado.enredo, estado.modo, fuente.real ? 'servicio' : 'guion', version, !!estado.confirmaBorrar].join('|') : 'cerrado';
     if (firmas.menu === firma) return;
     firmas.menu = firma;
-    lugar('capa').innerHTML = visible ? C.MenuLateral({ enredos: fuente.misEnredos(), actual: estado.enredo, modo: estado.modo }) : '';
+    var enredos = fuente.misEnredos();
+    /* Se puede borrar el enredo abierto si está guardado en «Mis enredos» (con el servicio) */
+    var borrable = !!fuente.borraEnredo && enredos.some(function (e) { return e.id === estado.enredo; });
+    lugar('capa').innerHTML = visible ? C.MenuLateral({ enredos: enredos, actual: estado.enredo, modo: estado.modo, borrable: borrable, confirmaBorrar: estado.confirmaBorrar }) : '';
   }
 
 
@@ -361,6 +365,7 @@
       case 'cerrar-menu':       estado.menuAbierto = false; break;
       case 'cambiar-tema':      ponElModo(estado.modo === 'noche' ? 'dia' : 'noche', true); break;
       case 'enredo-nuevo':      abreElEnredo('nuevo'); return;
+      case 'borrar-enredo':     borraElEnredo(); return;
       case 'abrir-enredo':      abreElEnredo(dato); return;
       case 'ir-a-voz':          vaA('voz'); return;
       case 'ir-a-conversacion': vaA('conversacion'); return;
@@ -503,6 +508,41 @@
     }
   }
 
+  /* Con el servicio: borra el enredo abierto de «Mis enredos». El primer toque pregunta */
+  function borraElEnredo() {
+    if (!fuente.borraEnredo) return;
+    if (!estado.confirmaBorrar) { estado.confirmaBorrar = true; pinta(); return; }
+    var cual = estado.enredo;
+    estado.confirmaBorrar = false;
+    fuente.borraEnredo(cual).then(function () { if (estado.enredo === cual) abreElEnredo('nuevo'); });
+  }
+
+  /* Con el servicio: vuelve a pintar una conversación guardada, tal cual llegó, sin pausas */
+  function abreElGuardado(cual) {
+    var elDeAhora = estado;
+    estado.empezo = true;
+    estado.desiOcupada = true;
+    pon({ tipo: 'pensando' });
+    pinta();
+    fuente.abreEnredo(cual).then(function (conversacion) {
+      if (estado !== elDeAhora) return;
+      estado.hilo = [];
+      estado.desiOcupada = false;
+      if (!conversacion) { estado.empezo = false; estado.enredo = 'nuevo'; if (fuente.sesionNueva) fuente.sesionNueva(); ponElInicio(); pinta(); return; }
+      deUnaVez(function () {
+        conversacion.turnos.forEach(function (turno) {
+          pon({ tipo: 'persona', texto: turno.texto });
+          fuente.vistaDe(turno.respuesta).forEach(muestra);
+        });
+        /* Lo de antes ya pasó: sus «¿Te sirvió?» no se vuelven a contestar */
+        estado.hilo.forEach(function (pieza) { if (pieza.tipo === 'sirvio') pieza.apagada = true; });
+      });
+      armada = null;
+      pinta();
+      bajaAlFinal(null, true);
+    });
+  }
+
   /* El menú: un enredo nuevo o uno de los guardados */
   function abreElEnredo(cual) {
     var aceptado = estado.avisoAceptado;
@@ -510,7 +550,12 @@
     sueltaLaGrabacion();
     estado = estadoNuevo(aceptado, estado.modo);
     estado.enredo = cual;
-    if (cual === 'ruido') {
+    if (fuente.abreEnredo && cual !== 'nuevo') {
+      estado.avisoAceptado = true;      // solo se guardó porque la persona aceptó el aviso
+      armada = null;
+      abreElGuardado(cual);
+      return;
+    } else if (cual === 'ruido') {
       estado.avisoAceptado = false;
       deUnaVez(function () { ponElInicio(); recorre(ESTADOS.vuelve); });
     } else if (cual === 'arriendo') {
@@ -1110,6 +1155,7 @@
       if (hay) {
         fuente = DesiServicio;
         estado.guion = fuente.memoriaNueva();
+        if (fuente.alCambiarEnredos) fuente.alCambiarEnredos(function () { firmas.menu = null; pinta(); });
         document.documentElement.setAttribute('data-desi', 'servicio');
       }
       fuenteLista = true;

@@ -29,6 +29,12 @@
      una sede con dirección . una tarjeta con sus datos y «Llamar» si trae teléfono
      lo demás ............... mensajes de Desi, un párrafo por burbuja
 
+   MIS ENREDOS (conversaciones guardadas)
+     Si api/salud dice conversaciones: true, cada turno se guarda en el servidor (solo con el
+     aviso aceptado), bajo un identificador al azar de este navegador (cabecera
+     X-Desenredo-Dueno, en localStorage). El menú lista «Mis enredos»; al abrir uno se vuelve
+     a pintar tal cual llegó y la conversación sigue en esa misma sesión. Se puede borrar.
+
    LO QUE NO SE PUEDE PINTAR TODAVÍA, porque el servicio no lo manda:
      el mapa de la sede, los botones de cada acción (abrir el canal oficial,
      ver la sede), las opciones de una pregunta y el borrador de la petición.
@@ -43,6 +49,13 @@ var DesiServicio = (function () {
   var ESPERA_MAXIMA = 20000;           // milisegundos; después, Desi dice que no pudo
   var CLAVE_DE_SESION = 'desenredo-sesion';
   var sesionEnMemoria = '';
+  var CLAVE_DE_DUENO = 'desenredo-dueno';
+  var RUTA_DE_ENREDOS = 'api/conversaciones';
+  var duenoEnMemoria = '';
+  var guarda = false;            // el servidor sabe guardar «Mis enredos» (lo dice api/salud)
+  var enredos = [];              // la lista del menú, la última que llegó
+  var versionDeEnredos = 0;      // sube cada vez que cambia la lista, para repintar el menú
+  var alCambiar = null;          // app.js se entera aquí de que cambió la lista
 
   /* ---------- la sesión: un identificador al azar, sin nada personal ---------- */
 
@@ -69,6 +82,69 @@ var DesiServicio = (function () {
     sesionEnMemoria = identificadorNuevo();
     try { sessionStorage.setItem(CLAVE_DE_SESION, sesionEnMemoria); } catch (e) {}
     return sesionEnMemoria;
+  }
+
+  /* ---------- el dueño: otro identificador al azar, que vive en este navegador ----------
+     Junta las conversaciones de «Mis enredos». No dice nada de la persona: no es la cédula
+     ni el celular. Si se borran los datos del navegador, se pierde el acceso a esa lista. */
+
+  function dueno() {
+    if (duenoEnMemoria) return duenoEnMemoria;
+    try { duenoEnMemoria = localStorage.getItem(CLAVE_DE_DUENO) || ''; } catch (e) {}
+    if (!/^d_[0-9a-f]{32}$/.test(duenoEnMemoria)) {
+      var hex = '';
+      try {
+        var bytes = new Uint8Array(16);
+        window.crypto.getRandomValues(bytes);
+        for (var i = 0; i < bytes.length; i++) hex += ('0' + bytes[i].toString(16)).slice(-2);
+      } catch (e) {
+        while (hex.length < 32) hex += Math.floor(Math.random() * 16).toString(16);
+      }
+      duenoEnMemoria = 'd_' + hex;
+      try { localStorage.setItem(CLAVE_DE_DUENO, duenoEnMemoria); } catch (e) {}
+    }
+    return duenoEnMemoria;
+  }
+
+  /* ---------- «Mis enredos»: la lista, abrir uno y borrarlo ---------- */
+
+  function refrescaEnredos() {
+    if (!guarda) return Promise.resolve(enredos);
+    return conTope(RUTA_DE_ENREDOS, { cache: 'no-store', headers: { 'X-Desenredo-Dueno': dueno() } }, 5000)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (cuerpo) {
+        var nueva = (cuerpo && Array.isArray(cuerpo.conversaciones)) ? cuerpo.conversaciones : [];
+        if (JSON.stringify(nueva) !== JSON.stringify(enredos)) {
+          enredos = nueva;
+          versionDeEnredos++;
+          if (alCambiar) alCambiar();
+        }
+        return enredos;
+      })
+      .catch(function () { return enredos; });
+  }
+
+  /* Trae una conversación guardada y la deja como la conversación actual: lo que la persona
+     escriba después sigue en ella. Devuelve { id, titulo, turnos: [{ texto, respuesta }] } o null */
+  function abreEnredo(id) {
+    if (!guarda || !/^[A-Za-z0-9_-]{8,128}$/.test(String(id))) return Promise.resolve(null);
+    return conTope(RUTA_DE_ENREDOS + '/' + encodeURIComponent(id), { cache: 'no-store', headers: { 'X-Desenredo-Dueno': dueno() } }, 5000)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (c) {
+        if (!c || !Array.isArray(c.turnos)) return null;
+        sesionEnMemoria = c.id;
+        try { sessionStorage.setItem(CLAVE_DE_SESION, sesionEnMemoria); } catch (e) {}
+        return c;
+      })
+      .catch(function () { return null; });
+  }
+
+  function borraEnredo(id) {
+    if (!guarda) return Promise.resolve(false);
+    return conTope(RUTA_DE_ENREDOS + '/' + encodeURIComponent(id), { method: 'DELETE', headers: { 'X-Desenredo-Dueno': dueno() } }, 5000)
+      .then(function (r) { return r.ok; })
+      .catch(function () { return false; })
+      .then(function (ok) { return refrescaEnredos().then(function () { return ok; }); });
   }
 
   /* ---------- utilidades para leer el texto de Desi ---------- */
@@ -331,7 +407,7 @@ var DesiServicio = (function () {
     if (_coords) cuerpoReq.coords = _coords;
     return conTope(RUTA, {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
+      headers: { 'Content-Type': 'application/json', 'X-Desenredo-Dueno': dueno() },
       cache: 'no-store',
       body: JSON.stringify(cuerpoReq)
     }, ESPERA_MAXIMA).then(function (r) {
@@ -339,6 +415,7 @@ var DesiServicio = (function () {
       return r.json();
     }).then(function (cuerpo) {
       var vista = vistaDe(cuerpo);
+      if (estado && estado.avisoAceptado) refrescaEnredos();   // se guardó en «Mis enredos»
       return vista.length ? vista : noPudo();
     }).catch(function () { return noPudo(); });
   }
@@ -364,7 +441,11 @@ var DesiServicio = (function () {
     if (!/^https?:$/.test(location.protocol) || typeof fetch !== 'function') return Promise.resolve(false);
     return conTope(RUTA_DE_SALUD, { cache: 'no-store' }, 2500)
       .then(function (r) { return r.ok ? r.json() : null; })
-      .then(function (cuerpo) { return !!(cuerpo && cuerpo.ok && cuerpo.desi); })
+      .then(function (cuerpo) {
+        guarda = !!(cuerpo && cuerpo.conversaciones);
+        if (guarda) refrescaEnredos();
+        return !!(cuerpo && cuerpo.ok && cuerpo.desi);
+      })
       .catch(function () { return false; });
   }
 
@@ -377,7 +458,12 @@ var DesiServicio = (function () {
     /* Con el servicio, la memoria de la conversación vive en el servidor */
     pedirUbicacion: pedirUbicacion,
     memoriaNueva: function () { return {}; },
-    /* El servicio todavía no guarda enredos: el menú no tiene «Mis enredos» */
-    misEnredos: function () { return []; }
+    /* «Mis enredos»: lo que guardó el servidor para este navegador (vacío si no guarda) */
+    misEnredos: function () { return enredos; },
+    versionDeEnredos: function () { return versionDeEnredos; },
+    alCambiarEnredos: function (hace) { alCambiar = hace; },
+    abreEnredo: abreEnredo,
+    borraEnredo: borraEnredo,
+    refrescaEnredos: refrescaEnredos
   };
 })();
