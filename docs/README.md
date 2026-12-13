@@ -13,6 +13,8 @@ tags: [indice]
 - [Producto: casos de prueba, pantallas y requisitos](producto-casos-de-prueba-y-requisitos.md): las 11 historias que contamos en la planificación, lo que además va a probar el jurado, las 12 pantallas que salen de ahí y la lista de cumplimiento del hackatón.
 - [Lo que sabemos hasta ahora](2026-12-12-insights-de-las-dos-reuniones.md): qué pide el reto, qué producto definimos, piezas A a J y cruce con el jurado. Empezar aquí.
 - [Consenso del equipo](2026-12-12-consenso-final.md): lo decidido, lo que choca entre documentos y lo pendiente.
+- [Acuerdos de identidad y datos (12-dic, 8 p. m.)](2026-12-12-acuerdos-identidad-y-datos.md): cédula como llave, WhatsApp como identidad, consulta con cédula y número de desenredo, copia al correo de Desenredo, cóndor; riesgos.
+- [Alineación del repo (12-dic, 7:30 p. m.)](2026-12-12-alineacion-del-repo.md): qué subió cada quien, qué choca con Desenredo por WhatsApp y qué falta definir.
 - [Mapa de la persona](mapa-de-la-persona.html): qué puede hacer la persona y de qué depende (HTML, abrir con doble clic).
 - [Mapa de acción hasta la entrega](mapa-de-accion.png): tres frentes (business, producto, ingeniería) sobre las horas del evento, de sábado 3:00 p. m. a la entrega ([PDF](mapa-de-accion.pdf)). Las listas por frente están en el [README](../README.md).
 
@@ -20,9 +22,11 @@ tags: [indice]
 
 - [Apertura del track de Justicia](transcripciones/2026-12-12-apertura-reto-justicia.md): lo que dijeron jurados y mentores, limpio, para citar frases.
 - [Planificación del equipo, por tema](transcripciones/2026-12-12-planificacion-por-tema.md): la reunión de 1:00 a 2:05 p. m. ordenada por tema.
+- [Conversación con el jurado del Ministerio de Justicia](transcripciones/2026-12-12-conversacion-jurado-minjusticia.md): Juan le presenta la idea a Gabriel (15 min, Whisper con hablantes). Reemplaza al `.txt` del celular para citar.
 
 ## Referencia
 
+- [Cifras para el pitch: brecha digital y WhatsApp](cifras-brecha-digital-y-whatsapp.md): DANE 2025, DNP y CRC, con qué está confirmado y qué no decir.
 - [Jueces del track](jueces-del-track.md): quiénes son Gabriel y Johanna, qué valoran y cómo ajustar el pitch.
 - [Fuentes de datos](fuentes-de-datos-croma.md): qué sirve de Croma y de datos abiertos para rutas, sedes y mapa de calor.
 - [LegalApp: datos y huecos](legalapp-datos-y-huecos.md): API abierta de LegalApp (rutas, 30.529 instituciones con lat/long, minutas), qué le falta y con qué completarlo.

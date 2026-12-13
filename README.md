@@ -126,7 +126,16 @@ Lo que la demo necesita y para cuándo. El reparto y la forma de construirlo son
 - [Jueces del track](docs/jueces-del-track.md)
 - [Fuentes de datos (Croma y datos abiertos)](docs/fuentes-de-datos-croma.md)
 - [Autorización de datos personales (Ley 1581)](docs/autorizacion-datos-personales.md)
+- [Agente Desi: arquitectura, guardrails, seguridad, tono y evaluación](brain/agente/desi/README.md)
 - [Índice de todos los documentos](docs/README.md)
+
+## Seguridad del repo
+
+Las claves van solo en `.env`, que Git ignora. Cada persona activa una vez el filtro que bloquea commits con claves:
+
+```sh
+git config core.hooksPath .githooks
+```
 
 ## Entrega
 
