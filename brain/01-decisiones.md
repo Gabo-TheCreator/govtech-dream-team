@@ -31,6 +31,7 @@ Convención: **Decidido** (acordado por el equipo o leído en fuente oficial) ·
 | Radicar por la persona | La app abre el correo ya escrito y la persona pulsa enviar, para que no haya representación. | [Consenso, «Lo que choca»](../docs/2026-12-12-consenso-final.md) |
 | Rutas | Escribir a mano 8 a 10 rutas citando LegalApp, porque LegalApp no tiene API pública verificada para la competencia. | [Fuentes de datos, fila 1](../docs/fuentes-de-datos-croma.md) · [LegalApp](../docs/legalapp-datos-y-huecos.md) |
 | Cédula en la demo | Recomendación técnica: no almacenar la cédula en la demo (o guardarla cifrada y nunca completa en pantalla); validar la identidad con código SMS antes de mostrar casos anteriores; no prometer verificación contra la Registraduría. | [Autorización de datos, «Cuidados con la cédula»](../docs/autorizacion-datos-personales.md) |
+| Marca y sistema de diseño | Nombre «Desenredo», símbolo tricolor de un trazo, azul `#3366CC` para la interfaz. Tipografía, lema y línea de respaldo siguen abiertos. | [Sistema de diseño](diseno/sistema/README.md) |
 
 ## Pendiente de decidir o verificar
 
