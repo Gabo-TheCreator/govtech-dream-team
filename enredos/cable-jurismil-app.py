@@ -368,7 +368,7 @@ def desi(wa_id, user_msg, history=""):
     # veces fuerza una de las 6 o cae en R09. Aqui derivamos a la entidad correcta con su canal,
     # SIN pisar emergencias (P0) ni violencia familiar (comisaria). Mejora precision y evita
     # mandar a la puerta equivocada frente al jurado.
-    deriv = _derivar_entidad(relato, d)
+    deriv = _derivar_entidad(relato, d, user_msg, history)
     if deriv:
         texto = _ajustar_lenguaje(deriv["texto"], tiene_municipio=bool(muni))
         enlace = deriv.get("enlace")
@@ -377,6 +377,23 @@ def desi(wa_id, user_msg, history=""):
         return {"texto": texto, "enlace": enlace, "llamar": llamar, "mapa": None, "_raw": d}
     # Ajustes de lenguaje colombiano/cercano + no re-preguntar municipio si ya lo tenemos.
     texto = _ajustar_lenguaje(texto, tiene_municipio=bool(muni))
+    # ANTI-LOOP GLOBAL: el motor es stateless y a veces repite su misma respuesta en los
+    # mensajes de seguimiento (porque el relato acumulado sigue igual). Si la respuesta nueva
+    # es casi identica a la ultima que dio Desi, no la repetimos: avanzamos la conversacion.
+    _ult_desi = ""
+    for ln in reversed((history or "").splitlines()):
+        if ln.strip().lower().startswith("desi:"):
+            _ult_desi = ln.split(":", 1)[1].strip(); break
+    def _norm(s): return re.sub(r"[^a-z0-9]", "", (s or "").lower())[:140]
+    if _ult_desi and _norm(texto) and _norm(texto) == _norm(_ult_desi):
+        _puerta = d.get("puerta")
+        if _puerta and ENR is not None:
+            texto = ("Como te conté, esto le corresponde a esa entidad. "
+                     "¿Quieres que te arme la solicitud para enviarla? Responde Sí. "
+                     "O cuéntame otra cosa en la que te pueda orientar.")
+        else:
+            texto = ("Ya te dejé la ruta y el canal arriba. ¿Te quedó alguna duda, "
+                     "o hay otra cosa en la que te pueda orientar?")
     # Boton de Google Maps: si hay puerta + municipio, buscamos la entidad cerca.
     mapa = _link_mapa(d.get("puerta"), muni)
     return {"texto": texto, "enlace": enlace, "llamar": llamar, "mapa": mapa, "_raw": d}
@@ -431,22 +448,49 @@ _DERIVACIONES = [
 ]
 _DERIV_RX = [(cod, re.compile(rx, re.I), nom, msg, tel, enl) for (cod, rx, nom, msg, tel, enl) in _DERIVACIONES]
 
-def _derivar_entidad(relato, d):
+def _derivar_entidad(relato, d, user_msg="", history=""):
     """Si el relato es claramente de una entidad fuera de las 6 puertas, devuelve la derivacion.
-    Nunca pisa P0 (emergencia) ni violencia familiar (R03/comisaria): esos los maneja el motor."""
+    Nunca pisa P0 ni violencia familiar. ANTI-LOOP: la derivacion completa sale UNA sola vez
+    (en el turno donde se detecta); en los mensajes siguientes NO se repite el bloque: se deja
+    seguir la conversacion (responde el motor) para no quedar en bucle."""
     try:
         if (d or {}).get("urgencia") == "P0":
             return None
         if (d or {}).get("regla_id") == "R03" or (d or {}).get("puerta") == "comisaria_familia":
             return None
-        t = (relato or "")
+        hist = (history or "")
+        actual = (user_msg or "")
         for cod, rx, nom, msg, tel, enl in _DERIV_RX:
-            if rx.search(t):
-                return {
-                    "entidad": nom, "puerta_cod": None,
-                    "texto": "Hola, soy Desi, de Desenredo. " + msg + "\n\nDesenredo orienta: esta ruta no es de las 6 entidades que gestiono directamente, pero te dejo a dónde acudir.",
-                    "llamar": tel, "enlace": enl,
-                }
+            ya_en_historial = bool(rx.search(hist))
+            en_mensaje_actual = bool(rx.search(actual))
+            # Solo derivamos si el relato dispara la regla.
+            if not rx.search(relato or ""):
+                continue
+            # ANTI-LOOP: si ya derivamos antes (el historial ya tiene esa senal) y el mensaje
+            # actual NO es un nuevo disparo fuerte, dejamos seguir (el motor responde el follow-up)
+            # en vez de repetir el mismo bloque.
+            if ya_en_historial and not en_mensaje_actual:
+                return None
+            if ya_en_historial and en_mensaje_actual:
+                # Es una pregunta de seguimiento sobre lo mismo: respuesta corta, sin repetir todo.
+                corto = {
+                    "fiscalia": "La denuncia la radicas en la Fiscalía: puedes hacerlo en una URI/SAU, en la página de ADenunciar, o si es urgente llamando al 123. Toca el botón para ver cómo.",
+                    "icbf": "Para seguir con el ICBF, llama a la Línea 141 (gratis) o entra al enlace del botón.",
+                    "sic_consumo": "La queja la radicas en la SIC por su página (botón) o en sus puntos de atención.",
+                    "salud": "Primero por tu EPS; si no responde, la Supersalud por la Línea 192 (botón).",
+                    "servicios_publicos": "Radica el reclamo en la empresa del servicio; si no responde, la Superservicios (botón).",
+                    "laboral": "Lo tramitas con el Ministerio del Trabajo (botón).",
+                    "linea_purpura": "Llama a la Línea Púrpura (botón), es gratis y 24 horas.",
+                    "proteccion_animal": "Repórtalo a la autoridad de protección animal de tu municipio o a la Policía Ambiental.",
+                    "datos": "La queja por tus datos la radicas en la SIC (botón).",
+                }.get(cod, msg)
+                return {"entidad": nom, "puerta_cod": None, "texto": corto, "llamar": tel, "enlace": enl}
+            # Primera vez: bloque completo.
+            return {
+                "entidad": nom, "puerta_cod": None,
+                "texto": "Hola, soy Desi, de Desenredo. " + msg + "\n\nDesenredo orienta: esta ruta no es de las 6 entidades que gestiono directamente, pero te dejo a dónde acudir.",
+                "llamar": tel, "enlace": enl,
+            }
     except Exception as _e:
         print("DERIV_ERR", repr(_e)[:120])
     return None
