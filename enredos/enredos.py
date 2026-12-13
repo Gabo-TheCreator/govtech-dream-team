@@ -146,25 +146,27 @@ def redactar_correo(datos: dict) -> tuple[str, str]:
     resumen = datos.get("resumen_caso", "")
     base = datos.get("base_legal", "")
     num = datos.get("numero_enredo", "")
-    asunto = f"Solicitud ciudadana de orientacion — {entidad} — Radicado Desenredo {num}"
+    asunto = f"Solicitud ciudadana — {entidad}"
+    # El correo lo escribe EL CIUDADANO en primera persona. Desi solo ayudo a redactarlo.
+    # Desenredo no aparece como remitente ni intermediario en el cuerpo: va solo una nota al pie.
+    ubic = (" Resido en " + muni + ".") if muni else ""
+    marco = ("\n\nEntiendo que esto se enmarca en la " + base + ".") if base else ""
     cuerpo = f"""Respetados senores {entidad}:
 
-Por medio del presente, {nombre} (documento {doc}{', ' + muni if muni else ''}) se dirige a ustedes para poner en conocimiento la siguiente situacion y solicitar la orientacion o actuacion que corresponda:
+Yo, {nombre}, identificado(a) con documento {doc}, me dirijo respetuosamente a ustedes para poner en su conocimiento la siguiente situacion y solicitar su orientacion y la actuacion que corresponda:
 
-{resumen}
+{resumen}{ubic}{marco}
 
-{('Marco normativo de referencia: ' + base + '.') if base else ''}
-
-Esta comunicacion se genera a traves de Desenredo, una herramienta de orientacion ciudadana que NO representa al solicitante ni radica en su nombre: unicamente le ayuda a redactar y encaminar su solicitud a la entidad correcta, y a dar seguimiento a la misma. El solicitante queda en copia de este correo.
-
-Agradecemos su atencion y quedamos atentos a su respuesta por este medio.
-
-Numero de seguimiento (Desenredo): {num}
-Fecha: {datetime.now().strftime('%Y-%m-%d %H:%M')}
+Agradezco su atencion y quedo atento(a) a su respuesta por este medio.
 
 Cordialmente,
-Desi — Desenredo
-(Orientacion ciudadana. No es asesoria juridica ni radica por usted.)
+
+{nombre}
+Documento: {doc}
+Fecha: {datetime.now().strftime('%Y-%m-%d')}
+
+---
+Este correo fue redactado y enviado con ayuda de Desenredo, una herramienta de orientacion ciudadana que acompana el seguimiento del caso. Numero de seguimiento interno: {num}.
 """
     return asunto, cuerpo
 
