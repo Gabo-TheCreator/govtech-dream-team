@@ -106,6 +106,26 @@ var DesiServicio = (function () {
     return { canal_target: destino, etiqueta: etiqueta, modo_accion: modo, disponibilidad: null, origen_catalogo: null };
   }
 
+  /* Traduce una acción del MOTOR de producción (accion_primaria/acciones_secundarias con
+     { tipo, canal: { canal_target, etiqueta, modo_accion } }) a la forma que app.js sabe tocar:
+     le agrega `abre` (tel:/https:) según el canal, para que el botón abra algo al tocarlo.
+     Así el canal web pinta los mismos botones que WhatsApp (llamar, enlace de la ley, mapa). */
+  function normalizarAccion(accion) {
+    if (!accion || !accion.canal) return null;
+    var c = accion.canal;
+    var destino = String(c.canal_target || '');
+    var modo = c.modo_accion || '';
+    var r = {
+      tipo: accion.tipo || 'abrir_canal_oficial',
+      canal: { canal_target: destino, etiqueta: c.etiqueta || 'Abrir', modo_accion: modo, disponibilidad: c.disponibilidad || null, origen_catalogo: c.origen_catalogo || null },
+      abre: null
+    };
+    if (/^https?:\/\//i.test(destino)) r.abre = destino;                 // enlace oficial / mapa
+    else if (/^\d{3}$/.test(destino) || /^\d{7,10}$/.test(destino)) r.abre = 'tel:' + destino; // teléfono
+    else if (modo === 'enlace') r.abre = destino;                         // ya es una URL en texto
+    return r.abre ? r : r;  // aunque no haya `abre`, el botón se pinta (ej. instrucción)
+  }
+
   function respuesta(decision, campos) {
     var r = {
       version_reglas: decision.version_reglas || null,
@@ -164,9 +184,14 @@ var DesiServicio = (function () {
     var orden = null, cuerpo = [];
     ps.forEach(function (p) { if (!orden && /^ll[aá]ma\s+al\s+\d{3}\b/i.test(p)) orden = p; else cuerpo.push(p); });
     var numero = (/\b(\d{3})\b/.exec(orden || ps.join(' ')) || [null, '123'])[1];
+    // Si el motor trae un teléfono en accion_primaria, usar ese (y su etiqueta).
+    var delMotor = normalizarAccion(decision.accion_primaria);
+    var accion = (delMotor && delMotor.abre && /^tel:/.test(delMotor.abre))
+      ? llamar(delMotor.abre.replace('tel:', ''), delMotor.canal.etiqueta || ('Llamar al ' + numero), false)
+      : llamar(numero, 'Llamar al ' + numero, false);
     return respuesta(decision, {
       texto: cuerpo.join('\n\n'),
-      accion_primaria: llamar(numero, 'Llamar al ' + numero, false),
+      accion_primaria: accion,
       falta_en_contrato: { titulo: orden ? sinPuntoFinal(orden) : 'Si estás en peligro ahora, llama al ' + numero, variante: 'peligro' }
     });
   }
@@ -236,6 +261,25 @@ var DesiServicio = (function () {
         salida.push(respuesta(decision, { texto: p }));    // un párrafo, una burbuja
       }
     });
+
+    /* Botones del MOTOR (llamar, enlace de la ley, mapa) — como en WhatsApp: se cuelgan
+       de la última pieza. Si esa pieza es tarjeta, salen dentro; si es burbuja, la vuelvo
+       tarjeta con rol 'respuesta' para que app.js pinte los botones. P0 ya trae su llamar. */
+    if (salida.length && decision.urgencia !== 'P0') {
+      var pri = normalizarAccion(decision.accion_primaria);
+      var secs = (decision.acciones_secundarias || []).map(normalizarAccion).filter(Boolean);
+      if (pri || secs.length) {
+        var ult = salida[salida.length - 1];
+        ult.accion_primaria = pri;
+        ult.acciones_secundarias = secs;
+        if (!ult.falta_en_contrato) ult.falta_en_contrato = {};
+        if (!ult.falta_en_contrato.titulo && !ult.falta_en_contrato.plan) {
+          // una burbuja suelta: la convierto en tarjeta para que los botones se vean
+          ult.falta_en_contrato.titulo = ult.falta_en_contrato.titulo || ' ';
+          ult.falta_en_contrato.rol = ult.falta_en_contrato.rol || 'respuesta';
+        }
+      }
+    }
 
     /* Para la voz: todo lo que Desi dijo se lee en una sola pista */
     if (salida.length) {
