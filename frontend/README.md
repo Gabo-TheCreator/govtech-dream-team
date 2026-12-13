@@ -23,7 +23,6 @@ frontend/
     componentes.html         la galería de componentes, en día y en noche
     LEEME.md                 guía corta de la referencia: qué hay en cada archivo y cómo fluye
     estilos/                 tokens.css, componentes.css, paleta.css, app.css
-                             (y paletas-opcionales.css, que se borra cuando se escoja la paleta)
     js/                      componentes.js, desi-guion.js, app.js
 ```
 
@@ -38,13 +37,15 @@ frontend/
 
 | Decidido | Propuesta, se puede discutir |
 |---|---|
-| Solo enrutamos: sin seguimiento, sin radicar | La paleta: va la mixta; no está escogida |
-| Tres pantallas; sin ayuda | El modo noche y todo el movimiento |
+| Solo enrutamos: sin seguimiento, sin radicar | Los tonos derivados de la paleta; el primero por afinar, lo que dice Desi de noche |
+| Tres pantallas; sin ayuda | Todo el movimiento |
 | Solo enredo individual; la comunidad queda aplazada | «Hablar» en vez de «Llamar», arriba a la derecha |
 | Desi es el logo del equipo; sin mascota | El aviso de datos se lee dentro de la conversación |
 | Confirmar antes de llamar o enviar | Tres estados del campo para escribir y «Desi está respondiendo» |
 | Lo urgente va primero, en rojo y sin pedir datos | Los nombres de los componentes en React |
 | La cédula se pide después del plan | |
+| La paleta: el día en vainilla y la noche en azul oscuro | |
+| El día manda: abre siempre en día; la noche se escoge en el menú | |
 
 Todo lo abierto está en la última sección del [sistema de diseño](SISTEMA-DE-DISENO.md).
 
@@ -52,7 +53,7 @@ Todo lo abierto está en la última sección del [sistema de diseño](SISTEMA-DE
 
 Es una sugerencia de orden. La estructura del proyecto, el manejo de estado y las librerías son decisión de quien construye.
 
-1. **Traer las variables.** `tokens.css`, las que agrega `componentes.css` y la paleta entran tal cual como variables CSS. Ningún color queda escrito en un componente.
+1. **Traer las variables.** `tokens.css`, las que agrega `componentes.css` y la paleta (el día y la noche) entran tal cual como variables CSS. Ningún color queda escrito en un componente.
 2. **Átomos.** Botón, botón de ícono, opción, etiqueta, texto, ícono y Desi. Son los que más se repiten.
 3. **La tarjeta de acción.** Con la base y sus cuatro variantes quedan resueltas nueve burbujas y el aviso de datos.
 4. **Las moléculas de la conversación.** Mensajes, audio, aviso de hecho, paso del plan y campo para escribir.
@@ -74,6 +75,7 @@ Es una sugerencia de orden. La estructura del proyecto, el manejo de estado y la
 - **La cédula se ve como la persona la escribe.** Las reglas de Desi piden mostrarla enmascarada: queda por hacer.
 - **No se probó** la voz de Desi con el oído, ni en iPhone, ni en Safari, ni con un micrófono real: solo en el navegador automático, con micrófono de prueba y sin él.
 - **La galería** (`componentes.html`) y la aplicación usan la misma hoja de estilos y la misma paleta.
+- **Día y noche.** La aplicación abre siempre en día, aunque el aparato esté en oscuro. La noche se escoge al final del menú lateral y se recuerda en el navegador. Todos los colores viven en `estilos/paleta.css`.
 
 ## Cómo comprobar que el documento dice la verdad
 
@@ -82,3 +84,5 @@ python3 verificar-doc.py
 ```
 
 Revisa que cada clase, cada variable con su valor, cada tipo de acción y cada enlace del documento coincidan con las hojas de estilo y con el contrato de Desi. Si alguien cambia un color o una clase y no actualiza el documento, falla.
+
+Si lo que cambió fue un color o una medida en las hojas, `python3 verificar-doc.py --actualizar` reescribe las tablas del documento (color, tipografía, espaciado, movimiento y contraste) con los valores nuevos y vuelve a comprobar.

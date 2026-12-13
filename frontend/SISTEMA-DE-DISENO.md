@@ -7,8 +7,8 @@ Desenredo · aplicación del ciudadano · 13 de diciembre de 2026 · sistema de 
 - **Qué es.** La descripción completa del front del ciudadano: reglas, colores, letra, componentes, pantallas, flujo y datos. Sale de la referencia en HTML y CSS que está en [`referencia/`](referencia/index.html); aquí no hay nada que no esté allá.
 - **Tamaño.** Tres pantallas (la conversación, hablar con Desi y el menú lateral). 11 átomos, 12 moléculas y 5 organismos: 28 piezas, más 3 de estructura.
 - **La pieza que más vale.** La tarjeta de acción: con una base y cuatro variantes pinta nueve burbujas de Desi y el aviso de datos.
-- **Decidido.** Solo enrutamos; tres pantallas; solo enredo individual; Desi es el logo del equipo, sin mascota; toda acción que no se puede deshacer se confirma; lo urgente va primero y queda anónimo; al resto Desi le pide la cédula después del plan; el aviso de datos se acepta dentro de la conversación.
-- **Propuesta (no decidido).** La paleta (va la mixta por defecto), el modo noche, el movimiento, tres estados del campo para escribir, «Desi está respondiendo», «Hablar» en la barra de arriba y mostrar el aviso dentro de la conversación. Están marcados uno por uno.
+- **Decidido.** Solo enrutamos; tres pantallas; solo enredo individual; Desi es el logo del equipo, sin mascota; toda acción que no se puede deshacer se confirma; lo urgente va primero y queda anónimo; al resto Desi le pide la cédula después del plan; el aviso de datos se acepta dentro de la conversación; y la paleta: el día en vainilla, la noche en azul oscuro, y el día manda.
+- **Propuesta (no decidido).** Los tonos derivados de la paleta, el movimiento, tres estados del campo para escribir, «Desi está respondiendo», «Hablar» en la barra de arriba y mostrar el aviso dentro de la conversación. Están marcados uno por uno.
 - **Qué falta.** Que la respuesta de Desi entregue las acciones (hoy devuelve texto), voz a texto, guardar enredos, el mapa real, empaquetar la fuente Nunito e íconos definitivos. Detalle en [Qué no está](#8-qué-no-está).
 - **Cómo usar este documento.** Describe el sistema y sugiere cómo nombrarlo en React. No manda arquitectura: la estructura de carpetas, el manejo de estado y las librerías son decisión de quien construye.
 
@@ -21,7 +21,7 @@ Qué abrir junto con este documento:
 | [`referencia/componentes.html`](referencia/componentes.html) | La galería: cada componente con sus estados, en día y noche |
 | [`referencia/estilos/tokens.css`](referencia/estilos/tokens.css) | Las variables del equipo (no se edita desde producto) |
 | [`referencia/estilos/componentes.css`](referencia/estilos/componentes.css) | La hoja de los componentes: la fuente de verdad de medidas y estados |
-| [`referencia/estilos/paleta.css`](referencia/estilos/paleta.css) | La paleta que va puesta y las reglas puente |
+| [`referencia/estilos/paleta.css`](referencia/estilos/paleta.css) | Todos los colores: el día, la noche y las reglas puente |
 | [`referencia/estilos/app.css`](referencia/estilos/app.css) | Lo que es de la aplicación y todavía no es del sistema |
 | [`referencia/js/componentes.js`](referencia/js/componentes.js), [`desi-guion.js`](referencia/js/desi-guion.js), [`app.js`](referencia/js/app.js) | El marcado de cada componente, las respuestas guionadas y el recorrido |
 
@@ -56,79 +56,98 @@ Estas reglas mandan sobre cualquier decisión visual. Si un componente las rompe
 Todo sale de variables CSS con prefijo `--dz-`. Hay tres capas, en este orden:
 
 1. `tokens.css`: las variables del equipo (v0.1, propuesta de Esteban). No se toca desde producto.
-2. `componentes.css`: declara las que faltaban y el modo noche. **Propuesta.**
-3. `paleta.css`: un bloque de variables que repinta todo. **Cambiar de paleta es cambiar ese bloque**; no se toca ningún componente.
+2. `componentes.css`: declara las que faltaban y una noche automática que la aplicación no usa (ver «Día y noche», abajo). **Propuesta.**
+3. `paleta.css`: todos los colores de la aplicación, en dos bloques de variables: el día y la noche. **Cambiar de paleta es cambiar esos bloques**; no se toca ningún componente.
 
 ### 2.1 Color
 
-La referencia va con la paleta **mixta**: la interfaz con los colores del Kit UI de GOV.CO (versión 9.2, agosto de 2025) y el tricolor del logo como firma. **Gabriel no ha escogido paleta**; las otras dos (oficial y bandera) están en la misma hoja de paletas. La columna «Base del equipo» es lo que queda si no se pone ninguna paleta.
+La paleta está decidida en lo esencial (Gabriel, 13 de diciembre): **el día en vainilla y la noche en azul oscuro**, con la interfaz en los colores del Kit UI de GOV.CO (versión 9.2, agosto de 2025) y el tricolor del logo como firma. **El día es el modo principal.** Lo que sigue siendo propuesta es el detalle de los tonos derivados: los grises cálidos del día y casi toda la noche.
 
-| Variable | Para qué sirve | Base del equipo | Mixta, día | Mixta, noche |
+- **Día, en vainilla.** El fondo y la barra de arriba van en el marfil del logo: `--dz-fondo` (`#F8F7F2`). Lo que se despega del fondo (tarjetas, campo para escribir, menú) va en blanco: `--dz-superficie` (`#FFFFFF`). Las líneas y los grises son cálidos, derivados del marfil.
+- **Noche, en azul oscuro.** Parte de la tinta del logo: se ve azul, no negro. El fondo es `--dz-fondo` (`#0F2030`), las superficies `--dz-superficie` (`#1A3147`) y el texto va en marfil.
+
+La columna «Base del equipo» es lo que queda si no se carga `paleta.css`.
+
+| Variable | Para qué sirve | Base del equipo | Día | Noche |
 |---|---|---|---|---|
-| `--dz-fondo` | Fondo de la pantalla | `#F8F7F2` | `#FFFFFF` | `#0A1020` |
-| `--dz-superficie` | Tarjetas, barra, menú, campo | `#FFFFFF` | `#FFFFFF` | `#121A2E` |
-| `--dz-texto` | Texto principal | `#14283A` | `#14283A` | `#F4F4F4` |
-| `--dz-texto-secundario` | Texto de apoyo y metadatos | `#4A5A68` | `#4C4C4C` | `#B9B9B9` |
-| `--dz-borde` | Borde del paso del plan | `#D0D5DA` | `#B9B9B9` | `#34405E` |
-| `--dz-borde-fuerte` | Borde de campos (3 a 1 o más) | `#7C8894` | `#7E7E7E` | `#7E8CAA` |
-| `--dz-linea` | Separadores | `#E3E6EA` | `#E3E3E3` | `#222C44` |
-| `--dz-foco` | Contorno de foco | `#14283A` | `#14283A` | `#F4F4F4` |
+| `--dz-fondo` | Fondo de la pantalla | `#F8F7F2` | `#F8F7F2` | `#0F2030` |
+| `--dz-superficie` | Tarjetas, campo para escribir y menú | `#FFFFFF` | `#FFFFFF` | `#1A3147` |
+| `--dz-texto` | Texto principal | `#14283A` | `#14283A` | `#F8F7F2` |
+| `--dz-texto-secundario` | Texto de apoyo y metadatos | `#4A5A68` | `#4C4C4C` | `#B4BFCA` |
+| `--dz-borde` | Borde del paso del plan | `#D0D5DA` | `#D9D5C7` | `#2F4A63` |
+| `--dz-borde-fuerte` | Borde de campos (3 a 1 o más) | `#7C8894` | `#857F70` | `#7F95AB` |
+| `--dz-linea` | Separadores | `#E3E6EA` | `#E9E6DB` | `#223A52` |
+| `--dz-foco` | Contorno de foco | `#14283A` | `#14283A` | `#F8F7F2` |
 | `--dz-accion` | Botones y enlaces | `#3366CC` | `#0943B5` | `#83A0DA` |
 | `--dz-accion-presionado` | Botón presionado | `#284FA0` | `#07348D` | `#B5C7E9` |
-| `--dz-sobre-accion` | Texto sobre el botón principal | `#FFFFFF` | `#FFFFFF` | `#000000` |
-| `--dz-accion-suave` | Número del paso, fondos de acción | `#E4ECFA` | `#E5ECF8` | `#1A2A52` |
-| `--dz-gris` | Tarjeta de enredo, borrador | `#EEF0F2` | `#F4F4F4` | `#1B243A` |
-| `--dz-gris-2` | Botón apagado, fondo de la pista | `#DDE1E6` | `#DCDCDC` | `#2C3855` |
+| `--dz-sobre-accion` | Texto sobre el botón principal | `#FFFFFF` | `#FFFFFF` | `#0F2030` |
+| `--dz-accion-suave` | Número del paso, fondos de acción | `#E4ECFA` | `#E5ECF8` | `#1A3352` |
+| `--dz-gris` | Tarjeta de enredo, borrador | `#EEF0F2` | `#EFEDE4` | `#223B54` |
+| `--dz-gris-2` | Botón apagado, fondo de la pista | `#DDE1E6` | `#DEDACB` | `#2F4A63` |
 | `--dz-peligro` | Lo urgente: borde, título y botón | `#B3261E` | `#A80521` | `#FF8A9B` |
-| `--dz-peligro-fondo` | Fondo de la tarjeta urgente | `#FDECEA` | `#FBE9EC` | `#3B0F17` |
+| `--dz-peligro-fondo` | Fondo de la tarjeta urgente | `#FDECEA` | `#FBE9EC` | `#3B1620` |
 | `--dz-sobre-peligro` | Texto sobre el botón de peligro | `#FFFFFF` | `#FFFFFF` | `#2A0008` |
 | `--dz-peligro-presionado` | Botón de peligro presionado | `#8C1D17` | `#7E0419` | `#FFB3BE` |
 | `--dz-advertencia-texto` | Advertencia (sin componente todavía) | `#6B4E00` | `#6B5100` | `#FECC2F` |
 | `--dz-advertencia-fondo` | Fondo de advertencia | `#FFF3CD` | `#FFFAE8` | `#3A2E08` |
 | `--dz-confirmado` | Aviso de que algo quedó hecho | `#1E6B3A` | `#0F6B4F` | `#5FD0A8` |
-| `--dz-confirmado-fondo` | Fondo de ese aviso | `#E6F4EA` | `#E4F3EE` | `#0E3327` |
-| `--dz-sin-confirmar` | «No hemos podido confirmarlo» (sin componente todavía) | `#4A5A68` | `#4C4C4C` | `#B9B9B9` |
-| `--dz-sin-confirmar-fondo` | Fondo de ese estado | `#EEF0F2` | `#F4F4F4` | `#1B243A` |
-| `--dz-persona-fondo` | Mensaje y nota de voz de la persona | (no existe) | `#E5ECF8` | `#1A2A52` |
-| `--dz-desi-mensaje` | Mensaje y pista de audio de Desi | (no existe) | `#FEE697` | `#3A3010` |
-| `--dz-hablar-fondo` | Botón grande de hablar | (no existe) | `#FECC2F` | `#FECC2F` |
-| `--dz-hablar-borde` | Borde de ese botón | (no existe) | `#0943B5` | `#FECC2F` |
-| `--dz-hablar-texto` | Ícono de ese botón | (no existe) | `#14283A` | `#14283A` |
-| `--dz-barra-fondo` | Barra de arriba | (no existe) | `#FFFFFF` | `#121A2E` |
-| `--dz-barra-texto` | Título e íconos de la barra | (no existe) | `#14283A` | `#F4F4F4` |
+| `--dz-confirmado-fondo` | Fondo de ese aviso | `#E6F4EA` | `#E4F3EE` | `#123A30` |
+| `--dz-sin-confirmar` | «No hemos podido confirmarlo» (sin componente todavía) | `#4A5A68` | `#4C4C4C` | `#B4BFCA` |
+| `--dz-sin-confirmar-fondo` | Fondo de ese estado | `#EEF0F2` | `#EFEDE4` | `#223B54` |
+| `--dz-persona-fondo` | Mensaje y nota de voz de la persona | (no existe) | `#E5ECF8` | `#1F3D5E` |
+| `--dz-desi-mensaje` | Mensaje y pista de audio de Desi | (no existe) | `#FEE697` | `#4A3F12` |
+| `--dz-desi-fondo` | El disco de Desi, detrás del logo: blanco de día, marfil de noche | (no existe) | `#FFFFFF` | `#F8F7F2` |
+| `--dz-desi-borde` | Borde del disco de Desi y su halo | (no existe) | `#0943B5` | `#83A0DA` |
+| `--dz-hablar-fondo` | Botón grande de hablar | (no existe) | `#FECC2F` | `#D9AE2A` |
+| `--dz-hablar-borde` | Borde de ese botón | (no existe) | `#0943B5` | `#D9AE2A` |
+| `--dz-hablar-texto` | Ícono de ese botón | (no existe) | `#14283A` | `#0F2030` |
+| `--dz-barra-fondo` | Barra de arriba | (no existe) | `#F8F7F2` | `#0F2030` |
+| `--dz-barra-texto` | Título e íconos de la barra | (no existe) | `#14283A` | `#F8F7F2` |
 | `--dz-barra-accion` | «Hablar», en la barra | (no existe) | `#0943B5` | `#83A0DA` |
-| `--dz-barra-linea` | Línea bajo la barra | (no existe) | `#E3E3E3` | `#222C44` |
+| `--dz-barra-linea` | Línea bajo la barra | (no existe) | `#E9E6DB` | `#223A52` |
 
-Además, la mixta trae la **cinta tricolor** arriba de cada pantalla y del menú: `--dz-cinta` (un degradado con los tres colores del logo en proporción 2:1:1) y `--dz-cinta-alto` (`5px`). Es la única aparición de los colores de la bandera fuera del logo.
+Además, la paleta trae la **cinta tricolor** arriba de cada pantalla y del menú: `--dz-cinta` (un degradado con los tres colores del logo en proporción 2:1:1) y `--dz-cinta-alto` (`5px`). Es la única aparición de los colores de la bandera fuera del logo.
 
 Las variables de marca de `tokens.css` (`--dz-tinta`, `--dz-marfil`, `--dz-blanco`, `--dz-amarillo`, `--dz-azul-bandera`, `--dz-rojo-bandera`, `--dz-acento`) no las usa ningún componente: son del logo.
 
-**Tres cosas que hay que saber del color:**
+**Lo que hay que saber del color:**
 
-- **De dónde salen.** Del Kit UI de GOV.CO solo dos códigos están escritos en el documento oficial (Cobalt `#0943B5` y Matterhorn `#4C4C4C`); los demás se leyeron de sus muestras de color. Lo que la hoja marca como «derivado» no es oficial. El Kit UI no trae paleta de noche: toda la noche es derivada y es **propuesta**.
-- **Las reglas puente.** Las variables de «persona», «Desi», «hablar», «barra» y «cinta» no existen en `componentes.css`: las activan nueve reglas al comienzo de la hoja de paletas. Si la variable no está, el componente cae a su color de base. Cuando se escoja paleta, esas reglas deberían pasar a `componentes.css`.
-- **Desi va siempre sobre marfil.** La regla del logo dice que el tricolor va solo sobre marfil o blanco. En la referencia eso ya está resuelto: `componentes.css` pone el fondo de `.dz-desi` en marfil (`#F8F7F2`) y la regla puente de `paleta.css` solo le cambia el borde. Si se trae otra hoja de paletas, hay que revisar que no vuelva a pintarle el fondo.
+- **De dónde salen.** Cada valor de `paleta.css` dice al lado de dónde sale: del logo, de GOV.CO o derivado. Del Kit UI de GOV.CO solo dos códigos están escritos en el documento oficial (Cobalt `#0943B5` y Matterhorn `#4C4C4C`); los demás se leyeron de sus muestras de color. Lo marcado como «derivado» no es oficial. El Kit UI no trae paleta de noche: toda la noche es derivada.
+- **Lo que falta afinar.** La noche está pedida por Gabriel, ya no es solo propuesta. El primer tono por ajustar es lo que dice Desi de noche, `--dz-desi-mensaje` (`#4A3F12`): se ve más oliva que amarillo.
+- **Las reglas puente.** Las variables de «persona», «Desi», «hablar», «barra» y «cinta» no existen en `componentes.css`: las activan las reglas que abren `paleta.css`. Si la variable no está, el componente cae a su color de base. Ahora que la paleta está decidida, esas reglas deberían pasar a `componentes.css`.
+- **El disco de Desi va en blanco de día y en marfil de noche.** La regla del logo dice que el tricolor va solo sobre marfil o blanco. De día, sobre el fondo vainilla, un disco marfil se perdería: por eso es blanco. De noche vuelve al marfil. Lo decide `--dz-desi-fondo`; nunca toma otro color.
 
-**Contraste** (calculado con la fórmula de WCAG sobre los valores de las hojas, paleta mixta):
+**Día y noche: el día manda**
+
+- **La aplicación abre siempre en día,** aunque el aparato esté en oscuro. `paleta.css` no mira la preferencia del aparato.
+- **La noche se escoge** con un control al final del menú lateral y se recuerda en el navegador (ver la ficha del menú lateral).
+- **Orden al abrir:** primero lo que pida el enlace (`&tema=dark` o `&tema=light`), después lo guardado, y si no hay nada, día.
+- **Cómo se aplica:** con el atributo `data-theme` en `<html>`: `dark` para la noche; `light`, o nada, para el día. El día vive en `.dz-app` y la noche en `:root[data-theme="dark"] .dz-app`.
+- **Ojo con `componentes.css` sola.** Esa hoja conserva una noche automática, que sigue la preferencia del aparato. En la aplicación no se activa, porque siempre se pone `data-theme` y la paleta redefine todos los colores dentro de `.dz-app`. Pero quien use `componentes.css` sin `paleta.css` en un aparato en oscuro la verá oscurecerse sola.
+
+**Contraste** (calculado con la fórmula de WCAG sobre los valores de `paleta.css`):
 
 | Par | Texto | Fondo | Día | Noche | Pide |
 |---|---|---|---|---|---|
-| Texto sobre fondo | `--dz-texto` | `--dz-fondo` | 15,06 | 17,23 | 4,5 |
-| Texto secundario sobre fondo | `--dz-texto-secundario` | `--dz-fondo` | 8,59 | 9,66 | 4,5 |
-| Texto del botón principal | `--dz-sobre-accion` | `--dz-accion` | 8,46 | 8,01 | 4,5 |
-| Botón secundario y enlaces | `--dz-accion` | `--dz-superficie` | 8,46 | 6,60 | 4,5 |
-| Mensaje de la persona | `--dz-texto` | `--dz-persona-fondo` | 12,68 | 12,75 | 4,5 |
-| Mensaje de Desi | `--dz-texto` | `--dz-desi-mensaje` | 12,18 | 11,86 | 4,5 |
-| Tarjeta de enredo y borrador | `--dz-texto` | `--dz-gris` | 13,69 | 14,04 | 4,5 |
-| Número del paso | `--dz-accion` | `--dz-accion-suave` | 7,13 | 5,35 | 4,5 |
+| Texto sobre fondo | `--dz-texto` | `--dz-fondo` | 14,04 | 15,42 | 4,5 |
+| Texto secundario sobre fondo | `--dz-texto-secundario` | `--dz-fondo` | 8,01 | 8,86 | 4,5 |
+| Texto sobre tarjetas | `--dz-texto` | `--dz-superficie` | 15,06 | 12,44 | 4,5 |
+| Texto secundario sobre tarjetas | `--dz-texto-secundario` | `--dz-superficie` | 8,59 | 7,14 | 4,5 |
+| Texto del botón principal | `--dz-sobre-accion` | `--dz-accion` | 8,46 | 6,31 | 4,5 |
+| Botón secundario y enlaces | `--dz-accion` | `--dz-superficie` | 8,46 | 5,09 | 4,5 |
+| Mensaje de la persona | `--dz-texto` | `--dz-persona-fondo` | 12,68 | 10,37 | 4,5 |
+| Mensaje de Desi | `--dz-texto` | `--dz-desi-mensaje` | 12,18 | 9,74 | 4,5 |
+| Tarjeta de enredo y borrador | `--dz-texto` | `--dz-gris` | 12,84 | 10,75 | 4,5 |
+| Número del paso | `--dz-accion` | `--dz-accion-suave` | 7,13 | 4,88 | 4,5 |
 | Botón de peligro | `--dz-sobre-peligro` | `--dz-peligro` | 7,75 | 8,49 | 4,5 |
-| Título de la tarjeta urgente | `--dz-peligro` | `--dz-peligro-fondo` | 6,63 | 7,39 | 4,5 |
-| Texto de la tarjeta urgente | `--dz-texto` | `--dz-peligro-fondo` | 12,89 | 15,07 | 4,5 |
-| Aviso de hecho | `--dz-confirmado` | `--dz-confirmado-fondo` | 5,67 | 7,28 | 4,5 |
-| Botón apagado | `--dz-texto-secundario` | `--dz-gris-2` | 6,26 | 5,93 | 4,5 |
-| Borde del campo | `--dz-borde-fuerte` | `--dz-fondo` | 4,06 | 5,61 | 3 |
-| Ícono del botón de hablar | `--dz-hablar-texto` | `--dz-hablar-fondo` | 9,96 | 9,96 | 3 |
-| «Hablar», en la barra | `--dz-barra-accion` | `--dz-barra-fondo` | 8,46 | 6,60 | 4,5 |
+| Título de la tarjeta urgente | `--dz-peligro` | `--dz-peligro-fondo` | 6,63 | 7,08 | 4,5 |
+| Texto de la tarjeta urgente | `--dz-texto` | `--dz-peligro-fondo` | 12,89 | 14,81 | 4,5 |
+| Aviso de hecho | `--dz-confirmado` | `--dz-confirmado-fondo` | 5,67 | 6,62 | 4,5 |
+| Botón apagado | `--dz-texto-secundario` | `--dz-gris-2` | 6,13 | 4,93 | 4,5 |
+| Borde del campo, sobre tarjetas | `--dz-borde-fuerte` | `--dz-superficie` | 3,99 | 4,31 | 3 |
+| Borde del campo | `--dz-borde-fuerte` | `--dz-fondo` | 3,72 | 5,35 | 3 |
+| Ícono del botón de hablar | `--dz-hablar-texto` | `--dz-hablar-fondo` | 9,96 | 7,91 | 3 |
+| «Hablar», en la barra | `--dz-barra-accion` | `--dz-barra-fondo` | 7,89 | 6,31 | 4,5 |
 
 El verde oficial de GOV.CO no alcanzaba 4,5 sobre su fondo claro; por eso `--dz-confirmado` es un derivado más oscuro.
 
@@ -169,7 +188,7 @@ Clases de texto: `.dz-titulo` (22 px, peso 800), `.dz-titulo--xl` (28 px), `.dz-
 
 ### 2.4 Íconos
 
-Quince, de línea, en un lienzo de 24 por 24, trazo de 2 y puntas redondas. Toman el color del texto (`currentColor`). Clase `.dz-icono`. **Son provisionales.**
+Dieciocho, de línea, en un lienzo de 24 por 24, trazo de 2 y puntas redondas: quince están en la galería y tres los suma la aplicación (`detener`, `luna` y `sol`). Toman el color del texto (`currentColor`). Clase `.dz-icono`. **Son provisionales.**
 
 | Ícono | Dónde se usa |
 |---|---|
@@ -183,10 +202,12 @@ Quince, de línea, en un lienzo de 24 por 24, trazo de 2 y puntas redondas. Toma
 | `ubicacion` | Mapa; «Cómo llegar»; «Ver dónde queda» |
 | `correo` | «Abrir en mi correo» |
 | `copiar` | «Copiar» |
-| `compartir` | Sin uso en el alcance actual (era de comunidad) |
+| `compartir` | Sin uso en el alcance actual (era de comunidad). Solo en la galería |
 | `alerta` | Título de la tarjeta urgente |
 | `hecho` | Aviso de que algo quedó hecho |
-| `sale` | «Abrir el canal»: enlace que sale de la aplicación |
+| `sale` | «Abrir el canal»: enlace que sale de la aplicación. Solo en la galería |
+| `detener` | Terminar de hablar, en la pantalla de voz. Solo en la aplicación |
+| `luna`, `sol` | El cambio de modo, en el menú lateral. Solo en la aplicación |
 
 En la referencia van como un bloque de símbolos SVG al inicio del documento y se usan así:
 
@@ -331,7 +352,7 @@ Los cuatro primeros átomos son los fundamentos de la sección 2 (color, tipogra
 #### Desi
 
 - **Para qué sirve.** Es la presencia de Desi. **Desi es el símbolo del equipo, tal cual**: no hay mascota ni avatar (decisión del 13 de diciembre).
-- **Anatomía.** Un círculo de fondo marfil con el símbolo adentro, sin modificarlo.
+- **Anatomía.** Un disco con el símbolo adentro, sin modificarlo. El disco es blanco de día y marfil de noche.
 - **Variantes.** `.dz-desi--s` (32 px, junto a «Desi está respondiendo»), `.dz-desi--m` (74 px) y `.dz-desi--l` (160 px, en la conversación vacía y al hablar).
 - **Estados.** En reposo (el grande respira, **propuesta**) y escuchando (`.dz-desi--escucha`: un halo que late).
 - **Marcado.**
@@ -343,7 +364,7 @@ Los cuatro primeros átomos son los fundamentos de la sección 2 (color, tipogra
 ```
 
 - **React (sugerido).** `<Desi tamano="s | m | l" escucha?>`.
-- **Reglas.** El símbolo no se recolorea, no se estira y va siempre sobre marfil, en día y en noche (regla del logo del equipo). Ver el choque de la regla puente en 2.1.
+- **Reglas.** El símbolo no se recolorea ni se estira, y su disco va solo en blanco o en marfil (regla del logo del equipo): blanco de día, marfil de noche. Ver 2.1.
 
 Dos utilidades más: `.dz-separador` (una línea entre bloques del menú) y `.dz-oculto` (texto solo para el lector de pantalla). Y `.dz-app`, la clase que va en el contenedor de la aplicación y fija letra, color y fondo.
 
@@ -578,7 +599,8 @@ Es **el** componente. Es cómo responde Desi cuando hay algo que hacer.
 #### Menú lateral
 
 - **Para qué sirve.** Se abre desde cualquier pantalla. Trae los enredos de la persona, que son conversaciones.
-- **Anatomía.** «Desenredo», el botón «Enredo nuevo», el rótulo «Mis enredos» (`.dz-menu__rotulo`) y las tarjetas de enredo.
+- **Anatomía.** «Desenredo», el botón «Enredo nuevo», el rótulo «Mis enredos» (`.dz-menu__rotulo`), las tarjetas de enredo y, al final, el cambio de modo.
+- **Cambio de modo.** Un control discreto, pegado al final del menú, de 48 px de alto, con ícono y texto. Dice a cuál modo se va: «Modo noche», con una luna, cuando está en día; «Modo día», con un sol, cuando está en noche. Lo escogido se recuerda en el navegador. Usa `.dz-enlace-menu` y un estilo propio de la aplicación que está en `app.css`.
 - **Estados.** Cerrado y abierto. Abierto va encima de la pantalla dentro de una `.dz-capa`, con el resto oscurecido (`.dz-capa__velo`, que es un botón: tocarlo cierra).
 - **Marcado.**
 
@@ -590,13 +612,14 @@ Es **el** componente. Es cómo responde Desi cuando hay algo que hacer.
     <hr class="dz-separador">
     <p class="dz-menu__rotulo">Mis enredos</p>
     <a class="dz-enredo" href="#">…</a>
+    <button type="button" class="dz-enlace-menu ap-cambio-de-tema"><svg class="dz-icono" aria-hidden="true"><use href="#dz-i-luna"/></svg>Modo noche</button>
   </nav>
   <button type="button" class="dz-capa__velo" aria-label="Cerrar el menú"></button>
 </div>
 ```
 
-- **React (sugerido).** `<MenuLateral abierto enredos onCerrar onNuevo onAbrirEnredo>`.
-- **Reglas.** Sin «Enredo de comunidad» y sin «Ayuda» (decisión del 13 de diciembre). La clase `.dz-enlace-menu` sigue en la hoja pero no la usa nada en el alcance actual.
+- **React (sugerido).** `<MenuLateral abierto enredos actual modo onCerrar onNuevo onAbrirEnredo onCambiarModo>` y, adentro, `<CambioDeTema modo="dia | noche" onCambiar>`.
+- **Reglas.** Sin «Enredo de comunidad» y sin «Ayuda» (decisión del 13 de diciembre). La clase `.dz-enlace-menu` la usa hoy solo el cambio de modo.
 - **Falta.** La animación de entrada y el manejo del foco (ver sección 3).
 
 #### Conversación vacía
@@ -657,7 +680,9 @@ Tres pantallas. En celular ocupan toda la pantalla; el ancho de diseño es 390 p
 |---|---|---|
 | La conversación | Arriba, la barra. Abajo, el campo para escribir | El hilo |
 | Hablar con Desi | La barra limpia arriba; abajo, «Toca para hablar» y los dos controles | El centro, cuando la conversación crece |
-| Menú lateral | Es una capa sobre cualquiera de las dos; ocupa hasta el 84 % del ancho (máximo 320 px) | El menú, si hay muchos enredos |
+| Menú lateral | Es una capa sobre cualquiera de las dos; ocupa hasta el 84 % del ancho (máximo 320 px). Al final lleva el cambio de modo | El menú, si hay muchos enredos |
+
+La aplicación abre siempre en día; la noche se escoge en el menú lateral (ver 2.1).
 
 Los trece estados del recorrido de la historia 4 (la música a las dos de la mañana). Están en [`referencia/pantallas.html`](referencia/pantallas.html).
 
@@ -675,7 +700,7 @@ Los trece estados del recorrido de la historia 4 (la música a las dos de la ma�
 | 10 | Hablar: escuchando | Hablar con Desi | Desi espera el audio | Barra limpia, panel de voz |
 | 11 | Hablar: Desi responde | Hablar con Desi | Nota de voz, pista con su texto y el plan debajo | Nota de voz, pista de Desi, mensaje de Desi, tarjeta con pasos |
 | 12 | Confirmar, hablando | Hablar con Desi | Lo mismo que el 7, con un solo botón | Panel de voz, botón |
-| 13 | Menú lateral | Capa | Enredo nuevo y mis enredos | Menú lateral, tarjetas de enredo |
+| 13 | Menú lateral | Capa | Enredo nuevo, mis enredos y, al final, el cambio de modo | Menú lateral, tarjetas de enredo, cambio de modo |
 
 **Por confirmar** en este recorrido: que «Leer el aviso» se muestre dentro de la conversación (estado 2) y no en una pantalla aparte. Se decidió así porque ya no hay pantalla de ayuda. El texto del aviso sale del documento de autorización del equipo ([`../docs/autorizacion-datos-personales.md`](../docs/autorizacion-datos-personales.md)); ninguna frase legal se escribe desde el front.
 
@@ -744,7 +769,7 @@ En la conversación, «Hablar» (barra de arriba) pasa a `escuchando`.
 
 ### 6.4 El menú
 
-Desde cualquier estado: las tres rayas abren el menú; el velo o una tarjeta de enredo lo cierran. «Enredo nuevo» empieza una conversación en `lista` (el aviso ya se aceptó). Tocar un enredo abre su conversación donde quedó.
+Desde cualquier estado: las tres rayas abren el menú; el velo o una tarjeta de enredo lo cierran. «Enredo nuevo» empieza una conversación en `lista` (el aviso ya se aceptó). Tocar un enredo abre su conversación donde quedó. «Modo noche» o «Modo día» cambia el modo sin tocar la conversación.
 
 ---
 
@@ -848,7 +873,7 @@ El contrato [`respuesta-ui`](../brain/agente/desi/contratos/respuesta-ui.schema.
 | Guardar enredos y volver desde otro celular | El servicio no guarda nada | El menú se puede armar con lo que haya en el aparato; lo demás espera a ingeniería |
 | El mapa real | El fondo rayado es su lugar | Poner el mapa en `.dz-mapa` sin cambiar la tarjeta |
 | La fuente Nunito | La referencia no carga fuentes de fuera | Empaquetarla con la aplicación (pesos 600 y 800) |
-| Íconos definitivos | Los quince son provisionales | Se pueden cambiar todos conservando tamaño y trazo |
+| Íconos definitivos | Los dieciocho son provisionales | Se pueden cambiar todos conservando tamaño y trazo |
 | El estado de advertencia y el de «sin confirmar» | Tienen color en las variables, no componente | Avisar a producto cuando se necesiten |
 | La entrada del menú y el manejo del foco | No se alcanzó | Ver sección 3 |
 
@@ -862,7 +887,7 @@ Cada punto se puede comprobar.
 
 - [ ] Los trece estados de [`referencia/pantallas.html`](referencia/pantallas.html) se ven igual en React, a 390 px, en día y en noche.
 - [ ] Ningún color está escrito en un componente: todos salen de variables `--dz-`. Cambiar de paleta no toca ningún componente.
-- [ ] Desi es el símbolo del equipo, sin recolorear, sobre marfil en día y en noche.
+- [ ] Desi es el símbolo del equipo, sin recolorear, sobre un disco blanco de día y marfil de noche.
 
 **Se mide igual**
 
@@ -879,6 +904,7 @@ Cada punto se puede comprobar.
 - [ ] La tarjeta urgente sale primero, con un solo botón, sin pedir datos y sin «¿te sirvió?».
 - [ ] Ninguna tarjeta tiene más de dos botones; ningún plan, más de tres pasos; ninguna pregunta, más de cinco respuestas.
 - [ ] Pasar de texto a voz y volver no borra la conversación.
+- [ ] Abre en día aunque el aparato esté en oscuro. El modo noche se escoge en el menú y se recuerda.
 - [ ] Si Desi no responde, la persona ve un mensaje y puede reintentar.
 
 **Lo usa cualquiera**
@@ -902,13 +928,14 @@ Decisiones que no están tomadas. Ninguna impide empezar.
 
 | Tema | Opciones | Quién decide | Qué cambia en el front |
 |---|---|---|---|
-| **La paleta** | Mixta (va puesta), oficial o bandera | Gabriel | Un bloque de variables |
+| **Los tonos derivados de la paleta** | La paleta ya está decidida: día en vainilla y noche en azul oscuro. Falta afinar los derivados; el primero, lo que dice Desi de noche, que se ve más oliva que amarillo | Gabriel | Valores de `paleta.css` |
 | **«Hablar» o «Llamar»** en la barra | La referencia dice «Hablar»; los wireframes, «Llamar» | Gabriel | Una palabra y un ícono |
 | **Dónde se lee el aviso de datos** | Dentro de la conversación (va así) o en otro lado | Gabriel y Juan Felipe | El estado 2 |
 | **El texto y la forma de aceptar el aviso** | Un botón en la conversación (va así); la guía de habeas data del equipo pedía una pantalla con dos casillas | Juan Felipe, como abogado del equipo | La tarjeta del aviso |
 | **Cuál sistema de diseño manda** | El de main (Nunito, 48 px), sobre el que está hecho todo esto, o el del pull request 13 (otra letra, 44 px) | El equipo | Dos variables: la letra y el toque mínimo |
-| **Los colores de la bandera fuera del logo** | La mixta los usa en la cinta; el sistema del equipo dice que se quedan en el logo | El equipo | La cinta |
-| **Las reglas puente de la paleta** | Pasarlas a `componentes.css` al escoger paleta, con Desi siempre sobre marfil | Quien construya | Ver 2.1 |
+| **Los colores de la bandera fuera del logo** | La paleta los usa en la cinta; el sistema del equipo dice que se quedan en el logo | El equipo | La cinta |
+| **Las reglas puente de la paleta** | Pasarlas a `componentes.css`, ahora que la paleta está decidida | Quien construya | Ver 2.1 |
+| **La noche automática de `componentes.css`** | Quitarla o dejarla: la aplicación no la usa | Quien construya | Ver 2.1 |
 | **Llamar al 123 sin confirmar** | Hoy el botón rojo abre el marcador de una vez | El equipo | La tarjeta urgente |
 | **Cuándo se pide la cédula** | Producto: después del plan, a todo enredo no urgente. El servicio hoy: solo al radicar | Gabriel con Freddy y Esteban | El estado 6 |
 | **«¿Te sirvió?»** | A dónde va la respuesta | Ingeniería | 7.3 |
@@ -946,11 +973,16 @@ Cada componente es una función que recibe un objeto de propiedades y devuelve s
 | `BarraDeArriba` | `variante` (`conversacion`, `voz`), `titulo` |
 | `TarjetaDeAccion` | `variante`, `titulo`, `texto`, `contenido`, `conMapa`, `borrador`, `pasos`, `opciones`, `elegida`, `botones`, `apoyo`, `apagada`, `etiqueta` |
 | `ConversacionVacia` | `titulo` |
-| `MenuLateral` | `enredos`, `actual` |
+| `MenuLateral` | `enredos`, `actual`, `modo` |
+| `CambioDeTema` | `modo` (`dia`, `noche`): el que está puesto |
 | `CabezaDeVoz` | `titulo`, `escucha`, `compacta` |
 | `ControlesDeVoz` | `grabando`, `tiempo`, `apagado` |
 
 Dos diferencias con las fichas de arriba: el mensaje son dos funciones (`MensajeDeLaPersona` y `MensajeDeDesi`), y el panel de voz son dos (`CabezaDeVoz` y `ControlesDeVoz`).
+
+### Día y noche en la referencia
+
+El modo vive en `estado.modo` (`dia` o `noche`) y se aplica poniendo `data-theme` en `<html>`. Al abrir se decide así: lo que pida el enlace, si no lo guardado en el navegador, si no día. El control es `CambioDeTema`, que `MenuLateral` pinta al final. `referencia/index.html#estado=plan&tema=dark` abre ese estado en noche.
 
 ### Los trece estados y sus enlaces
 
@@ -970,7 +1002,7 @@ La referencia tiene el estado en un solo objeto y una sola función que pinta. E
 
 ### Estilos de `app.css` que deberían pasar al sistema
 
-`.dz-hilo` con alto mínimo cero, para que solo el hilo se desplace; el mensaje de Desi con el logo pequeño al lado; la tarjeta de enredo como botón; la voz con la conversación debajo y Desi fija arriba; el botón de hablar mientras graba; y una lista dentro de la tarjeta, para el aviso de datos.
+`.dz-hilo` con alto mínimo cero, para que solo el hilo se desplace; el mensaje de Desi con el logo pequeño al lado; la tarjeta de enredo como botón; la voz con la conversación debajo y Desi fija arriba; el botón de hablar mientras graba; una lista dentro de la tarjeta, para el aviso de datos; y el cambio de modo al final del menú.
 
 ### Lo que la referencia le agrega al contrato
 
@@ -1005,12 +1037,12 @@ Todas las clases de `componentes.css` y dónde están descritas.
 | Campo para escribir | `.dz-escribir`, `.dz-escribir__texto`, `.dz-escribir__grabando` |
 | Barra de arriba | `.dz-barra`, `.dz-barra--limpia`, `.dz-barra__titulo`, `.dz-barra__accion` |
 | Tarjeta de acción | `.dz-tarjeta`, `.dz-tarjeta--peligro`, `.dz-tarjeta__titulo`, `.dz-tarjeta__texto`, `.dz-tarjeta__borrador`, `.dz-tarjeta__pasos`, `.dz-tarjeta__opciones`, `.dz-tarjeta__acciones` |
-| Menú lateral | `.dz-menu`, `.dz-menu__rotulo` |
+| Menú lateral | `.dz-menu`, `.dz-menu__rotulo`, `.dz-enlace-menu` (hoy, el cambio de modo) |
 | Conversación vacía | `.dz-vacio` |
 | Panel de voz | `.dz-voz`, `.dz-voz__centro`, `.dz-voz__controles` |
 | Estructura | `.dz-pantalla`, `.dz-hilo`, `.dz-capa`, `.dz-capa__velo` |
 | Movimiento | `.dz-entra` |
-| Sin uso en el alcance actual | `.dz-enlace-menu` (enlaces del menú), `.dz-pagina-texto` (página de ayuda), `.dz-avance` (idea sin aprobar) |
+| Sin uso en el alcance actual | `.dz-pagina-texto` (página de ayuda), `.dz-avance` (idea sin aprobar) |
 
 ---
 

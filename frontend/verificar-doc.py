@@ -11,8 +11,13 @@ Qué revisa:
      respuesta-ui.schema.json, y no falta ningún tipo ni modo.
   4. Enlaces: los relativos apuntan a la estructura frontend/ o a archivos que
      existen en el repositorio del equipo; las anclas apuntan a un título.
+  5. Que no quede ninguna mención a lo que ya no existe (las paletas opcionales).
 
-Uso:  python3 verificar-doc.py            (busca las fuentes solo)
+Uso:  python3 verificar-doc.py               (busca las fuentes solo)
+      python3 verificar-doc.py --actualizar  (reescribe en el documento los valores de
+                                              las tablas de color, tipografía, espaciado,
+                                              movimiento y contraste con los de las hojas,
+                                              y después comprueba)
       python3 verificar-doc.py --repo /ruta/al/repositorio-del-equipo
 Sale con 0 si no falla nada.
 """
@@ -133,7 +138,13 @@ css_limpio = re.sub(r'url\([^)]*\)', '', sin_comentarios(comp))
 CLASES = set(re.findall(r'\.(dz-[a-z0-9]+(?:(?:--|__|-)[a-z0-9]+)*)', css_limpio))
 ESTADOS = set(re.findall(r'\.(es-[a-z]+)', css_limpio))
 ANIMACIONES = set(re.findall(r'@keyframes\s+(dz-[a-z-]+)', css_limpio))
-ICONOS = set(re.findall(r'<symbol id="(dz-i-[a-z]+)"', leer(F_GALERIA))) if F_GALERIA else set()
+# Los íconos viven en dos sitios: los de la galería y los de la aplicación (que suma los suyos).
+ICONOS = set()
+for f_iconos in (F_GALERIA, primero(AQUI / 'referencia/index.html')):
+    if f_iconos:
+        ICONOS |= set(re.findall(r'<symbol id="(dz-i-[a-z]+)"', leer(f_iconos)))
+COL_DIA = ('Día', 'Mixta, día')
+COL_NOCHE = ('Noche', 'Mixta, noche')
 
 docs = [AQUI / 'SISTEMA-DE-DISENO.md', AQUI / 'README.md']
 docs = [d for d in docs if d.exists()]
@@ -196,7 +207,73 @@ if MIX:
 if MIXN:
     NOCHE.update(MIXN)
 if not MIX or not MIXN:
-    avisos.append('La hoja de paletas no trae .paleta-mixta: no comprobé las columnas «Mixta».')
+    avisos.append('La hoja de paletas no trae el día y la noche: no comprobé esas columnas.')
+
+
+def esperado_de(var, titulo):
+    """El valor que debe decir una celda, según su columna. None si esa columna no se comprueba."""
+    if titulo == 'Base del equipo':
+        return BASE.get(var, '(no existe)')
+    if titulo in COL_DIA and MIX:
+        return MIX.get(var, '')
+    if titulo in COL_NOCHE and MIXN:
+        return MIXN.get(var, '')
+    if titulo == 'Valor':
+        return BASE.get(var, '')
+    return None
+
+
+def como_numero(v):
+    return ('%.2f' % v).replace('.', ',')
+
+
+def actualizar(texto):
+    """Reescribe los valores de las tablas con los de las hojas. Devuelve (texto, celdas cambiadas)."""
+    salida, enc, cambiadas = [], None, 0
+    for linea in texto.splitlines():
+        if not linea.startswith('|'):
+            enc = None
+            salida.append(linea)
+            continue
+        celdas = [c.strip() for c in linea.strip().strip('|').split('|')]
+        if enc is None:
+            enc = celdas
+            salida.append(linea)
+            continue
+        if all(re.fullmatch(r':?-+:?', c) for c in celdas):
+            salida.append(linea)
+            continue
+        nuevas = list(celdas)
+        if enc[:3] == ['Par', 'Texto', 'Fondo'] and MIX and MIXN:
+            a, b = celdas[1].strip('`'), celdas[2].strip('`')
+            for col, juego in ((3, DIA), (4, NOCHE)):
+                if a in juego and b in juego:
+                    nuevas[col] = como_numero(contraste(juego[a], juego[b]))
+        else:
+            for i, celda in enumerate(celdas):
+                m = re.fullmatch(r'`(--dz-[a-z0-9-]+)`', celda)
+                if not m:
+                    continue
+                for j in range(i + 1, len(celdas)):
+                    if re.fullmatch(r'`--dz-[a-z0-9-]+`', celdas[j]):
+                        break
+                    esp = esperado_de(m.group(1), enc[j] if j < len(enc) else '')
+                    if esp:
+                        nuevas[j] = esp if esp == '(no existe)' else '`' + esp + '`'
+        if nuevas != celdas:
+            cambiadas += sum(1 for x, y in zip(nuevas, celdas) if x != y)
+            salida.append('| ' + ' | '.join(nuevas) + ' |')
+        else:
+            salida.append(linea)
+    return '\n'.join(salida) + ('\n' if texto.endswith('\n') else ''), cambiadas
+
+
+if '--actualizar' in args:
+    nuevo, n_cambios = actualizar(doc)
+    if n_cambios:
+        (AQUI / 'SISTEMA-DE-DISENO.md').write_text(nuevo, encoding='utf-8')
+        doc = nuevo
+    print('Actualicé %d celdas de SISTEMA-DE-DISENO.md con los valores de las hojas.' % n_cambios)
 
 for enc, celdas in filas(doc):
     # tabla de contraste
@@ -221,18 +298,10 @@ for enc, celdas in filas(doc):
             titulo = enc[j] if j < len(enc) else ''
             if re.fullmatch(r'`--dz-[a-z0-9-]+`', celdas[j]):
                 break  # empieza otro par variable/valor en la misma fila
-            esperado = None
-            if titulo == 'Base del equipo':
-                esperado = BASE.get(var, '(no existe)')
-            elif titulo == 'Mixta, día' and MIX:
-                esperado = MIX.get(var)
-            elif titulo == 'Mixta, noche' and MIXN:
-                esperado = MIXN.get(var)
-            elif titulo == 'Valor':
-                esperado = BASE.get(var)
-            else:
-                continue
+            esperado = esperado_de(var, titulo)
             if esperado is None:
+                continue
+            if esperado == '':
                 falla('No encuentro el valor de %s para la columna «%s»' % (var, titulo))
             elif norm(celdas[j]) != norm(esperado):
                 falla('%s, columna «%s»: el documento dice %s y la hoja dice %s' % (var, titulo, celdas[j], esperado))
@@ -246,9 +315,9 @@ if ICONOS:
         if enc[0] == 'Ícono':
             en_tabla.update('dz-i-' + n for n in re.findall(r'`([a-z]+)`', celdas[0]))
     for i in sorted(en_tabla - ICONOS):
-        falla('Ícono de la tabla que no existe en la galería: ' + i)
+        falla('Ícono de la tabla que no existe en la galería ni en la aplicación: ' + i)
     for i in sorted(ICONOS - en_tabla):
-        falla('Ícono de la galería que falta en la tabla: ' + i)
+        falla('Ícono de la galería o de la aplicación que falta en la tabla: ' + i)
     iconos_citados |= en_tabla
 
 # valores sueltos en el texto: `--dz-x` (`valor`)
@@ -319,6 +388,14 @@ for d in docs:
             falla('%s: enlace fuera de la estructura frontend/: %s' % (d.name, ruta))
         else:
             enlaces_ok += 1
+
+# ---------------------------------------------------------------- 5. lo que ya no existe
+YA_NO_EXISTE = ('paletas-opcionales', '?paleta=', 'paleta=oficial', 'paleta=bandera', 'paleta-mixta')
+for d in docs:
+    texto = leer(d)
+    for viejo in YA_NO_EXISTE:
+        if viejo in texto:
+            falla('%s menciona algo que ya no existe: %s' % (d.name, viejo))
 
 # ---------------------------------------------------------------- informe
 print('Fuentes: tokens %s · componentes %s · paletas %s' % (F_TOKENS.name, F_COMP.name, F_PALETA.name))
