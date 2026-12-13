@@ -17,17 +17,16 @@ Reportado → Aclarado con Desi → Con plan → En marcha → Respondido → De
 
 ## 01 · Aplicación del ciudadano
 
-Web para celular, sin usuario ni contraseña. Se conversa con Desi por texto, nota de voz, foto o video, o hablando como en una llamada. **Navegación:** menú de tres rayas arriba a la izquierda, que abre un panel lateral con las páginas y los enredos anteriores (son conversaciones). Sin barra de pestañas.
+Web para celular, sin usuario ni contraseña. **Dos interfaces y nada más:** el chat, donde Desi responde con burbujas que traen sus botones, y la agéntica, donde se habla con Desi como en una llamada. Lo más limpia posible: entre menos botones, mejor. **Navegación:** menú de tres rayas arriba a la izquierda, que abre un panel lateral con las páginas y los enredos anteriores (son conversaciones). Sin barra de pestañas.
 
 | # | Pantalla | Ruta | Qué hace | HU |
 |---|---|---|---|---|
-| C1 | Inicio: la conversación, vacía | `/` | Es la misma pantalla de la conversación, sin mensajes. Abajo: campo de texto, botón de audio y botón de adjuntar (imagen, video, audio o ubicación). Con el primer mensaje nace un enredo nuevo | P1 |
-| C2 | La conversación, en curso | `/` (la misma pantalla) | Desi pregunta una cosa a la vez y responde con **burbujas accionables**: cada una trae su botón para llamar, ir o enviar, sin salir de la conversación | P1 |
-| C3 | Llamada con Desi | `/` («Llamar», arriba a la derecha) | Ida y vuelta por voz; se abre desde la conversación y lo dicho queda escrito ahí | |
-| C5 | Tu plan | `/e/:numero` | A quién le toca, por qué, de dónde sale, y los pasos con su botón | P2 |
-| C6 | Dónde queda | `/e/:numero/sede` | La sede competente más cercana, horario, qué llevar, llamar y cómo llegar | P3 |
-| C7 | Tu petición lista | `/e/:numero/peticion` | El borrador ya escrito; se abre en el correo de la persona y ella lo envía | P4 |
-| C8 | Llamar | `/e/:numero/llamada` | El número, el horario y qué decir | |
+| C1 | Inicio: la conversación, vacía | `/` | Lo más limpio posible: Desi, «Cuéntame tu enredo» y el campo de texto con audio y adjuntar (imagen, video, audio o ubicación). Sin sugerencias | P1 |
+| C2 | La conversación, en curso | `/` (la misma pantalla) | Desi pregunta una cosa a la vez y responde con **burbujas accionables**: cada una trae su botón para llamar, ir o enviar | P1 |
+| C3 | Interfaz agéntica: hablar con Desi | `/` («Llamar», arriba a la derecha) | El segundo camino: ida y vuelta por voz. Lo dicho y los pasos quedan escritos en la conversación | |
+| C5 | El plan, como burbuja | `/` (dentro de la conversación) | A quién le toca, de dónde sale y los pasos, cada uno con su botón | P2 |
+| C6 | Burbuja: dónde queda | `/` (dentro de la conversación) | La sede competente más cercana, con mapa, horario, qué llevar, cómo llegar y llamar | P3 |
+| C7 | Burbuja: tu petición lista | `/` (dentro de la conversación) | El borrador; los cambios se le piden a Desi; se abre en el correo de la persona y ella lo envía | P4 |
 | C9 | Guardar tu enredo | `/e/:numero/guardar` | Datos y autorización, después de orientar. Aquí nace el número de desenredo | |
 | C10 | En qué va | `/e/:numero` | La línea de tiempo del enredo | P5 |
 | C11 | Consultar | `/consultar` | Volver sin cuenta: número de desenredo y la llave | |
@@ -37,7 +36,7 @@ Web para celular, sin usuario ni contraseña. Se conversa con Desi por texto, no
 | C15 | Otras burbujas de Desi | `/` (dentro de la conversación) | Lo urgente (va primero y en rojo, con llamar al 123 y al cuadrante), cuando no tiene certeza y cuando el tema no es de justicia | P2 |
 | C16 | Ayuda | `/ayuda` | Qué es, qué no hace y qué pasa con los datos | |
 
-La C4 (Urgente) se eliminó como pantalla: lo urgente y los demás accionables son burbujas dentro de la conversación. Los códigos no se renumeran.
+La C4 (Urgente) y la C8 (Llamar) se eliminaron como pantallas: lo urgente es una burbuja y llamar es un botón que marca directo. El plan (C5), la sede (C6) y la petición (C7) ya no son páginas: son burbujas dentro de la conversación. Los códigos no se renumeran.
 
 ## 02 · Aplicación del gobierno
 
@@ -85,7 +84,7 @@ Un conector para quien ya usa un asistente. No tiene pantallas propias: son cinc
 
 ## Lo mínimo para que la historia cierre
 
-- **Ciudadano:** C1, C2 (con sus burbujas accionables y las de C15), C5, C6, C7 y C10.
+- **Ciudadano:** la conversación (C1 y C2) con sus burbujas (C5, C6, C7 y C15), y C10.
 - **Gobierno:** G2, G3 y G4.
 - **WhatsApp:** W1 a W5, la misma conversación de punta a punta.
 
