@@ -46,7 +46,7 @@ La idea central: **cada guardrail importante es código, no una frase en el prom
 |---|---|---|
 | Asesoría jurídica: si tiene derecho, cuánto le toca, si va a ganar | Solo enruta (consenso, decisión 5) | «Eso lo revisa {consultorio jurídico}.» |
 | Calcular cuotas, liquidaciones, plazos o vencimientos | Banco de casos (CASO-004, 043, 058); plazos: validar con abogado | Remite a la entidad o a orientación humana |
-| Radicar, denunciar, agendar, inventar un radicado | Solo enruta | «La petición está lista; envíela usted.» |
+| Radicar, denunciar, agendar, inventar un radicado | Solo enruta | «Tu petición está lista; envíala tú.» |
 | Diagnóstico médico | CASO-039 | Ruta de salud o urgencias |
 | Mostrar casos de otra persona o la cédula completa | Acuerdos de identidad | Lista enmascarada solo desde el WhatsApp registrado |
 | Clasificar a la persona por su grupo (etnia, género, barrio) para decidir urgencia | brain/06, §3 | Solo señales del relato |
