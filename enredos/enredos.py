@@ -154,36 +154,50 @@ def enmascarar_numero(num: str) -> str:
     return "N-" + ("*" * (len(digitos) - 3)) + digitos[-3:]
 
 # --------- Redaccion del correo (con marca) ---------
+# Peticion concreta por puerta (feedback Freddy 13-dic §1): la entidad necesita saber que se pide.
+_PETICION_PUERTA = {
+    "comisaria_familia": "Por lo anterior, solicito una medida de proteccion a mi favor y de mi nucleo familiar, conforme a la Ley 2126 de 2021.",
+    "inspeccion_policia": "Por lo anterior, solicito que se adelante el proceso policivo que corresponda (querella o amparo) para proteger mis derechos, conforme a la Ley 1801 de 2016.",
+    "centro_conciliacion": "Por lo anterior, solicito que se cite a una audiencia de conciliacion para resolver este asunto, conforme a la Ley 2220 de 2022.",
+    "conciliador_equidad": "Por lo anterior, solicito el apoyo de un conciliador en equidad para resolver este asunto de manera pacifica.",
+    "juzgado": "Por lo anterior, solicito orientacion sobre el proceso que corresponde para hacer valer mis derechos, conforme a la Ley 1564 de 2012.",
+}
+
+def _titulo_nombre(n):
+    return " ".join(w.capitalize() if w and w[0].islower() else w for w in str(n or "").split())
+
 def redactar_correo(datos: dict) -> tuple[str, str]:
-    """Devuelve (asunto, cuerpo_texto). Cuerpo sobrio, formal, sin HTML pesado para no caer en spam."""
-    entidad = datos.get("entidad_nombre", "la entidad competente")
-    nombre = datos.get("nombre_solicitante", "el/la solicitante")
+    """(asunto, cuerpo). La carta la escribe EL CIUDADANO en primera persona: SOLO hechos +
+    peticion. Los hechos salen del relato de la persona (datos['resumen_caso']), nunca de la
+    respuesta de Desi. Sin pie de Desenredo (feedback juez §1/§2)."""
+    entidad = datos.get("entidad_nombre") or "la entidad competente"
+    nombre = _titulo_nombre(datos.get("nombre_solicitante") or "el/la solicitante")
     doc = datos.get("documento", "")
     muni = datos.get("municipio", "")
-    resumen = datos.get("resumen_caso", "")
-    base = datos.get("base_legal", "")
-    num = datos.get("numero_enredo", "")
-    asunto = f"Solicitud ciudadana — {entidad}"
-    # El correo lo escribe EL CIUDADANO en primera persona. Desi solo ayudo a redactarlo.
-    # Desenredo no aparece como remitente ni intermediario en el cuerpo: va solo una nota al pie.
-    ubic = (" Resido en " + muni + ".") if muni else ""
-    marco = ("\n\nEntiendo que esto se enmarca en la " + base + ".") if base else ""
-    cuerpo = f"""Respetados senores {entidad}:
+    puerta = datos.get("puerta", "")
+    hechos = (datos.get("resumen_caso") or "").strip()
+    # Ediciones en lenguaje natural de la persona (§3): se agregan como aclaraciones al final.
+    for ed in (datos.get("ediciones") or []):
+        ed = str(ed).strip()
+        if ed:
+            hechos = (hechos + " " + ed).strip()
+    peticion = _PETICION_PUERTA.get(puerta, "Por lo anterior, solicito su orientacion y la actuacion que corresponda.")
+    asunto = f"Solicitud ciudadana — {nombre}"
+    enc_muni = ("\n" + muni) if muni else ""
+    cuerpo = f"""Señores
+{entidad}{enc_muni}
 
-Yo, {nombre}, identificado(a) con documento {doc}, me dirijo respetuosamente a ustedes para poner en su conocimiento la siguiente situacion y solicitar su orientacion y la actuacion que corresponda:
+Yo, {nombre}, identificada(o) con cédula {doc}, les escribo para poner en su conocimiento los siguientes hechos y pedir su actuación:
 
-{resumen}{ubic}{marco}
+{hechos}
 
-Agradezco su atencion y quedo atento(a) a su respuesta por este medio.
+{peticion}
+
+Recibo respuesta en este correo.
 
 Cordialmente,
-
 {nombre}
-Documento: {doc}
-Fecha: {datetime.now().strftime('%Y-%m-%d')}
-
----
-Este correo fue redactado y enviado con ayuda de Desenredo, una herramienta de orientacion ciudadana que acompana el seguimiento del caso. Numero de seguimiento interno: {num}.
+C.C. {doc}
 """
     return asunto, cuerpo
 
@@ -218,25 +232,15 @@ def enviar_borrador_a_persona(correo_persona: str, entidad_nombre: str, entidad_
         return {"ok": False, "error": "smtp_no_configurado"}
     if not correo_valido(correo_persona):
         return {"ok": False, "error": "correo_persona_invalido"}
-    destino_txt = entidad_correo or "(el correo oficial de la entidad)"
-    encabezado = (
-        "Hola,\n\n"
-        "Aqui tienes LISTO el correo de tu solicitud. Tu decides enviarlo: reenvia este mensaje\n"
-        f"(o copia y pega el texto de abajo) desde TU correo a {entidad_nombre} "
-        f"<{destino_txt}>.\n"
-        "Asi la solicitud sale a tu nombre, directamente desde ti. Desenredo no la envia por ti.\n\n"
-        "— — — copia desde aqui — — —\n\n"
-        f"Para: {destino_txt}\n"
-        f"Asunto: {asunto}\n\n"
-        f"{cuerpo}\n"
-        "— — — hasta aqui — — —\n"
-    )
+    # §2: el correo a la persona es la CARTA LIMPIA, reenviable tal cual. Sin "Hola, copia desde
+    # aqui", sin "Para/Asunto". Las instrucciones de a donde reenviar van en el CHAT, no aqui.
+    # Asunto = el asunto final para la entidad. Cuerpo = solo la carta.
     msg = EmailMessage()
     msg["From"] = SMTP_FROM
     msg["To"] = correo_persona
-    msg["Subject"] = "Tu solicitud lista para enviar — " + (entidad_nombre or "la entidad")
+    msg["Subject"] = asunto
     msg["Reply-To"] = SMTP_USER
-    msg.set_content(encabezado)
+    msg.set_content(cuerpo)
     try:
         ctx = ssl.create_default_context()
         with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=30) as s:
