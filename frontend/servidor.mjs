@@ -90,20 +90,30 @@ function leerCuerpo(req) {
 /** Lo mínimo que tiene que traer el navegador. Devuelve la entrada para Desi, o null. */
 export function entradaDe(cuerpo) {
   if (!cuerpo || typeof cuerpo !== "object" || Array.isArray(cuerpo)) return null;
-  const permitidos = ["texto", "session_id", "autorizacion_datos"];
+  const permitidos = ["texto", "session_id", "autorizacion_datos", "coords"];
   if (!Object.keys(cuerpo).every((k) => permitidos.includes(k))) return null;
-  const { texto, session_id: sesion, autorizacion_datos: autorizo } = cuerpo;
+  const { texto, session_id: sesion, autorizacion_datos: autorizo, coords } = cuerpo;
   if (typeof texto !== "string" || !texto.trim() || texto.length > MAX_TEXTO) return null;
   // El identificador de sesión lo inventa el navegador: opaco, sin nada personal.
   if (typeof sesion !== "string" || !/^[A-Za-z0-9_-]{8,128}$/.test(sesion) || sesion.length > MAX_ID) return null;
   if (autorizo !== undefined && typeof autorizo !== "boolean") return null;
-  return {
+  // coords: opcional, solo en web y solo si la persona dio permiso del navegador. {lat,lng}
+  // numéricos y en rango. No se deduce nada del aparato sin este permiso explícito.
+  let coordsOk = null;
+  if (coords && typeof coords === "object" && !Array.isArray(coords)
+      && typeof coords.lat === "number" && typeof coords.lng === "number"
+      && Math.abs(coords.lat) <= 90 && Math.abs(coords.lng) <= 180) {
+    coordsOk = { lat: coords.lat, lng: coords.lng };
+  }
+  const entrada = {
     texto,
     ubicacion_municipal: null, // nunca se deduce del aparato; si la persona la escribe, Desi la lee del relato
     session_id: sesion,
     request_id: randomUUID(),
     autorizacion_datos: autorizo === true,
   };
+  if (coordsOk) entrada.coords = coordsOk; // solo si hay permiso de ubicacion (web)
+  return entrada;
 }
 
 /** La ruta de Desi, sin HTTP: útil para las pruebas. */

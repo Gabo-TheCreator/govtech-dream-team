@@ -309,12 +309,31 @@ var DesiServicio = (function () {
     );
   }
 
+  // Geolocalizacion del navegador: SOLO si la persona dio permiso. No se pide sola; se guarda
+  // en memoria de la pestana (nunca se persiste) y se adjunta para que Desi arme el mapa a la
+  // sede mas cercana. Exclusivo de la web.
+  var _coords = null;
+  function pedirUbicacion() {
+    try {
+      if (!navigator.geolocation || !/^https?:$/.test(location.protocol)) return Promise.resolve(null);
+      return new Promise(function (ok) {
+        navigator.geolocation.getCurrentPosition(
+          function (p) { _coords = { lat: p.coords.latitude, lng: p.coords.longitude }; ok(_coords); },
+          function () { ok(null); },
+          { enableHighAccuracy: false, timeout: 8000, maximumAge: 300000 }
+        );
+      });
+    } catch (e) { return Promise.resolve(null); }
+  }
+
   function preguntaAlServicio(texto, estado) {
+    var cuerpoReq = { texto: texto, session_id: sesion(), autorizacion_datos: !!(estado && estado.avisoAceptado) };
+    if (_coords) cuerpoReq.coords = _coords;
     return conTope(RUTA, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       cache: 'no-store',
-      body: JSON.stringify({ texto: texto, session_id: sesion(), autorizacion_datos: !!(estado && estado.avisoAceptado) })
+      body: JSON.stringify(cuerpoReq)
     }, ESPERA_MAXIMA).then(function (r) {
       if (!r.ok) throw new Error('estado ' + r.status);
       return r.json();
@@ -330,6 +349,7 @@ var DesiServicio = (function () {
     if (entrada.tipo === 'texto' || entrada.tipo === 'opcion') {
       var texto = String(entrada.texto || '').slice(0, 8000);
       if (!texto.replace(/\s/g, '')) return null;
+      if (!_coords) pedirUbicacion();  // pide permiso una vez; no bloquea la respuesta
       return preguntaAlServicio(texto, estado);
     }
     /* Un audio que no se pudo pasar a texto, o un archivo: el servicio todavía no los recibe */
@@ -355,6 +375,7 @@ var DesiServicio = (function () {
     vistaDe: vistaDe,
     sesionNueva: sesionNueva,
     /* Con el servicio, la memoria de la conversación vive en el servidor */
+    pedirUbicacion: pedirUbicacion,
     memoriaNueva: function () { return {}; },
     /* El servicio todavía no guarda enredos: el menú no tiene «Mis enredos» */
     misEnredos: function () { return []; }
