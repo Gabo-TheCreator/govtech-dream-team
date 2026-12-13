@@ -8,7 +8,7 @@ import { mkdtempSync, readFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import {
-  crearCliente, precargar, plan, cacheVacio, elegirNorma, elegirEntidad, extraerArticulos, telefonoDigitos,
+  coordenadas, crearCliente, precargar, plan, cacheVacio, elegirNorma, elegirEntidad, extraerArticulos, telefonoDigitos,
   PresupuestoAgotado, CromaError, RUTA_CONSULTAS,
 } from "./precargar.mjs";
 import { crearConsultaCroma, enriquecerConCroma } from "../ejemplo/croma-cache.mjs";
@@ -50,16 +50,19 @@ function fetchSimulado({ estado = 200, cabeceras = {}, porRuta = {} } = {}) {
     if (estado !== 200) return new Response(JSON.stringify({ error: { type: "x", code: "plan_limit_reached", message: "sin créditos" } }), { status: estado, headers: h });
     if (ruta === "/co/funcion-publica/norms-search/v1") {
       const n = CONSULTAS.normas.find((x) => x.numero === body.number && x.anio === body.year);
-      return new Response(JSON.stringify({ as_of: "2026-12-10", results: n ? [normaSimulada(n, `fp-${n.clave}`)] : [] }), { headers: h });
+      return new Response(JSON.stringify({ data: { as_of: "2026-12-10", results: n ? [normaSimulada(n, `fp-${n.clave}`)] : [] } }), { headers: h });
     }
     if (ruta === "/co/funcion-publica/norm/v1") {
       const texto = body.norm_id === "fp-ley-1801-de-2016" ? TEXTO_1801 : "ARTÍCULO 1. Objeto.\nARTÍCULO 2. Otro.";
-      return new Response(JSON.stringify({ found: true, as_of: "2026-12-10", norm: { id: body.norm_id, content: { text: texto, offset: 0, total_length: texto.length, has_more: false, next_offset: null } } }), { headers: h });
+      return new Response(JSON.stringify({ data: { found: true, as_of: "2026-12-10", norm: { id: body.norm_id, content: { text: texto, offset: 0, total_length: texto.length, has_more: false, next_offset: null } } } }), { headers: h });
     }
     if (ruta === "/co/sigep/entities-search/v1") {
       const e = CONSULTAS.entidades.find((x) => x.query === body.query);
       const nombre = e.debe_contener.join(" ").toUpperCase();
-      return new Response(JSON.stringify({ as_of: "2026-12-01", results: [{ id: 1, entity_id: 3098, name: nombre, status: "Activa", municipality: "Bogotá D.C.", department: "Bogotá D.C.", address: "Calle 11 # 8-17", email: "contacto@entidad.gov.co", phone: "(601) 338 7000 Ext. 1234", mobile: null, website: "https://www.entidad.gov.co", latitude: "4.5981", longitude: "-74.0760" }] }), { headers: h });
+      const fila = { id: 1, entity_id: 3098, name: nombre, status: "Activa", municipality: "BOGOTÁ, D.C.", department: "BOGOTÁ, D.C.", address: "Calle 11 # 8-17", email: "contacto@entidad.gov.co", phone: "(601) 338 7000 Ext. 1234", mobile: null, website: "https://www.entidad.gov.co", latitude: "4.5981", longitude: "-74.0760" };
+      // Una homónima en otro municipio, con coordenadas dañadas: no debe elegirse para Bogotá.
+      const otra = { ...fila, id: 2, municipality: "CARTAGENA", latitude: "4390358", phone: "0" };
+      return new Response(JSON.stringify({ data: { as_of: "2026-12-01", results: e.municipality ? [otra, fila] : [fila] } }), { headers: h });
     }
     return new Response("{}", { status: 404, headers: h });
   };
@@ -234,4 +237,12 @@ test("croma en el servicio HTTP: el mensaje de ruido trae el contacto oficial de
   assert.equal(r.status, 200);
   assert.equal(r.cuerpo.decision.regla_id, "R04");
   assert.match(r.cuerpo.mensajes[0], /Contacto oficial: .*tel\. 6013387000/);
+});
+
+test("croma: lee la envoltura `data` de Croma y descarta coordenadas fuera de Colombia", async () => {
+  const s = fetchSimulado({ porRuta: { "/co/sigep/entities-search/v1": (b, h) => new Response(JSON.stringify({ data: { results: [{ name: "X" }] } }), { headers: h }) } });
+  const r = await crearCliente({ apiKey: "k", fetch: s.f, dormir: async () => {}, pausaMs: 0 }).llamar("/co/sigep/entities-search/v1", {});
+  assert.deepEqual(r.results, [{ name: "X" }]);
+  assert.deepEqual(coordenadas(4390358, -75.7), { latitud: null, longitud: null, coordenadas_descartadas: true });
+  assert.deepEqual(coordenadas(4.6, -74.07), { latitud: 4.6, longitud: -74.07 });
 });

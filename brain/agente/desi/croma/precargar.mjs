@@ -73,7 +73,8 @@ export function crearCliente({ apiKey, fetch: f = globalThis.fetch, base = BASE,
       if (h("x-cache") === "HIT") estado.aciertosCache++;
       else estado.creditosUsados++;
       if (pausaMs) await dormir(pausaMs);
-      return json;
+      // Croma envuelve la respuesta en `data` (confirmado el 13-dic con llamadas reales).
+      return json?.data ?? json;
     }
     throw new CromaError(429, "rate_limited", "Tres 429 seguidos.");
   }
@@ -206,12 +207,19 @@ export async function precargarNorma(cliente, n, { crudoDir = RUTA_CRUDO } = {})
   return { ...ficha, estado: "ok", texto_total: t.total ?? t.texto.length, texto_incompleto: !!t.incompleto, articulos: x.articulos, articulos_no_encontrados: x.no_encontrados };
 }
 
+/** SIGEP trae coordenadas dañadas (p. ej. latitud 4390358): fuera de Colombia → null. */
+export function coordenadas(lat, lon) {
+  const ok = lat !== null && lon !== null && lat >= -5 && lat <= 14 && lon >= -82 && lon <= -66;
+  return ok ? { latitud: lat, longitud: lon } : { latitud: null, longitud: null, coordenadas_descartadas: lat !== null || lon !== null };
+}
+
 /** Precarga una entidad de SIGEP. */
 export async function precargarEntidad(cliente, e) {
-  const cuerpo = { query: e.query, per_page: 10 };
-  if (e.municipality) cuerpo.municipality = e.municipality;
-  const r = await cliente.llamar("/co/sigep/entities-search/v1", cuerpo);
-  const x = elegirEntidad(r?.results, e);
+  // El filtro `municipality` de Croma no casa con «Bogotá» (13-dic: 0 resultados), así que
+  // se pide sin municipio y se filtra aquí por nombre de municipio normalizado.
+  const r = await cliente.llamar("/co/sigep/entities-search/v1", { query: e.query, per_page: 100 });
+  const enMunicipio = e.municipality ? (r?.results ?? []).filter((x) => norm(x.municipality ?? x.municipality_key).includes(norm(e.municipality))) : r?.results;
+  const x = elegirEntidad(enMunicipio, e);
   const base = { consulta: e.query, municipio_pedido: e.municipality ?? null, fecha_consulta: hoy(), as_of: r?.as_of ?? null };
   if (!x.elegido) return { ...base, estado: x.motivo, candidatos: x.candidatos };
   const s = x.elegido;
@@ -222,7 +230,7 @@ export async function precargarEntidad(cliente, e) {
     departamento: s.department ?? null, municipio: s.municipality ?? null, direccion: s.address ?? null,
     email: s.email || null, telefono: s.phone || null, celular: s.mobile || null, web: s.website || null,
     telefono_digitos: telefonoDigitos(s.phone, s.mobile),
-    latitud: num(s.latitude), longitud: num(s.longitude),
+    ...coordenadas(num(s.latitude), num(s.longitude)),
   };
 }
 

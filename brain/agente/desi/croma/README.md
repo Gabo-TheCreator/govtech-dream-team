@@ -65,6 +65,13 @@ Qué ruta usa qué (en `RUTA_A_CROMA`, **propuesta; validar con abogado**):
 | `convivencia_ruido_policia` (R04) | Secretaría Distrital de Gobierno (inspecciones de policía) [I] | Ley 1801 de 2016, art. 33 |
 | `proteccion_comisaria_familia` (R03) | Secretaría Distrital de Integración Social (comisarías) [I] | Ley 2126 de 2021 (sin artículo) |
 
+## Confirmado con llamadas reales (13-dic, 5 créditos)
+
+- Croma envuelve todo en `data` (`data.results`, `data.norm.content.text`). La primera corrida leía `results` en la raíz y por eso todo salió `no_encontrada` (108 créditos gastados sin resultado). Corregido.
+- `norms-search` con `document_type: "ley"`, `number`, `year` da el resultado exacto (Ley 1801 de 2016 → id 80538, el mismo `i=` del Gestor). Con texto libre trae cientos de resultados con ruido.
+- El filtro `municipality: "Bogotá"` de SIGEP devuelve 0. Ahora se pide sin municipio (100 por página) y se filtra aquí.
+- SIGEP trae coordenadas dañadas (latitud 4390358) y teléfonos "0": se descartan.
+
 ## Lo que falta confirmar con la primera corrida
 
 - [NV] Valores exactos de `document_type` (enviamos `ley`, `decreto`, `decreto ley`; si no encuentra, reintenta sin tipo).
