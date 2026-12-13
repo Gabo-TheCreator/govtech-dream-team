@@ -40,13 +40,34 @@ export function htmlATexto(html) {
     .join("\n").replace(/\n{3,}/g, "\n\n").trim();
 }
 
+// ---------- Pestañas de LegalApp (Bootstrap: <nav> con enlaces + <div class="tab-pane">) ----------
+// La barra de pestañas sale en una sola línea ("¿Qué hacer?¿Dónde acudir?Tenga en cuenta...") y el
+// texto de cada una vive en su panel. Se quita la barra y se pone el título al inicio de su panel,
+// en línea propia, para que seccionar() lo reconozca.
+export function marcarPestanas(html) {
+  const s = String(html ?? "");
+  const titulos = new Map();
+  for (const m of s.matchAll(/<a\b([^>]*data-toggle="tab"[^>]*)>([\s\S]*?)<\/a>/gi)) {
+    const titulo = htmlATexto(m[2]).replace(/\s+/g, " ").trim();
+    const href = m[1].match(/href="#([^"]+)"/i)?.[1];
+    const id = m[1].match(/\bid="([^"]+)"/i)?.[1];
+    if (titulo && href) titulos.set(href, titulo);
+    if (titulo && id) titulos.set(id, titulo);
+  }
+  if (!titulos.size) return s;
+  return s.replace(/<nav\b[\s\S]*?<\/nav>/gi, "").replace(/<div\b([^>]*class="[^"]*tab-pane[^"]*"[^>]*)>/gi, (div, attrs) => {
+    const t = titulos.get(attrs.match(/\bid="([^"]+)"/i)?.[1]) ?? titulos.get(attrs.match(/aria-labelledby="([^"]+)"/i)?.[1]);
+    return t ? `${div}<br>${t}<br>` : div;
+  });
+}
+
 // ---------- Secciones de una ruta ----------
 // Los títulos de pestaña de LegalApp. Se reconoce la línea que ES el título (sola).
 const SECCIONES = [
   ["que_hacer", /^¿?\s*qu[eé] (hacer|debo hacer|puedo hacer)\s*\??:?$/i],
   ["donde_acudir", /^¿?\s*d[oó]nde (acudir|ir)\s*\??:?$/i],
-  ["alternativas", /^alternativas\s*:?$/i],
-  ["tenga_en_cuenta", /^tenga en cuenta\s*:?$/i],
+  ["alternativas", /^alternativas\s*(\.{3}|…)?\s*:?$/i],
+  ["tenga_en_cuenta", /^tenga en cuenta\s*(\.{3}|…)?\s*:?$/i],
   ["costo", /^¿?\s*(el tr[aá]mite tiene costo|tiene (alg[uú]n )?costo|cu[aá]nto cuesta|costo)\s*\??:?$/i],
   ["abogado", /^¿?\s*(necesita|necesito|requiere|se necesita) (de )?(un )?abogado\s*\??:?$/i],
   ["virtual", /^¿?\s*(se puede hacer en l[ií]nea|es virtual|en l[ií]nea|se puede hacer virtual\w*|tr[aá]mite en l[ií]nea)\s*\??:?$/i],
@@ -65,7 +86,7 @@ export function seccionar(texto) {
 }
 
 export function aRuta(item, elegida) {
-  const texto = htmlATexto(item.PublishingPageContent ?? item.LegalApp_Content ?? "");
+  const texto = htmlATexto(marcarPestanas(item.PublishingPageContent ?? item.LegalApp_Content ?? ""));
   const secciones = seccionar(texto);
   return {
     id: item.Id ?? item.ID,
@@ -82,12 +103,20 @@ export function aRuta(item, elegida) {
 // ---------- Consultorios ----------
 const norm = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 export function esConsultorio(i) { return /consultorio/.test(norm(i.TipoInstitucion?.Label ?? i.TipoInstitucion ?? "")) || /consultorio juridico/.test(norm(i.Title)); }
-export function aConsultorio(i) {
+// LegalApp no publica municipio: LegalApp_Departamento es un término de taxonomía (solo Id y GUID; la
+// lista TaxonomyHiddenList no está expuesta). Si hay un mapa GUID → municipio (el que infiere
+// data/legalapp/scraper.mjs por las direcciones), se usa y se marca como inferido.
+export function aConsultorio(i, terminos = {}) {
   const v = (k) => { const x = i[k]; return x == null ? null : typeof x === "object" ? (x.Label ?? x.Title ?? x.Description ?? null) : String(x).trim() || null; };
-  const municipio = v("LegalApp_Municipio") ?? v("Municipio") ?? v("Ciudad") ?? v("WorkCity") ?? null;
+  const directo = v("LegalApp_Municipio") ?? v("Municipio") ?? v("Ciudad") ?? v("WorkCity") ?? null;
+  const guid = i.LegalApp_Departamento?.TermGuid ?? null;
+  const inferido = guid ? terminos[guid]?.municipio_inferido ?? null : null;
+  const depto = v("Departamento");
   return {
     id: i.Id ?? i.ID, nombre: v("Title"), direccion: v("WorkAddress"), telefono: v("PrimaryNumber"), correo: v("EMail"),
-    horario: v("LegalApp_Horario"), municipio, departamento: v("LegalApp_Departamento") ?? v("Departamento") ?? null,
+    horario: v("LegalApp_Horario"), municipio: directo ?? inferido,
+    municipio_origen: directo ? "legalapp" : inferido ? "inferido_por_direcciones" : null,
+    departamento: depto && !/^\d+$/.test(depto) ? depto : null, termino_ubicacion: guid,
     actualizado: v("Modified"),
   };
 }
@@ -122,8 +151,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   } else {
     const sel = "$select=Id,Title,FileRef,PublishingPageContent,LegalApp_Costo,LegalApp_Abogado,LegalApp_Linea";
     paginas = await todas(`${BASE}/getbytitle('P%C3%A1ginas')/items?${sel}&$top=500`);
-    instituciones = await todas(`${BASE}/getbytitle('Instituciones')/items?$filter=substringof('Consultorio',TipoInstitucion)&$top=5000`).catch(() => null);
-    if (!instituciones?.length) instituciones = (await todas(`${BASE}/getbytitle('Instituciones')/items?$select=Id,Title,TipoInstitucion,WorkAddress,PrimaryNumber,EMail,LegalApp_Horario,Modified&$top=5000`)).filter(esConsultorio);
+    // Sin $select SharePoint omite la taxonomía (LegalApp_Departamento), que es la única pista de ubicación.
+    const selInst = "$select=Id,Title,TipoInstitucion,WorkAddress,PrimaryNumber,EMail,LegalApp_Horario,LegalApp_Departamento,Modified";
+    instituciones = await todas(`${BASE}/getbytitle('Instituciones')/items?${selInst}&$filter=substringof('Consultorio',TipoInstitucion)&$top=5000`).catch(() => null);
+    if (!instituciones?.length) instituciones = (await todas(`${BASE}/getbytitle('Instituciones')/items?${selInst}&$top=5000`)).filter(esConsultorio);
   }
   const porId = new Map(paginas.map((p) => [Number(p.Id ?? p.ID), p]));
   const rutas = [];
@@ -139,7 +170,10 @@ if (import.meta.url === `file://${process.argv[1]}`) {
     if (!hallada.length) console.warn(`Sin ruta por título para ${puerta}`);
   }
   writeFileSync(join(AQUI, "rutas.json"), JSON.stringify({ _meta: { fuente: "API abierta de LegalApp (MinJusticia)", bajado: new Date().toISOString() }, rutas }, null, 1));
-  const consultorios = (instituciones ?? []).filter(esConsultorio).map(aConsultorio).filter((c) => c.nombre && (c.direccion || c.telefono));
+  const rutaTerminos = arg("--terminos") ?? join(AQUI, "../../../../data/legalapp/crudo/terminos-ubicacion.json");
+  const terminos = existsSync(rutaTerminos) ? JSON.parse(readFileSync(rutaTerminos, "utf8")) : {};
+  if (!Object.keys(terminos).length) console.warn(`Sin mapa de ubicaciones (${rutaTerminos}): los consultorios quedan sin municipio. Corre antes data/legalapp/scraper.mjs.`);
+  const consultorios = (instituciones ?? []).filter(esConsultorio).map((i) => aConsultorio(i, terminos)).filter((c) => c.nombre && (c.direccion || c.telefono));
   writeFileSync(join(AQUI, "consultorios.json"), JSON.stringify({ _meta: { fuente: "LegalApp, lista Instituciones (tipo consultorio jurídico)", bajado: new Date().toISOString(), nota: "Verificar a mano los de la demo antes de mostrarlos." }, consultorios }, null, 1));
   const sinSecciones = rutas.filter((r) => Object.keys(r.secciones).length <= 1).map((r) => r.id);
   console.log(`rutas: ${rutas.length} (sin pestañas reconocidas: ${sinSecciones.join(", ") || "ninguna"}) · consultorios: ${consultorios.length} (con municipio: ${consultorios.filter((c) => c.municipio).length})`);
