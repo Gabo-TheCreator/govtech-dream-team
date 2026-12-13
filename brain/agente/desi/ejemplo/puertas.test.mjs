@@ -98,3 +98,9 @@ test("regresión: % de puerta correcta sobre el banco propio (sin red) no baja d
   assert.equal(filas.filter((f) => f.estado === "error").length <= 2, true);
   assert.ok(ok / filas.length >= 0.8, `${ok}/${filas.length}`);
 });
+
+import { evaluarRiesgo } from "./riesgo.mjs";
+test("riesgo: amenaza con arma sin la palabra 'ahora' es P0 (13-dic, prueba de Freddy)", () => {
+  for (const t of ["mi vecino me quiere dar machete, que puedo hacerr", "El vecino dijo que me iba a meter un tiro"]) assert.equal(evaluarRiesgo(t).nivel, "P0", t);
+  for (const t of ["Me quiero meter a un curso de cocina", "le voy a dar plata a mi hermana"]) assert.equal(evaluarRiesgo(t).nivel, null, t);
+});

@@ -31,6 +31,8 @@ const PELIGRO_AHORA = rx(
   String.raw`intentando entrar( a la fuerza)?`,
   String.raw`\bnos vamos a (agarrar|matar|dar)\b`,
   String.raw`\ba machete\b`,
+  // "me quiere dar machete", "me va a meter un tiro": amenaza con arma, aunque no diga "ahora".
+  String.raw`\b(dar|darme|darle|meter|meterme|meterle|pegar|pegarme|pegarle|cascar|cascarme)\s+(un |una |de )?(machete|machetazo|cuchillo|cuchillada|punal|punalada|tiro|bala|balazo|plomo)`,
   String.raw`\b(me|nos|le|la|lo) (esta|estan) (pegando|golpeando|ahorcando|agrediendo)`,
   String.raw`\b(me quiero|quiero) (matar|morir|suicidar)|\bsuicid|\bquitarme la vida\b`,
   String.raw`\b(incendio|se esta quemando|fuga de gas|huele a gas)\b`,
