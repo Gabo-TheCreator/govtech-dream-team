@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tres estilos para Desi, el cóndor</title>
+<style>
+:root{
+  --fondo:#F8F7F2; --superficie:#FFFFFF; --texto:#14283A; --texto-2:#4A5A68; --borde:#D0D5DA;
+  --accion:#3366CC; --accion-texto:#3366CC; --tinte:#C9D9F5; --marco:#14283A;
+  /* la mascota */
+  --m-cuerpo:#14283A; --m-ala:#223F5A; --m-detalle:#2C4C6B; --m-blanco:#FFFFFF;
+  --m-collar-filo:#C3CFDC; --m-cabeza:#EDBBA8; --m-rubor:#DE9684; --m-pico:#E6C592; --m-pico-2:#C39A62;
+  --m-ojo:#14283A; --m-pata:#B8A193; --m-linea:#14283A; --m-sombra:rgba(51,102,204,.16);
+  --m-mancha:#DDE7F8; --m-vellon:#FFFFFF;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --fondo:#0D1A26; --superficie:#14283A; --texto:#F8F7F2; --texto-2:#B4C1CD; --borde:#2D455B;
+    --accion:#3366CC; --accion-texto:#8FB1F0; --tinte:#2B4A6C; --marco:#3A566F;
+    --m-cuerpo:#456687; --m-ala:#5B82AB; --m-detalle:#6D94BC; --m-blanco:#FFFFFF;
+    --m-collar-filo:#AEBFD2; --m-cabeza:#EDBBA8; --m-rubor:#DE9684; --m-pico:#E6C592; --m-pico-2:#C39A62;
+    --m-ojo:#14283A; --m-pata:#C9B3A5; --m-linea:#F1F4F8; --m-sombra:rgba(0,0,0,.35);
+    --m-mancha:#22405F; --m-vellon:#FFFFFF;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --fondo:#0D1A26; --superficie:#14283A; --texto:#F8F7F2; --texto-2:#B4C1CD; --borde:#2D455B;
+  --accion:#3366CC; --accion-texto:#8FB1F0; --tinte:#2B4A6C; --marco:#3A566F;
+  --m-cuerpo:#456687; --m-ala:#5B82AB; --m-detalle:#6D94BC; --m-blanco:#FFFFFF;
+  --m-collar-filo:#AEBFD2; --m-cabeza:#EDBBA8; --m-rubor:#DE9684; --m-pico:#E6C592; --m-pico-2:#C39A62;
+  --m-ojo:#14283A; --m-pata:#C9B3A5; --m-linea:#F1F4F8; --m-sombra:rgba(0,0,0,.35);
+  --m-mancha:#22405F; --m-vellon:#FFFFFF;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--fondo);color:var(--texto);
+  font-family:"Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;font-weight:600;line-height:1.45;font-size:18px}
+.pagina{max-width:1240px;margin:0 auto;padding:32px 16px 56px}
+.tope{display:flex;gap:16px;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;margin-bottom:28px}
+.tope h1{margin:0 0 6px;font-size:clamp(28px,4vw,40px);font-weight:800;line-height:1.15;text-wrap:balance}
+.tope p{margin:0;color:var(--texto-2);max-width:56ch}
+.tema{font:inherit;font-weight:800;font-size:16px;color:var(--texto);background:var(--superficie);border:2px solid var(--borde);
+  border-radius:999px;min-height:48px;padding:0 20px;cursor:pointer}
+.tema:hover{border-color:var(--texto-2)}
+.tema:focus-visible{outline:3px solid var(--texto);outline-offset:2px}
+.opciones{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.opcion{background:var(--superficie);border:1px solid var(--borde);border-radius:20px;padding:20px;display:flex;flex-direction:column;gap:16px;min-width:0}
+.opcion-cabeza{display:flex;gap:12px;align-items:flex-start}
+.letra{flex:none;width:40px;height:40px;border-radius:50%;background:var(--accion);color:#fff;font-weight:800;font-size:20px;display:grid;place-items:center}
+.opcion h2{margin:0;font-size:22px;font-weight:800;line-height:1.2}
+.resumen{margin:4px 0 0;color:var(--texto-2);font-size:16px}
+.escena{background:var(--fondo);border-radius:16px;display:grid;place-items:center;padding:20px 8px}
+.desi{display:block;overflow:visible}
+.desi.grande{width:220px;height:220px}
+.rotulo{margin:0 0 10px;font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--texto-2)}
+.fila-pequenos{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.circulo{flex:none;display:block;border-radius:50%;overflow:hidden;background:var(--tinte)}
+.circulo .desi{width:100%;height:100%;overflow:hidden}
+.c74{width:74px;height:74px}
+.c32{width:32px;height:32px}
+.mensaje{display:flex;gap:8px;align-items:flex-end;min-width:0;flex:1 1 180px}
+.burbuja{background:var(--fondo);border:1px solid var(--borde);border-radius:16px 16px 16px 4px;padding:8px 12px;font-size:15px;line-height:1.35}
+.lectura{margin:0;display:grid;gap:10px;border-top:1px solid var(--borde);padding-top:16px}
+.lectura dt{font-size:14px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--accion-texto)}
+.lectura dd{margin:2px 0 0;font-size:16px}
+.seccion{margin:44px 0 16px}
+.seccion h2{margin:0 0 4px;font-size:26px;font-weight:800}
+.seccion p{margin:0;color:var(--texto-2)}
+.celulares{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;justify-items:center}
+.celular-caja{margin:0;display:grid;gap:12px;justify-items:center}
+.celular-caja figcaption{font-size:16px;color:var(--texto-2);text-align:center}
+.celular{width:220px;border-radius:34px;background:var(--marco);padding:7px}
+.pantalla{background:var(--fondo);border-radius:28px;height:420px;display:flex;flex-direction:column;padding:14px 12px 12px;overflow:hidden}
+.barra{display:flex;gap:6px;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:var(--texto)}
+.logo{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.centro{flex:1;display:grid;align-content:center;justify-items:center;gap:10px}
+.desi.en-celular{width:160px;height:160px}
+.saludo{margin:0;font-weight:800;font-size:18px;text-align:center;white-space:nowrap}
+.campo{display:flex;align-items:center;gap:8px;background:var(--superficie);border:1.5px solid var(--borde);border-radius:999px;padding:5px 5px 5px 16px;min-height:48px}
+.escribe{flex:1;color:var(--texto-2);font-size:15px}
+.enviar{flex:none;width:36px;height:36px;border-radius:50%;background:var(--accion);display:grid;place-items:center}
+.enviar svg{width:20px;height:20px;fill:none;stroke:#fff;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.nota{margin:28px 0 0;color:var(--texto-2);font-size:16px}
+@media (max-width:900px){
+  .opciones,.celulares{grid-template-columns:minmax(0,1fr)}
+}
+
+/* ---------- la mascota: color ---------- */
+.desi .sombra{fill:var(--m-sombra)}
+.desi .plumaje{fill:var(--m-cuerpo)}
+.desi .pluma{fill:var(--m-ala)}
+.desi .piel{fill:var(--m-cabeza)}
+.desi .rubor{fill:var(--m-rubor);opacity:.6}
+.desi .pupila{fill:var(--m-ojo)}
+.desi .brillo{fill:#fff}
+.desi .cuerno{fill:var(--m-pico)}
+.desi .patas ellipse,.desi .patas rect{fill:var(--m-pata)}
+
+/* A */
+.desi-a .banda{fill:var(--m-blanco)}
+.desi-a .ala .borde{fill:none;stroke:var(--m-ala);stroke-width:4;stroke-linejoin:round}
+.desi-a.busto .ala-izquierda{display:none}
+.desi-a .plumitas path{fill:none;stroke:var(--m-detalle);stroke-width:3;stroke-linecap:round}
+.desi-a .collar .filo circle{fill:var(--m-collar-filo)}
+.desi-a .collar .lana circle{fill:var(--m-blanco)}
+.desi-a .pico .cuerno{stroke:var(--m-pico-2);stroke-width:1.5;stroke-linejoin:round}
+.desi-a .pico .boca{fill:none;stroke:var(--m-pico-2);stroke-width:2.2;stroke-linecap:round}
+.desi-a .pico .nariz{fill:var(--m-pico-2)}
+
+/* B */
+.desi-b .banda{fill:var(--m-blanco)}
+.desi-b.busto .banda{display:none}
+.desi-b .collar circle{fill:var(--m-blanco)}
+.desi-b .pico .cuerno{stroke:var(--m-pico);stroke-width:3;stroke-linejoin:round}
+.desi-b .sonrisa{fill:none;stroke:var(--m-rubor);stroke-width:3;stroke-linecap:round}
+
+/* C */
+.desi-c .trazo{fill:none;stroke:var(--m-linea);stroke-width:7;stroke-linecap:round;stroke-linejoin:round}
+.desi-c .mancha{fill:var(--m-mancha)}
+.desi-c .pluma{fill:var(--m-cuerpo);stroke:var(--m-cuerpo);stroke-width:7;stroke-linejoin:round}
+.desi-c .banda{fill:none;stroke:var(--m-blanco);stroke-width:8;stroke-linecap:round}
+.desi-c .vellon circle{fill:var(--m-vellon)}
+.desi-c .rizo{stroke-width:5.5;stroke:#14283A}
+.desi-c .sonrisa{fill:none;stroke:#14283A;stroke-width:4;stroke-linecap:round}
+.desi-c .patas .trazo{stroke-width:5}
+.desi-c.mini .trazo{stroke-width:9}
+.desi-c.mini .rizo{stroke-width:7}
+.desi.mini .detalle{display:none}
+
+/* ---------- la mascota: movimiento en reposo ---------- */
+@media (prefers-reduced-motion: no-preference){
+  .desi .respira{transform-box:fill-box;transform-origin:50% 100%;animation:respira 4.4s ease-in-out infinite}
+  .desi .sube{animation:sube 4.4s ease-in-out infinite}
+  .desi .ojo{transform-box:fill-box;transform-origin:50% 50%;animation:parpadea 5.2s ease-in-out infinite}
+  .desi-a .ala-izquierda{transform-origin:0 0;animation:saluda 2.2s ease-in-out infinite}
+  .desi-b .ala{transform-origin:106px 124px;animation:abre-a 4.4s ease-in-out infinite}
+  .desi-c .ala-derecha{transform-origin:134px 140px;animation:abre-b 4.4s ease-in-out infinite}
+  .desi-c .cabeza{transform-origin:136px 112px;animation:ladea 6.6s ease-in-out infinite}
+}
+@keyframes respira{0%,100%{transform:scaleY(1)}50%{transform:scaleY(1.028)}}
+@keyframes sube{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes parpadea{0%,44%,50%,100%{transform:scaleY(1)}47%{transform:scaleY(.1)}}
+@keyframes saluda{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(9deg)}}
+@keyframes abre-a{0%,100%{transform:rotate(0)}50%{transform:rotate(4deg)}}
+@keyframes abre-b{0%,100%{transform:rotate(0)}50%{transform:rotate(-4deg)}}
+@keyframes ladea{0%,100%{transform:rotate(0)}50%{transform:rotate(-3deg)}}
+</style>
+</head>
+<body>
+<main class="pagina">
+  <header class="tope">
+    <div>
+      <h1>Tres estilos para Desi, el cóndor</h1>
+      <p>El animal ya está decidido. Aquí escogemos cómo lo vamos a dibujar: mira las tres opciones y quédate con una.</p>
+    </div>
+    <button class="tema" id="tema" type="button">Día / noche</button>
+  </header>
+
+  <section class="opciones" aria-label="Las tres opciones">
+    <article class="opcion" data-opcion="a">
+      <header class="opcion-cabeza">
+        <span class="letra">A</span>
+        <div>
+          <h2>Redonda y tierna</h2>
+          <p class="resumen">Cabeza grande, ojos grandes y formas redondas. El cóndor como compañero.</p>
+        </div>
+      </header>
+      <div class="escena" data-captura="grande-a">
+        <svg class="desi desi-a grande" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Desi, el cóndor, en el estilo A: redonda y tierna">
+  <ellipse class="sombra" cx="120" cy="226" rx="52" ry="6"/>
+  <g class="patas">
+    <ellipse cx="92" cy="219" rx="6" ry="6"/><ellipse cx="101" cy="221.5" rx="6" ry="6"/><ellipse cx="110" cy="219" rx="6" ry="6"/>
+    <ellipse cx="130" cy="219" rx="6" ry="6"/><ellipse cx="139" cy="221.5" rx="6" ry="6"/><ellipse cx="148" cy="219" rx="6" ry="6"/>
+  </g>
+  <g class="respira">
+    <g transform="translate(166 140) rotate(40)">
+      <g class="ala ala-izquierda">
+        <clipPath id="a1"><path d="M-15 12 C-23 -12 -22 -42 -12 -57 C-9 -66 2 -68 4 -59 C8 -67 18 -64 17 -54 C23 -58 29 -50 24 -43 C21 -26 19 -8 16 12 Z"/></clipPath>
+        <path class="pluma" d="M-15 12 C-23 -12 -22 -42 -12 -57 C-9 -66 2 -68 4 -59 C8 -67 18 -64 17 -54 C23 -58 29 -50 24 -43 C21 -26 19 -8 16 12 Z"/>
+        <path class="banda" clip-path="url(#a1)" d="M-30 -18 L-30 -31 A7.5 7.5 0 0 1 -15 -31 A7.5 7.5 0 0 1 0 -31 A7.5 7.5 0 0 1 15 -31 A7.5 7.5 0 0 1 30 -31 L30 -18 Z"/>
+        <path class="borde" d="M-15 12 C-23 -12 -22 -42 -12 -57 C-9 -66 2 -68 4 -59 C8 -67 18 -64 17 -54 C23 -58 29 -50 24 -43 C21 -26 19 -8 16 12 Z"/>
+      </g>
+    </g>
+    <g class="cuerpo">
+      <path class="plumaje" d="M120 90 C162 90 182 114 182 162 C182 198 156 219 120 219 C84 219 58 198 58 162 C58 114 78 90 120 90 Z"/>
+      <g class="plumitas detalle">
+        <path d="M113 166 q7 7 14 0"/><path d="M99 180 q7 7 14 0"/><path d="M127 180 q7 7 14 0"/>
+      </g>
+    </g>
+    <g transform="translate(80 127) rotate(4)">
+      <g class="ala ala-derecha">
+        <clipPath id="a2"><path d="M-2 -12 C-19 -5 -28 20 -25 46 C-23 60 -17 72 -8 74 C-2 75 3 70 6 63 C12 49 15 33 15 17 C15 2 9 -10 -2 -12 Z"/></clipPath>
+        <path class="pluma" d="M-2 -12 C-19 -5 -28 20 -25 46 C-23 60 -17 72 -8 74 C-2 75 3 70 6 63 C12 49 15 33 15 17 C15 2 9 -10 -2 -12 Z"/>
+        <path class="banda" clip-path="url(#a2)" d="M18 30 L18 44 A7.5 7.5 0 0 1 3 44 A7.5 7.5 0 0 1 -12 44 A7.5 7.5 0 0 1 -27 44 L-30 44 L-30 30 Z"/>
+        <path class="borde" d="M-2 -12 C-19 -5 -28 20 -25 46 C-23 60 -17 72 -8 74 C-2 75 3 70 6 63 C12 49 15 33 15 17 C15 2 9 -10 -2 -12 Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="sube">
+    <g class="collar">
+      <g class="filo"><circle cx="104" cy="109" r="13.4"/><circle cx="136" cy="109" r="13.4"/><circle cx="120" cy="111" r="14.4"/><circle cx="83" cy="109" r="11.9"/><circle cx="96" cy="117" r="13.9"/><circle cx="111" cy="122" r="14.9"/><circle cx="129" cy="122" r="14.9"/><circle cx="144" cy="117" r="13.9"/><circle cx="157" cy="109" r="11.9"/></g>
+      <g class="lana"><circle cx="104" cy="109" r="12"/><circle cx="136" cy="109" r="12"/><circle cx="120" cy="111" r="13"/><circle cx="83" cy="109" r="10.5"/><circle cx="96" cy="117" r="12.5"/><circle cx="111" cy="122" r="13.5"/><circle cx="129" cy="122" r="13.5"/><circle cx="144" cy="117" r="12.5"/><circle cx="157" cy="109" r="10.5"/></g>
+    </g>
+    <g class="cabeza">
+      <path class="piel" d="M120 20 C150 20 168 42 168 68 C168 94 148 110 120 110 C92 110 72 94 72 68 C72 42 90 20 120 20 Z"/>
+      <ellipse class="rubor" cx="87" cy="84" rx="8.5" ry="5.5"/>
+      <ellipse class="rubor" cx="153" cy="84" rx="8.5" ry="5.5"/>
+      <g class="ojos">
+        <g class="ojo"><circle class="pupila" cx="100" cy="66" r="9.5"/><circle class="brillo" cx="96.8" cy="62.6" r="3.3"/><circle class="brillo" cx="103.6" cy="69.6" r="1.5"/></g>
+        <g class="ojo"><circle class="pupila" cx="140" cy="66" r="9.5"/><circle class="brillo" cx="136.8" cy="62.6" r="3.3"/><circle class="brillo" cx="143.6" cy="69.6" r="1.5"/></g>
+      </g>
+      <g class="pico">
+        <path class="cuerno" d="M106 79 C106 68 134 68 134 79 C134 90 128 99 122.5 104 C121 105.5 119 105.5 117.5 104 C112 99 106 90 106 79 Z"/>
+        <path class="boca" d="M110 89.5 Q120 96.5 130 89.5"/>
+        <circle class="nariz" cx="115.4" cy="79" r="1.5"/><circle class="nariz" cx="124.6" cy="79" r="1.5"/>
+      </g>
+    </g>
+  </g>
+</svg>
+      </div>
+      <div class="pequenos">
+        <p class="rotulo">En pequeño</p>
+        <div class="fila-pequenos">
+          <span class="circulo c74" data-captura="circulo-a"><svg class="desi desi-a busto" viewBox="54 14 132 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <ellipse class="sombra" cx="120" cy="226" rx="52" ry="6"/>
+  <g class="patas">
+    <ellipse cx="92" cy="219" rx="6" ry="6"/><ellipse cx="101" cy="221.5" rx="6" ry="6"/><ellipse cx="110" cy="219" rx="6" ry="6"/>
+    <ellipse cx="130" cy="219" rx="6" ry="6"/><ellipse cx="139" cy="221.5" rx="6" ry="6"/><ellipse cx="148" cy="219" rx="6" ry="6"/>
+  </g>
+  <g class="respira">
+    <g transform="translate(166 140) rotate(40)">
+      <g class="ala ala-izquierda">
+        <clipPath id="a3"><path d="M-15 12 C-23 -12 -22 -42 -12 -57 C-9 -66 2 -68 4 -59 C8 -67 18 -64 17 -54 C23 -58 29 -50 24 -43 C21 -26 19 -8 16 12 Z"/></clipPath>
+        <path class="pluma" d="M-15 12 C-23 -12 -22 -42 -12 -57 C-9 -66 2 -68 4 -59 C8 -67 18 -64 17 -54 C23 -58 29 -50 24 -43 C21 -26 19 -8 16 12 Z"/>
+        <path class="banda" clip-path="url(#a3)" d="M-30 -18 L-30 -31 A7.5 7.5 0 0 1 -15 -31 A7.5 7.5 0 0 1 0 -31 A7.5 7.5 0 0 1 15 -31 A7.5 7.5 0 0 1 30 -31 L30 -18 Z"/>
+        <path class="borde" d="M-15 12 C-23 -12 -22 -42 -12 -57 C-9 -66 2 -68 4 -59 C8 -67 18 -64 17 -54 C23 -58 29 -50 24 -43 C21 -26 19 -8 16 12 Z"/>
+      </g>
+    </g>
+    <g class="cuerpo">
+      <path class="plumaje" d="M120 90 C162 90 182 114 182 162 C182 198 156 219 120 219 C84 219 58 198 58 162 C58 114 78 90 120 90 Z"/>
+      <g class="plumitas detalle">
+        <path d="M113 166 q7 7 14 0"/><path d="M99 180 q7 7 14 0"/><path d="M127 180 q7 7 14 0"/>
+      </g>
+    </g>
+    <g transform="translate(80 127) rotate(4)">
+      <g class="ala ala-derecha">
+        <clipPath id="a4"><path d="M-2 -12 C-19 -5 -28 20 -25 46 C-23 60 -17 72 -8 74 C-2 75 3 70 6 63 C12 49 15 33 15 17 C15 2 9 -10 -2 -12 Z"/></clipPath>
+        <path class="pluma" d="M-2 -12 C-19 -5 -28 20 -25 46 C-23 60 -17 72 -8 74 C-2 75 3 70 6 63 C12 49 15 33 15 17 C15 2 9 -10 -2 -12 Z"/>
+        <path class="banda" clip-path="url(#a4)" d="M18 30 L18 44 A7.5 7.5 0 0 1 3 44 A7.5 7.5 0 0 1 -12 44 A7.5 7.5 0 0 1 -27 44 L-30 44 L-30 30 Z"/>
+        <path class="borde" d="M-2 -12 C-19 -5 -28 20 -25 46 C-23 60 -17 72 -8 74 C-2 75 3 70 6 63 C12 49 15 33 15 17 C15 2 9 -10 -2 -12 Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="sube">
+    <g class="collar">
+      <g class="filo"><circle cx="104" cy="109" r="13.4"/><circle cx="136" cy="109" r="13.4"/><circle cx="120" cy="111" r="14.4"/><circle cx="83" cy="109" r="11.9"/><circle cx="96" cy="117" r="13.9"/><circle cx="111" cy="122" r="14.9"/><circle cx="129" cy="122" r="14.9"/><circle cx="144" cy="117" r="13.9"/><circle cx="157" cy="109" r="11.9"/></g>
+      <g class="lana"><circle cx="104" cy="109" r="12"/><circle cx="136" cy="109" r="12"/><circle cx="120" cy="111" r="13"/><circle cx="83" cy="109" r="10.5"/><circle cx="96" cy="117" r="12.5"/><circle cx="111" cy="122" r="13.5"/><circle cx="129" cy="122" r="13.5"/><circle cx="144" cy="117" r="12.5"/><circle cx="157" cy="109" r="10.5"/></g>
+    </g>
+    <g class="cabeza">
+      <path class="piel" d="M120 20 C150 20 168 42 168 68 C168 94 148 110 120 110 C92 110 72 94 72 68 C72 42 90 20 120 20 Z"/>
+      <ellipse class="rubor" cx="87" cy="84" rx="8.5" ry="5.5"/>
+      <ellipse class="rubor" cx="153" cy="84" rx="8.5" ry="5.5"/>
+      <g class="ojos">
+        <g class="ojo"><circle class="pupila" cx="100" cy="66" r="9.5"/><circle class="brillo" cx="96.8" cy="62.6" r="3.3"/><circle class="brillo" cx="103.6" cy="69.6" r="1.5"/></g>
+        <g class="ojo"><circle class="pupila" cx="140" cy="66" r="9.5"/><circle class="brillo" cx="136.8" cy="62.6" r="3.3"/><circle class="brillo" cx="143.6" cy="69.6" r="1.5"/></g>
+      </g>
+      <g class="pico">
+        <path class="cuerno" d="M106 79 C106 68 134 68 134 79 C134 90 128 99 122.5 104 C121 105.5 119 105.5 117.5 104 C112 99 106 90 106 79 Z"/>
+        <path class="boca" d="M110 89.5 Q120 96.5 130 89.5"/>
+        <circle class="nariz" cx="115.4" cy="79" r="1.5"/><circle class="nariz" cx="124.6" cy="79" r="1.5"/>
+      </g>
+    </g>
+  </g>
+</svg></span>
+          <div class="mensaje" data-captura="mensaje-a">
+            <span class="circulo c32" data-captura="mini-a"><svg class="desi desi-a busto mini" viewBox="54 14 132 132" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <ellipse class="sombra" cx="120" cy="226" rx="52" ry="6"/>
+  <g class="patas">
+    <ellipse cx="92" cy="219" rx="6" ry="6"/><ellipse cx="101" cy="221.5" rx="6" ry="6"/><ellipse cx="110" cy="219" rx="6" ry="6"/>
+    <ellipse cx="130" cy="219" rx="6" ry="6"/><ellipse cx="139" cy="221.5" rx="6" ry="6"/><ellipse cx="148" cy="219" rx="6" ry="6"/>
+  </g>
+  <g class="respira">
+    <g transform="translate(166 140) rotate(40)">
+      <g class="ala ala-izquierda">
+        <clipPath id="a5"><path d="M-15 12 C-23 -12 -22 -42 -12 -57 C-9 -66 2 -68 4 -59 C8 -67 18 -64 17 -54 C23 -58 29 -50 24 -43 C21 -26 19 -8 16 12 Z"/></clipPath>
+        <path class="pluma" d="M-15 12 C-23 -12 -22 -42 -12 -57 C-9 -66 2 -68 4 -59 C8 -67 18 -64 17 -54 C23 -58 29 -50 24 -43 C21 -26 19 -8 16 12 Z"/>
+        <path class="banda" clip-path="url(#a5)" d="M-30 -18 L-30 -31 A7.5 7.5 0 0 1 -15 -31 A7.5 7.5 0 0 1 0 -31 A7.5 7.5 0 0 1 15 -31 A7.5 7.5 0 0 1 30 -31 L30 -18 Z"/>
+        <path class="borde" d="M-15 12 C-23 -12 -22 -42 -12 -57 C-9 -66 2 -68 4 -59 C8 -67 18 -64 17 -54 C23 -58 29 -50 24 -43 C21 -26 19 -8 16 12 Z"/>
+      </g>
+    </g>
+    <g class="cuerpo">
+      <path class="plumaje" d="M120 90 C162 90 182 114 182 162 C182 198 156 219 120 219 C84 219 58 198 58 162 C58 114 78 90 120 90 Z"/>
+      <g class="plumitas detalle">
+        <path d="M113 166 q7 7 14 0"/><path d="M99 180 q7 7 14 0"/><path d="M127 180 q7 7 14 0"/>
+      </g>
+    </g>
+    <g transform="translate(80 127) rotate(4)">
+      <g class="ala ala-derecha">
+        <clipPath id="a6"><path d="M-2 -12 C-19 -5 -28 20 -25 46 C-23 60 -17 72 -8 74 C-2 75 3 70 6 63 C12 49 15 33 15 17 C15 2 9 -10 -2 -12 Z"/></clipPath>
+        <path class="pluma" d="M-2 -12 C-19 -5 -28 20 -25 46 C-23 60 -17 72 -8 74 C-2 75 3 70 6 63 C12 49 15 33 15 17 C15 2 9 -10 -2 -12 Z"/>
+        <path class="banda" clip-path="url(#a6)" d="M18 30 L18 44 A7.5 7.5 0 0 1 3 44 A7.5 7.5 0 0 1 -12 44 A7.5 7.5 0 0 1 -27 44 L-30 44 L-30 30 Z"/>
+        <path class="borde" d="M-2 -12 C-19 -5 -28 20 -25 46 C-23 60 -17 72 -8 74 C-2 75 3 70 6 63 C12 49 15 33 15 17 C15 2 9 -10 -2 -12 Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="sube">
+    <g class="collar">
+      <g class="filo"><circle cx="104" cy="109" r="13.4"/><circle cx="136" cy="109" r="13.4"/><circle cx="120" cy="111" r="14.4"/><circle cx="83" cy="109" r="11.9"/><circle cx="96" cy="117" r="13.9"/><circle cx="111" cy="122" r="14.9"/><circle cx="129" cy="122" r="14.9"/><circle cx="144" cy="117" r="13.9"/><circle cx="157" cy="109" r="11.9"/></g>
+      <g class="lana"><circle cx="104" cy="109" r="12"/><circle cx="136" cy="109" r="12"/><circle cx="120" cy="111" r="13"/><circle cx="83" cy="109" r="10.5"/><circle cx="96" cy="117" r="12.5"/><circle cx="111" cy="122" r="13.5"/><circle cx="129" cy="122" r="13.5"/><circle cx="144" cy="117" r="12.5"/><circle cx="157" cy="109" r="10.5"/></g>
+    </g>
+    <g class="cabeza">
+      <path class="piel" d="M120 20 C150 20 168 42 168 68 C168 94 148 110 120 110 C92 110 72 94 72 68 C72 42 90 20 120 20 Z"/>
+      <ellipse class="rubor" cx="87" cy="84" rx="8.5" ry="5.5"/>
+      <ellipse class="rubor" cx="153" cy="84" rx="8.5" ry="5.5"/>
+      <g class="ojos">
+        <g class="ojo"><circle class="pupila" cx="100" cy="66" r="9.5"/><circle class="brillo" cx="96.8" cy="62.6" r="3.3"/><circle class="brillo" cx="103.6" cy="69.6" r="1.5"/></g>
+        <g class="ojo"><circle class="pupila" cx="140" cy="66" r="9.5"/><circle class="brillo" cx="136.8" cy="62.6" r="3.3"/><circle class="brillo" cx="143.6" cy="69.6" r="1.5"/></g>
+      </g>
+      <g class="pico">
+        <path class="cuerno" d="M106 79 C106 68 134 68 134 79 C134 90 128 99 122.5 104 C121 105.5 119 105.5 117.5 104 C112 99 106 90 106 79 Z"/>
+        <path class="boca" d="M110 89.5 Q120 96.5 130 89.5"/>
+        <circle class="nariz" cx="115.4" cy="79" r="1.5"/><circle class="nariz" cx="124.6" cy="79" r="1.5"/>
+      </g>
+    </g>
+  </g>
+</svg></span>
+            <span class="burbuja">Hola, soy Desi. Cuéntame tu enredo.</span>
+          </div>
+        </div>
+      </div>
+      <dl class="lectura">
+        <div><dt>Qué transmite</dt><dd>Compañía y ternura. Es la que más calma y la que más invita a jugar.</dd></div>
+        <div><dt>Qué cuesta</dt><dd>Puede verse infantil cuando el tema es grave. Cada pose nueva toma más tiempo, porque tiene más detalle.</dd></div>
+      </dl>
+    </article>
+    <article class="opcion" data-opcion="b">
+      <header class="opcion-cabeza">
+        <span class="letra">B</span>
+        <div>
+          <h2>Geométrica y plana</h2>
+          <p class="resumen">Pocas formas limpias, como un sello amable. La más sobria.</p>
+        </div>
+      </header>
+      <div class="escena" data-captura="grande-b">
+        <svg class="desi desi-b grande" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Desi, el cóndor, en el estilo B: geométrica y plana">
+  <ellipse class="sombra" cx="120" cy="213" rx="48" ry="5"/>
+  <g class="patas">
+    <rect x="98" y="190" width="18" height="17" rx="8"/><rect x="124" y="190" width="18" height="17" rx="8"/>
+  </g>
+  <g class="respira">
+    <g transform="rotate(7 106 124)"><g class="ala ala-derecha"><path class="pluma" d="M108 100 C88 84 46 80 24 95 C17 100 13 108 16 117 A14 14 0 0 0 37 135 A12.5 12.5 0 0 0 57 147 A12 12 0 0 0 77 155 A12.5 12.5 0 0 0 99 159 L108 159 Z"/><g transform="translate(106 153) scale(.56) translate(-106 -153)"><path class="banda" d="M108 100 C88 84 46 80 24 95 C17 100 13 108 16 117 A14 14 0 0 0 37 135 A12.5 12.5 0 0 0 57 147 A12 12 0 0 0 77 155 A12.5 12.5 0 0 0 99 159 L108 159 Z"/></g></g></g>
+    <g transform="matrix(-1 0 0 1 240 0) rotate(7 106 124)"><g class="ala ala-izquierda"><path class="pluma" d="M108 100 C88 84 46 80 24 95 C17 100 13 108 16 117 A14 14 0 0 0 37 135 A12.5 12.5 0 0 0 57 147 A12 12 0 0 0 77 155 A12.5 12.5 0 0 0 99 159 L108 159 Z"/><g transform="translate(106 153) scale(.56) translate(-106 -153)"><path class="banda" d="M108 100 C88 84 46 80 24 95 C17 100 13 108 16 117 A14 14 0 0 0 37 135 A12.5 12.5 0 0 0 57 147 A12 12 0 0 0 77 155 A12.5 12.5 0 0 0 99 159 L108 159 Z"/></g></g></g>
+    <g class="cuerpo">
+      <rect class="plumaje" x="84" y="84" width="72" height="114" rx="36"/>
+    </g>
+  </g>
+  <g class="sube">
+    <g class="collar"><circle cx="148.5" cy="93.5" r="11.6"/><circle cx="135.4" cy="102.0" r="11.6"/><circle cx="120.0" cy="105.0" r="11.6"/><circle cx="104.6" cy="102.0" r="11.6"/><circle cx="91.5" cy="93.5" r="11.6"/></g>
+    <g class="cabeza">
+      <circle class="piel" cx="120" cy="64" r="32"/>
+      <g class="pico">
+        <path class="cuerno" d="M142 56 C152 54 164 55 169 62 C172 67 172 73 169 78 C167 74 163 70 157 69 L142 68 Z"/>
+      </g>
+      <path class="sonrisa" d="M143 72 Q137 77.5 130 74"/>
+      <g class="ojos">
+        <g class="ojo"><circle class="pupila" cx="130" cy="58" r="5.8"/><circle class="brillo" cx="131.9" cy="56.1" r="1.9"/></g>
+      </g>
+    </g>
+  </g>
+</svg>
+      </div>
+      <div class="pequenos">
+        <p class="rotulo">En pequeño</p>
+        <div class="fila-pequenos">
+          <span class="circulo c74" data-captura="circulo-b"><svg class="desi desi-b busto" viewBox="60 18 124 124" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <ellipse class="sombra" cx="120" cy="213" rx="48" ry="5"/>
+  <g class="patas">
+    <rect x="98" y="190" width="18" height="17" rx="8"/><rect x="124" y="190" width="18" height="17" rx="8"/>
+  </g>
+  <g class="respira">
+    <g transform="rotate(7 106 124)"><g class="ala ala-derecha"><path class="pluma" d="M108 100 C88 84 46 80 24 95 C17 100 13 108 16 117 A14 14 0 0 0 37 135 A12.5 12.5 0 0 0 57 147 A12 12 0 0 0 77 155 A12.5 12.5 0 0 0 99 159 L108 159 Z"/><g transform="translate(106 153) scale(.56) translate(-106 -153)"><path class="banda" d="M108 100 C88 84 46 80 24 95 C17 100 13 108 16 117 A14 14 0 0 0 37 135 A12.5 12.5 0 0 0 57 147 A12 12 0 0 0 77 155 A12.5 12.5 0 0 0 99 159 L108 159 Z"/></g></g></g>
+    <g transform="matrix(-1 0 0 1 240 0) rotate(7 106 124)"><g class="ala ala-izquierda"><path class="pluma" d="M108 100 C88 84 46 80 24 95 C17 100 13 108 16 117 A14 14 0 0 0 37 135 A12.5 12.5 0 0 0 57 147 A12 12 0 0 0 77 155 A12.5 12.5 0 0 0 99 159 L108 159 Z"/><g transform="translate(106 153) scale(.56) translate(-106 -153)"><path class="banda" d="M108 100 C88 84 46 80 24 95 C17 100 13 108 16 117 A14 14 0 0 0 37 135 A12.5 12.5 0 0 0 57 147 A12 12 0 0 0 77 155 A12.5 12.5 0 0 0 99 159 L108 159 Z"/></g></g></g>
+    <g class="cuerpo">
+      <rect class="plumaje" x="84" y="84" width="72" height="114" rx="36"/>
+    </g>
+  </g>
+  <g class="sube">
+    <g class="collar"><circle cx="148.5" cy="93.5" r="11.6"/><circle cx="135.4" cy="102.0" r="11.6"/><circle cx="120.0" cy="105.0" r="11.6"/><circle cx="104.6" cy="102.0" r="11.6"/><circle cx="91.5" cy="93.5" r="11.6"/></g>
+    <g class="cabeza">
+      <circle class="piel" cx="120" cy="64" r="32"/>
+      <g class="pico">
+        <path class="cuerno" d="M142 56 C152 54 164 55 169 62 C172 67 172 73 169 78 C167 74 163 70 157 69 L142 68 Z"/>
+      </g>
+      <path class="sonrisa" d="M143 72 Q137 77.5 130 74"/>
+      <g class="ojos">
+        <g class="ojo"><circle class="pupila" cx="130" cy="58" r="5.8"/><circle class="brillo" cx="131.9" cy="56.1" r="1.9"/></g>
+      </g>
+    </g>
+  </g>
+</svg></span>
+          <div class="mensaje" data-captura="mensaje-b">
+            <span class="circulo c32" data-captura="mini-b"><svg class="desi desi-b busto mini" viewBox="60 18 124 124" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <ellipse class="sombra" cx="120" cy="213" rx="48" ry="5"/>
+  <g class="patas">
+    <rect x="98" y="190" width="18" height="17" rx="8"/><rect x="124" y="190" width="18" height="17" rx="8"/>
+  </g>
+  <g class="respira">
+    <g transform="rotate(7 106 124)"><g class="ala ala-derecha"><path class="pluma" d="M108 100 C88 84 46 80 24 95 C17 100 13 108 16 117 A14 14 0 0 0 37 135 A12.5 12.5 0 0 0 57 147 A12 12 0 0 0 77 155 A12.5 12.5 0 0 0 99 159 L108 159 Z"/><g transform="translate(106 153) scale(.56) translate(-106 -153)"><path class="banda" d="M108 100 C88 84 46 80 24 95 C17 100 13 108 16 117 A14 14 0 0 0 37 135 A12.5 12.5 0 0 0 57 147 A12 12 0 0 0 77 155 A12.5 12.5 0 0 0 99 159 L108 159 Z"/></g></g></g>
+    <g transform="matrix(-1 0 0 1 240 0) rotate(7 106 124)"><g class="ala ala-izquierda"><path class="pluma" d="M108 100 C88 84 46 80 24 95 C17 100 13 108 16 117 A14 14 0 0 0 37 135 A12.5 12.5 0 0 0 57 147 A12 12 0 0 0 77 155 A12.5 12.5 0 0 0 99 159 L108 159 Z"/><g transform="translate(106 153) scale(.56) translate(-106 -153)"><path class="banda" d="M108 100 C88 84 46 80 24 95 C17 100 13 108 16 117 A14 14 0 0 0 37 135 A12.5 12.5 0 0 0 57 147 A12 12 0 0 0 77 155 A12.5 12.5 0 0 0 99 159 L108 159 Z"/></g></g></g>
+    <g class="cuerpo">
+      <rect class="plumaje" x="84" y="84" width="72" height="114" rx="36"/>
+    </g>
+  </g>
+  <g class="sube">
+    <g class="collar"><circle cx="148.5" cy="93.5" r="11.6"/><circle cx="135.4" cy="102.0" r="11.6"/><circle cx="120.0" cy="105.0" r="11.6"/><circle cx="104.6" cy="102.0" r="11.6"/><circle cx="91.5" cy="93.5" r="11.6"/></g>
+    <g class="cabeza">
+      <circle class="piel" cx="120" cy="64" r="32"/>
+      <g class="pico">
+        <path class="cuerno" d="M142 56 C152 54 164 55 169 62 C172 67 172 73 169 78 C167 74 163 70 157 69 L142 68 Z"/>
+      </g>
+      <path class="sonrisa" d="M143 72 Q137 77.5 130 74"/>
+      <g class="ojos">
+        <g class="ojo"><circle class="pupila" cx="130" cy="58" r="5.8"/><circle class="brillo" cx="131.9" cy="56.1" r="1.9"/></g>
+      </g>
+    </g>
+  </g>
+</svg></span>
+            <span class="burbuja">Hola, soy Desi. Cuéntame tu enredo.</span>
+          </div>
+        </div>
+      </div>
+      <dl class="lectura">
+        <div><dt>Qué transmite</dt><dd>Calma y seriedad. Se siente como un sello en el que puedes confiar.</dd></div>
+        <div><dt>Qué cuesta</dt><dd>Es la menos juguetona y mira de lado, no a ti. A cambio, es la más rápida de dibujar y de mover.</dd></div>
+      </dl>
+    </article>
+    <article class="opcion" data-opcion="c">
+      <header class="opcion-cabeza">
+        <span class="letra">C</span>
+        <div>
+          <h2>De un solo trazo</h2>
+          <p class="resumen">Dibujada con una línea, igual que el logo. El collar es el nudo que se suelta.</p>
+        </div>
+      </header>
+      <div class="escena" data-captura="grande-c">
+        <svg class="desi desi-c grande" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Desi, el cóndor, en el estilo C: de un solo trazo">
+  <path class="mancha" d="M100 126 C134 112 180 124 188 158 C194 188 168 210 132 211 C98 212 74 204 72 178 C70 154 80 134 100 126 Z"/>
+  <g class="respira">
+    <g class="cuerpo">
+      <path class="trazo" d="M16 206 H126 C156 206 174 190 174 164 C174 146 168 130 158 116"/>
+      <path class="trazo" d="M114 113 C92 118 70 142 68 174 C66 194 72 206 88 206 H224"/>
+    </g>
+    <g class="ala ala-derecha">
+      <path class="pluma" d="M86 192 C90 166 108 138 129 133 C140 130 147 139 145 150 C141 172 114 191 86 192 Z"/>
+      <path class="banda" d="M104 180 C119 173 131 162 136 149"/>
+    </g>
+  </g>
+  <g class="patas">
+    <path class="trazo" d="M110 206 v6 M117 206 v7 M124 206 v6"/>
+    <path class="trazo" d="M138 206 v6 M145 206 v7 M152 206 v6"/>
+  </g>
+  <g class="sube">
+    <g class="cabeza">
+      <path class="piel" d="M166 57 C161 48 152 41 141 41 C123 41 109 55 108 72 C107 84 112 94 118 102 C120 106 118 110 114 113 L158 116 C154 110 152 102 154 96 C156 91 160 88 163 85 C165 82 168 80 171 79 Z"/>
+      <g class="pico">
+        <path class="cuerno" d="M166 58 C174 58 181 60 185 65 C190 71 191 77 188 83 C184 79 178 78 171 79 Z"/>
+        <path class="trazo" d="M171 79 C178 78 184 79 188 83 C191 77 190 71 185 65 C181 60 174 58 166 57"/>
+      </g>
+      <path class="trazo" d="M158 116 C154 110 152 102 154 96 C156 91 160 88 163 85 C165 82 168 80 171 79"/>
+      <path class="trazo" d="M166 57 C161 48 152 41 141 41 C123 41 109 55 108 72 C107 84 112 94 118 102 C120 106 118 110 114 113"/>
+      <path class="sonrisa" d="M170 80 Q164 85 158 82"/>
+      <g class="ojos">
+        <g class="ojo"><circle class="pupila" cx="148" cy="65" r="5.8"/><circle class="brillo" cx="149.8" cy="63.2" r="1.8"/></g>
+      </g>
+    </g>
+    <g class="collar">
+      <g class="vellon"><circle cx="106.0" cy="110.0" r="13.5"/><circle cx="117.7" cy="114.6" r="13.5"/><circle cx="129.5" cy="117.0" r="13.5"/><circle cx="141.5" cy="117.4" r="13.5"/><circle cx="153.7" cy="115.8" r="13.5"/><circle cx="166.0" cy="112.0" r="13.5"/></g>
+      <path class="trazo rizo" d="M102.5 118.2 C103.3 118.4 105.6 119.3 107.1 119.5 C108.7 119.6 110.3 119.5 111.7 119.1 C113.1 118.7 114.5 118.0 115.6 117.2 C116.6 116.3 117.5 115.3 118.0 114.2 C118.6 113.2 118.9 112.0 118.9 111.0 C118.9 110.0 118.5 108.9 118.1 108.2 C117.6 107.5 116.8 106.9 116.0 106.6 C115.3 106.3 114.3 106.3 113.4 106.5 C112.6 106.8 111.7 107.3 111.0 108.1 C110.4 108.9 109.8 110.0 109.5 111.1 C109.3 112.2 109.2 113.6 109.5 114.9 C109.8 116.2 110.3 117.7 111.1 118.9 C111.9 120.1 113.1 121.3 114.3 122.2 C115.6 123.0 117.1 123.7 118.7 124.1 C120.2 124.5 121.9 124.6 123.4 124.5 C124.9 124.3 126.5 123.8 127.8 123.1 C129.0 122.4 130.2 121.4 131.1 120.4 C131.9 119.4 132.5 118.1 132.8 117.0 C133.2 115.9 133.1 114.7 132.9 113.7 C132.7 112.7 132.2 111.7 131.5 111.1 C130.9 110.5 130.0 110.0 129.2 109.9 C128.3 109.8 127.3 110.0 126.6 110.4 C125.8 110.8 125.0 111.6 124.5 112.5 C124.0 113.3 123.7 114.5 123.6 115.7 C123.6 116.9 123.8 118.3 124.4 119.5 C124.9 120.7 125.8 122.0 126.8 123.0 C127.8 124.0 129.2 124.9 130.6 125.5 C132.0 126.1 133.7 126.4 135.2 126.5 C136.8 126.5 138.5 126.3 139.9 125.8 C141.4 125.3 142.8 124.5 143.9 123.5 C145.0 122.6 145.9 121.4 146.5 120.2 C147.2 119.0 147.5 117.7 147.5 116.5 C147.6 115.3 147.3 114.1 146.9 113.2 C146.5 112.3 145.7 111.5 145.0 111.0 C144.2 110.5 143.3 110.3 142.4 110.4 C141.6 110.4 140.7 110.8 140.0 111.4 C139.3 112.0 138.7 112.9 138.5 113.8 C138.2 114.8 138.1 116.0 138.3 117.2 C138.6 118.3 139.1 119.6 139.9 120.7 C140.7 121.8 141.8 122.8 143.0 123.6 C144.2 124.4 145.8 125.0 147.3 125.2 C148.8 125.5 150.5 125.5 152.0 125.2 C153.6 125.0 155.2 124.4 156.5 123.6 C157.8 122.8 159.1 121.7 160.0 120.5 C160.9 119.4 161.5 118.0 161.9 116.7 C162.3 115.5 162.3 114.1 162.2 112.9 C162.0 111.8 161.5 110.6 160.9 109.8 C160.3 109.0 159.5 108.4 158.7 108.0 C157.9 107.7 156.9 107.7 156.1 107.9 C155.3 108.1 154.5 108.7 154.0 109.4 C153.5 110.1 153.1 111.1 153.0 112.1 C153.0 113.0 153.1 114.3 153.6 115.3 C154.1 116.4 154.9 117.5 155.9 118.4 C156.9 119.3 158.2 120.1 159.6 120.6 C161.0 121.1 162.6 121.4 164.2 121.4 C165.7 121.4 168.1 120.6 168.9 120.5"/>
+    </g>
+  </g>
+</svg>
+      </div>
+      <div class="pequenos">
+        <p class="rotulo">En pequeño</p>
+        <div class="fila-pequenos">
+          <span class="circulo c74" data-captura="circulo-c"><svg class="desi desi-c busto" viewBox="88 28 116 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <path class="mancha" d="M100 126 C134 112 180 124 188 158 C194 188 168 210 132 211 C98 212 74 204 72 178 C70 154 80 134 100 126 Z"/>
+  <g class="respira">
+    <g class="cuerpo">
+      <path class="trazo" d="M16 206 H126 C156 206 174 190 174 164 C174 146 168 130 158 116"/>
+      <path class="trazo" d="M114 113 C92 118 70 142 68 174 C66 194 72 206 88 206 H224"/>
+    </g>
+    <g class="ala ala-derecha">
+      <path class="pluma" d="M86 192 C90 166 108 138 129 133 C140 130 147 139 145 150 C141 172 114 191 86 192 Z"/>
+      <path class="banda" d="M104 180 C119 173 131 162 136 149"/>
+    </g>
+  </g>
+  <g class="patas">
+    <path class="trazo" d="M110 206 v6 M117 206 v7 M124 206 v6"/>
+    <path class="trazo" d="M138 206 v6 M145 206 v7 M152 206 v6"/>
+  </g>
+  <g class="sube">
+    <g class="cabeza">
+      <path class="piel" d="M166 57 C161 48 152 41 141 41 C123 41 109 55 108 72 C107 84 112 94 118 102 C120 106 118 110 114 113 L158 116 C154 110 152 102 154 96 C156 91 160 88 163 85 C165 82 168 80 171 79 Z"/>
+      <g class="pico">
+        <path class="cuerno" d="M166 58 C174 58 181 60 185 65 C190 71 191 77 188 83 C184 79 178 78 171 79 Z"/>
+        <path class="trazo" d="M171 79 C178 78 184 79 188 83 C191 77 190 71 185 65 C181 60 174 58 166 57"/>
+      </g>
+      <path class="trazo" d="M158 116 C154 110 152 102 154 96 C156 91 160 88 163 85 C165 82 168 80 171 79"/>
+      <path class="trazo" d="M166 57 C161 48 152 41 141 41 C123 41 109 55 108 72 C107 84 112 94 118 102 C120 106 118 110 114 113"/>
+      <path class="sonrisa" d="M170 80 Q164 85 158 82"/>
+      <g class="ojos">
+        <g class="ojo"><circle class="pupila" cx="148" cy="65" r="5.8"/><circle class="brillo" cx="149.8" cy="63.2" r="1.8"/></g>
+      </g>
+    </g>
+    <g class="collar">
+      <g class="vellon"><circle cx="106.0" cy="110.0" r="13.5"/><circle cx="117.7" cy="114.6" r="13.5"/><circle cx="129.5" cy="117.0" r="13.5"/><circle cx="141.5" cy="117.4" r="13.5"/><circle cx="153.7" cy="115.8" r="13.5"/><circle cx="166.0" cy="112.0" r="13.5"/></g>
+      <path class="trazo rizo" d="M102.5 118.2 C103.3 118.4 105.6 119.3 107.1 119.5 C108.7 119.6 110.3 119.5 111.7 119.1 C113.1 118.7 114.5 118.0 115.6 117.2 C116.6 116.3 117.5 115.3 118.0 114.2 C118.6 113.2 118.9 112.0 118.9 111.0 C118.9 110.0 118.5 108.9 118.1 108.2 C117.6 107.5 116.8 106.9 116.0 106.6 C115.3 106.3 114.3 106.3 113.4 106.5 C112.6 106.8 111.7 107.3 111.0 108.1 C110.4 108.9 109.8 110.0 109.5 111.1 C109.3 112.2 109.2 113.6 109.5 114.9 C109.8 116.2 110.3 117.7 111.1 118.9 C111.9 120.1 113.1 121.3 114.3 122.2 C115.6 123.0 117.1 123.7 118.7 124.1 C120.2 124.5 121.9 124.6 123.4 124.5 C124.9 124.3 126.5 123.8 127.8 123.1 C129.0 122.4 130.2 121.4 131.1 120.4 C131.9 119.4 132.5 118.1 132.8 117.0 C133.2 115.9 133.1 114.7 132.9 113.7 C132.7 112.7 132.2 111.7 131.5 111.1 C130.9 110.5 130.0 110.0 129.2 109.9 C128.3 109.8 127.3 110.0 126.6 110.4 C125.8 110.8 125.0 111.6 124.5 112.5 C124.0 113.3 123.7 114.5 123.6 115.7 C123.6 116.9 123.8 118.3 124.4 119.5 C124.9 120.7 125.8 122.0 126.8 123.0 C127.8 124.0 129.2 124.9 130.6 125.5 C132.0 126.1 133.7 126.4 135.2 126.5 C136.8 126.5 138.5 126.3 139.9 125.8 C141.4 125.3 142.8 124.5 143.9 123.5 C145.0 122.6 145.9 121.4 146.5 120.2 C147.2 119.0 147.5 117.7 147.5 116.5 C147.6 115.3 147.3 114.1 146.9 113.2 C146.5 112.3 145.7 111.5 145.0 111.0 C144.2 110.5 143.3 110.3 142.4 110.4 C141.6 110.4 140.7 110.8 140.0 111.4 C139.3 112.0 138.7 112.9 138.5 113.8 C138.2 114.8 138.1 116.0 138.3 117.2 C138.6 118.3 139.1 119.6 139.9 120.7 C140.7 121.8 141.8 122.8 143.0 123.6 C144.2 124.4 145.8 125.0 147.3 125.2 C148.8 125.5 150.5 125.5 152.0 125.2 C153.6 125.0 155.2 124.4 156.5 123.6 C157.8 122.8 159.1 121.7 160.0 120.5 C160.9 119.4 161.5 118.0 161.9 116.7 C162.3 115.5 162.3 114.1 162.2 112.9 C162.0 111.8 161.5 110.6 160.9 109.8 C160.3 109.0 159.5 108.4 158.7 108.0 C157.9 107.7 156.9 107.7 156.1 107.9 C155.3 108.1 154.5 108.7 154.0 109.4 C153.5 110.1 153.1 111.1 153.0 112.1 C153.0 113.0 153.1 114.3 153.6 115.3 C154.1 116.4 154.9 117.5 155.9 118.4 C156.9 119.3 158.2 120.1 159.6 120.6 C161.0 121.1 162.6 121.4 164.2 121.4 C165.7 121.4 168.1 120.6 168.9 120.5"/>
+    </g>
+  </g>
+</svg></span>
+          <div class="mensaje" data-captura="mensaje-c">
+            <span class="circulo c32" data-captura="mini-c"><svg class="desi desi-c busto mini" viewBox="88 28 116 116" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <path class="mancha" d="M100 126 C134 112 180 124 188 158 C194 188 168 210 132 211 C98 212 74 204 72 178 C70 154 80 134 100 126 Z"/>
+  <g class="respira">
+    <g class="cuerpo">
+      <path class="trazo" d="M16 206 H126 C156 206 174 190 174 164 C174 146 168 130 158 116"/>
+      <path class="trazo" d="M114 113 C92 118 70 142 68 174 C66 194 72 206 88 206 H224"/>
+    </g>
+    <g class="ala ala-derecha">
+      <path class="pluma" d="M86 192 C90 166 108 138 129 133 C140 130 147 139 145 150 C141 172 114 191 86 192 Z"/>
+      <path class="banda" d="M104 180 C119 173 131 162 136 149"/>
+    </g>
+  </g>
+  <g class="patas">
+    <path class="trazo" d="M110 206 v6 M117 206 v7 M124 206 v6"/>
+    <path class="trazo" d="M138 206 v6 M145 206 v7 M152 206 v6"/>
+  </g>
+  <g class="sube">
+    <g class="cabeza">
+      <path class="piel" d="M166 57 C161 48 152 41 141 41 C123 41 109 55 108 72 C107 84 112 94 118 102 C120 106 118 110 114 113 L158 116 C154 110 152 102 154 96 C156 91 160 88 163 85 C165 82 168 80 171 79 Z"/>
+      <g class="pico">
+        <path class="cuerno" d="M166 58 C174 58 181 60 185 65 C190 71 191 77 188 83 C184 79 178 78 171 79 Z"/>
+        <path class="trazo" d="M171 79 C178 78 184 79 188 83 C191 77 190 71 185 65 C181 60 174 58 166 57"/>
+      </g>
+      <path class="trazo" d="M158 116 C154 110 152 102 154 96 C156 91 160 88 163 85 C165 82 168 80 171 79"/>
+      <path class="trazo" d="M166 57 C161 48 152 41 141 41 C123 41 109 55 108 72 C107 84 112 94 118 102 C120 106 118 110 114 113"/>
+      <path class="sonrisa" d="M170 80 Q164 85 158 82"/>
+      <g class="ojos">
+        <g class="ojo"><circle class="pupila" cx="148" cy="65" r="5.8"/><circle class="brillo" cx="149.8" cy="63.2" r="1.8"/></g>
+      </g>
+    </g>
+    <g class="collar">
+      <g class="vellon"><circle cx="106.0" cy="110.0" r="13.5"/><circle cx="117.7" cy="114.6" r="13.5"/><circle cx="129.5" cy="117.0" r="13.5"/><circle cx="141.5" cy="117.4" r="13.5"/><circle cx="153.7" cy="115.8" r="13.5"/><circle cx="166.0" cy="112.0" r="13.5"/></g>
+      <path class="trazo rizo" d="M102.5 118.2 C103.3 118.4 105.6 119.3 107.1 119.5 C108.7 119.6 110.3 119.5 111.7 119.1 C113.1 118.7 114.5 118.0 115.6 117.2 C116.6 116.3 117.5 115.3 118.0 114.2 C118.6 113.2 118.9 112.0 118.9 111.0 C118.9 110.0 118.5 108.9 118.1 108.2 C117.6 107.5 116.8 106.9 116.0 106.6 C115.3 106.3 114.3 106.3 113.4 106.5 C112.6 106.8 111.7 107.3 111.0 108.1 C110.4 108.9 109.8 110.0 109.5 111.1 C109.3 112.2 109.2 113.6 109.5 114.9 C109.8 116.2 110.3 117.7 111.1 118.9 C111.9 120.1 113.1 121.3 114.3 122.2 C115.6 123.0 117.1 123.7 118.7 124.1 C120.2 124.5 121.9 124.6 123.4 124.5 C124.9 124.3 126.5 123.8 127.8 123.1 C129.0 122.4 130.2 121.4 131.1 120.4 C131.9 119.4 132.5 118.1 132.8 117.0 C133.2 115.9 133.1 114.7 132.9 113.7 C132.7 112.7 132.2 111.7 131.5 111.1 C130.9 110.5 130.0 110.0 129.2 109.9 C128.3 109.8 127.3 110.0 126.6 110.4 C125.8 110.8 125.0 111.6 124.5 112.5 C124.0 113.3 123.7 114.5 123.6 115.7 C123.6 116.9 123.8 118.3 124.4 119.5 C124.9 120.7 125.8 122.0 126.8 123.0 C127.8 124.0 129.2 124.9 130.6 125.5 C132.0 126.1 133.7 126.4 135.2 126.5 C136.8 126.5 138.5 126.3 139.9 125.8 C141.4 125.3 142.8 124.5 143.9 123.5 C145.0 122.6 145.9 121.4 146.5 120.2 C147.2 119.0 147.5 117.7 147.5 116.5 C147.6 115.3 147.3 114.1 146.9 113.2 C146.5 112.3 145.7 111.5 145.0 111.0 C144.2 110.5 143.3 110.3 142.4 110.4 C141.6 110.4 140.7 110.8 140.0 111.4 C139.3 112.0 138.7 112.9 138.5 113.8 C138.2 114.8 138.1 116.0 138.3 117.2 C138.6 118.3 139.1 119.6 139.9 120.7 C140.7 121.8 141.8 122.8 143.0 123.6 C144.2 124.4 145.8 125.0 147.3 125.2 C148.8 125.5 150.5 125.5 152.0 125.2 C153.6 125.0 155.2 124.4 156.5 123.6 C157.8 122.8 159.1 121.7 160.0 120.5 C160.9 119.4 161.5 118.0 161.9 116.7 C162.3 115.5 162.3 114.1 162.2 112.9 C162.0 111.8 161.5 110.6 160.9 109.8 C160.3 109.0 159.5 108.4 158.7 108.0 C157.9 107.7 156.9 107.7 156.1 107.9 C155.3 108.1 154.5 108.7 154.0 109.4 C153.5 110.1 153.1 111.1 153.0 112.1 C153.0 113.0 153.1 114.3 153.6 115.3 C154.1 116.4 154.9 117.5 155.9 118.4 C156.9 119.3 158.2 120.1 159.6 120.6 C161.0 121.1 162.6 121.4 164.2 121.4 C165.7 121.4 168.1 120.6 168.9 120.5"/>
+    </g>
+  </g>
+</svg></span>
+            <span class="burbuja">Hola, soy Desi. Cuéntame tu enredo.</span>
+          </div>
+        </div>
+      </div>
+      <dl class="lectura">
+        <div><dt>Qué transmite</dt><dd>Cercanía, como un dibujo hecho a mano. Es la que mejor se une con el logo.</dd></div>
+        <div><dt>Qué cuesta</dt><dd>En tamaño muy pequeño la línea pierde fuerza. Moverla por partes es más difícil que en las otras dos.</dd></div>
+      </dl>
+    </article>
+  </section>
+
+  <div class="seccion">
+    <h2>Así se vería en la aplicación</h2>
+    <p>La misma pantalla, con cada estilo.</p>
+  </div>
+  <section class="celulares" aria-label="Cada estilo en la pantalla de inicio">
+      <figure class="celular-caja">
+        <div class="celular" data-captura="celular-a">
+          <div class="pantalla">
+            <div class="barra"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 33C14 33 25 29 25 21C25 15.5 21.5 12 17 12C12.5 12 9 15.5 9 20.5C9 29 17 36 28 36H43"/></svg><span>Desenredo</span></div>
+            <div class="centro">
+              <svg class="desi desi-a en-celular" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <ellipse class="sombra" cx="120" cy="226" rx="52" ry="6"/>
+  <g class="patas">
+    <ellipse cx="92" cy="219" rx="6" ry="6"/><ellipse cx="101" cy="221.5" rx="6" ry="6"/><ellipse cx="110" cy="219" rx="6" ry="6"/>
+    <ellipse cx="130" cy="219" rx="6" ry="6"/><ellipse cx="139" cy="221.5" rx="6" ry="6"/><ellipse cx="148" cy="219" rx="6" ry="6"/>
+  </g>
+  <g class="respira">
+    <g transform="translate(166 140) rotate(40)">
+      <g class="ala ala-izquierda">
+        <clipPath id="a7"><path d="M-15 12 C-23 -12 -22 -42 -12 -57 C-9 -66 2 -68 4 -59 C8 -67 18 -64 17 -54 C23 -58 29 -50 24 -43 C21 -26 19 -8 16 12 Z"/></clipPath>
+        <path class="pluma" d="M-15 12 C-23 -12 -22 -42 -12 -57 C-9 -66 2 -68 4 -59 C8 -67 18 -64 17 -54 C23 -58 29 -50 24 -43 C21 -26 19 -8 16 12 Z"/>
+        <path class="banda" clip-path="url(#a7)" d="M-30 -18 L-30 -31 A7.5 7.5 0 0 1 -15 -31 A7.5 7.5 0 0 1 0 -31 A7.5 7.5 0 0 1 15 -31 A7.5 7.5 0 0 1 30 -31 L30 -18 Z"/>
+        <path class="borde" d="M-15 12 C-23 -12 -22 -42 -12 -57 C-9 -66 2 -68 4 -59 C8 -67 18 -64 17 -54 C23 -58 29 -50 24 -43 C21 -26 19 -8 16 12 Z"/>
+      </g>
+    </g>
+    <g class="cuerpo">
+      <path class="plumaje" d="M120 90 C162 90 182 114 182 162 C182 198 156 219 120 219 C84 219 58 198 58 162 C58 114 78 90 120 90 Z"/>
+      <g class="plumitas detalle">
+        <path d="M113 166 q7 7 14 0"/><path d="M99 180 q7 7 14 0"/><path d="M127 180 q7 7 14 0"/>
+      </g>
+    </g>
+    <g transform="translate(80 127) rotate(4)">
+      <g class="ala ala-derecha">
+        <clipPath id="a8"><path d="M-2 -12 C-19 -5 -28 20 -25 46 C-23 60 -17 72 -8 74 C-2 75 3 70 6 63 C12 49 15 33 15 17 C15 2 9 -10 -2 -12 Z"/></clipPath>
+        <path class="pluma" d="M-2 -12 C-19 -5 -28 20 -25 46 C-23 60 -17 72 -8 74 C-2 75 3 70 6 63 C12 49 15 33 15 17 C15 2 9 -10 -2 -12 Z"/>
+        <path class="banda" clip-path="url(#a8)" d="M18 30 L18 44 A7.5 7.5 0 0 1 3 44 A7.5 7.5 0 0 1 -12 44 A7.5 7.5 0 0 1 -27 44 L-30 44 L-30 30 Z"/>
+        <path class="borde" d="M-2 -12 C-19 -5 -28 20 -25 46 C-23 60 -17 72 -8 74 C-2 75 3 70 6 63 C12 49 15 33 15 17 C15 2 9 -10 -2 -12 Z"/>
+      </g>
+    </g>
+  </g>
+  <g class="sube">
+    <g class="collar">
+      <g class="filo"><circle cx="104" cy="109" r="13.4"/><circle cx="136" cy="109" r="13.4"/><circle cx="120" cy="111" r="14.4"/><circle cx="83" cy="109" r="11.9"/><circle cx="96" cy="117" r="13.9"/><circle cx="111" cy="122" r="14.9"/><circle cx="129" cy="122" r="14.9"/><circle cx="144" cy="117" r="13.9"/><circle cx="157" cy="109" r="11.9"/></g>
+      <g class="lana"><circle cx="104" cy="109" r="12"/><circle cx="136" cy="109" r="12"/><circle cx="120" cy="111" r="13"/><circle cx="83" cy="109" r="10.5"/><circle cx="96" cy="117" r="12.5"/><circle cx="111" cy="122" r="13.5"/><circle cx="129" cy="122" r="13.5"/><circle cx="144" cy="117" r="12.5"/><circle cx="157" cy="109" r="10.5"/></g>
+    </g>
+    <g class="cabeza">
+      <path class="piel" d="M120 20 C150 20 168 42 168 68 C168 94 148 110 120 110 C92 110 72 94 72 68 C72 42 90 20 120 20 Z"/>
+      <ellipse class="rubor" cx="87" cy="84" rx="8.5" ry="5.5"/>
+      <ellipse class="rubor" cx="153" cy="84" rx="8.5" ry="5.5"/>
+      <g class="ojos">
+        <g class="ojo"><circle class="pupila" cx="100" cy="66" r="9.5"/><circle class="brillo" cx="96.8" cy="62.6" r="3.3"/><circle class="brillo" cx="103.6" cy="69.6" r="1.5"/></g>
+        <g class="ojo"><circle class="pupila" cx="140" cy="66" r="9.5"/><circle class="brillo" cx="136.8" cy="62.6" r="3.3"/><circle class="brillo" cx="143.6" cy="69.6" r="1.5"/></g>
+      </g>
+      <g class="pico">
+        <path class="cuerno" d="M106 79 C106 68 134 68 134 79 C134 90 128 99 122.5 104 C121 105.5 119 105.5 117.5 104 C112 99 106 90 106 79 Z"/>
+        <path class="boca" d="M110 89.5 Q120 96.5 130 89.5"/>
+        <circle class="nariz" cx="115.4" cy="79" r="1.5"/><circle class="nariz" cx="124.6" cy="79" r="1.5"/>
+      </g>
+    </g>
+  </g>
+</svg>
+              <p class="saludo">Cuéntame tu enredo</p>
+            </div>
+            <div class="campo"><span class="escribe">Escribe aquí</span><span class="enviar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/></svg></span></div>
+          </div>
+        </div>
+        <figcaption>Opción A · Redonda y tierna</figcaption>
+      </figure>
+      <figure class="celular-caja">
+        <div class="celular" data-captura="celular-b">
+          <div class="pantalla">
+            <div class="barra"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 33C14 33 25 29 25 21C25 15.5 21.5 12 17 12C12.5 12 9 15.5 9 20.5C9 29 17 36 28 36H43"/></svg><span>Desenredo</span></div>
+            <div class="centro">
+              <svg class="desi desi-b en-celular" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <ellipse class="sombra" cx="120" cy="213" rx="48" ry="5"/>
+  <g class="patas">
+    <rect x="98" y="190" width="18" height="17" rx="8"/><rect x="124" y="190" width="18" height="17" rx="8"/>
+  </g>
+  <g class="respira">
+    <g transform="rotate(7 106 124)"><g class="ala ala-derecha"><path class="pluma" d="M108 100 C88 84 46 80 24 95 C17 100 13 108 16 117 A14 14 0 0 0 37 135 A12.5 12.5 0 0 0 57 147 A12 12 0 0 0 77 155 A12.5 12.5 0 0 0 99 159 L108 159 Z"/><g transform="translate(106 153) scale(.56) translate(-106 -153)"><path class="banda" d="M108 100 C88 84 46 80 24 95 C17 100 13 108 16 117 A14 14 0 0 0 37 135 A12.5 12.5 0 0 0 57 147 A12 12 0 0 0 77 155 A12.5 12.5 0 0 0 99 159 L108 159 Z"/></g></g></g>
+    <g transform="matrix(-1 0 0 1 240 0) rotate(7 106 124)"><g class="ala ala-izquierda"><path class="pluma" d="M108 100 C88 84 46 80 24 95 C17 100 13 108 16 117 A14 14 0 0 0 37 135 A12.5 12.5 0 0 0 57 147 A12 12 0 0 0 77 155 A12.5 12.5 0 0 0 99 159 L108 159 Z"/><g transform="translate(106 153) scale(.56) translate(-106 -153)"><path class="banda" d="M108 100 C88 84 46 80 24 95 C17 100 13 108 16 117 A14 14 0 0 0 37 135 A12.5 12.5 0 0 0 57 147 A12 12 0 0 0 77 155 A12.5 12.5 0 0 0 99 159 L108 159 Z"/></g></g></g>
+    <g class="cuerpo">
+      <rect class="plumaje" x="84" y="84" width="72" height="114" rx="36"/>
+    </g>
+  </g>
+  <g class="sube">
+    <g class="collar"><circle cx="148.5" cy="93.5" r="11.6"/><circle cx="135.4" cy="102.0" r="11.6"/><circle cx="120.0" cy="105.0" r="11.6"/><circle cx="104.6" cy="102.0" r="11.6"/><circle cx="91.5" cy="93.5" r="11.6"/></g>
+    <g class="cabeza">
+      <circle class="piel" cx="120" cy="64" r="32"/>
+      <g class="pico">
+        <path class="cuerno" d="M142 56 C152 54 164 55 169 62 C172 67 172 73 169 78 C167 74 163 70 157 69 L142 68 Z"/>
+      </g>
+      <path class="sonrisa" d="M143 72 Q137 77.5 130 74"/>
+      <g class="ojos">
+        <g class="ojo"><circle class="pupila" cx="130" cy="58" r="5.8"/><circle class="brillo" cx="131.9" cy="56.1" r="1.9"/></g>
+      </g>
+    </g>
+  </g>
+</svg>
+              <p class="saludo">Cuéntame tu enredo</p>
+            </div>
+            <div class="campo"><span class="escribe">Escribe aquí</span><span class="enviar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/></svg></span></div>
+          </div>
+        </div>
+        <figcaption>Opción B · Geométrica y plana</figcaption>
+      </figure>
+      <figure class="celular-caja">
+        <div class="celular" data-captura="celular-c">
+          <div class="pantalla">
+            <div class="barra"><svg class="logo" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M5 33C14 33 25 29 25 21C25 15.5 21.5 12 17 12C12.5 12 9 15.5 9 20.5C9 29 17 36 28 36H43"/></svg><span>Desenredo</span></div>
+            <div class="centro">
+              <svg class="desi desi-c en-celular" viewBox="0 0 240 240" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <path class="mancha" d="M100 126 C134 112 180 124 188 158 C194 188 168 210 132 211 C98 212 74 204 72 178 C70 154 80 134 100 126 Z"/>
+  <g class="respira">
+    <g class="cuerpo">
+      <path class="trazo" d="M16 206 H126 C156 206 174 190 174 164 C174 146 168 130 158 116"/>
+      <path class="trazo" d="M114 113 C92 118 70 142 68 174 C66 194 72 206 88 206 H224"/>
+    </g>
+    <g class="ala ala-derecha">
+      <path class="pluma" d="M86 192 C90 166 108 138 129 133 C140 130 147 139 145 150 C141 172 114 191 86 192 Z"/>
+      <path class="banda" d="M104 180 C119 173 131 162 136 149"/>
+    </g>
+  </g>
+  <g class="patas">
+    <path class="trazo" d="M110 206 v6 M117 206 v7 M124 206 v6"/>
+    <path class="trazo" d="M138 206 v6 M145 206 v7 M152 206 v6"/>
+  </g>
+  <g class="sube">
+    <g class="cabeza">
+      <path class="piel" d="M166 57 C161 48 152 41 141 41 C123 41 109 55 108 72 C107 84 112 94 118 102 C120 106 118 110 114 113 L158 116 C154 110 152 102 154 96 C156 91 160 88 163 85 C165 82 168 80 171 79 Z"/>
+      <g class="pico">
+        <path class="cuerno" d="M166 58 C174 58 181 60 185 65 C190 71 191 77 188 83 C184 79 178 78 171 79 Z"/>
+        <path class="trazo" d="M171 79 C178 78 184 79 188 83 C191 77 190 71 185 65 C181 60 174 58 166 57"/>
+      </g>
+      <path class="trazo" d="M158 116 C154 110 152 102 154 96 C156 91 160 88 163 85 C165 82 168 80 171 79"/>
+      <path class="trazo" d="M166 57 C161 48 152 41 141 41 C123 41 109 55 108 72 C107 84 112 94 118 102 C120 106 118 110 114 113"/>
+      <path class="sonrisa" d="M170 80 Q164 85 158 82"/>
+      <g class="ojos">
+        <g class="ojo"><circle class="pupila" cx="148" cy="65" r="5.8"/><circle class="brillo" cx="149.8" cy="63.2" r="1.8"/></g>
+      </g>
+    </g>
+    <g class="collar">
+      <g class="vellon"><circle cx="106.0" cy="110.0" r="13.5"/><circle cx="117.7" cy="114.6" r="13.5"/><circle cx="129.5" cy="117.0" r="13.5"/><circle cx="141.5" cy="117.4" r="13.5"/><circle cx="153.7" cy="115.8" r="13.5"/><circle cx="166.0" cy="112.0" r="13.5"/></g>
+      <path class="trazo rizo" d="M102.5 118.2 C103.3 118.4 105.6 119.3 107.1 119.5 C108.7 119.6 110.3 119.5 111.7 119.1 C113.1 118.7 114.5 118.0 115.6 117.2 C116.6 116.3 117.5 115.3 118.0 114.2 C118.6 113.2 118.9 112.0 118.9 111.0 C118.9 110.0 118.5 108.9 118.1 108.2 C117.6 107.5 116.8 106.9 116.0 106.6 C115.3 106.3 114.3 106.3 113.4 106.5 C112.6 106.8 111.7 107.3 111.0 108.1 C110.4 108.9 109.8 110.0 109.5 111.1 C109.3 112.2 109.2 113.6 109.5 114.9 C109.8 116.2 110.3 117.7 111.1 118.9 C111.9 120.1 113.1 121.3 114.3 122.2 C115.6 123.0 117.1 123.7 118.7 124.1 C120.2 124.5 121.9 124.6 123.4 124.5 C124.9 124.3 126.5 123.8 127.8 123.1 C129.0 122.4 130.2 121.4 131.1 120.4 C131.9 119.4 132.5 118.1 132.8 117.0 C133.2 115.9 133.1 114.7 132.9 113.7 C132.7 112.7 132.2 111.7 131.5 111.1 C130.9 110.5 130.0 110.0 129.2 109.9 C128.3 109.8 127.3 110.0 126.6 110.4 C125.8 110.8 125.0 111.6 124.5 112.5 C124.0 113.3 123.7 114.5 123.6 115.7 C123.6 116.9 123.8 118.3 124.4 119.5 C124.9 120.7 125.8 122.0 126.8 123.0 C127.8 124.0 129.2 124.9 130.6 125.5 C132.0 126.1 133.7 126.4 135.2 126.5 C136.8 126.5 138.5 126.3 139.9 125.8 C141.4 125.3 142.8 124.5 143.9 123.5 C145.0 122.6 145.9 121.4 146.5 120.2 C147.2 119.0 147.5 117.7 147.5 116.5 C147.6 115.3 147.3 114.1 146.9 113.2 C146.5 112.3 145.7 111.5 145.0 111.0 C144.2 110.5 143.3 110.3 142.4 110.4 C141.6 110.4 140.7 110.8 140.0 111.4 C139.3 112.0 138.7 112.9 138.5 113.8 C138.2 114.8 138.1 116.0 138.3 117.2 C138.6 118.3 139.1 119.6 139.9 120.7 C140.7 121.8 141.8 122.8 143.0 123.6 C144.2 124.4 145.8 125.0 147.3 125.2 C148.8 125.5 150.5 125.5 152.0 125.2 C153.6 125.0 155.2 124.4 156.5 123.6 C157.8 122.8 159.1 121.7 160.0 120.5 C160.9 119.4 161.5 118.0 161.9 116.7 C162.3 115.5 162.3 114.1 162.2 112.9 C162.0 111.8 161.5 110.6 160.9 109.8 C160.3 109.0 159.5 108.4 158.7 108.0 C157.9 107.7 156.9 107.7 156.1 107.9 C155.3 108.1 154.5 108.7 154.0 109.4 C153.5 110.1 153.1 111.1 153.0 112.1 C153.0 113.0 153.1 114.3 153.6 115.3 C154.1 116.4 154.9 117.5 155.9 118.4 C156.9 119.3 158.2 120.1 159.6 120.6 C161.0 121.1 162.6 121.4 164.2 121.4 C165.7 121.4 168.1 120.6 168.9 120.5"/>
+    </g>
+  </g>
+</svg>
+              <p class="saludo">Cuéntame tu enredo</p>
+            </div>
+            <div class="campo"><span class="escribe">Escribe aquí</span><span class="enviar"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 19V6M6.5 11.5 12 6l5.5 5.5"/></svg></span></div>
+          </div>
+        </div>
+        <figcaption>Opción C · De un solo trazo</figcaption>
+      </figure>
+  </section>
+
+  <p class="nota">Las tres ya se mueven: respiran y parpadean. Si tu celular tiene activada la opción de reducir el movimiento, se quedan quietas.</p>
+</main>
+<script>
+(function(){
+  var raiz = document.documentElement;
+  var boton = document.getElementById('tema');
+  function oscuroAhora(){
+    var t = raiz.getAttribute('data-theme');
+    if (t) return t === 'dark';
+    return window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+  }
+  boton.addEventListener('click', function(){
+    raiz.setAttribute('data-theme', oscuroAhora() ? 'light' : 'dark');
+  });
+})();
+</script>
+</body>
+</html>

@@ -17,6 +17,10 @@ Diagramas **estáticos y editables** de las cuatro pantallas principales de la d
 
 - **[`mapa-de-componentes.html`](mapa-de-componentes.html)** (y su imagen, [`mapa-de-componentes.png`](mapa-de-componentes.png)) — Propuesta de producto: solo las pantallas y los componentes con los que se arman, sin las historias. La aplicación del ciudadano son cuatro pantallas y 22 componentes; las diez burbujas de Desi salen de una sola tarjeta de acción con cuatro variantes. La del gobierno suma ocho componentes propios. Trae también lo que las pantallas le piden a la mascota. Es el punto de partida para aplicar [`sistema/`](sistema/README.md) a las pantallas.
 
+- **[`sistema/sistema-de-diseno.html`](sistema/sistema-de-diseno.html)** y **[`sistema/componentes.css`](sistema/componentes.css)** — Propuesta de producto, v0.2: el sistema de diseño de la aplicación del ciudadano con Atomic Design (11 átomos, 13 moléculas, 5 organismos, 4 plantillas y las 5 páginas), en HTML y CSS reales a tamaño de celular, sobre [`sistema/tokens.css`](sistema/tokens.css) sin editarlo. La hoja `componentes.css` es la que usa la interfaz; la galería se arma con `sistema/construir.py`. Marcado como propuesta: el movimiento, el modo noche y tres estados del campo para escribir. Falta: empaquetar Nunito, íconos definitivos y los componentes de la aplicación del gobierno.
+
+- **[`mascota/opciones-de-estilo.html`](mascota/opciones-de-estilo.html)** — Tres estilos para Desi, el cóndor, para que el equipo escoja: redonda y tierna, geométrica y plana, y de un solo trazo. En vector y por piezas, para poder animarla. Son bocetos: el estilo no está decidido.
+
 - **[`sistema/`](sistema/README.md)** — Sistema de diseño de Desenredo v0.1 (**propuesta**): logo, tokens de color y tipografía, reglas de uso y voz.
 
 ## Reglas de estos mockups
