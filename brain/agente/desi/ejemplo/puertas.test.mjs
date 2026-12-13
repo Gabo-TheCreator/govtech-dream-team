@@ -142,3 +142,42 @@ test("testigo: 'mi vecino le está pegando a la mujer' -> 123 explícito y despu
     assert.match(r.cuerpo.mensajes[1], /^Después: La Comisaría de Familia/, t);
   }
 });
+
+test("P0 de pareja o familia: después Comisaría, aunque diga 'afuera del apartamento'", async () => {
+  const { procesar } = await import("./index.example.mjs");
+  const d = await procesar({ texto: "Mi novio está afuera del apartamento gritando que me va a matar y está tratando de abrir la puerta.", session_id: "s", request_id: "r" });
+  assert.equal(d.urgencia, "P0");
+  assert.equal(d.puerta, "comisaria_familia");
+});
+
+test("LegalApp: la ruta sale tal cual por secciones, ≤700 por mensaje, y el consultorio por municipio", async () => {
+  const { htmlATexto, seccionar, aRuta, esConsultorio, aConsultorio } = await import("../legalapp/bajar.mjs");
+  const la = await import("./legalapp.mjs");
+  const html = "<h3>¿Qué hacer?</h3><p>Primero intente un arreglo amistoso.</p><ul><li>Llame al 123.</li></ul><h3>¿Dónde acudir?</h3><p>Inspecci&oacute;n de Polic&iacute;a</p><h3>Tenga en cuenta</h3><p>" + "La conciliación es gratuita. ".repeat(40) + "</p>";
+  const s = seccionar(htmlATexto(html));
+  assert.match(s.que_hacer, /arreglo amistoso/);
+  assert.equal(s.donde_acudir, "Inspección de Policía");
+  const ruta = aRuta({ Id: 319, Title: "Vecino", FileRef: "/programas-co/LegalApp/Paginas/x.aspx", PublishingPageContent: html }, { puerta: "inspeccion_policia", palabras: ["ruido"] });
+  assert.ok(esConsultorio({ TipoInstitucion: "Consultorio Jurídico", Title: "U" }));
+  const cons = aConsultorio({ Id: 1, Title: "Consultorio Jurídico U. Ejemplo", WorkAddress: "Cra 1 # 2-3", PrimaryNumber: "6011234567", Municipio: "Kennedy" });
+  la.usarDatos({ rutas: [ruta], consultorios: [cons] });
+  const ms = la.mensajesRuta(la.rutaPara("inspeccion_policia", "música a todo volumen"));
+  assert.ok(ms.length >= 3 && ms.every((m) => m.length <= 700));
+  assert.match(ms[0], /^\*Qué hacer\*/);
+  assert.match(ms.at(-1), /Fuente: LegalApp/);
+  assert.equal(la.consultorioPara("estoy en kennedy")?.nombre, "Consultorio Jurídico U. Ejemplo");
+  assert.equal(la.consultorioPara("estoy en bosa"), null);
+  // En el servicio: puerta → mensajes literales; sin certeza → pregunta y luego consultorio.
+  const { manejar } = await import("../servicio/servidor.mjs");
+  const { olvidarTodo } = await import("../servicio/sesion.mjs");
+  olvidarTodo();
+  const e = (texto, sid) => ({ texto, ubicacion_municipal: null, session_id: sid, request_id: "r", autorizacion_datos: false });
+  const r1 = await manejar(e("Mi vecino pone música a todo volumen de madrugada", "la1"));
+  assert.ok(r1.cuerpo.mensajes.some((m) => /arreglo amistoso/.test(m)), "ruta literal");
+  const adaptador = { extraer: async () => ({ tema_principal: "desconocido", faltantes_decisivos: ["tipo_tramite"], senal_peligro_actual: false }) };
+  const r2 = await manejar(e("tengo un enredo raro con unos papeles", "la2"), { adaptador });
+  assert.ok(r2.cuerpo.mensajes.includes(la.PREGUNTA_MUNICIPIO_CONSULTORIO), JSON.stringify(r2.cuerpo.mensajes));
+  const r3 = await manejar(e("Kennedy", "la2"), { adaptador });
+  assert.match(r3.cuerpo.mensajes[0], /Consultorio jurídico gratuito cerca de ti/);
+  la.usarDatos({ rutas: [], consultorios: [] });
+});

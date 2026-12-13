@@ -1,0 +1,29 @@
+{
+  "_meta": {
+    "que_es": "Rutas de LegalApp (lista Páginas, por Id) que Desi muestra tal cual una vez elige la puerta. Los Id y títulos se leyeron en la API abierta de LegalApp el 13-dic-2026. 'palabras' elige la ruta dentro de la puerta según el relato (normalizado, sin tildes). La primera de cada puerta es la de por defecto.",
+    "revisar": "Juan revisa que cada ruta corresponda a su puerta. Las puertas sin ruta (conciliador_equidad, juez_paz) se buscan por título al bajar."
+  },
+  "rutas": [
+    { "id": 319, "puerta": "inspeccion_policia", "titulo": "¿Qué hacer si tengo conflictos de convivencia con un vecino?", "palabras": ["ruido", "musica", "fiesta", "volumen", "vecino"] },
+    { "id": 141, "puerta": "inspeccion_policia", "titulo": "¿Qué hacer si tengo desacuerdos o conflictos con un vecino de mi edificio o conjunto o con los administradores?", "palabras": ["conjunto", "edificio", "administrador", "administracion", "zonas comunes", "propiedad horizontal"] },
+    { "id": 308, "puerta": "inspeccion_policia", "titulo": "¿Qué hacer si mi vecino arroja basuras (residuos y escombros) en el espacio público o los queman?", "palabras": ["basura", "escombro", "quema"] },
+    { "id": 307, "puerta": "inspeccion_policia", "titulo": "¿Qué debo hacer si alguien saca a pasear a su perro de raza peligrosa sin bozal?", "palabras": ["bozal", "raza peligrosa", "pitbull"] },
+    { "id": 313, "puerta": "inspeccion_policia", "titulo": "¿Qué debo hacer si alguien me pega o amenaza con agredirme?", "palabras": ["amenaz", "pega", "machete", "agred", "golpe"] },
+    { "id": 103, "puerta": "centro_conciliacion", "titulo": "¿Qué debo hacer si quiero acordar o fijar la cuota de alimentos de mi hijo?", "palabras": ["cuota", "alimentos", "plata del nino", "plata de la nina", "no me pasa", "manutencion"] },
+    { "id": 61, "puerta": "centro_conciliacion", "titulo": "¿Qué hacer para solicitarle alimentos a mi pareja?", "palabras": ["alimentos a mi pareja", "alimentos para mi"] },
+    { "id": 125, "puerta": "centro_conciliacion", "titulo": "¿Qué debo hacer si quiero acordar o fijar alimentos para adultos mayores?", "palabras": ["adulto mayor", "mis papas", "mi papa", "mi mama"] },
+    { "id": 194, "puerta": "centro_conciliacion", "titulo": "¿Qué hacer para que me paguen una deuda?", "palabras": ["deuda", "me debe", "preste", "prestamo", "plata prestada"] },
+    { "id": 167, "puerta": "centro_conciliacion", "titulo": "¿Qué hacer si me incumplen un contrato?", "palabras": ["contrato", "incumpl", "arreglo", "entrega"] },
+    { "id": 497, "puerta": "centro_conciliacion", "titulo": "¿Cómo puedo presentar una solicitud de conciliación?", "palabras": ["conciliar", "conciliacion", "acuerdo"] },
+    { "id": 175, "puerta": "juez", "titulo": "¿Cómo terminar el contrato de arriendo y recuperar el inmueble, por incumplimiento del arrendatario?", "palabras": ["inquilino", "arrendatario", "restitucion", "recuperar"] },
+    { "id": 719, "puerta": "juez", "titulo": "¿Cómo puedo cobrar una deuda de pequeño monto si no tengo como probarla?", "palabras": ["no tengo como probar", "sin papeles", "pequeno monto"] },
+    { "id": 119, "puerta": "juez", "titulo": "¿Qué puedo hacer si no me incluyeron en la sucesión de los bienes de mi padre y tengo todo el derecho como heredero?", "palabras": ["herencia", "sucesion", "heredero"] },
+    { "id": 68, "puerta": "juez", "titulo": "¿Cómo definir los linderos de mi vivienda o de mi propiedad?", "palabras": ["lindero", "cerca", "limite del lote"] },
+    { "id": 256, "puerta": "comisaria_familia", "titulo": "¿Qué debo hacer si conozco casos de maltrato o abandono de un adulto mayor?", "palabras": ["adulto mayor", "abuelo", "abuela", "abandono"] }
+  ],
+  "buscar_por_titulo": {
+    "comisaria_familia": ["violencia intrafamiliar", "violencia en mi hogar", "violencia en la familia", "medida de proteccion", "maltrato infantil", "maltrato a un nino"],
+    "conciliador_equidad": ["conciliador en equidad", "conciliacion en equidad"],
+    "juez_paz": ["juez de paz", "jueces de paz"]
+  }
+}

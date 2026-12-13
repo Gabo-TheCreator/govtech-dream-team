@@ -97,7 +97,7 @@ export async function procesar(entrada, opts = {}) {
     if (testigo) {
       const { _fuente_norma, ...campos } = camposPuerta("comisaria_familia");
       d = { ...d, ...campos, por_que: TESTIGO_POR_QUE };
-    } else if (detectarAgresorFamiliar(entrada.texto) === "si" && detectarAmenazaVecino(entrada.texto) !== "si") {
+    } else if (detectarAgresorFamiliar(entrada.texto) === "si") {
       // Pareja o familia: 123 ya, y cuando esté a salvo la Comisaría de Familia.
       const { _fuente_norma, ...campos } = camposPuerta("comisaria_familia");
       d = { ...d, ...campos };
