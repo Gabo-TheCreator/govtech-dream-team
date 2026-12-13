@@ -88,6 +88,21 @@ async function orientar(relato, respuestas) {
   };
   const p = PUERTA[dec.puerta] || null;
   const urg = dec.urgencia || null;
+  // P0 (peligro inmediato): no es una de las 6 puertas; se marca como emergencia (123).
+  if (urg === "P0") {
+    const mensajes0 = Array.isArray(d.mensajes) ? d.mensajes : [];
+    return {
+      puerta_competente: "EMERGENCIA_123",
+      necesita_preguntas: false,
+      preguntas_clarificacion: [],
+      norma_aplicable: null,
+      explicacion_ciudadana: (mensajes0[0] || "Si estás en peligro ahora, llama ya a la línea de emergencias 123.").trim(),
+      documentos_requeridos: [],
+      nivel_certeza: "ALTA",
+      urgencia: "P0",
+      disclaimer: "Desenredo orienta de forma gratuita. No es asesoría jurídica ni recolecta datos personales reales (Ley 1581 de 2012). Si hay peligro inmediato, llama al 123.",
+    };
+  }
   const mensajes = Array.isArray(d.mensajes) ? d.mensajes : [];
   // ¿pide aclaración? el cable responde sin puerta y con una pregunta.
   const pregunta = mensajes.find((m) => /\?/.test(m) && !/soy desi/i.test(m));
