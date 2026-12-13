@@ -52,7 +52,7 @@
   function porLlenar(texto) { return '<span class="ap-por-llenar">' + texto + '</span>'; }
   var AVISO_COMPLETO =
     '<div class="ap-aviso">' +
-      '<p>Autorizo a ' + porLlenar('[NOMBRE DEL RESPONSABLE]') + ' (correo ' + porLlenar('[CORREO]') + ', teléfono ' + porLlenar('[TELÉFONO]') + ', ' + porLlenar('[CIUDAD]') + ') ' +
+      '<p>Autorizo a <strong>Desenredo</strong> (correo desi.desenredo@gmail.com, Bogotá, Colombia) ' +
         'a usar mi número de cédula, mi número de celular y lo que escribo sobre mi problema para:</p>' +
       '<ol>' +
         '<li>identificarme y reunir mis casos sin contraseña;</li>' +
@@ -62,8 +62,8 @@
         '<li>hacer estadísticas anónimas por zona y tipo de problema para que las entidades se preparen.</li>' +
       '</ol>' +
       '<p>No compartimos mi cédula, mi nombre, mi celular ni mi relato con entidades ni con nadie más, salvo en la petición que yo decida enviar, y no me representan ante ninguna entidad.</p>' +
-      '<p>Puedo ver, corregir o borrar mis datos y retirar este permiso cuando quiera escribiendo a ' + porLlenar('[CORREO]') + ', y puedo quejarme ante la Superintendencia de Industria y Comercio.</p>' +
-      '<p>Soy mayor de 18 años. ' + porLlenar('[Política completa]') + '</p>' +
+      '<p>Puedo ver, corregir o borrar mis datos y retirar este permiso cuando quiera escribiendo a desi.desenredo@gmail.com, y puedo quejarme ante la Superintendencia de Industria y Comercio.</p>' +
+      '<p>Soy mayor de 18 años. <a href="/datos.html" target="_blank" rel="noopener">Lee la política completa</a>.</p>' +
     '</div>';
 
 

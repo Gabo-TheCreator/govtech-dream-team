@@ -9,6 +9,7 @@
   --dz-rojo-bandera: #CE1126;  /* solo en el logo; no usar en la interfaz */
 
   /* Interfaz */
+  --dz-whatsapp: #25D366;       /* solo el boton de WhatsApp; texto en tinta (el blanco no pasa AA) */
   --dz-accion: #3366CC;        /* botones y enlaces; texto blanco encima = 5,4:1 */
   --dz-accion-presionado: #284FA0;
   --dz-acento: #007BFF;        /* solo decorativo o texto grande: 4,0:1 sobre blanco, no pasa AA en texto normal */

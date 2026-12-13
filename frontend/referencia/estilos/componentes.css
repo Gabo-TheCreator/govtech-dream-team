@@ -108,6 +108,11 @@
 .dz-boton--peligro { background: var(--dz-peligro); color: var(--dz-sobre-peligro); }
 .dz-boton--peligro:hover, .dz-boton--peligro:active, .dz-boton--peligro.es-presionado { background: var(--dz-peligro-presionado); }
 .dz-boton--bloque { display: flex; width: 100%; }
+.dz-boton--whatsapp { background: var(--dz-whatsapp); color: var(--dz-tinta); border-color: var(--dz-whatsapp); text-decoration: none; }
+.dz-boton--whatsapp:hover, .dz-boton--whatsapp:active { background: #1EB356; border-color: #1EB356; }
+.dz-boton--whatsapp.dz-boton--secundario { background: transparent; color: var(--dz-whatsapp); border-color: var(--dz-whatsapp); }
+.dz-boton--whatsapp.dz-boton--secundario:hover { background: rgba(37,211,102,.12); }
+.dz-vacio__wa { margin: 18px 0 8px; color: var(--dz-texto-secundario); font-size: .95rem; }
 .dz-boton--pastilla { border-radius: var(--dz-radio-pastilla); min-width: 64px; padding: 10px 18px; }
 .dz-boton:disabled, .dz-boton.es-apagado { background: var(--dz-gris-2); color: var(--dz-texto-secundario); border-color: transparent; cursor: not-allowed; transform: none; }
 .dz-boton.es-cargando { color: transparent; pointer-events: none; }

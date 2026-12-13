@@ -58,6 +58,23 @@ var Componentes = (function () {
     return '<span class="' + clases + '" role="img" aria-label="Desi">' + SIMBOLO + '</span>';
   }
 
+  /* WhatsApp: una sola fuente de verdad para el numero y el enlace de Desi. */
+  var WHATSAPP = {
+    numero: '573117640303',
+    texto: 'Hola Desi, tengo un enredo',
+    url: function () { return 'https://wa.me/' + this.numero + '?text=' + encodeURIComponent(this.texto); }
+  };
+
+  /* BotonWhatsApp({ variante, bloque, texto }) · abre el chat con Desi en WhatsApp.
+     variante: 'principal' (verde) | 'secundario'. Es un <a>: funciona sin JS. */
+  function BotonWhatsApp(p) {
+    p = p || {};
+    var clases = 'dz-boton dz-boton--whatsapp' + (p.variante === 'secundario' ? ' dz-boton--secundario' : '') + (p.bloque ? ' dz-boton--bloque' : '');
+    return '<a class="' + clases + '" href="' + WHATSAPP.url() + '" target="_blank" rel="noopener" ' +
+      'aria-label="Hablar con Desi por WhatsApp (se abre en otra ventana)">' +
+      Icono({ nombre: 'whatsapp' }) + limpio(p.texto || 'Seguir por WhatsApp') + '</a>';
+  }
+
   /* Boton({ texto, icono, variante, bloque, pastilla, apagado, accion, dato })
      variante: 'principal' (por defecto), 'secundario' o 'peligro' */
   function Boton(p) {
@@ -271,7 +288,9 @@ var Componentes = (function () {
 
   /* ConversacionVacia({ titulo }) · lo que se ve antes del primer mensaje */
   function ConversacionVacia(p) {
-    return '<div class="dz-vacio">' + Desi({ tamano: 'l' }) + '<h2 class="dz-titulo">' + limpio(p.titulo) + '</h2></div>';
+    return '<div class="dz-vacio">' + Desi({ tamano: 'l' }) + '<h2 class="dz-titulo">' + limpio(p.titulo) + '</h2>' +
+      '<p class="dz-vacio__wa">¿Prefieres WhatsApp?</p>' + BotonWhatsApp({ variante: 'principal' }) +
+    '</div>';
   }
 
   /* MenuLateral({ enredos, actual, modo, borrable, confirmaBorrar }) · enredos: [{ id, nombre, detalle }]; actual: el id del que
@@ -281,6 +300,7 @@ var Componentes = (function () {
       '<nav class="dz-menu" aria-label="Menú">' +
         '<p class="dz-titulo">Desenredo</p>' +
         Boton({ texto: 'Enredo nuevo', bloque: true, accion: 'enredo-nuevo' }) +
+        BotonWhatsApp({ variante: 'secundario', bloque: true }) +
         /* «Mis enredos» solo aparece si hay enredos guardados (con el servicio de verdad todavía no los hay) */
         ((p.enredos || []).length ? '<hr class="dz-separador"><p class="dz-menu__rotulo">Mis enredos</p>' : '') +
         (p.enredos || []).map(function (e) {
@@ -323,6 +343,8 @@ var Componentes = (function () {
     Icono: Icono,
     Desi: Desi,
     Boton: Boton,
+    BotonWhatsApp: BotonWhatsApp,
+    WHATSAPP: WHATSAPP,
     BotonDeIcono: BotonDeIcono,
     TextoDeApoyo: TextoDeApoyo,
     MensajeDeLaPersona: MensajeDeLaPersona,

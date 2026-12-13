@@ -157,12 +157,12 @@ const LD_JSON = JSON.stringify({
   "@context": "https://schema.org", "@type": "WebApplication",
   name: "Desenredo", url: "https://desenredo.digiworld.com.co/",
   applicationCategory: "GovernmentApplication", inLanguage: "es-CO",
-  description: PROPOSITO + " Orienta hacia 6 autoridades de justicia (Ley 2126 de 2021, Ley 1801 de 2016, Ley 2220 de 2022, Ley 1564 de 2012). No es asesoría jurídica ni recolecta datos personales (Ley 1581 de 2012).",
+  description: PROPOSITO + " Orienta hacia 6 autoridades de justicia (Ley 2126 de 2021, Ley 1801 de 2016, Ley 2220 de 2022, Ley 1564 de 2012). No es asesoría jurídica; trata tus datos solo con tu autorización (Ley 1581 de 2012).",
   offers: { "@type": "Offer", price: "0", priceCurrency: "COP" },
 });
 
 const META = `
-  <meta name="description" content="${PROPOSITO} No es asesoría jurídica ni recolecta datos personales (Ley 1581 de 2012).">
+  <meta name="description" content="${PROPOSITO} No es asesoría jurídica; trata tus datos solo con tu autorización (Ley 1581 de 2012).">
   <meta property="og:title" content="Desenredo — orientación ciudadana en justicia">
   <meta property="og:description" content="${PROPOSITO}">
   <meta property="og:type" content="website">
