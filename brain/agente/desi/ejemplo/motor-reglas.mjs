@@ -27,6 +27,7 @@ export const RAZONES = {
   FUERA_DE_LAS_6: "tramite_fuera_de_las_seis_puertas",
   SIN_CERTEZA: "sin_certeza_remitir_persona",
   AMENAZA_VECINO: "amenaza_o_agresion_entre_vecinos",
+  RINA_VIA: "confrontacion_en_la_via_entre_no_vecinos",
 };
 
 // Amenaza entre vecinos: la puerta y su porqué (también se usa después de un P0).
@@ -34,6 +35,25 @@ export const AMENAZA = {
   norma: { clave: "ley-1801-de-2016", articulo: "27" },
   por_que: "amenazar a alguien con hacerle daño va contra la convivencia, y la inspección puede abrir un proceso contra quien lo hizo. Si la amenaza fue seria, también puedes denunciarla en la Fiscalía",
 };
+
+// Riña o cruce de insultos en la vía entre personas que NO son vecinas (dos conductores,
+// por ejemplo). Misma norma que la amenaza: Ley 1801 de 2016, art. 27, num. 1 («Reñir,
+// incitar o incurrir en confrontaciones violentas que puedan derivar en agresiones
+// físicas»). El clasificador no tiene un tema para esto: se reconoce por el relato.
+export const RINA_VIA = {
+  norma: { clave: "ley-1801-de-2016", articulo: "27" },
+  por_que: "reñir o provocar una pelea que puede terminar en golpes va contra la convivencia, y la inspección puede citar a la otra persona y ponerle una medida",
+};
+const EN_LA_VIA = /\b(conductor\w*|taxista\w*|motociclista\w*|camioneta|carro|moto|taxi|bus|buseta|semaforo|trancon|en (?:la|plena) via|en la calle|(?:me|nos|lo|la) cerr\w+|me pito|pitazo\w*)\b/;
+const CHOQUE_DE_PALABRAS = /\b(insult\w*|grit\w*|pelea\w*|pelear\w*|rina\w*|discusion\w*|discuti\w*|groser\w*|alegar\w*|alegamos|se bajo|me baje|nos bajamos)\b/;
+const ENTRE_CONOCIDOS = /\b(vecin\w*|espos\w*|marido|pareja|novi[oa]|mi ex|ex ?pareja|hij[oa]s?|papa|mama|herman\w*|jef[ea]|companer\w*)\b/;
+// Temas donde mandan las reglas de protección y de familia, aunque el relato pase en un carro.
+const TEMAS_QUE_MANDAN = new Set(["proteccion_violencia_familiar", "proteccion_violencia_sexual", "proteccion_ninez", "familia_alimentos", "custodia_visitas"]);
+/** El relato (ya normalizado) cuenta una pelea o cruce de insultos en la vía entre desconocidos. */
+export function esRinaEnVia(textoNormalizado) {
+  const t = textoNormalizado ?? "";
+  return EN_LA_VIA.test(t) && CHOQUE_DE_PALABRAS.test(t) && !ENTRE_CONOCIDOS.test(t);
+}
 
 // Pregunta opcional después de dar la puerta: el municipio solo cambia la SEDE, no la
 // puerta. Por eso ya no se pregunta ANTES de orientar (antes R-J4 frenaba 39 de 60).
@@ -101,6 +121,17 @@ export function decidir(extraccion, { catalogo = CATALOGO } = {}) {
 
   const texto = normalizar(extraccion?.texto_original ?? "");
   const quiereAcuerdo = extraccion?.intencion === "acuerdo" || /\b(?:acuerdo|arreglar|arreglemos|hablar con (?:el|la) vecin|conciliar|mediar|media)\b/.test(texto);
+
+  // R04 riña en la vía: dos personas que no son vecinas se insultan o van a pelear en la
+  // calle (si hubiera peligro ahora, R01 ya respondió arriba). Va antes de las reglas por
+  // tema porque el clasificador no tiene uno para esto. Puerta: Inspección de Policía.
+  if (!TEMAS_QUE_MANDAN.has(tema) && esRinaEnVia(texto)) {
+    return puertaSinCanal("inspeccion_policia", {
+      ruta_id: "convivencia_rina_via_inspeccion", regla_id: "R04", criticidad: "media", urgencia: "P3",
+      razon_codigo: RAZONES.RINA_VIA,
+      texto: "Tranqui, esto tiene salida. Una pelea o un cruce de insultos en la vía es un tema de convivencia: si está pasando ahora, llama a la Policía; después, le toca a la Inspección de Policía.",
+    }, extraccion, catalogo, { ...RINA_VIA, secundarias: [alternativa("centro_conciliacion", "Si hubo daños y quieren arreglarlo entre ustedes: un Centro de Conciliación")] });
+  }
 
   // R05 convivencia: la persona quiere un acuerdo con el vecino (no es ruido en curso).
   if (tema === "convivencia_ruido_vecinos" && quiereAcuerdo && extraccion?.temporalidad !== "ahora") {

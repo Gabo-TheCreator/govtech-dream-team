@@ -154,6 +154,33 @@
       "explicacion": "Le pides a la Inspección de Policía que revise quién está ocupando el andén o la calle y ordene que lo despeje."
     },
     {
+      "id": "inspeccion_rina_via",
+      "puerta": "inspeccion_policia",
+      "palabras": [
+        "conductor",
+        "camioneta",
+        "taxista",
+        "me cerro",
+        "nos cerro",
+        "carro",
+        "moto",
+        "taxi",
+        "semaforo",
+        "trancon",
+        "en plena via"
+      ],
+      "pasos": [
+        "Si está pasando ahora, no te bajes ni respondas: aléjate y llama al 123.",
+        "Anota la placa, el lugar y la hora, y guarda el video si lo tienes.",
+        "Ve a la Inspección de Policía y cuenta lo que pasó: puede citar a la otra persona a una audiencia y ponerle una medida."
+      ],
+      "lleva": "tu documento, la placa del otro carro, el lugar y la hora, y el video si lo tienes",
+      "costo": "gratis",
+      "abogado": "no lo necesitas",
+      "peticion": "Presento queja (querella) por comportamientos contrarios a la convivencia que ponen en riesgo la integridad de las personas, y solicito que se cite a la persona responsable a audiencia.",
+      "explicacion": "Le pides a la Inspección de Policía que llame a la otra persona a una audiencia para que responda por lo que pasó."
+    },
+    {
       "id": "conciliacion_alimentos",
       "puerta": "centro_conciliacion",
       "palabras": [
