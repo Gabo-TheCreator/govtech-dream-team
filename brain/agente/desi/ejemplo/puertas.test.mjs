@@ -173,11 +173,34 @@ test("LegalApp: la ruta sale tal cual por secciones, ≤700 por mensaje, y el co
   olvidarTodo();
   const e = (texto, sid) => ({ texto, ubicacion_municipal: null, session_id: sid, request_id: "r", autorizacion_datos: false });
   const r1 = await manejar(e("Mi vecino pone música a todo volumen de madrugada", "la1"));
-  assert.ok(r1.cuerpo.mensajes.some((m) => /arreglo amistoso/.test(m)), "ruta literal");
+  // Con plan fijo para la puerta, el plan manda; la ruta literal queda solo de respaldo.
+  assert.ok(r1.cuerpo.mensajes.some((m) => m.startsWith("Tu plan, paso a paso:")), "plan");
+  assert.ok(!r1.cuerpo.mensajes.some((m) => /arreglo amistoso/.test(m)), "sin texto crudo cuando hay plan");
   const adaptador = { extraer: async () => ({ tema_principal: "desconocido", faltantes_decisivos: ["tipo_tramite"], senal_peligro_actual: false }) };
   const r2 = await manejar(e("tengo un enredo raro con unos papeles", "la2"), { adaptador });
   assert.ok(r2.cuerpo.mensajes.includes(la.PREGUNTA_MUNICIPIO_CONSULTORIO), JSON.stringify(r2.cuerpo.mensajes));
   const r3 = await manejar(e("Kennedy", "la2"), { adaptador });
   assert.match(r3.cuerpo.mensajes[0], /Consultorio jurídico gratuito cerca de ti/);
   la.usarDatos({ rutas: [], consultorios: [] });
+});
+
+test("planes fijos: cada puerta tiene plan, pasan la guardia, ≤700, y se eligen por el relato", async () => {
+  const { planes, planPara, mensajePlan } = await import("./planes.mjs");
+  const { revisarSalida } = await import("./guardia-salida.mjs");
+  const { IDS_PUERTAS } = await import("./puertas.mjs");
+  for (const p of IDS_PUERTAS) assert.ok(planPara(p, ""), `sin plan para ${p}`);
+  for (const p of planes()) {
+    const m = mensajePlan(p);
+    assert.ok(m.length <= 700, p.id);
+    assert.deepEqual(revisarSalida(m, { urgencia: "P3" }).fallas, [], p.id);
+  }
+  assert.equal(planPara("centro_conciliacion", "el papá no me pasa la cuota").id, "conciliacion_alimentos");
+  assert.equal(planPara("centro_conciliacion", "le presté plata y no me paga la deuda").id, "conciliacion_civil");
+  assert.equal(planPara("inspeccion_policia", "mi vecino me amenazó con un machete").id, "inspeccion_amenaza");
+  assert.equal(planPara("inspeccion_policia", "música a todo volumen").id, "inspeccion_ruido");
+  assert.equal(planPara("juez", "mi inquilino no paga").id, "juez_restitucion");
+  // En el servicio: con puerta sale el plan, sin la ley cruda.
+  const { manejar } = await import("../servicio/servidor.mjs");
+  const r = await manejar({ texto: "Mi vecino pone música a todo volumen de madrugada", ubicacion_municipal: null, session_id: "plan1", request_id: "r", autorizacion_datos: false });
+  assert.ok(r.cuerpo.mensajes.some((m) => m.startsWith("Tu plan, paso a paso:")), JSON.stringify(r.cuerpo.mensajes));
 });

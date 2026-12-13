@@ -22,6 +22,7 @@ import { validar } from "../ejemplo/validador.mjs";
 import { armarMensaje, mensajeDespues } from "./mensaje.mjs";
 import { enriquecerConCroma } from "../ejemplo/croma-cache.mjs";
 import { guionPolicia } from "./guion.mjs";
+import { planPara, mensajePlan } from "../ejemplo/planes.mjs";
 import { rutaPara, mensajesRuta, consultorioPara, textoConsultorio, hayConsultorios, PREGUNTA_MUNICIPIO_CONSULTORIO } from "../ejemplo/legalapp.mjs";
 
 const ENTRADA = JSON.parse(readFileSync(new URL("../contratos/entrada.schema.json", import.meta.url), "utf8"));
@@ -86,7 +87,9 @@ export async function manejar(entrada, opts = {}) {
   const m = armarMensaje(decision);
   const despues = mensajeDespues(decision);
   // Ruta de LegalApp tal cual, una vez elegida la puerta (no en emergencias).
-  const literal = decision.puerta && decision.urgencia !== "P0" ? mensajesRuta(rutaPara(decision.puerta, entrada.texto)) : [];
+  // Plan fijo (planes/planes.json) primero; si la puerta no tiene plan, la ruta de LegalApp tal cual.
+  const plan = decision.puerta && decision.urgencia !== "P0" ? mensajePlan(planPara(decision.puerta, entrada.texto)) : null;
+  const literal = plan ? [plan] : decision.puerta && decision.urgencia !== "P0" ? mensajesRuta(rutaPara(decision.puerta, entrada.texto)) : [];
   // Sin certeza: el consultorio jurídico más cercano (si dijo dónde está) o la pregunta.
   let remision = null;
   if (sinCerteza(decision) && hayConsultorios()) {
