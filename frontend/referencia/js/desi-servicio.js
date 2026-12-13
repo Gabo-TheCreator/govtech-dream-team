@@ -282,6 +282,20 @@ var DesiServicio = (function () {
     var mensajes = (cuerpo && cuerpo.mensajes) || [];
     var salida = [];
 
+    // §4: si viene una carta (borrador), va en UNA sola tarjeta (fondo carta, saltos de linea),
+    // sin partirla por parrafos. El intro + botones van en la misma pieza.
+    if (cuerpo && cuerpo.borrador) {
+      var intro = (mensajes[0] || '').split('————————')[0].trim();
+      var acciones = [decision.accion_primaria].concat(decision.acciones_secundarias || []).filter(Boolean);
+      salida.push(respuesta(decision, {
+        texto: intro,
+        accion_primaria: acciones[0] || null,
+        acciones_secundarias: acciones.slice(1),
+        falta_en_contrato: { titulo: intro || 'Tu carta', rol: 'borrador', variante: 'carta', notas: String(cuerpo.borrador).split('\n') }
+      }));
+      return salida;
+    }
+
     mensajes.forEach(function (mensaje, cual) {
       var ps = parrafos(mensaje);
       if (!ps.length) return;
