@@ -1,0 +1,100 @@
+// puertas.test.mjs — las 6 puertas del reto «¿A qué puerta toco?»: conciliación previa,
+// remisión a una persona sin certeza, base legal en una línea y regresión del % sobre el
+// banco (sin red). Corre dentro de: node --test ejemplo/verificar.mjs
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { readFileSync, writeFileSync, mkdtempSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
+import { decidir, PREGUNTA_SEDE } from "./motor-reglas.mjs";
+import { PUERTAS, NORMAS, lineaBase } from "./puertas.mjs";
+import { validar } from "./validador.mjs";
+import { armarMensaje } from "../servicio/mensaje.mjs";
+import { aExtraccion } from "./jev-adapter.mjs";
+import { correr, setDelBanco, respuestasDesdeJuicios, puertaDesdeTexto, leerSet } from "../eval/medir-puertas.mjs";
+
+const ESQUEMA = JSON.parse(readFileSync(new URL("../contratos/respuesta-ui.schema.json", import.meta.url), "utf8"));
+const ext = (tema, extra = {}) => ({ tema_principal: tema, faltantes_decisivos: [], senal_peligro_actual: false, municipio_explicito: null, ...extra });
+
+test("puertas: las 6 tienen norma con enlace del Gestor Normativo y nada inventado en qué llevar", () => {
+  assert.deepEqual(Object.keys(PUERTAS).sort(), ["centro_conciliacion", "comisaria_familia", "conciliador_equidad", "inspeccion_policia", "juez", "juez_paz"]);
+  for (const [id, p] of Object.entries(PUERTAS)) {
+    assert.match(NORMAS[p.norma.clave].url, /^https:\/\/www\.funcionpublica\.gov\.co\/eva\/gestornormativo\/norma\.php\?i=\d+$/, id);
+    if (p.que_llevar.length) assert.ok(p.fuente_que_llevar, `${id}: qué llevar sin fuente`);
+  }
+});
+
+test("conciliación previa: civil y familia van primero a conciliar; con acta, al juez", () => {
+  const civil = decidir(ext("civil_arriendo_deuda", { texto_original: "Le presté plata a un conocido" }));
+  assert.equal(civil.puerta, "centro_conciliacion");
+  assert.equal(civil.base_legal.articulo, "68");
+  assert.match(civil.texto, /juez civil/);
+  const familia = decidir(ext("familia_alimentos"));
+  assert.equal(familia.puerta, "centro_conciliacion");
+  assert.equal(familia.base_legal.articulo, "69");
+  const conActa = decidir(ext("familia_alimentos", { conciliacion_previa: "si" }));
+  assert.equal(conActa.puerta, "juez");
+  assert.match(conActa.texto, /juez de familia/);
+});
+
+test("puertas: violencia a salvo y niñez → comisaría; vecino que quiere acuerdo → conciliador en equidad", () => {
+  assert.equal(decidir(ext("proteccion_violencia_familiar", { seguridad_actual: "desconocido" })).puerta, "comisaria_familia");
+  assert.equal(decidir(ext("proteccion_ninez")).puerta, "comisaria_familia");
+  const acuerdo = decidir(ext("convivencia_ruido_vecinos", { intencion: "acuerdo", temporalidad: "reciente" }));
+  assert.equal(acuerdo.puerta, "conciliador_equidad");
+  assert.ok(acuerdo.acciones_secundarias.some((a) => a.canal.canal_target === "juez_paz"));
+  assert.equal(decidir(ext("convivencia_ruido_vecinos", { municipio_explicito: "Bogotá" })).puerta, "inspeccion_policia");
+});
+
+test("sin certeza: no adivina, pregunta una cosa y ofrece una persona", () => {
+  const d = decidir(ext("desconocido", { faltantes_decisivos: ["tipo_tramite", "municipio"] }));
+  assert.equal(d.puerta, undefined);
+  assert.match(d.texto, /prefiero no adivinar/);
+  assert.ok(d.acciones_secundarias.some((a) => a.tipo === "ofrecer_orientacion_humana"));
+  const fuera = decidir(ext("salud_eps"));
+  assert.ok(fuera.acciones_secundarias.some((a) => a.tipo === "ofrecer_orientacion_humana"));
+});
+
+test("puertas: el municipio ya no frena la orientación; se pregunta después, solo para la sede", () => {
+  const d = decidir(ext("civil_arriendo_deuda", { faltantes_decisivos: ["municipio"] }));
+  assert.equal(d.puerta, "centro_conciliacion");
+  assert.equal(d.pregunta, PREGUNTA_SEDE);
+});
+
+test("puertas: toda decisión con puerta cumple el contrato y el mensaje lleva UNA línea de base con enlace", () => {
+  const casos = [
+    ext("civil_arriendo_deuda"), ext("familia_alimentos", { conciliacion_previa: "si" }), ext("proteccion_ninez"),
+    ext("proteccion_violencia_familiar", { seguridad_actual: "seguro" }), ext("convivencia_ruido_vecinos", { intencion: "acuerdo" }),
+    ext("convivencia_ruido_vecinos", { municipio_explicito: "Bogotá", intentos_previos: "si" }),
+    ext("civil_arriendo_deuda", { texto_original: "Mi arrendador cambió la chapa y no me deja entrar" }),
+  ];
+  for (const e of casos) {
+    const d = decidir(e);
+    assert.deepEqual(validar(d, ESQUEMA, ESQUEMA, "$", []), [], d.ruta_id);
+    const m = armarMensaje(d);
+    assert.equal(m.uso_plantilla, false, `${d.ruta_id}: ${m.fallas.join()}`);
+    assert.equal(m.texto.split("\n").filter((l) => l.startsWith("Base: ")).length, 1, d.ruta_id);
+    assert.ok(m.texto.includes(lineaBase(d.base_legal)), d.ruta_id);
+    assert.doesNotMatch(m.texto, /ARTÍCULO|«/, "sin citas largas");
+  }
+});
+
+test("medición: normaliza la puerta escrita por el jurado y lee CSV", () => {
+  assert.equal(puertaDesdeTexto("Comisaría de Familia"), "comisaria_familia");
+  assert.equal(puertaDesdeTexto("Inspección de Policía"), "inspeccion_policia");
+  assert.equal(puertaDesdeTexto("Conciliador en equidad"), "conciliador_equidad");
+  assert.equal(puertaDesdeTexto("Juez de paz"), "juez_paz");
+  assert.equal(puertaDesdeTexto("Centro de conciliación"), "centro_conciliacion");
+  assert.equal(puertaDesdeTexto("Juez civil municipal"), "juez");
+  const dir = mkdtempSync(join(tmpdir(), "set-"));
+  writeFileSync(join(dir, "s.csv"), 'id,relato,autoridad competente\n1,"Mi vecino, el de arriba, hace ruido",Inspección de Policía\n');
+  assert.deepEqual(leerSet(join(dir, "s.csv")), [{ id: "1", relato: "Mi vecino, el de arriba, hace ruido", aceptadas: ["inspeccion_policia"] }]);
+});
+
+test("regresión: % de puerta correcta sobre el banco propio (sin red) no baja de 80 %", async () => {
+  const casos = setDelBanco();
+  const filas = await correr(casos, (c) => ({ extraer: async ({ texto }) => aExtraccion(respuestasDesdeJuicios(c.juicios ?? {}), texto, 0.7) }));
+  const ok = filas.filter((f) => f.estado === "ok").length;
+  assert.equal(filas.filter((f) => f.estado === "error").length <= 2, true);
+  assert.ok(ok / filas.length >= 0.8, `${ok}/${filas.length}`);
+});

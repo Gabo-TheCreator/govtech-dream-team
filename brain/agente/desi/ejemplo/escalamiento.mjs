@@ -29,3 +29,19 @@ export function combinarIntentos(delModelo, local) {
   if (delModelo === "no") return "no";
   return "desconocido";
 }
+
+// Conciliación previa (Ley 2220 de 2022, arts. 68 a 70): antes de ir al juez en asuntos
+// civiles y de familia hay que intentar conciliar. Si la persona dice que ya concilió
+// (acta, constancia o audiencia sin acuerdo), la puerta siguiente es el juez.
+const YA_CONCILIO = [
+  /\b(?:acta|constancia) de (?:no acuerdo|conciliacion|imposibilidad)\b/,
+  /\b(?:firmamos|firme|tenemos|tengo) (?:un |el )?acta\b/,
+  /\b(?:ya )?(?:fuimos|fui) a (?:una |la )?(?:audiencia de )?conciliacion\b[^.]{0,40}\b(?:no|sin)\b/,
+  /\b(?:ya )?(?:intentamos|intente) conciliar\b/,
+  /\bno (?:hubo|llegamos a(?:l| un| ningun)?) acuerdo en la conciliacion\b/,
+];
+/** "si" | "desconocido" (nunca afirma "no" por ausencia). */
+export function detectarConciliacionPrevia(texto) {
+  const t = normalizar(texto ?? "");
+  return YA_CONCILIO.some((re) => re.test(t)) ? "si" : "desconocido";
+}

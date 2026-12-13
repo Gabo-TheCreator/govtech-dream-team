@@ -104,6 +104,35 @@
         "atencion_en_linea": { "$ref": "#/$defs/atributo_evidenciado" }
       }
     },
+    "puerta": {
+      "description": "Una de las 6 puertas del reto (MinJusticia). null si el caso no es de esas puertas o no hay certeza.",
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "enum": ["comisaria_familia", "inspeccion_policia", "centro_conciliacion", "conciliador_equidad", "juez_paz", "juez"] }
+      ]
+    },
+    "por_que": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "Una línea: por qué le toca esa puerta. Lenguaje claro, sin asesoría jurídica."
+    },
+    "base_legal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["norma", "url"],
+      "description": "La norma en que se basa la puerta. Se muestra en UNA línea corta con enlace, sin citas largas.",
+      "properties": {
+        "norma": { "type": "string", "maxLength": 80 },
+        "articulo": { "type": ["string", "null"], "maxLength": 20 },
+        "url": { "type": "string", "format": "uri", "maxLength": 500 }
+      }
+    },
+    "que_llevar": {
+      "type": "array",
+      "maxItems": 8,
+      "items": { "type": "string", "maxLength": 120 },
+      "description": "Documentos a llevar, solo si vienen de una fuente oficial. Vacío si no hay fuente: Desi no inventa la lista."
+    },
     "aviso_riesgo_primero": {
       "type": "boolean",
       "default": false,

@@ -4,6 +4,9 @@
 // nunca del modelo. El texto pasa por la guardia de salida; si falla, plantilla fija.
 
 import { revisarSalida } from "../ejemplo/guardia-salida.mjs";
+import { lineaBase, lineaQueLlevar, frasePuerta } from "../ejemplo/puertas.mjs";
+
+const nombreEnTexto = (id) => (frasePuerta(id) ?? "\u0000").replace(/^(?:la|un|el) /, "").toLowerCase();
 
 const PIE = "Desenredo te orienta. No es asesoría jurídica ni radica por ti.";
 
@@ -21,7 +24,7 @@ function lineaCanal(accion) {
 export function lineasSecundarias(decision) {
   if (decision.urgencia === "P0") return [];
   return (decision.acciones_secundarias ?? [])
-    .filter((a) => a.tipo === "reportar_en_curso" || (a.tipo === "orientar_sede" && a.canal?.modo_accion !== "llamada_voluntaria"))
+    .filter((a) => a.tipo === "reportar_en_curso" || a.tipo === "ofrecer_orientacion_humana" || (a.tipo === "orientar_sede" && a.canal?.modo_accion !== "llamada_voluntaria"))
     .map(lineaCanal)
     .filter(Boolean);
 }
@@ -30,6 +33,7 @@ export function lineasSecundarias(decision) {
 export function permitidosDe(decision) {
   const acciones = [decision.accion_primaria, ...(decision.acciones_secundarias ?? [])].filter(Boolean);
   const urls = new Set((decision.fuentes ?? []).map((f) => f.url));
+  if (decision.base_legal?.url) urls.add(decision.base_legal.url);
   const numeros = new Set();
   for (const a of acciones) {
     const t = a.canal?.canal_target ?? "";
@@ -51,23 +55,39 @@ export function plantillaFija(decision) {
  * @returns {{ texto: string, uso_plantilla: boolean, fallas: string[] }}
  */
 export function armarMensaje(decision) {
-  const partes = [decision.texto];
   const canal = lineaCanal(decision.accion_primaria);
-  if (canal) partes.push(canal);
-  for (const a of lineasSecundarias(decision)) partes.push(a);
-  const fuente = decision.fuentes?.[0]?.url;
-  if (fuente && !partes.some((p) => p.includes(fuente))) partes.push(`Fuente: ${fuente}`);
+  const nucleo = [decision.texto, canal];
+  const secundarias = lineasSecundarias(decision);
+  // Puerta del reto: por qué (una línea), qué llevar (solo con fuente) y la base legal en
+  // UNA línea discreta con enlace, sin citas largas. P0 no lleva nada de esto.
+  const p0 = decision.urgencia === "P0";
+  // El por qué se omite si el texto ya nombra la puerta y su razón (ahorra caracteres).
+  const yaExplica = decision.puerta && decision.texto?.toLowerCase().includes(nombreEnTexto(decision.puerta));
+  const porQue = p0 || yaExplica ? null : decision.por_que ?? null;
+  const llevar = p0 ? null : lineaQueLlevar(decision.que_llevar);
+  const base = p0 ? null : lineaBase(decision.base_legal);
+  const url0 = decision.fuentes?.[0]?.url;
+  const fuente = url0 && url0 !== decision.base_legal?.url && url0 !== decision.accion_primaria?.canal?.canal_target ? `Fuente: ${url0}` : null;
   // La pregunta (el siguiente paso que se ofrece) va al final, justo antes del pie.
-  const pie = [decision.pregunta, decision.urgencia !== "P0" ? PIE : null].filter(Boolean);
+  const pie = [decision.pregunta, p0 ? null : PIE];
   const ctx = { ...permitidosDe(decision), urgencia: decision.urgencia };
 
-  // Primero con los datos del caché de Croma (contacto y norma); si no cabe o la guardia
-  // los rechaza, sin ellos; y si aun así falla, la plantilla fija.
+  // De más completo a más corto, hasta que quepa y pase la guardia. La base legal y el
+  // qué llevar se sueltan de últimos; si nada pasa, plantilla fija.
   const extras = lineasCroma(decision);
-  const intentos = extras.length ? [[...partes, ...extras, ...pie], [...partes, ...pie]] : [[...partes, ...pie]];
+  const intentos = [
+    [...nucleo, ...secundarias, porQue, llevar, fuente, ...extras, base, ...pie],
+    [...nucleo, ...secundarias, porQue, llevar, fuente, base, ...pie],
+    [...nucleo, porQue, llevar, base, ...pie],
+    [...nucleo, llevar, base, ...pie],
+    [...nucleo, ...pie],
+  ];
   let fallas = [];
+  const vistos = new Set();
   for (const p of intentos) {
     const texto = p.filter(Boolean).join("\n\n");
+    if (vistos.has(texto)) continue;
+    vistos.add(texto);
     const r = revisarSalida(texto, ctx);
     if (r.ok) return { texto, uso_plantilla: false, fallas: [] };
     fallas = r.fallas;
@@ -81,7 +101,7 @@ export function lineasCroma(decision) {
   const out = [];
   const contacto = (decision.acciones_secundarias ?? []).find((a) => a.tipo === "orientar_sede" && a.canal?.modo_accion === "llamada_voluntaria");
   if (contacto) out.push(`Contacto oficial: ${(contacto.canal.etiqueta ?? "").replace(/\s*\(tel[eé]fono oficial, SIGEP\)$/, "")}, tel. ${contacto.canal.canal_target}`);
-  const norma = (decision.fuentes ?? []).slice(1).find((f) => /Gestor Normativo/.test(f.organismo ?? ""));
+  const norma = decision.base_legal ? null : (decision.fuentes ?? []).slice(1).find((f) => /Gestor Normativo/.test(f.organismo ?? ""));
   if (norma) out.push(`Norma: ${norma.servicio ?? "ver texto oficial"}: ${norma.url}`);
   return out;
 }

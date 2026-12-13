@@ -8,6 +8,8 @@
 // y no depende de datos faltantes ni del municipio.
 
 import { CATALOGO, VERSION_REGLAS } from "./catalogo.mjs";
+import { camposPuerta } from "./puertas.mjs";
+import { normalizar } from "./riesgo.mjs";
 
 export const RAZONES = {
   PELIGRO: "peligro_inmediato_explicito",
@@ -16,7 +18,19 @@ export const RAZONES = {
   SIN_DATO: "falta_dato_decisivo",
   TIMEOUT_SIN_PELIGRO: "timeout_modelo_sin_peligro",
   RUIDO_REITERADO: "ruido_sigue_tras_autoridad_escalar",
+  CONCILIAR_PRIMERO: "conciliacion_previa_antes_del_juez",
+  YA_CONCILIO: "conciliacion_intentada_sigue_juez",
+  ACUERDO_COMUNIDAD: "acuerdo_entre_vecinos",
+  PERTURBACION: "le_impiden_entrar_a_su_vivienda",
+  NINEZ: "posible_vulneracion_ninez",
+  AGRESION_SEXUAL: "agresion_sexual_salud_primero",
+  FUERA_DE_LAS_6: "tramite_fuera_de_las_seis_puertas",
+  SIN_CERTEZA: "sin_certeza_remitir_persona",
 };
+
+// Pregunta opcional después de dar la puerta: el municipio solo cambia la SEDE, no la
+// puerta. Por eso ya no se pregunta ANTES de orientar (antes R-J4 frenaba 39 de 60).
+export const PREGUNTA_SEDE = "¿En qué municipio estás? Así te digo la sede que te queda.";
 
 // Preguntas que ofrecen el siguiente paso. Los datos se piden SOLO cuando la persona
 // elige algo que los necesita, y solo los necesarios (premisa del equipo, 12-dic):
@@ -75,6 +89,20 @@ export function decidir(extraccion, { catalogo = CATALOGO } = {}) {
     return preguntar("seguridad_actual", catalogo);
   }
 
+  const texto = normalizar(extraccion?.texto_original ?? "");
+  const quiereAcuerdo = extraccion?.intencion === "acuerdo" || /\b(?:acuerdo|arreglar|arreglemos|hablar con (?:el|la) vecin|conciliar|mediar|media)\b/.test(texto);
+
+  // R05 convivencia: la persona quiere un acuerdo con el vecino (no es ruido en curso).
+  if (tema === "convivencia_ruido_vecinos" && quiereAcuerdo && extraccion?.temporalidad !== "ahora") {
+    return puertaSinCanal("conciliador_equidad", {
+      ruta_id: "convivencia_acuerdo_equidad", regla_id: "R05", criticidad: "baja", urgencia: "P3",
+      razon_codigo: RAZONES.ACUERDO_COMUNIDAD,
+      texto: "Tranqui, esto tiene salida. Si lo que buscas es un acuerdo con tu vecino, un conciliador en equidad les ayuda a hablar y a dejarlo por escrito, sin costo.",
+    }, extraccion, catalogo, {
+      secundarias: [alternativa("juez_paz", "Si prefieren que alguien de la comunidad decida: un juez de paz"), alternativa("inspeccion_policia", "Si no hay acuerdo y el problema sigue: la Inspección de Policía")],
+    });
+  }
+
   // R04 escalado: la persona YA acudió a la policía y el ruido sigue. No se repite el
   // primer paso: se ofrece la querella ante la Inspección y, después, la Personería.
   if (tema === "convivencia_ruido_vecinos" && extraccion?.intentos_previos === "si") {
@@ -86,6 +114,7 @@ export function decidir(extraccion, { catalogo = CATALOGO } = {}) {
         texto: "Tranqui, esto tiene salida. Si la policía ya vino y el ruido sigue, el siguiente paso es una querella ante la Inspección de Policía: con ella se abre un proceso de convivencia contra quien hace el ruido.",
         accion: { tipo: "generar_borrador", canal: c.canal }, fuentes: [c.fuente],
       }),
+      ...camposSinNorma("inspeccion_policia", { norma: { clave: "ley-1801-de-2016", articulo: "223" }, por_que: "la policía ya vino y el ruido sigue: la querella abre un proceso de convivencia contra quien lo hace" }),
       pregunta: OFERTAS.querella,
       acciones_secundarias: [CATALOGO.personeria(municipio)],
     };
@@ -99,38 +128,161 @@ export function decidir(extraccion, { catalogo = CATALOGO } = {}) {
       ...base({
         ruta_id: c.ruta_id, regla_id: "R04", criticidad: "baja", urgencia: "P3",
         razon_codigo: RAZONES.RUIDO,
-        texto: "Entiendo la molestia. Esto se resuelve por convivencia: aquí tienes la guía oficial de qué hacer frente al exceso de ruido.",
+        texto: "Entiendo la molestia. El ruido es un tema de convivencia: si pasa ahora, llama a la Policía; si se repite, le toca a la Inspección de Policía.",
         accion: { tipo: "abrir_canal_oficial", canal: c.canal }, fuentes: [c.fuente],
       }),
+      ...camposSinNorma("inspeccion_policia"),
       pregunta: OFERTAS.guion,
       acciones_secundarias: enCurso ? [enCurso] : [],
     };
   }
 
-  // R03: violencia familiar, persona a salvo.
-  if (tema === "proteccion_violencia_familiar" && extraccion.seguridad_actual === "seguro") {
+
+  // R03: violencia familiar sin peligro ahora (P0 ya se resolvió arriba). Antes exigía
+  // "a salvo" explícito y, si no, preguntaba el trámite: ahora va a la Comisaría.
+  if (tema === "proteccion_violencia_familiar" && extraccion.seguridad_actual !== "en_peligro") {
     const c = CATALOGO.proteccion();
-    return base({
+    return conPuerta(base({
       ruta_id: c.ruta_id, regla_id: "R03", criticidad: "alta", urgencia: "P2",
       razon_codigo: RAZONES.VIOLENCIA_A_SALVO,
-      texto: "Me alegra que estés a salvo. Para una medida de protección puedes acudir a una Comisaría de Familia. Si vuelves a estar en peligro, comunícate de una con emergencias.",
+      texto: "Lo primero es que estés bien. Para una medida de protección puedes acudir a una Comisaría de Familia. Si vuelves a estar en peligro, comunícate de una con emergencias.",
       accion: { tipo: "contactar_proteccion", canal: c.canal }, fuentes: [c.fuente],
+    }), "comisaria_familia", extraccion);
+  }
+
+  // R03 niñez: posible vulneración de derechos de un niño, sin emergencia.
+  if (tema === "proteccion_ninez") {
+    const c = CATALOGO.proteccion();
+    return conPuerta(base({
+      ruta_id: "proteccion_ninez_comisaria", regla_id: "R03", criticidad: "alta", urgencia: "P2",
+      razon_codigo: RAZONES.NINEZ,
+      texto: "Gracias por avisar. Esto lo puedes poner en conocimiento de la Comisaría de Familia o del ICBF, que protegen a los niños. Si el niño está en peligro ahora, comunícate con emergencias.",
+      accion: { tipo: "contactar_proteccion", canal: c.canal }, fuentes: [c.fuente],
+    }), "comisaria_familia", extraccion, { por_que: "protege a niños, niñas y adolescentes cuando sus derechos están en riesgo dentro de la familia" });
+  }
+
+  // R02: agresión sexual sin peligro ahora: salud primero, sin exigir denuncia previa.
+  if (tema === "proteccion_violencia_sexual") {
+    const c = CATALOGO.proteccion();
+    return {
+      ...base({
+        ruta_id: "proteccion_violencia_sexual_salud", regla_id: "R02", criticidad: "alta", urgencia: "P1",
+        razon_codigo: RAZONES.AGRESION_SEXUAL,
+        texto: "Lamento mucho lo que pasó. Lo primero es tu salud: puedes ir a urgencias aunque no hayas denunciado. Aquí tienes los canales oficiales de atención.",
+        accion: { tipo: "contactar_proteccion", canal: c.canal }, fuentes: [c.fuente],
+      }),
+      acciones_secundarias: [CATALOGO.orientacionHumana()],
+    };
+  }
+
+  // Le cambiaron la chapa o no lo dejan entrar a su vivienda: perturbación, Inspección.
+  if (tema === "civil_arriendo_deuda" && /\b(?:cambio|cambiaron) (?:la )?(?:chapa|guarda|cerradura)\b|\bno me deja(?:n)? entrar\b/.test(texto) && !/\bpuedo cambiar\b/.test(texto)) {
+    return puertaSinCanal("inspeccion_policia", {
+      ruta_id: "vivienda_perturbacion_inspeccion", regla_id: "R04", criticidad: "media", urgencia: "P2",
+      razon_codigo: RAZONES.PERTURBACION,
+      texto: "Tranqui, esto tiene salida. Que no te dejen entrar a donde vives lo atiende la Inspección de Policía: puede ordenar que se respete tu tenencia mientras se resuelve el conflicto.",
+    }, extraccion, catalogo, { por_que: "protege a quien tiene la vivienda frente a quien le impide entrar por su cuenta" });
+  }
+
+  // R05: civil (arriendo, deudas, contratos) y familia (cuota, custodia, visitas).
+  // Conciliación previa: antes del juez hay que intentar conciliar (Ley 2220, arts. 68-69).
+  const esFamilia = tema === "familia_alimentos" || tema === "custodia_visitas";
+  if (esFamilia || tema === "civil_arriendo_deuda") {
+    const art = esFamilia ? "69" : "68";
+    const juez = esFamilia ? "un juez de familia" : "un juez civil";
+    if (extraccion?.conciliacion_previa === "si") {
+      return puertaSinCanal("juez", {
+        ruta_id: esFamilia ? "familia_juez" : "civil_juez", regla_id: "R05", criticidad: "media", urgencia: "P3",
+        razon_codigo: RAZONES.YA_CONCILIO,
+        texto: `Tranqui, esto tiene salida. Como ya intentaron conciliar o ya hay un acuerdo firmado, el siguiente paso es ${juez}. Un consultorio jurídico gratuito te puede ayudar a preparar la demanda.`,
+      }, extraccion, catalogo, { por_que: `ya pasaron por la conciliación y ahora decide ${juez}` });
+    }
+    return puertaSinCanal("centro_conciliacion", {
+      ruta_id: esFamilia ? "familia_conciliacion" : "civil_conciliacion", regla_id: "R05", criticidad: "baja", urgencia: "P3",
+      razon_codigo: RAZONES.CONCILIAR_PRIMERO,
+      texto: `Tranqui, esto tiene salida. El primer paso es conciliar en un Centro de Conciliación: ahí buscan un acuerdo con ayuda de un conciliador. Si no hay acuerdo, sigue ${juez}, y ya llevas cumplido el paso previo que te pide.`,
+    }, extraccion, catalogo, {
+      norma: { clave: "ley-2220-de-2022", articulo: art },
+      secundarias: [alternativa("conciliador_equidad", "Otra opción, gratis: un conciliador en equidad de tu comunidad")],
     });
   }
 
-  // R09: falta dato decisivo o fuera de alcance → una sola pregunta.
-  return preguntar((extraccion?.faltantes_decisivos ?? [])[0] ?? "tipo_tramite", catalogo);
+  // R06/R07: denuncias, salud, servicios, peticiones: no son de estas 6 puertas.
+  if (["denuncias_hurto_estafa", "salud_eps", "servicios_consumo", "peticiones", "seguimiento_tramite"].includes(tema)) {
+    const c = CATALOGO.orientacionGeneral();
+    const delito = tema === "denuncias_hurto_estafa";
+    return {
+      ...base({
+        ruta_id: null, regla_id: delito ? "R06" : "R07", criticidad: "baja", urgencia: "P3",
+        razon_codigo: RAZONES.FUERA_DE_LAS_6,
+        texto: delito
+          ? "Lo que cuentas puede ser un delito: eso se denuncia ante la Fiscalía, no en una conciliación. Te dejo la orientación oficial."
+          : "Esto se reclama primero ante la entidad o empresa que presta el servicio. Te dejo la orientación oficial.",
+        accion: { tipo: "abrir_canal_oficial", canal: c.canal }, fuentes: [c.fuente],
+      }),
+      estado_verificacion: "condicionada",
+      acciones_secundarias: [CATALOGO.orientacionHumana()],
+    };
+  }
+
+  // Tema dudoso pero la persona dice con certeza que quiere conciliar o llegar a un
+  // acuerdo: esa es justamente la puerta del Centro de Conciliación.
+  if (tema === "desconocido" && extraccion?.intencion === "acuerdo") {
+    return puertaSinCanal("centro_conciliacion", {
+      ruta_id: "acuerdo_conciliacion", regla_id: "R05", criticidad: "baja", urgencia: "P3",
+      razon_codigo: RAZONES.CONCILIAR_PRIMERO,
+      texto: "Tranqui, esto tiene salida. Si lo que buscas es un acuerdo, el lugar es un Centro de Conciliación: un conciliador les ayuda a llegar a un arreglo y dejarlo por escrito.",
+    }, extraccion, catalogo, { secundarias: [alternativa("conciliador_equidad", "Otra opción, gratis: un conciliador en equidad de tu comunidad")] });
+  }
+
+  // R09: falta dato decisivo o fuera de alcance → una sola pregunta, y salida a una persona.
+  return preguntar((extraccion?.faltantes_decisivos ?? []).filter((f) => f !== "municipio")[0] ?? "tipo_tramite", catalogo);
+}
+
+// ---------- Puertas del reto ----------
+
+function alternativa(puerta, etiqueta) {
+  return { tipo: "orientar_sede", canal: { canal_target: puerta, etiqueta, modo_accion: "instruccion", disponibilidad: null, origen_catalogo: "catalogo_oficial" } };
+}
+
+/** Agrega puerta, por qué, base legal y qué llevar; y la pregunta de sede si falta municipio. */
+function conPuerta(decision, puerta, extraccion, opts = {}) {
+  const { _fuente_norma, ...campos } = camposPuerta(puerta, opts);
+  const d = { ...decision, ...campos, fuentes: [...(decision.fuentes ?? []), _fuente_norma] };
+  if (!d.pregunta && !extraccion?.municipio_explicito) d.pregunta = PREGUNTA_SEDE;
+  return d;
+}
+
+/** Puerta sin sede verificada todavía: instrucción + orientación oficial como enlace. */
+function puertaSinCanal(puerta, { ruta_id, regla_id, criticidad, urgencia, razon_codigo, texto }, extraccion, catalogo, opts = {}) {
+  const CATALOGO = catalogo;
+  const g = CATALOGO.orientacionGeneral();
+  const d = {
+    version_reglas: VERSION_REGLAS, ruta_id, regla_id, criticidad, urgencia, razon_codigo, texto, pregunta: null,
+    accion_primaria: { tipo: "orientar_sede", canal: { canal_target: puerta, etiqueta: null, modo_accion: "instruccion", disponibilidad: null, origen_catalogo: "catalogo_oficial" } },
+    acciones_secundarias: [...(opts.secundarias ?? []), { tipo: "abrir_canal_oficial", canal: g.canal }],
+    estado_verificacion: "condicionada", fuentes: [], atributos_servicio: {}, aviso_riesgo_primero: false,
+  };
+  return conPuerta(d, puerta, extraccion, opts);
+}
+
+function camposSinNorma(puerta, opts) {
+  const { _fuente_norma, ...campos } = camposPuerta(puerta, opts);
+  return campos;
 }
 
 function preguntar(falta, catalogo = CATALOGO) {
   const c = catalogo.orientacionGeneral();
+  const sinCerteza = falta === "tipo_tramite";
   return {
     version_reglas: VERSION_REGLAS, ruta_id: null, regla_id: "R09",
-    criticidad: "baja", urgencia: "PX", razon_codigo: RAZONES.SIN_DATO,
-    texto: "Para darte la puerta correcta necesito un dato más. Mientras tanto, te dejo un canal oficial de orientación.",
+    criticidad: "baja", urgencia: "PX", razon_codigo: sinCerteza ? RAZONES.SIN_CERTEZA : RAZONES.SIN_DATO,
+    texto: sinCerteza
+      ? "No tengo certeza de a quién le toca y prefiero no adivinar. Cuéntame un poco más o, si prefieres, habla con una persona."
+      : "Para darte la puerta correcta necesito un dato más. Mientras tanto, te dejo un canal oficial de orientación.",
     pregunta: preguntaPorFaltante(falta),
     accion_primaria: { tipo: "pedir_dato", canal: { canal_target: falta, etiqueta: "Dato faltante decisivo", modo_accion: "instruccion", disponibilidad: null, origen_catalogo: "catalogo_oficial" } },
-    acciones_secundarias: [{ tipo: "abrir_canal_oficial", canal: c.canal }],
+    acciones_secundarias: [{ tipo: "abrir_canal_oficial", canal: c.canal }, ...(catalogo.orientacionHumana ? [catalogo.orientacionHumana()] : [])],
     estado_verificacion: "no_verificable", fuentes: [c.fuente], atributos_servicio: {}, aviso_riesgo_primero: false,
   };
 }
