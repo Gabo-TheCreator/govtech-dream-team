@@ -39,6 +39,17 @@ export function adaptadorPorDefecto() {
   return crearAdaptadorMock();
 }
 
+// Respaldo: si el primero falla (clave mala, red, 5xx), se prueba el siguiente con clave.
+// Nunca se devuelve un 500 por culpa del modelo: si todos fallan, se orienta sin inventar.
+function adaptadoresDeRespaldo() {
+  if (!DESI_ENABLED) return [];
+  const l = [];
+  if (process.env.TYPESAFE_API_KEY) l.push(crearAdaptadorJev);
+  if (process.env.OPENAI_API_KEY) l.push(crearAdaptadorOpenAI);
+  if (process.env.GEMINI_API_KEY) l.push(crearAdaptadorGemini);
+  return l.slice(1).map((f) => f());
+}
+
 const DESI_ENABLED = (process.env.DESI_ENABLED ?? "false") === "true";
 
 // Heurística LOCAL de peligro inmediato: no sustituye al modelo, pero garantiza
@@ -96,9 +107,14 @@ export async function procesar(entrada, opts = {}) {
   try {
     extraccion = await adaptador.extraer({ texto: entrada.texto, signalTimeoutMs: timeoutMs });
   } catch (e) {
-    // Timeout o salida inválida del modelo -> fallback sin inventar.
-    if (e instanceof TimeoutError || e?.code === "extraccion_invalida") return fallbackTimeout();
-    throw e;
+    // Solo el código del error, nunca el mensaje (puede traer eco del relato).
+    console.error(JSON.stringify({ evento: "desi_modelo_error", adaptador: adaptador.nombre ?? null, code: e?.code ?? e?.name ?? "desconocido", status: e?.status ?? null }));
+    for (const otro of opts.adaptador ? [] : adaptadoresDeRespaldo()) {
+      try { extraccion = await otro.extraer({ texto: entrada.texto, signalTimeoutMs: timeoutMs }); break; }
+      catch (e2) { console.error(JSON.stringify({ evento: "desi_modelo_error", adaptador: otro.nombre ?? null, code: e2?.code ?? e2?.name ?? "desconocido", status: e2?.status ?? null })); }
+    }
+    // Timeout, salida inválida, clave mala o red caída -> orientar sin inventar (nunca 500).
+    if (!extraccion) return fallbackTimeout();
   }
 
   // 2b) Intento previo ante la autoridad: modelo + detector local (basta con uno).
