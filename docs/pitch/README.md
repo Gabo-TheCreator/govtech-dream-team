@@ -2,6 +2,7 @@
 
 Es un deck de negocio: cuenta el problema, la solución, para quién es y el modelo. No trae métricas de ingeniería. Sirve de base para el video de la entrega (máximo dos minutos).
 
+- **[`2026-12-13_103605_desenredo-deck-v5.pptx`](2026-12-13_103605_desenredo-deck-v5.pptx)** — **el archivo para seguir editando.** Se abre en PowerPoint y en Keynote, o se sube a Google Slides (Archivo → Importar diapositivas). Todos los textos y las cifras son cajas de texto normales; las barras de colores son formas; el logo, el nudo y la pantalla del celular son imágenes. El guion de cada lámina está en las notas del orador. Tipografía: Arial, para que se vea igual en cualquier computador.
 - **[`2026-12-13_103605_desenredo-deck-v5.pdf`](2026-12-13_103605_desenredo-deck-v5.pdf)** — el deck en PDF, para leer o enviar.
 - **[`2026-12-13_103605_desenredo-deck-v5.html`](2026-12-13_103605_desenredo-deck-v5.html)** — el deck para presentar. Se abre con doble clic; flechas para pasar, G muestra el guion, H deja la pantalla limpia para grabar; tiene modo día y noche.
 - **[`2026-12-13_103605_desenredo-guion-v5.md`](2026-12-13_103605_desenredo-guion-v5.md)** — lo que se dice en cada lámina, con palabras y segundos. Son 291 palabras, cerca de 1:56.
