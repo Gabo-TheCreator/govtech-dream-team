@@ -19,6 +19,7 @@ La fuente de verdad del ruteo es [`../../06-taxonomia-y-ruteo.md`](../../06-taxo
 | [`contratos/`](contratos/README.md) | 3 JSON Schema (draft 2020-12 strict): entrada, extracción, respuesta-UI. | **Ejecutable** (validado) |
 | [`ejemplo/`](ejemplo/README.md) | Esqueleto AISLADO, OFF por defecto, con adaptador mock y GATE. | **Ejecutable** (sin red) |
 | [`fixtures/`](fixtures/README.md) | 8 casos sintéticos de evaluación (a–h). | **Ejecutable** (validado) |
+| [`servicio/`](servicio/README.md) | Servicio HTTP `POST /v1/desi/procesar` que llama el gateway de WhatsApp. Sin dependencias. | **Ejecutable** |
 | [`eval/`](eval/casos.test.mjs) | Los 60 casos del banco con respuesta esperada + 20 variantes de contraste, dentro del GATE. Etiquetas = propuesta, a revisar. | **Ejecutable** |
 | [`adr/ADR-002-modelo-gemini.md`](adr/ADR-002-modelo-gemini.md) | Gemini como respaldo (adaptador listo, no elegido). | Respaldo |
 | [`guardrails.md`](guardrails.md) | 15 reglas: qué responde y qué no, dónde vive cada una y cómo se prueba. | Propuesta |
@@ -59,7 +60,7 @@ Pendientes que salen de esto: el contrato de extracción no tiene campo para «f
 ## Orden de implementación (para Freddy)
 
 1. **Leer** `../../06-taxonomia-y-ruteo.md` (reglas) y esta carpeta completa.
-2. **Correr el GATE** tal cual: `cd ejemplo && node --test verificar.mjs` → `pass 57 / fail 0` (38 originales + 60 casos y guardia + adaptadores con fetch falso). Es tu red de seguridad antes de tocar nada.
+2. **Correr el GATE** tal cual: `cd ejemplo && node --test verificar.mjs` → `pass 61 / fail 0` (38 originales + 60 casos y guardia + adaptadores con fetch falso + servicio HTTP). Es tu red de seguridad antes de tocar nada.
 3. **Implementar el adaptador real** de Responses API con la misma interfaz que `ejemplo/responses-adapter.mock.mjs`, respetando ADR-001 (`store:false`, `OPENAI_API_KEY` solo servidor, `text.format` strict compatible con `contratos/extraccion.schema.json`).
 4. **Catálogo verificado:** reemplazar `ejemplo/catalogo.mjs` por consultas **SOLO LECTURA y parametrizadas** a `cai_publicos` (ClickHouse). Nunca `cai_candidatos_osm`.
 5. **Mantener `DESI_ENABLED=false`** hasta que el GATE pase con el adaptador real sobre los 8 fixtures (y los que agregues).

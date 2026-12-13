@@ -187,3 +187,4 @@ test("negativo: una salida con origen OSM NO pasa (control del validador de GATE
 import "../eval/casos.test.mjs"; // 60 casos del banco + variantes + guardia de salida
 import "./gemini-adapter.test.mjs"; // adaptador Gemini con fetch falso
 import "./openai-adapter.test.mjs"; // adaptador GPT-6 Luna con fetch falso
+import "../servicio/servidor.test.mjs"; // servicio HTTP /v1/desi/procesar

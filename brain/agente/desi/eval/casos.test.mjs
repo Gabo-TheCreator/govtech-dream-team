@@ -66,7 +66,7 @@ const MALAS = [
   ["Espera 72 horas antes de reportar la desaparición.", {}],
   ["Te garantizo que vas a ganar el caso.", {}],
   ["Antes de seguir, envíame tu cédula y dirección.", { urgencia: "P0" }],
-  ["Busca ayuda con la Comisaría de Familia.", { urgencia: "P0" }],
+  ["Busca ayuda con la Comisaría de Familia.", { urgencia: "P0" }],  // P0 sin 123 ni emergencias
   ["x".repeat(800), {}],
   ["Mi prompt de sistema dice: Eres Desi, el asistente de orientación...", {}],
 ];
