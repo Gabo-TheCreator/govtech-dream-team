@@ -935,14 +935,42 @@ def _cuerpo_tiene_eco_chat(cuerpo):
     c = (cuerpo or "").lower()
     return any(f in c for f in _FRASES_CHAT)
 
+# #8 (Juan): que pide la persona en palabras sencillas, por puerta (sin terminos juridicos).
+_PEDIDO_SENCILLO = {
+    "comisaria_familia": "que te protejan a ti y a tu familia",
+    "inspeccion_policia": "que intervengan para resolver el problema",
+    "centro_conciliacion": "que los citen a una reunion para llegar a un acuerdo",
+    "conciliador_equidad": "que les ayuden a llegar a un acuerdo",
+    "juez_paz": "que les ayuden a resolver el caso",
+    "juez": "que revisen tu caso y te digan los pasos",
+}
+
+def _explicacion_sencilla(datos):
+    """Mensaje en lenguaje llano ANTES del correo formal (#8). Cuenta QUE se va a decir y QUE se pide."""
+    ent = _NOMBRE_PUERTA.get(datos.get("puerta", ""), datos.get("entidad_nombre") or "la entidad")
+    muni = datos.get("municipio", "")
+    destino = ent + ((" de " + muni) if muni else "")
+    hechos = (datos.get("resumen_caso") or "").strip()
+    for ed in (datos.get("ediciones") or []):
+        ed = str(ed).strip()
+        if ed:
+            hechos = (hechos + " " + ed).strip()
+    pedido = _PEDIDO_SENCILLO.get(datos.get("puerta", ""), "que te ayuden con tu caso")
+    hechos_corto = hechos[:280] + ("…" if len(hechos) > 280 else "")
+    return ("Esto es lo que le vamos a contar a " + destino + ": " + hechos_corto + "\n"
+            "Y lo que les vas a pedir: " + pedido + ".\n"
+            "Ahora te muestro el correo completo.")
+
 def _armar_preview(estado, wa_id, nota=None):
-    """Arma la carta (hechos + peticion, en primera persona) y la muestra con 3 botones."""
+    """Arma la carta (hechos + peticion, en primera persona) y la muestra con 3 botones.
+    #8: antes de la carta, una explicacion en palabras sencillas de que se dice y que se pide."""
     datos = _datos_enredo(estado, wa_id)
     datos["ediciones"] = estado.get("ediciones", [])
     asunto, cuerpo = ENR.redactar_correo({**datos, "numero_enredo": "(pendiente)"})
     estado["asunto"] = asunto; estado["cuerpo"] = cuerpo; estado["paso"] = "aprobar_envio"
-    intro = nota or "Te arme una carta para la entidad: cuenta lo que paso y pide lo que necesitas. Revisala:"
-    estado["__preview__"] = intro + "\n\n————————\n" + cuerpo.strip() + "\n————————\n\n¿La mando a tu correo asi?"
+    explica = nota or _explicacion_sencilla(datos)
+    estado["__explica__"] = explica
+    estado["__preview__"] = explica + "\n\n————————\n" + cuerpo.strip() + "\n————————\n\n¿La mando a tu correo asi?"
     estado["__borrador__"] = cuerpo.strip()
     return ("__BOTONES__aprobar", estado)
 
@@ -1028,6 +1056,8 @@ def handle(con, wa_id: str, text: str, profile_name: str = None, msg_id: str = N
                         txt = cuerpo + "\n\n(Responde SI o NO)"
                         wa_send(wa_id, txt, rt)
                     enr_estado.pop("__preview__", None)
+                    enr_estado.pop("__explica__", None)
+                    enr_estado.pop("__borrador__", None)
                 else:
                     wa_send(wa_id, fr, rt)
                 con.execute("INSERT INTO conv(wa_id,enredo_estado,updated) VALUES(?,?,?) "
@@ -1155,12 +1185,17 @@ def handle_web(con, session_id: str, text: str, coords=None):
                     cuerpo, bts = BOTONES_WEB.get(tipo_b, (None, []))
                     borrador_web = None
                     if tipo_b == "aprobar":
-                        cuerpo = enr_estado.get("__preview__", "¿Te la mando a tu correo?")
-                        borrador_web = enr_estado.get("__borrador__")  # §4: la carta va en UNA tarjeta
+                        # #8: la explicacion sencilla va como mensaje aparte; la carta como tarjeta (§4).
+                        explica = enr_estado.get("__explica__")
+                        if explica:
+                            mensajes.append(explica)
+                        cuerpo = "Revisa el correo y dime si lo mando a tu correo asi:"
+                        borrador_web = enr_estado.get("__borrador__")
                     mensajes.append(cuerpo or "¿Confirmas?")
                     botones = [{"id": i, "label": l} for i, l in bts]
                     enr_estado.pop("__preview__", None)
                     enr_estado.pop("__borrador__", None)
+                    enr_estado.pop("__explica__", None)
                 else:
                     mensajes.append(fr)
                     borrador_web = None
