@@ -12,6 +12,9 @@ aliases: [Agente, Arquitectura del agente]
 
 ## En una frase
 
+El agente se llama **Desi**. [A]
+
+
 **El LLM lee y redacta; el código decide.** Gemini convierte el relato en un JSON cerrado de hechos. Un filtro sin modelo detecta el peligro antes que nadie. La tabla de rutas (LegalApp + base de Juan Felipe) elige la entidad con su fuente. Un validador revisa cada mensaje antes de que salga por WhatsApp.
 
 Eso es lo que valoran los dos jueces: Gabriel López, fuente oficial citada y pruebas deterministas; Johanna Sandoval, protección de datos y adopción. Ver [Jueces del track](../docs/jueces-del-track.md).
@@ -114,7 +117,7 @@ OK: compuertas deterministas en verde.
 | 2 | Tabla de rutas en JSON: las 8 a 10 rutas de la demo con `tipo_institucion`, norma y URL de LegalApp | Ingeniería + Gabriel | [P] |
 | 3 | Confirmar que `gemini-3.8-flash` acepta el esquema (una llamada de prueba) | Freddy | [NV] |
 | 4 | Facturación activa en el proyecto de la API key (no el plan gratis) | Esteban | [P] |
-| 5 | Nombre del agente y tono (usted o tú) | Equipo / Freddy | [P] |
+| 5 | Tono (usted o tú). Nombre: **Desi** (decidido) | Freddy | [P] |
 | 6 | Set de prueba ciego de 20 relatos | Gabriel o Juan Felipe | [I] |
 | 7 | Actualizar la autorización de datos: WhatsApp, Gemini y Whisper como encargados, transferencia internacional | Juan Felipe | [P] validar con abogado |
 
