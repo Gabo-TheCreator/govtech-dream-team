@@ -2,151 +2,302 @@
   "_meta": {
     "que_es": "Planes fijos por puerta y subtema: pasos en lenguaje simple, qué llevar, costo y si necesita abogado. Desi solo elige el plan (puerta que dio el motor + palabras del relato) y lo muestra; no inventa pasos, artículos ni costos. Redactados el 13-dic-2026 a partir de las leyes de cada puerta (2126, 1801, 2220, 497, 1564) y de las rutas de LegalApp. Son inferencia: Juan los revisa.",
     "orden": "Dentro de una puerta gana el plan con más palabras del relato; si ninguno tiene, el primero de la puerta.",
-    "formato": "Sin teléfonos ni enlaces (la guardia de salida los bloquea). La base legal va en la línea 'Base:' del mensaje principal."
+    "formato": "Sin teléfonos ni enlaces (la guardia de salida los bloquea). La base legal va en la línea 'Base:' del mensaje principal.",
+    "peticion": "Frase formal para el correo a la entidad (la arma el gateway con los hechos en palabras de la persona). Juan la revisa."
   },
   "planes": [
     {
-      "id": "comisaria_violencia", "puerta": "comisaria_familia",
-      "palabras": ["pareja", "novio", "novia", "esposo", "esposa", "marido", "ex", "me pega", "me grita", "agred", "golpe", "violencia", "proteccion"],
+      "id": "comisaria_violencia",
+      "puerta": "comisaria_familia",
+      "palabras": [
+        "pareja",
+        "novio",
+        "novia",
+        "esposo",
+        "esposa",
+        "marido",
+        "ex",
+        "me pega",
+        "me grita",
+        "agred",
+        "golpe",
+        "violencia",
+        "proteccion"
+      ],
       "pasos": [
         "Ve a la Comisaría de Familia de tu municipio o localidad. No necesitas cita.",
         "Cuenta lo que pasó y pide una medida de protección.",
         "La comisaría puede darte una protección de inmediato y después cita a una audiencia con la otra persona."
       ],
       "lleva": "tu documento y, si los tienes, mensajes, fotos, el dictamen médico o nombres de testigos",
-      "costo": "gratis", "abogado": "no lo necesitas"
+      "costo": "gratis",
+      "abogado": "no lo necesitas",
+      "peticion": "Solicito una medida de protección por los hechos de violencia que relato, y que se cite a la otra persona a la audiencia correspondiente."
     },
     {
-      "id": "comisaria_ninez", "puerta": "comisaria_familia",
-      "palabras": ["nino", "nina", "menor", "bebe", "hijo", "hija", "maltrat", "abandon", "adulto mayor", "abuel"],
+      "id": "comisaria_ninez",
+      "puerta": "comisaria_familia",
+      "palabras": [
+        "nino",
+        "nina",
+        "menor",
+        "bebe",
+        "hijo",
+        "hija",
+        "maltrat",
+        "abandon",
+        "adulto mayor",
+        "abuel"
+      ],
       "pasos": [
         "Si está pasando ahora, llama al 123.",
         "Avisa en la Comisaría de Familia: cuenta qué viste, dónde y cuándo. Cualquier persona que lo vea puede avisar.",
         "La comisaría verifica la situación y toma medidas para proteger a quien está en riesgo."
       ],
       "lleva": "la dirección donde pasa y lo que hayas visto o grabado",
-      "costo": "gratis", "abogado": "no lo necesitas"
+      "costo": "gratis",
+      "abogado": "no lo necesitas",
+      "peticion": "Pongo en conocimiento una posible situación de maltrato o riesgo de un niño, niña o adulto mayor, y solicito que se verifique y se tomen las medidas de protección que correspondan."
     },
     {
-      "id": "inspeccion_ruido", "puerta": "inspeccion_policia",
-      "palabras": ["ruido", "musica", "fiesta", "volumen", "bulla", "parlante", "bar"],
+      "id": "inspeccion_ruido",
+      "puerta": "inspeccion_policia",
+      "palabras": [
+        "ruido",
+        "musica",
+        "fiesta",
+        "volumen",
+        "bulla",
+        "parlante",
+        "bar"
+      ],
       "pasos": [
         "Si está pasando ahora, llama al 123 para que vaya la Policía.",
         "Si se repite, anota fechas y horas y graba un video corto si puedes.",
         "Ve a la Inspección de Policía y presenta una querella por convivencia. El inspector cita a tu vecino a una audiencia y puede ponerle una multa."
       ],
       "lleva": "tu documento, la dirección del vecino y tus anotaciones o videos",
-      "costo": "gratis", "abogado": "no lo necesitas"
+      "costo": "gratis",
+      "abogado": "no lo necesitas",
+      "peticion": "Presento queja (querella) por comportamientos contrarios a la convivencia por ruido, y solicito que se cite a la persona responsable a audiencia."
     },
     {
-      "id": "inspeccion_amenaza", "puerta": "inspeccion_policia",
-      "palabras": ["amenaz", "machete", "cuchillo", "pegar", "pega", "matar", "agred", "pelea"],
+      "id": "inspeccion_amenaza",
+      "puerta": "inspeccion_policia",
+      "palabras": [
+        "amenaz",
+        "machete",
+        "cuchillo",
+        "pegar",
+        "pega",
+        "matar",
+        "agred",
+        "pelea"
+      ],
       "pasos": [
         "Si estás en peligro, llama al 123.",
         "Ve a la Inspección de Policía y cuenta la amenaza: puede abrir un proceso contra quien te amenazó.",
         "Si la amenaza fue seria, denúnciala también en la Fiscalía."
       ],
       "lleva": "tu documento, la dirección de quien te amenazó y, si los tienes, mensajes, audios o testigos",
-      "costo": "gratis", "abogado": "no lo necesitas"
+      "costo": "gratis",
+      "abogado": "no lo necesitas",
+      "peticion": "Presento queja (querella) por amenazas contrarias a la convivencia, y solicito que se cite a la persona responsable y se tomen las medidas que correspondan."
     },
     {
-      "id": "inspeccion_vivienda", "puerta": "inspeccion_policia",
-      "palabras": ["chapa", "no me deja entrar", "me saco", "sacaron mis cosas", "cambio la cerradura"],
+      "id": "inspeccion_vivienda",
+      "puerta": "inspeccion_policia",
+      "palabras": [
+        "chapa",
+        "no me deja entrar",
+        "me saco",
+        "sacaron mis cosas",
+        "cambio la cerradura"
+      ],
       "pasos": [
         "Ve pronto a la Inspección de Policía: entre más rápido, mejor.",
         "Presenta una querella porque no te dejan entrar a la vivienda donde vives.",
         "El inspector cita a la otra persona y puede ordenar que te dejen entrar mientras se resuelve."
       ],
       "lleva": "tu documento, el contrato de arriendo y los recibos de pago",
-      "costo": "gratis", "abogado": "no lo necesitas"
+      "costo": "gratis",
+      "abogado": "no lo necesitas",
+      "peticion": "Presento querella porque se me impide el ingreso a la vivienda que ocupo, y solicito que se restablezca mi acceso mientras se resuelve el asunto."
     },
     {
-      "id": "inspeccion_espacio", "puerta": "inspeccion_policia",
-      "palabras": ["anden", "espacio publico", "invad", "basura", "escombro", "perro", "animal"],
+      "id": "inspeccion_espacio",
+      "puerta": "inspeccion_policia",
+      "palabras": [
+        "anden",
+        "espacio publico",
+        "invad",
+        "basura",
+        "escombro",
+        "perro",
+        "animal"
+      ],
       "pasos": [
         "Toma fotos de lo que pasa y anota la dirección.",
         "Ve a la Inspección de Policía y presenta una queja por convivencia.",
         "El inspector revisa el caso y puede ordenar que se corrija."
       ],
       "lleva": "tu documento, la dirección y las fotos",
-      "costo": "gratis", "abogado": "no lo necesitas"
+      "costo": "gratis",
+      "abogado": "no lo necesitas",
+      "peticion": "Presento queja por la ocupación indebida del espacio público, y solicito que se verifique y se ordene corregirla."
     },
     {
-      "id": "conciliacion_alimentos", "puerta": "centro_conciliacion",
-      "palabras": ["cuota", "alimentos", "no me pasa", "manutencion", "plata del nino", "plata de la nina", "gastos"],
+      "id": "conciliacion_alimentos",
+      "puerta": "centro_conciliacion",
+      "palabras": [
+        "cuota",
+        "alimentos",
+        "no me pasa",
+        "manutencion",
+        "plata del nino",
+        "plata de la nina",
+        "gastos"
+      ],
       "pasos": [
         "Pide cita en un centro de conciliación gratuito: el consultorio jurídico de una universidad, la Personería o la Casa de Justicia.",
         "Ahí citan a la otra persona. Si se ponen de acuerdo, la cuota queda en un acta que la obliga a pagar.",
         "Si no va o no hay acuerdo, te dan una constancia y con ella sigues ante el juez de familia."
       ],
       "lleva": "tu documento, el registro civil del niño o la niña, las cuentas de sus gastos y dónde vive o trabaja la otra persona",
-      "costo": "gratis en consultorios, Personería y Casa de Justicia; los centros privados cobran", "abogado": "no lo necesitas"
+      "costo": "gratis en consultorios, Personería y Casa de Justicia; los centros privados cobran",
+      "abogado": "no lo necesitas",
+      "peticion": "Solicito audiencia de conciliación para fijar la cuota de alimentos de mi hijo o hija, citando al padre o madre que no aporta."
     },
     {
-      "id": "conciliacion_custodia", "puerta": "centro_conciliacion",
-      "palabras": ["custodia", "visitas", "ver a mi hijo", "ver a mi hija", "con quien va a vivir", "separar", "divorci", "union libre"],
+      "id": "conciliacion_custodia",
+      "puerta": "centro_conciliacion",
+      "palabras": [
+        "custodia",
+        "visitas",
+        "ver a mi hijo",
+        "ver a mi hija",
+        "con quien va a vivir",
+        "separar",
+        "divorci",
+        "union libre"
+      ],
       "pasos": [
         "Pide cita en un centro de conciliación gratuito: el consultorio jurídico de una universidad, la Personería o la Casa de Justicia.",
         "Ahí acuerdan con quién vive el niño o la niña, los días de visita y la cuota. Todo queda en un acta.",
         "Si no hay acuerdo, te dan una constancia y con ella sigues ante el juez de familia."
       ],
       "lleva": "tu documento, el registro civil del niño o la niña y la dirección de la otra persona",
-      "costo": "gratis en consultorios, Personería y Casa de Justicia; los centros privados cobran", "abogado": "no lo necesitas"
+      "costo": "gratis en consultorios, Personería y Casa de Justicia; los centros privados cobran",
+      "abogado": "no lo necesitas",
+      "peticion": "Solicito audiencia de conciliación para acordar la custodia, las visitas y la cuota de alimentos de mi hijo o hija."
     },
     {
-      "id": "conciliacion_civil", "puerta": "centro_conciliacion",
-      "palabras": ["deuda", "me debe", "preste", "prestamo", "contrato", "incumpl", "arriendo", "deposito", "humedad", "danos", "proveedor"],
+      "id": "conciliacion_civil",
+      "puerta": "centro_conciliacion",
+      "palabras": [
+        "deuda",
+        "me debe",
+        "preste",
+        "prestamo",
+        "contrato",
+        "incumpl",
+        "arriendo",
+        "deposito",
+        "humedad",
+        "danos",
+        "proveedor"
+      ],
       "pasos": [
         "Pide cita en un centro de conciliación: el consultorio jurídico de una universidad o la Casa de Justicia son gratis.",
         "Ahí citan a la otra persona y buscan un acuerdo con ayuda de un conciliador. Si lo logran, queda en un acta que obliga a cumplir.",
         "Si no hay acuerdo, te dan una constancia y con ella puedes ir al juez civil."
       ],
       "lleva": "tu documento, el contrato o los papeles del negocio, recibos, mensajes y la dirección de la otra persona",
-      "costo": "gratis en consultorios y Casa de Justicia; los centros privados cobran según el valor", "abogado": "no lo necesitas"
+      "costo": "gratis en consultorios y Casa de Justicia; los centros privados cobran según el valor",
+      "abogado": "no lo necesitas",
+      "peticion": "Solicito audiencia de conciliación con la otra parte para llegar a un acuerdo sobre la deuda o el incumplimiento que relato."
     },
     {
-      "id": "equidad_comunidad", "puerta": "conciliador_equidad",
-      "palabras": ["vecino", "comunidad", "barrio", "conjunto", "acuerdo", "hablar"],
+      "id": "equidad_comunidad",
+      "puerta": "conciliador_equidad",
+      "palabras": [
+        "vecino",
+        "comunidad",
+        "barrio",
+        "conjunto",
+        "acuerdo",
+        "hablar"
+      ],
       "pasos": [
         "Busca un conciliador en equidad de tu barrio: en la Casa de Justicia o en la alcaldía te dicen quién está cerca.",
         "El conciliador cita a la otra persona y les ayuda a llegar a un acuerdo.",
         "El acuerdo queda en un acta y obliga a las dos partes."
       ],
       "lleva": "tu documento y la dirección de la otra persona",
-      "costo": "gratis", "abogado": "no lo necesitas"
+      "costo": "gratis",
+      "abogado": "no lo necesitas",
+      "peticion": "Solicito la intervención de un conciliador en equidad para llegar a un acuerdo con la otra persona."
     },
     {
-      "id": "juez_paz_comunidad", "puerta": "juez_paz",
-      "palabras": ["juez de paz", "que alguien decida", "lindero", "cerca", "comunidad"],
+      "id": "juez_paz_comunidad",
+      "puerta": "juez_paz",
+      "palabras": [
+        "juez de paz",
+        "que alguien decida",
+        "lindero",
+        "cerca",
+        "comunidad"
+      ],
       "pasos": [
         "Busca al juez de paz de tu comunidad: en la alcaldía o la Personería te dicen quién es.",
         "Primero intenta que las partes se pongan de acuerdo.",
         "Si no hay acuerdo y las dos partes aceptan, el juez de paz decide según lo justo para la comunidad."
       ],
       "lleva": "tu documento y lo que muestre el problema: fotos, papeles o testigos",
-      "costo": "gratis", "abogado": "no lo necesitas"
+      "costo": "gratis",
+      "abogado": "no lo necesitas",
+      "peticion": "Solicito la intervención del juez de paz para resolver el conflicto que relato."
     },
     {
-      "id": "juez_restitucion", "puerta": "juez",
-      "palabras": ["inquilino", "arrendatario", "restitucion", "recuperar", "me entregue"],
+      "id": "juez_restitucion",
+      "puerta": "juez",
+      "palabras": [
+        "inquilino",
+        "arrendatario",
+        "restitucion",
+        "recuperar",
+        "me entregue"
+      ],
       "pasos": [
         "Busca un consultorio jurídico gratuito o un abogado para preparar la demanda de restitución.",
         "La demanda se presenta ante el juez civil del lugar donde está el inmueble.",
         "Mientras tanto, no saques sus cosas ni le cortes los servicios: eso puede jugar en tu contra."
       ],
       "lleva": "tu documento, el contrato de arriendo y lo que muestre que no te ha pagado",
-      "costo": "radicar la demanda no cuesta, pero hay gastos como las notificaciones y un abogado particular cobra", "abogado": "sí, o un consultorio jurídico gratuito"
+      "costo": "radicar la demanda no cuesta, pero hay gastos como las notificaciones y un abogado particular cobra",
+      "abogado": "sí, o un consultorio jurídico gratuito",
+      "peticion": "Solicito orientación para iniciar el proceso de restitución del inmueble arrendado por falta de pago."
     },
     {
-      "id": "juez_despues_de_conciliar", "puerta": "juez",
-      "palabras": ["acta", "constancia", "ya concili", "no cumpl", "juzgado", "sentencia"],
+      "id": "juez_despues_de_conciliar",
+      "puerta": "juez",
+      "palabras": [
+        "acta",
+        "constancia",
+        "ya concili",
+        "no cumpl",
+        "juzgado",
+        "sentencia"
+      ],
       "pasos": [
         "Lleva el acta o la constancia de conciliación a un consultorio jurídico gratuito.",
         "Te ayudan con la demanda: si hay un acta que no cumplieron, se pide al juez que la haga cumplir.",
         "La demanda se presenta ante el juez que corresponde: de familia o civil."
       ],
       "lleva": "tu documento, el acta o la constancia y las pruebas de lo que no han cumplido",
-      "costo": "gratis con un consultorio jurídico", "abogado": "un consultorio jurídico gratuito te acompaña"
+      "costo": "gratis con un consultorio jurídico",
+      "abogado": "un consultorio jurídico gratuito te acompaña",
+      "peticion": "Solicito orientación para pedir ante el juez el cumplimiento del acta de conciliación o continuar el proceso después de la constancia de no acuerdo."
     }
   ]
 }

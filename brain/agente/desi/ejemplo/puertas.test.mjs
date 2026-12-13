@@ -251,3 +251,17 @@ test("ubicación: se pide compartirla; si el gateway la manda (ubicacion_municip
   assert.doesNotMatch(conUbic.cuerpo.mensajes[0], /compartes tu ubicación/);
   la.restaurar();
 });
+
+test("solicitud para el correo: petición formal por plan, sin el texto de Desi ni el relato", async () => {
+  const { manejar } = await import("../servicio/servidor.mjs");
+  const fam = { extraer: async () => ({ tema_principal: "familia_alimentos", seguridad_actual: "seguro", senal_peligro_actual: false, faltantes_decisivos: [], intencion: "orientacion", temporalidad: "reciente" }) };
+  const relato = "el papa de mi hijo no da nada desde q nacio el niño tiene 2 años";
+  const r = await manejar({ texto: relato, ubicacion_municipal: null, session_id: "sol1", request_id: "r", autorizacion_datos: false }, { adaptador: fam });
+  const s = r.cuerpo.solicitud;
+  assert.equal(s.entidad, "Centro de Conciliación");
+  assert.match(s.peticion, /^Solicito audiencia de conciliación para fijar la cuota de alimentos/);
+  assert.equal(s.base_legal, "Ley 2220 de 2022, art. 69");
+  assert.doesNotMatch(JSON.stringify(s), /Tranqui|papa de mi hijo/);
+  const { planes } = await import("./planes.mjs");
+  for (const p of planes()) assert.ok(p.peticion && !/tranqui/i.test(p.peticion), p.id);
+});
