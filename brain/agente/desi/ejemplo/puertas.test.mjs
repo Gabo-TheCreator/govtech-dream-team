@@ -128,3 +128,17 @@ test("modelo caído (clave mala, red): orienta sin inventar, nunca lanza", async
   assert.equal(d.regla_id, "R09");
   assert.equal(d.urgencia, "PX");
 });
+
+test("testigo: 'mi vecino le está pegando a la mujer' -> 123 explícito y después Comisaría", async () => {
+  const { manejar } = await import("../servicio/servidor.mjs");
+  for (const t of ["mi vecino le esta pegando a la mujer que hago", "el de arriba le pega a los niños todas las noches"]) {
+    const r = await manejar({ texto: t, ubicacion_municipal: null, session_id: "t" + t.length, request_id: "r", autorizacion_datos: false });
+    assert.equal(r.cuerpo.decision.urgencia, "P0", t);
+    assert.equal(r.cuerpo.decision.uso_plantilla, false, t);
+    assert.match(r.cuerpo.mensajes[0], /Llama al 123/, t);
+    assert.equal((r.cuerpo.mensajes[0].match(/123/g) ?? []).length, 1, t);
+    assert.doesNotMatch(r.cuerpo.mensajes[0], /aléjate|tu seguridad/, t);
+    assert.equal(r.cuerpo.decision.puerta, "comisaria_familia", t);
+    assert.match(r.cuerpo.mensajes[1], /^Después: La Comisaría de Familia/, t);
+  }
+});
