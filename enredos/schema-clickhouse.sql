@@ -38,3 +38,10 @@ CREATE TABLE IF NOT EXISTS desenredo.enredo_eventos
 )
 ENGINE = MergeTree()
 ORDER BY (numero_enredo, creado_en);
+
+-- 13-dic: numero de enredo consecutivo + poder de envio (feedback del juez)
+ALTER TABLE desenredo.enredos ADD COLUMN IF NOT EXISTS modo_envio LowCardinality(String) DEFAULT 'desenredo_envia';
+ALTER TABLE desenredo.enredos ADD COLUMN IF NOT EXISTS seq UInt64 DEFAULT 0;
+-- numero_enredo ahora es N-########## (consecutivo global = max(seq)+1), mas facil de leer/dictar.
+-- modo_envio: 'desenredo_envia' (la persona da poder; enviamos nosotros con ella en copia) |
+--             'persona_reenvia' (no da poder; le mandamos el borrador LISTO a su correo y lo reenvia ella).

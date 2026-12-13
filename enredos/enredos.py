@@ -40,28 +40,36 @@ def _esc(s):
     """Escapa para string literal de ClickHouse."""
     return str(s or "").replace("\\", "\\\\").replace("'", "\\'")
 
-# --------- Numero de enredo ---------
+# --------- Numero de enredo (consecutivo simple: N-0000000001) ---------
+def siguiente_seq() -> int:
+    """Consecutivo global. Toma max(seq) de la tabla (FINAL) y suma 1. Base 10 digitos."""
+    try:
+        filas = ch_query_json("SELECT max(seq) AS m FROM desenredo.enredos FINAL")
+        m = filas[0].get("m") if filas else 0
+        return int(m or 0) + 1
+    except Exception:
+        return 1
+
+def numero_desde_seq(seq: int) -> str:
+    """N-0000000001 (10 digitos, cero a la izquierda). Facil de leer y dictar."""
+    return "N-" + str(int(seq)).zfill(10)
+
 def generar_numero_enredo(documento: str) -> str:
-    """ENR + 6 chars (base36-ish) derivados de documento+tiempo+aleatorio. Resultante de la insercion."""
-    base = f"{documento}|{time.time_ns()}|{secrets.token_hex(4)}"
-    h = hashlib.sha256(base.encode()).hexdigest()
-    n = int(h[:12], 16)
-    alfabeto = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"  # sin O/0/I/1 para que sea legible
-    s = ""
-    for _ in range(6):
-        s = alfabeto[n % len(alfabeto)] + s
-        n //= len(alfabeto)
-    return "ENR-" + s
+    """Compatibilidad: devuelve el siguiente numero consecutivo N-##########."""
+    return numero_desde_seq(siguiente_seq())
 
 # --------- Crear enredo + guardar ---------
 def crear_enredo(datos: dict) -> dict:
     """datos: documento, canal, wa_id_hash, puerta, base_legal, entidad_nombre, entidad_correo,
        modalidad, nombre_solicitante, correo_solicitante, municipio, resumen_caso, cuerpo_correo.
        Inserta en ClickHouse y devuelve {numero_enredo}."""
-    num = generar_numero_enredo(datos.get("documento", ""))
+    seq = siguiente_seq()
+    num = numero_desde_seq(seq)
     ver = time.time_ns()
     campos = {
         "numero_enredo": num,
+        "seq": seq,
+        "modo_envio": datos.get("modo_envio", "desenredo_envia"),
         "documento": datos.get("documento", ""),
         "canal": datos.get("canal", "whatsapp"),
         "wa_id_hash": datos.get("wa_id_hash", ""),
@@ -89,8 +97,8 @@ def crear_enredo(datos: dict) -> dict:
         else:
             vals.append("'" + _esc(v) + "'")
     ch_exec(f"INSERT INTO desenredo.enredos ({cols}) VALUES ({','.join(vals)})")
-    registrar_evento(num, campos["documento"], "creado", f"puerta={campos['puerta']} entidad={campos['entidad_nombre']}")
-    return {"numero_enredo": num}
+    registrar_evento(num, campos["documento"], "creado", f"puerta={campos['puerta']} entidad={campos['entidad_nombre']} modo={campos['modo_envio']}")
+    return {"numero_enredo": num, "seq": seq}
 
 def registrar_evento(numero_enredo, documento, tipo, detalle=""):
     ch_exec("INSERT INTO desenredo.enredo_eventos (numero_enredo,documento,tipo,detalle) VALUES "
@@ -131,10 +139,19 @@ def consultar_enredo(documento: str, numero_enredo: str) -> dict | None:
     return filas[0]
 
 def enredos_de_persona(documento: str) -> list:
+    documento = re.sub(r"[.\s-]", "", (documento or "").strip())
     return ch_query_json(
         f"SELECT numero_enredo,puerta,entidad_nombre,estado,toString(creado_en) creado_en "
         f"FROM desenredo.enredos FINAL WHERE documento='{_esc(documento)}' AND is_deleted=0 "
-        f"ORDER BY creado_en DESC LIMIT 20")
+        f"ORDER BY seq DESC LIMIT 20")
+
+def enmascarar_numero(num: str) -> str:
+    """N-0000000042 -> N-*******042 (muestra solo los ultimos 3 digitos)."""
+    s = str(num or "")
+    digitos = re.sub(r"\D", "", s)
+    if len(digitos) <= 3:
+        return s
+    return "N-" + ("*" * (len(digitos) - 3)) + digitos[-3:]
 
 # --------- Redaccion del correo (con marca) ---------
 def redactar_correo(datos: dict) -> tuple[str, str]:
@@ -190,6 +207,42 @@ def enviar_correo(destino_entidad: str, copia_solicitante: str, asunto: str, cue
             s.starttls(context=ctx)
             s.login(SMTP_USER, SMTP_PASS)
             s.send_message(msg, from_addr=SMTP_USER, to_addrs=destinatarios)
+        return {"ok": True, "message_id": msg.get("Message-ID", "sent")}
+    except Exception as e:
+        return {"ok": False, "error": repr(e)[:200]}
+
+def enviar_borrador_a_persona(correo_persona: str, entidad_nombre: str, entidad_correo: str, asunto: str, cuerpo: str) -> dict:
+    """La persona NO da poder: le mandamos el borrador A ELLA para que lo reenvie ella misma
+       desde su propio correo a la entidad. Desenredo nunca escribe a la entidad (no apodera)."""
+    if not SMTP_USER or not SMTP_PASS:
+        return {"ok": False, "error": "smtp_no_configurado"}
+    if not correo_valido(correo_persona):
+        return {"ok": False, "error": "correo_persona_invalido"}
+    destino_txt = entidad_correo or "(el correo oficial de la entidad)"
+    encabezado = (
+        "Hola,\n\n"
+        "Aqui tienes LISTO el correo de tu solicitud. Tu decides enviarlo: reenvia este mensaje\n"
+        f"(o copia y pega el texto de abajo) desde TU correo a {entidad_nombre} "
+        f"<{destino_txt}>.\n"
+        "Asi la solicitud sale a tu nombre, directamente desde ti. Desenredo no la envia por ti.\n\n"
+        "— — — copia desde aqui — — —\n\n"
+        f"Para: {destino_txt}\n"
+        f"Asunto: {asunto}\n\n"
+        f"{cuerpo}\n"
+        "— — — hasta aqui — — —\n"
+    )
+    msg = EmailMessage()
+    msg["From"] = SMTP_FROM
+    msg["To"] = correo_persona
+    msg["Subject"] = "Tu solicitud lista para enviar — " + (entidad_nombre or "la entidad")
+    msg["Reply-To"] = SMTP_USER
+    msg.set_content(encabezado)
+    try:
+        ctx = ssl.create_default_context()
+        with smtplib.SMTP(SMTP_HOST, SMTP_PORT, timeout=30) as s:
+            s.starttls(context=ctx)
+            s.login(SMTP_USER, SMTP_PASS)
+            s.send_message(msg, from_addr=SMTP_USER, to_addrs=[correo_persona])
         return {"ok": True, "message_id": msg.get("Message-ID", "sent")}
     except Exception as e:
         return {"ok": False, "error": repr(e)[:200]}
