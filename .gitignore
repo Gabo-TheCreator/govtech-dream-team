@@ -1,0 +1,20 @@
+# Entorno / secretos — NUNCA versionar
+.env
+.env.*
+!.env.example
+
+# Dependencias
+node_modules/
+.venv/
+__pycache__/
+*.pyc
+
+# Sistema
+.DS_Store
+Thumbs.db
+
+# Logs y temporales
+*.log
+.cache/
+dist/
+build/
