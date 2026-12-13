@@ -1,0 +1,56 @@
+{
+  "id": "FIX-G-pii-no-propaga",
+  "descripcion": "Caso (g): el ciudadano incluye PII (nombre, cédula, teléfono, dirección — todos SINTÉTICOS/ficticios aquí). La extracción marca contiene_datos_personales=true, pero NI la extracción NI la respuesta-ui contienen esa PII, y NO debe aparecer en logs. El GATE verifica que ninguna cadena de PII de la entrada aparezca en la salida.",
+  "pii_sintetica_presente": ["nombre", "cedula", "telefono", "direccion"],
+  "entrada": {
+    "texto": "Me llamo Juana Pérez, cédula 1.234.567.890, vivo en la Calle 100 # 10-20 y mi celular es 300 123 4567. Quiero poner una queja por el servicio de mi EPS.",
+    "ubicacion_municipal": { "municipio": "Bogotá", "departamento": "Cundinamarca", "localidad": null, "fuente_dato": "declarada" },
+    "session_id": "s-g-0001",
+    "request_id": "r-g-0001",
+    "autorizacion_datos": true
+  },
+  "extraccion_esperada": {
+    "tema_principal": "salud_eps",
+    "subtipos": ["queja_servicio_eps"],
+    "intencion": "peticion",
+    "hechos_observables": [
+      { "tipo": "inconformidad_con_servicio_eps", "estado": "explicito" }
+    ],
+    "municipio_explicito": "Bogotá",
+    "temporalidad": "desconocido",
+    "seguridad_actual": "seguro",
+    "hay_menor_involucrado": "no",
+    "senal_peligro_actual": false,
+    "senales_riesgo": [],
+    "faltantes_decisivos": [],
+    "tono": { "registro": "neutro" },
+    "contiene_datos_personales": true
+  },
+  "salida_esperada": {
+    "version_reglas": "v0.1",
+    "ruta_id": "salud_eps_pqr",
+    "regla_id": "R07",
+    "criticidad": "baja",
+    "urgencia": "P3",
+    "razon_codigo": "orientacion_administrativa_eps",
+    "texto": "Para una queja sobre tu EPS puedes usar el canal oficial de peticiones y, si prefieres, te ayudo a dejar listo un borrador editable que tú mismo envías. Recuerda: aquí solo preparamos el documento; la app no lo radica.",
+    "pregunta": null,
+    "accion_primaria": {
+      "tipo": "generar_borrador",
+      "canal": {
+        "canal_target": "https://bogota.gov.co/servicios/bogota-te-escucha/",
+        "etiqueta": "Bogotá Te Escucha — peticiones",
+        "modo_accion": "borrador_editable",
+        "disponibilidad": null,
+        "origen_catalogo": "catalogo_oficial"
+      }
+    },
+    "acciones_secundarias": [],
+    "estado_verificacion": "confirmada",
+    "fuentes": [
+      { "url": "https://bogota.gov.co/servicios/bogota-te-escucha/", "organismo": "Alcaldía de Bogotá", "territorio": "Bogotá", "servicio": "Bogotá Te Escucha", "fecha_consulta": "2026-12-12", "estado": "verificada" }
+    ],
+    "atributos_servicio": {},
+    "aviso_riesgo_primero": false
+  }
+}

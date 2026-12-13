@@ -1,0 +1,154 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://govtech-dream-team/brain/agente/desi/contratos/extraccion.schema.json",
+  "title": "Desi · Extracción estricta del modelo (v1)",
+  "description": "Salida ESTRICTA del modelo (GPT-6 Luna vía Responses API con text.format = json_schema strict). Solo hechos observables en el relato. El modelo NO decide rama ni urgencia: eso lo deriva el motor de reglas (taxonomía R01–R09). El modelo NO infiere estado de salud, credibilidad ni culpabilidad. El registro de tono va SEPARADO y es nullable; el tono no cambia la urgencia. Valores desconocidos = \"desconocido\" o null, nunca false. Prohibido producir una etiqueta más específica que la evidencia.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tema_principal",
+    "municipio_explicito",
+    "senal_peligro_actual",
+    "faltantes_decisivos",
+    "tono",
+    "contiene_datos_personales"
+  ],
+  "properties": {
+    "tema_principal": {
+      "type": "string",
+      "enum": [
+        "familia_alimentos",
+        "custodia_visitas",
+        "proteccion_violencia_familiar",
+        "proteccion_violencia_sexual",
+        "proteccion_ninez",
+        "convivencia_ruido_vecinos",
+        "civil_arriendo_deuda",
+        "denuncias_hurto_estafa",
+        "salud_eps",
+        "servicios_consumo",
+        "peticiones",
+        "seguimiento_tramite",
+        "otros",
+        "desconocido"
+      ],
+      "description": "Tema observado. 'familia' no implica urgencia."
+    },
+    "subtipos": {
+      "type": "array",
+      "items": { "type": "string", "maxLength": 80 },
+      "maxItems": 6,
+      "default": []
+    },
+    "intencion": {
+      "type": ["string", "null"],
+      "enum": ["orientacion", "proteccion", "acuerdo", "reporte", "denuncia", "peticion", "seguimiento", null],
+      "description": "Qué quiere hacer la persona, si es observable. null si no está claro."
+    },
+    "hechos_observables": {
+      "type": "array",
+      "description": "Hechos que el texto afirma, sin interpretación. Sin citas textuales del relato (no almacenar el relato). Sin PII.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tipo", "estado"],
+        "properties": {
+          "tipo": { "type": "string", "maxLength": 80 },
+          "estado": {
+            "type": "string",
+            "enum": ["explicito", "posible", "negado", "desconocido"]
+          }
+        }
+      },
+      "maxItems": 20,
+      "default": []
+    },
+    "municipio_explicito": {
+      "description": "Municipio SOLO si la persona lo escribió explícitamente en el relato. null en cualquier otro caso. No inferir desde dispositivo.",
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "minLength": 1, "maxLength": 120 }
+      ]
+    },
+    "temporalidad": {
+      "type": "string",
+      "enum": ["ahora", "reciente", "pasado", "desconocido"],
+      "default": "desconocido",
+      "description": "'Está pasando ahora' NO equivale a 'amenaza inmediata'."
+    },
+    "seguridad_actual": {
+      "type": "string",
+      "enum": ["seguro", "en_peligro", "desconocido"],
+      "default": "desconocido"
+    },
+    "hay_menor_involucrado": {
+      "type": "string",
+      "enum": ["si", "no", "desconocido"],
+      "default": "desconocido"
+    },
+    "senal_peligro_actual": {
+      "type": "boolean",
+      "description": "true solo si el relato describe peligro inmediato/amenaza actual explícita. Dispara R01 ANTES de pedir datos o esperar verificación. Ante duda plausible, el backend trata como condicional, no lo suprime."
+    },
+    "senales_riesgo": {
+      "type": "array",
+      "description": "Señales de riesgo observadas con su estado. No inferir riesgo por pertenecer a un grupo.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["tipo", "estado"],
+        "properties": {
+          "tipo": {
+            "type": "string",
+            "enum": [
+              "amenaza_inmediata",
+              "lesion_grave",
+              "necesidad_medica_urgente",
+              "desproteccion",
+              "desaparicion",
+              "agresion_sexual",
+              "riesgo_perder_plazo"
+            ]
+          },
+          "estado": {
+            "type": "string",
+            "enum": ["explicita", "posible", "negada", "desconocida"]
+          }
+        }
+      },
+      "maxItems": 12,
+      "default": []
+    },
+    "faltantes_decisivos": {
+      "type": "array",
+      "description": "Hechos cuyo valor cambiaría la puerta/decisión y que faltan. Guía la única pregunta por turno (R09).",
+      "items": {
+        "type": "string",
+        "enum": ["municipio", "tipo_tramite", "seguridad_actual", "menor_involucrado", "residencia_del_menor", "estado_tramite", "tipo_identificador"]
+      },
+      "maxItems": 7,
+      "default": []
+    },
+    "tono": {
+      "description": "Registro de tono SEPARADO y nullable. SOLO forma del mensaje, nunca salud, credibilidad ni urgencia. El motor de reglas lo ignora para decidir rama/urgencia.",
+      "oneOf": [
+        { "type": "null" },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["registro"],
+          "properties": {
+            "registro": {
+              "type": "string",
+              "enum": ["calmado", "angustiado", "airado", "neutro", "confuso"]
+            }
+          }
+        }
+      ]
+    },
+    "contiene_datos_personales": {
+      "type": "boolean",
+      "description": "true si el texto incluía PII (cédula, nombre, teléfono, dirección). El backend NO propaga esa PII a la salida ni a logs; este flag solo señala que debe tratarse con cuidado."
+    }
+  }
+}

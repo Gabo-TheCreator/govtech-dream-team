@@ -1,0 +1,52 @@
+// catalogo.mjs
+// Catálogo VERIFICADO de canales/fuentes para el ejemplo. NO CONECTADO / referencia.
+// En producción esto se alimenta de cai_publicos (ClickHouse, SOLO LECTURA, consultas
+// parametrizadas) y fuentes oficiales. NUNCA de cai_candidatos_osm (no enrutable).
+// Fechas de consulta fijadas al 2026-12-12 (día de verificación de este lote).
+
+export const VERSION_REGLAS = "v0.1";
+const FECHA = "2026-12-12";
+
+// Contingencia territorial: 123 en Bogotá. Si el municipio no está confirmado,
+// NO se muestra un número de otra ciudad: se da instrucción de emergencias locales.
+export function emergencias(municipio) {
+  const esBogota = (municipio ?? "").toLowerCase().includes("bogot");
+  if (esBogota) {
+    return {
+      ruta_id: "emergencias_bogota_123",
+      canal: { canal_target: "123", etiqueta: "Línea 123 Bogotá", modo_accion: "llamada_voluntaria", disponibilidad: "24/7", origen_catalogo: "contingencia_territorial" },
+      fuente: { url: "https://bogota.gov.co/servicios/linea-123", organismo: "Alcaldía de Bogotá", territorio: "Bogotá", servicio: "Línea de emergencias 123", fecha_consulta: FECHA, estado: "verificada" },
+    };
+  }
+  return {
+    ruta_id: "emergencias_locales_sin_municipio",
+    canal: { canal_target: "emergencias_locales", etiqueta: "Emergencias locales de tu municipio", modo_accion: "instruccion", disponibilidad: null, origen_catalogo: "contingencia_territorial" },
+    fuente: { url: "https://www.policia.gov.co/", organismo: "Policía Nacional", territorio: "Colombia", servicio: "Emergencias", fecha_consulta: FECHA, estado: "verificada" },
+  };
+}
+
+export function ruido() {
+  return {
+    ruta_id: "convivencia_ruido_policia",
+    canal: { canal_target: "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFQu%C3%A9-puede-hacer-si-en-la-zona-en-la-que-vivo-hay-exceso-de-ruido.aspx", etiqueta: "LegalApp: exceso de ruido", modo_accion: "enlace", disponibilidad: null, origen_catalogo: "catalogo_oficial" },
+    fuente: { url: "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFQu%C3%A9-puede-hacer-si-en-la-zona-en-la-que-vivo-hay-exceso-de-ruido.aspx", organismo: "Ministerio de Justicia — LegalApp", territorio: "Colombia", servicio: "Orientación: exceso de ruido", fecha_consulta: FECHA, estado: "verificada" },
+  };
+}
+
+export function proteccion() {
+  return {
+    ruta_id: "proteccion_comisaria_familia",
+    canal: { canal_target: "https://bogota.gov.co/mi-ciudad/seguridad/canales-de-atencion-bogota-para-atencion-mujeres-en-peligro-y-riesgo", etiqueta: "Canales de protección — Bogotá", modo_accion: "enlace", disponibilidad: null, origen_catalogo: "catalogo_oficial" },
+    fuente: { url: "https://bogota.gov.co/mi-ciudad/seguridad/canales-de-atencion-bogota-para-atencion-mujeres-en-peligro-y-riesgo", organismo: "Alcaldía de Bogotá", territorio: "Bogotá", servicio: "Protección ante violencias", fecha_consulta: FECHA, estado: "verificada" },
+  };
+}
+
+export function orientacionGeneral() {
+  return {
+    ruta_id: null,
+    canal: { canal_target: "https://www.minjusticia.gov.co/programas-co/LegalApp", etiqueta: "LegalApp — orientación de trámites", modo_accion: "enlace", disponibilidad: null, origen_catalogo: "catalogo_oficial" },
+    fuente: { url: "https://www.minjusticia.gov.co/programas-co/LegalApp", organismo: "Ministerio de Justicia — LegalApp", territorio: "Colombia", servicio: "Orientación de trámites", fecha_consulta: FECHA, estado: "verificada" },
+  };
+}
+
+export const CATALOGO = { emergencias, ruido, proteccion, orientacionGeneral };

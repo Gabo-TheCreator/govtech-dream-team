@@ -14,6 +14,7 @@ Fuente de esta carpeta: el `README.md` raíz y los documentos de `docs/`. **No d
 - **[06-taxonomia-y-ruteo.md](06-taxonomia-y-ruteo.md)** — Clasificación y ruteo v0.1: flujo con filtro de peligro inmediato, cuatro ejes (tema, criticidad, urgencia P0–PX, siguiente acción), contrato de datos, reglas R01–R09 en orden, límites de herramientas y pruebas de aceptación sobre el banco CASO-001..060. Borrador de diseño, no protocolo de despacho ni decisión jurídica.
 - **[casisticas/](casisticas/README.md)** — banco canónico de 60 casos sintéticos (matriz final) para el ruteador: `id | tema | pregunta | accion | ruta | no_hacer | referencias`, con fuentes oficiales verificadas. Markdown ([casos.md](casisticas/casos.md)) y JSONL ([casos.jsonl](casisticas/casos.jsonl)).
 - **[diseno/](diseno/README.md)** — Mockups estáticos (SVG) de las cuatro pantallas de la demo, mapeados a las historias.
+- **[agente/desi/](agente/desi/README.md)** — Base del agente «Desi» (handoff para Freddy): ADR del modelo (GPT-6 Luna vía Responses API), contratos JSON Schema (entrada/extracción/respuesta-UI), esqueleto de referencia AISLADO (OFF por defecto, adaptador mock), 8 fixtures sintéticos y un GATE ejecutable. Especificación + referencia, no despliegue.
 
 ## Convención de certeza
 
