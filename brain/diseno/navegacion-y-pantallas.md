@@ -21,10 +21,9 @@ Web para celular, sin usuario ni contraseña. Se conversa con Desi por texto, no
 
 | # | Pantalla | Ruta | Qué hace | HU |
 |---|---|---|---|---|
-| C1 | Inicio: la conversación, vacía | `/` | Es la misma pantalla de la conversación, sin mensajes. Se empieza ahí mismo: con el primer mensaje nace un enredo nuevo | P1 |
-| C2 | La conversación, en curso | `/` (la misma pantalla) | Desi baja el tono, pregunta una cosa a la vez y deja el enredo definido | P1 |
-| C3 | Llamada con Desi | `/` (botón de llamar) | Ida y vuelta por voz; se abre desde la conversación y lo dicho queda escrito ahí | |
-| C4 | Urgente | estado | Si hay riesgo para la vida: llamar al 123 o al cuadrante, antes que el plan | P2 |
+| C1 | Inicio: la conversación, vacía | `/` | Es la misma pantalla de la conversación, sin mensajes. Abajo: campo de texto, botón de audio y botón de adjuntar (imagen, video, audio o ubicación). Con el primer mensaje nace un enredo nuevo | P1 |
+| C2 | La conversación, en curso | `/` (la misma pantalla) | Desi pregunta una cosa a la vez y responde con **burbujas accionables**: cada una trae su botón para llamar, ir o enviar, sin salir de la conversación | P1 |
+| C3 | Llamada con Desi | `/` («Llamar», arriba a la derecha) | Ida y vuelta por voz; se abre desde la conversación y lo dicho queda escrito ahí | |
 | C5 | Tu plan | `/e/:numero` | A quién le toca, por qué, de dónde sale, y los pasos con su botón | P2 |
 | C6 | Dónde queda | `/e/:numero/sede` | La sede competente más cercana, horario, qué llevar, llamar y cómo llegar | P3 |
 | C7 | Tu petición lista | `/e/:numero/peticion` | El borrador ya escrito; se abre en el correo de la persona y ella lo envía | P4 |
@@ -35,8 +34,10 @@ Web para celular, sin usuario ni contraseña. Se conversa con Desi por texto, no
 | C12 | Menú lateral: páginas y mis enredos | las tres rayas | Enredo nuevo, los enredos anteriores (al tocar uno se abre su chat), enredo de comunidad, «tengo un número» y ayuda. Muestra los de este celular; los demás se traen con el número de desenredo | |
 | C13 | Enredo de comunidad | `/comunidad/nuevo` | Quién habla por el grupo y a cuántos afecta; después, la misma conversación | |
 | C14 | Página del enredo de comunidad | `/c/:numero` | Para compartir por enlace; quien llega se suma | |
-| C15 | Sin certeza y fuera de alcance | estado | Remitir a una persona, o decir que eso no lo orienta | P2 |
+| C15 | Otras burbujas de Desi | `/` (dentro de la conversación) | Lo urgente (va primero y en rojo, con llamar al 123 y al cuadrante), cuando no tiene certeza y cuando el tema no es de justicia | P2 |
 | C16 | Ayuda | `/ayuda` | Qué es, qué no hace y qué pasa con los datos | |
+
+La C4 (Urgente) se eliminó como pantalla: lo urgente y los demás accionables son burbujas dentro de la conversación. Los códigos no se renumeran.
 
 ## 02 · Aplicación del gobierno
 
@@ -84,7 +85,7 @@ Un conector para quien ya usa un asistente. No tiene pantallas propias: son cinc
 
 ## Lo mínimo para que la historia cierre
 
-- **Ciudadano:** C1, C2, C4, C5, C6, C7 y C10.
+- **Ciudadano:** C1, C2 (con sus burbujas accionables y las de C15), C5, C6, C7 y C10.
 - **Gobierno:** G2, G3 y G4.
 - **WhatsApp:** W1 a W5, la misma conversación de punta a punta.
 

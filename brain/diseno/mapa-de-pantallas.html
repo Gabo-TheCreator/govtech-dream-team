@@ -85,6 +85,11 @@ figcaption code{font:12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:
 .lst span{font-size:11.5px;font-weight:700;color:var(--sec);padding:3px 7px;border-radius:6px}
 .lst span.on{background:var(--accion-suave);color:var(--accion)}
 .sep{border-top:1px solid var(--linea);margin:2px 0}
+.act{align-self:flex-start;max-width:94%;border:1.5px solid var(--accion);border-radius:10px;border-bottom-left-radius:3px;padding:7px 8px;display:flex;flex-direction:column;gap:5px;font-size:11.5px;line-height:1.25;background:var(--sup)}
+.act b{font-size:12px;display:block}
+.act.r{border-color:var(--peligro);background:var(--peligro-fondo)}
+.act.r b{color:var(--peligro)}
+.act .btn{padding:5px 6px;font-size:11.5px}
 .h{font-size:14.5px;font-weight:800;line-height:1.2}
 .p{font-size:12px;line-height:1.3;color:var(--sec)}
 .btn{background:var(--accion);color:var(--sobre-accion);font-size:12px;font-weight:800;text-align:center;border-radius:9px;padding:7px 6px}
@@ -180,7 +185,7 @@ footer{margin-top:22px;font-size:13px;color:var(--sec)}
   <div><i>6</i><b>Desenredado</b><span>La persona lo da por resuelto</span></div>
 </div>
 <div class="banderas">
-  <span class="u"><b>Urgente</b> · puede aparecer en cualquier momento y va antes que todo</span>
+  <span class="u"><b>Urgente</b> · una burbuja en la conversación; aparece en cualquier momento y va antes que todo</span>
   <span><b>Sin certeza</b> · Desi no adivina: remite a una persona</span>
   <span><b>Individual o de comunidad</b> · el mismo ciclo, con una persona o con varias</span>
   <span><b>Un número de desenredo</b> · el mismo en los cuatro productos</span>
@@ -190,7 +195,7 @@ footer{margin-top:22px;font-size:13px;color:var(--sec)}
 
 <section class="cierre">
   <div class="caja"><h3>Lo mínimo para que la historia cierre</h3><ul>
-    <li><b>Ciudadano:</b> la conversación con Desi (vacía y en curso), urgente, tu plan, dónde queda, tu petición y en qué va.</li>
+    <li><b>Ciudadano:</b> la conversación con Desi (vacía y en curso, con sus burbujas accionables), tu plan, dónde queda, tu petición y en qué va.</li>
     <li><b>Gobierno:</b> panorama, mapa de calor y la lista de enredos.</li>
     <li><b>WhatsApp:</b> la misma conversación de punta a punta, con el número de desenredo.</li>
   </ul></div>
@@ -216,6 +221,8 @@ function el(e){
   switch(k){
     case 'top': return '<div class="top"><span class="dot"></span>'+T(a)+'</div>';
     case 'top2': return '<div class="top"><span class="ham"></span>'+T(a)+'</div>';
+    case 'top3': return '<div class="top"><span class="ham"></span>'+T(a)+'<span class="lnk">Llamar</span></div>';
+    case 'act': return '<div class="act'+(c?' r':'')+'"><div><b>'+T(a[0])+'</b>'+T(a[1]||'')+'</div><div class="row">'+b.map(function(x,i){return '<div class="btn'+(c?' r':(i?' s':''))+'">'+T(x)+'</div>'}).join('')+'</div></div>';
     case 'lst': return '<div class="lst">'+a.map(function(x,i){return '<span class="'+(i===b?'on':'')+'">'+T(x)+'</span>'}).join('')+'</div>';
     case 'sep': return '<div class="sep"></div>';
     case 'vacio': return '<div class="vacio">'+a.map(el).join('')+'</div>';
@@ -237,7 +244,7 @@ function el(e){
     case 'step': return '<div class="step"><i>'+T(a)+'</i><div><b>'+T(b)+'</b></div><u>'+T(c)+'</u></div>';
     case 'tl': return '<div class="tl">'+a.map(function(x){return '<div class="'+(x[2]?'on':'')+'"><b>'+T(x[0])+'</b>'+T(x[1])+'</div>'}).join('')+'</div>';
     case 'tabs': return '<div class="tabs">'+['Desi','Mis enredos','Ayuda'].map(function(x,i){return '<span class="'+(i===a?'on':'')+'">'+x+'</span>'}).join('')+'</div>';
-    case 'cmp': return '<div class="cmp"><div class="inp">'+T(a||'Escribe aquí')+'</div><i>foto</i><i>voz</i>'+(b?'<i>llamar</i>':'')+'</div>';
+    case 'cmp': return '<div class="cmp"><i>adjuntar</i><div class="inp">'+T(a||'Escribe aquí')+'</div><i>audio</i></div>';
     case 'kpis': return '<div class="kpis">'+a.map(function(x){return '<div><b>'+T(x[0])+'</b>'+T(x[1])+'</div>'}).join('')+'</div>';
     case 'chart': return '<div class="chart">'+[30,45,38,60,52,74,66,88,70,95,80,62].map(function(v){return '<span style="height:'+v+'%"></span>'}).join('')+'</div>';
     case 'heat': var o='';for(var i=0;i<54;i++){o+='<span style="opacity:'+(0.08+((i*37)%11)/12).toFixed(2)+'"></span>'}return '<div class="heat">'+o+'</div>';
@@ -260,10 +267,9 @@ var P=[
 {n:'01',t:'Aplicación del ciudadano',p:'Web para celular, sin usuario ni contraseña. Se conversa con Desi por texto, nota de voz, foto o video, o hablando como en una llamada.',
  nav:[['Entrar',['Conversación vacía','Conversación o llamada','Tu plan','Dónde queda · Petición · Llamar','Guardar','En qué va']],['Menú lateral',['Enredo nuevo','Mis enredos (conversaciones anteriores)','Enredo de comunidad','Tengo un número','Ayuda']],['Volver',['Menú lateral','Un enredo anterior','En qué va']],['Comunidad',['Enredo de comunidad','Conversación','Página del enredo','Sumarme']]],
  f:[
- {id:'C1',hu:'P1',k:'ph',t:'Inicio: la conversación, vacía',r:'/',n:'Es la misma pantalla de la conversación, sin mensajes todavía. Se empieza ahí mismo: con el primer mensaje nace un enredo nuevo.',b:[['top2','Desi'],['vacio',[['orb','Desi'],['h','Cuéntame tu enredo'],['p','Escríbelo, mándalo en nota de voz o llámame.'],['chips',['El vecino hace ruido','No me pagan','Me robaron']]]],['p','Ya tengo un enredo · Es de mi comunidad'],['cmp','Escribe tu enredo',1]]},
- {id:'C2',hu:'P1',k:'ph',t:'La conversación, en curso',r:'/ · la misma pantalla, ya con mensajes',n:'Desi baja el tono, pregunta una cosa a la vez y deja el enredo definido. Recibe texto, audio, foto y video.',b:[['top2','Desi'],['m','El vecino lleva tres noches de fiesta y no he dormido'],['d','Qué desgaste. Eso tiene salida. ¿Está pasando ahora mismo?'],['chips',['Sí, ahora','No, pero se repite']],['m','Sí, ahora'],['d','Listo. Ya te armo los pasos.'],['cmp','Escribe aquí',1]]},
- {id:'C3',k:'ph',t:'Llamada con Desi',r:'/ · con el botón de llamar',n:'Ida y vuelta por voz, como una llamada. Se abre desde el botón de llamar de la conversación; lo dicho queda escrito ahí.',b:[['top','En llamada con Desi'],['orb','Desi'],['h','Te escucho'],['p','«…y ya le dije dos veces y nada».'],['box','Desi','¿Vives en casa o en conjunto?'],['row',[['btn2','Pasar a texto'],['btnr','Colgar']]]]},
- {id:'C4',hu:'P2',k:'ph',t:'Urgente',r:'estado, en cualquier pantalla',n:'Si hay riesgo para la vida, esto aparece antes que el plan.',b:[['top2','Desi'],['al','Lo que cuentas es urgente. Primero tu seguridad.'],['btnr','Llamar al 123'],['btn2','Cuadrante más cercano'],['p','Estás a 400 m del CAI más cercano.'],['p','Cuando estés a salvo seguimos con lo demás.']]},
+ {id:'C1',hu:'P1',k:'ph',t:'Inicio: la conversación, vacía',r:'/',n:'Es la misma pantalla de la conversación, sin mensajes todavía. Abajo, el campo de texto, el botón de audio y el de adjuntar: imagen, video, audio o ubicación.',b:[['top3','Desi'],['vacio',[['orb','Desi'],['h','Cuéntame tu enredo'],['p','Escríbelo o mándalo en un audio.'],['chips',['El vecino hace ruido','No me pagan','Me robaron']]]],['p','Al tocar «adjuntar»:'],['chips',['Imagen','Video','Audio','Ubicación']],['cmp','Escribe tu enredo']]},
+ {id:'C2',hu:'P1',k:'ph',t:'La conversación, en curso',r:'/ · la misma pantalla, ya con mensajes',n:'Desi pregunta una cosa a la vez y responde con burbujas accionables: cada una trae su botón para llamar, ir o enviar, sin salir de la conversación.',b:[['top3','Desi'],['m','El vecino lleva tres noches de fiesta y no he dormido'],['d','Qué desgaste. Eso tiene salida. ¿Está pasando ahora mismo?'],['m','Sí, ahora'],['act',['Llama al cuadrante 24 · Suba','Atiende las 24 horas.'],['Llamar ahora']],['act',['Inspección 11B de Policía','Para que no se repita. Abre lun a vie, 7:00 a. m.'],['Cómo llegar','Llamar']],['cmp','Escribe aquí']]},
+ {id:'C3',k:'ph',t:'Llamada con Desi',r:'/ · con «Llamar», arriba a la derecha',n:'Ida y vuelta por voz, como una llamada. Se abre desde la conversación y lo dicho queda escrito ahí.',b:[['top','En llamada con Desi'],['orb','Desi'],['h','Te escucho'],['p','«…y ya le dije dos veces y nada».'],['box','Desi','¿Vives en casa o en conjunto?'],['row',[['btn2','Pasar a texto'],['btnr','Colgar']]]]},
  {id:'C5',hu:'P2',k:'ph',t:'Tu plan',r:'/e/:numero',n:'El mapa de accionables. A quién le toca, por qué, de dónde sale, y cada paso llevado lo más lejos posible.',b:[['top2','Tu enredo'],['box','Le toca a la Inspección de Policía','Ruido que afecta la convivencia. Ley 1801 de 2016.'],['step','1','Llamar al cuadrante','Llamar'],['step','2','Ir a la Inspección','Ver sede'],['step','3','Enviar tu petición','Ver'],['p','Orientación, no asesoría jurídica.'],['btn2','Guardar para seguirlo']]},
  {id:'C6',hu:'P3',k:'ph',t:'Dónde queda',r:'/e/:numero/sede',n:'Primero la sede que sí puede atender; entre esas, la más cercana.',b:[['top2','Paso 2'],['map'],['h','Inspección 11B de Policía'],['p','Lun a vie, 7:00 a. m. a 4:00 p. m.'],['box','Qué llevar','Cédula, dirección del vecino, fechas del ruido.'],['row',[['btn','Cómo llegar'],['btn2','Llamar']]]]},
  {id:'C7',hu:'P4',k:'ph',t:'Tu petición lista',r:'/e/:numero/peticion',n:'El correo ya escrito con su caso. Se abre en su correo y la envía la persona.',b:[['top2','Paso 3'],['h','Derecho de petición'],['box','Borrador','Señores Inspección 11B: solicito que se atienda…'],['p','Puedes cambiar lo que quieras.'],['btn','Abrir en mi correo'],['btn2','Copiar el texto'],['p','Desenredo no la envía por ti.']]},
@@ -274,7 +280,7 @@ var P=[
  {id:'C12',k:'ph',pan:true,t:'Menú lateral: páginas y mis enredos',r:'las tres rayas, arriba a la izquierda',n:'Se abre desde cualquier pantalla. Trae las páginas y los enredos anteriores, que son conversaciones: al tocar uno se abre su chat con Desi. Muestra los de este celular; los demás se traen con el número de desenredo.',b:[['h','Desenredo'],['btn','Enredo nuevo'],['sep'],['p','Mis enredos'],['box','Ruido del vecino','En marcha · hoy'],['box','Arriendo','Respondido · 3 dic'],['box','Basuras del barrio','De comunidad · 14'],['sep'],['lst',['Enredo de comunidad','Tengo un número','Ayuda'],-1]]},
  {id:'C13',k:'ph',t:'Enredo de comunidad',r:'/comunidad/nuevo',n:'Mismo camino, pero dice quién habla por el grupo y a cuántos afecta.',b:[['top2','Comunidad'],['h','¿De quién es el enredo?'],['inp','Junta, conjunto o barrio'],['inp','¿A cuántas personas afecta?'],['inp','Quién lo reporta'],['btn','Contarle a Desi']]},
  {id:'C14',k:'ph',t:'Página del enredo de comunidad',r:'/c/:numero',n:'Para compartir por enlace. Quien llega se suma con un toque.',b:[['top2','De comunidad'],['h','No pasa el camión de la basura'],['p','Barrio El Rincón · 14 personas se han sumado'],['box','Le toca a','La empresa de aseo y la alcaldía local.'],['btn','A mí también'],['btn2','Compartir'],['p','Ver los pasos del grupo']]},
- {id:'C15',hu:'P2',k:'ph',t:'Sin certeza y fuera de alcance',r:'estado',n:'Dos salidas honestas: remitir a una persona, o decir que eso no lo orienta.',b:[['top2','Desi'],['d','No tengo certeza de a quién le toca. Prefiero no adivinar.'],['box','Habla con una persona','Casa de Justicia de Suba, a 1,2 km.'],['btn','Cómo llegar'],['d','Con eso no te puedo orientar, pero sí con enredos de convivencia, arriendo, deudas…']]},
+ {id:'C15',hu:'P2',k:'ph',t:'Otras burbujas de Desi',r:'/ · dentro de la conversación',n:'Tres respuestas especiales, también como burbujas: lo urgente (va primero y en rojo), cuando no tiene certeza y cuando el tema no es de justicia.',b:[['top3','Desi'],['act',['Lo que cuentas es urgente','Primero tu seguridad. Estás a 400 m del CAI.'],['Llamar al 123','Cuadrante'],1],['act',['No tengo certeza de a quién le toca','Prefiero no adivinar. Habla con una persona: Casa de Justicia de Suba, a 1,2 km.'],['Cómo llegar']],['d','Con eso no te puedo orientar, pero sí con enredos de convivencia, arriendo, deudas…'],['cmp','Escribe aquí']]},
  {id:'C16',k:'ph',t:'Ayuda',r:'/ayuda',n:'Qué es, qué no hace y qué pasa con los datos.',b:[['top2','Ayuda'],['h','Qué hace Desenredo'],['p','Te orienta y te deja los pasos listos.'],['h','Qué no hace'],['p','No da asesoría jurídica, no envía por ti, no te representa.'],['h','Tus datos'],['p','Qué guardamos y cómo borrarlos.']]}
  ]},
 {n:'02',t:'Aplicación del gobierno',p:'Web de escritorio para la entidad, con ingreso institucional. Ve todos los enredos sin datos personales y los convierte en mapas y alertas.',
