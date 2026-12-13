@@ -156,11 +156,11 @@ def enmascarar_numero(num: str) -> str:
 # --------- Redaccion del correo (con marca) ---------
 # Peticion concreta por puerta (feedback Freddy 13-dic §1): la entidad necesita saber que se pide.
 _PETICION_PUERTA = {
-    "comisaria_familia": "Por lo anterior, solicito una medida de proteccion a mi favor y de mi nucleo familiar, conforme a la Ley 2126 de 2021.",
-    "inspeccion_policia": "Por lo anterior, solicito que se adelante el proceso policivo que corresponda (querella o amparo) para proteger mis derechos, conforme a la Ley 1801 de 2016.",
-    "centro_conciliacion": "Por lo anterior, solicito que se cite a una audiencia de conciliacion para resolver este asunto, conforme a la Ley 2220 de 2022.",
-    "conciliador_equidad": "Por lo anterior, solicito el apoyo de un conciliador en equidad para resolver este asunto de manera pacifica.",
-    "juzgado": "Por lo anterior, solicito orientacion sobre el proceso que corresponde para hacer valer mis derechos, conforme a la Ley 1564 de 2012.",
+    "comisaria_familia": "Por lo anterior, les pido que estudien una medida de protección para mí y para mi núcleo familiar, y que me indiquen los pasos a seguir.",
+    "inspeccion_policia": "Por lo anterior, les pido que adelanten el proceso policivo que corresponda (querella o amparo) para proteger mis derechos.",
+    "centro_conciliacion": "Por lo anterior, les pido que me citen a una audiencia de conciliación para resolver este asunto.",
+    "conciliador_equidad": "Por lo anterior, les pido el apoyo de un conciliador en equidad para resolver este asunto de manera pacífica.",
+    "juzgado": "Por lo anterior, les pido orientación sobre el proceso que corresponde para hacer valer mis derechos.",
 }
 
 def _titulo_nombre(n):
@@ -181,13 +181,13 @@ def redactar_correo(datos: dict) -> tuple[str, str]:
         ed = str(ed).strip()
         if ed:
             hechos = (hechos + " " + ed).strip()
-    peticion = _PETICION_PUERTA.get(puerta, "Por lo anterior, solicito su orientacion y la actuacion que corresponda.")
+    peticion = _PETICION_PUERTA.get(puerta, "Por lo anterior, les pido su orientación y la actuación que corresponda.")
     asunto = f"Solicitud ciudadana — {nombre}"
     enc_muni = ("\n" + muni) if muni else ""
     cuerpo = f"""Señores
 {entidad}{enc_muni}
 
-Yo, {nombre}, identificada(o) con cédula {doc}, les escribo para poner en su conocimiento los siguientes hechos y pedir su actuación:
+Yo, {nombre}, con cédula {doc}, les escribo para contarles lo siguiente:
 
 {hechos}
 

@@ -402,8 +402,26 @@ def _ajustar_lenguaje(texto, tiene_municipio=False):
         ("la sede que te queda", "la sede mas cercana a ti"),
         ("te digo la sede que te queda", "te digo cual te queda mas cerca"),
         ("que te queda", "mas cerca de ti"),
+        # #6: emergencias SIEMPRE con numero.
+        ("comunicate de una con emergencias", "llama ya a la linea de emergencias 123"),
+        ("comunicate con emergencias", "llama ya a la linea 123"),
+        ("comunicate con la linea de emergencias", "llama ya a la linea de emergencias 123"),
+        ("con la linea de emergencias", "a la linea de emergencias 123"),
+        ("llama a emergencias", "llama al 123"),
     ]
     for a, b in reemplazos:
+        t = t.replace(a, b)
+        t = t.replace(a.capitalize(), b.capitalize())
+    # #13: tildes/eñes en frases frecuentes de Desi (el motor a veces las pierde).
+    acentos = [
+        ("Cual es tu", "Cuál es tu"), ("cual es tu", "cuál es tu"),
+        ("numero de documento", "número de documento"), ("correo electronico", "correo electrónico"),
+        ("del envio", "del envío"), ("orientacion", "orientación"), ("actuacion", "actuación"),
+        ("sede mas cercana", "sede más cercana"), ("mas cerca de ti", "más cerca de ti"),
+        ("que entidad", "qué entidad"), ("a donde", "a dónde"),
+        ("Senores", "Señores"), ("senores", "señores"), ("acompana", "acompaña"),
+    ]
+    for a, b in acentos:
         t = t.replace(a, b)
     # limpiar dobles saltos que queden al quitar lineas
     t = re.sub(r"\n{3,}", "\n\n", t).strip()
@@ -723,6 +741,10 @@ async def inbound(request: Request):
                         continue
                     rt = msg.get("id") if not wa_id.isdigit() else None  # cita para cuentas username
                     mtype = msg.get("type")
+                    # #12: ignorar eventos del sistema de WhatsApp ("Cambiaste el estilo del chat",
+                    # cambios de numero, etc.). Desi solo responde a lo que escribe/envia la persona.
+                    if mtype in ("system", "request_welcome", "ephemeral", "unsupported") or msg.get("system"):
+                        continue
                     try:
                         if mtype == "text":
                             body = (msg.get("text") or {}).get("body")
@@ -762,8 +784,8 @@ async def inbound(request: Request):
 
 # FLUJO_ENREDO_V1 — maquina de estados para generar un "enredo" (tracking + correo real).
 CONSULTA_RE = re.compile(r"\b(consultar|consulta|estado|c[oó]mo va|seguimiento|mi enredo)\b", re.I)
-ACEPTA_RE = re.compile(r"\b(s[ií]|dale|hazlo|ok|listo|de una|por favor|porfa|claro|quiero|hagamoslo|vamos|obvio)\b", re.I)
-RECHAZA_RE = re.compile(r"\b(no|despu[eé]s|luego|ahorita no|m[aá]s tarde|mejor no)\b", re.I)
+ACEPTA_RE = re.compile(r"\b(s[ií]+|sip|sap|dale|hazlo|ok+|oka|listo|de una|por favor|porfa|claro|quiero|quisiera|hagamoslo|hagale|h[aá]gale|vamos|vale|bueno|eso|ayud[aá]|ay[uú]dame|ayudeme|ayud[aá]me|necesito|si quiero|me ayudas)\b", re.I)
+RECHAZA_RE = re.compile(r"\b(no|despu[eé]s|luego|ahorita no|m[aá]s tarde|mejor no|otro dia|cancelar|cancela)\b", re.I)
 ENR_NUM_RE = re.compile(r"(?:ENR-[A-Z0-9]{4,8}|N-?\d{1,10})", re.I)
 def _norm_num(s):
     """Normaliza lo que escribe la persona a N-########## (o ENR- si es formato viejo)."""
@@ -801,7 +823,7 @@ def flujo_enredo(con, wa_id, text, estado, ctx_desi):
             lista = ENR.enredos_de_persona(doc)
             if not lista:
                 estado.clear()
-                return ("No encontre enredos asociados a ese documento. "
+                return ("No encontré enredos asociados a ese documento. "
                         "Si acabas de crear uno, dame un momento e intenta de nuevo."), estado
             if len(lista) == 1:
                 e = ENR.consultar_enredo(doc, lista[0]["numero_enredo"])
@@ -815,8 +837,8 @@ def flujo_enredo(con, wa_id, text, estado, ctx_desi):
                 lineas.append("- " + ENR.enmascarar_numero(e["numero_enredo"]) + "  (" + (e.get("estado") or "creado") + ") — " + (e.get("entidad_nombre") or ""))
             estado["paso"] = "consulta_num"
             return ("Tienes " + str(len(lista)) + " enredos con nosotros:\n" + "\n".join(lineas) +
-                    "\n\nDime el numero completo del que quieres ver (ej. N-0000000001)."), estado
-        return "Para buscar tus enredos necesito tu numero de documento (solo numeros).", estado
+                    "\n\nDime el número completo del que quieres ver (ej. N-0000000001)."), estado
+        return "Para buscar tus enredos necesito tu número de documento (solo números).", estado
     if paso == "consulta_num":
         m = ENR_NUM_RE.search(t)
         if m:
@@ -824,11 +846,11 @@ def flujo_enredo(con, wa_id, text, estado, ctx_desi):
             estado.clear()
             if e:
                 return _texto_estado_enredo(e), estado
-            return "No encontre un enredo con ese documento y numero. Revisa el numero completo e intenta de nuevo.", estado
-        return "Ese numero no parece valido. Es como N-0000000001 (el que te di al crear tu enredo).", estado
+            return "No encontré un enredo con ese documento y número. Revisa el número completo e inténtalo de nuevo.", estado
+        return "Ese número no parece válido. Es como N-0000000001 (el que te di al crear tu enredo).", estado
     if not paso and CONSULTA_RE.search(t):
         estado = {"paso": "consulta_doc"}
-        return "Claro, reviso tus casos. Dime tu numero de documento, por favor.", estado
+        return "Claro, reviso tus casos. Dime tu número de documento, por favor.", estado
 
     # GENERAR — orden nuevo: ofrecido -> consentimiento(botones) -> datos -> preview(boton) -> envia.
     if paso == "ofrecido":
@@ -838,30 +860,31 @@ def flujo_enredo(con, wa_id, text, estado, ctx_desi):
         if ACEPTA_RE.search(t) or t == "enr_si":
             estado = {"paso": "consentimiento", "ctx": ctx_desi or estado.get("ctx", {})}
             return ("__BOTONES__consentimiento", estado)
-        return None, estado
+        # #5: si no se entiende el si/no, NO caer al motor (que re-saluda). Reofrecer corto.
+        return ("¿Te armo la solicitud? Responde Sí para seguir, o cuéntame otra cosa.", estado)
 
     # Consentimiento ANTES de pedir datos (habeas data, Ley 1581). Botones Si/No.
     if paso == "consentimiento":
         if t in ("hd_no",) or (RECHAZA_RE.search(t) and not ACEPTA_RE.search(t) and t != "hd_si"):
             estado.clear()
-            return ("Sin problema. No pido ningun dato. Te dejo la informacion para que acudas directamente. "
+            return ("Sin problema. No pido ningún dato. Te dejo la información para que acudas directamente. "
                     "Si cambias de idea, aqui estoy."), estado
         if t in ("hd_si",) or ACEPTA_RE.search(t):
             estado["paso"] = "pedir_nombre"
-            return "Gracias. Para armar tu solicitud, ¿cual es tu nombre completo?", estado
+            return "Gracias. Para armar tu solicitud, ¿cuál es tu nombre completo?", estado
         return ("__BOTONES__consentimiento", estado)
 
     if paso == "pedir_nombre":
         if len(t) >= 3:
             estado["nombre"] = t[:120]; estado["paso"] = "pedir_doc"
-            return "Gracias, " + t.split()[0] + ". ¿Cual es tu numero de documento?", estado
+            return "Gracias, " + t.split()[0] + ". ¿Cuál es tu número de documento?", estado
         return "Dime tu nombre completo, por favor.", estado
 
     if paso == "pedir_doc":
         if ENR.documento_valido(t):
             estado["documento"] = re.sub(r"[.\s-]", "", t); estado["paso"] = "pedir_correo"
-            return "¿A que correo te mando la solicitud lista para que la reenvies?", estado
-        return "Necesito un numero de documento valido (solo numeros).", estado
+            return "¿A qué correo te mando la solicitud lista para que la reenvíes?", estado
+        return "Necesito un número de documento válido (solo números).", estado
 
     if paso == "pedir_correo":
         if ENR.correo_valido(t):
@@ -870,7 +893,7 @@ def flujo_enredo(con, wa_id, text, estado, ctx_desi):
             ent = ENR.buscar_entidad(ctx.get("puerta", ""), ctx.get("municipio", "")) or {}
             estado["entidad"] = ent
             return _armar_preview(estado, wa_id)
-        return "Ese correo no parece valido. Escribelo de nuevo, por favor.", estado
+        return "Ese correo no parece válido. Escríbelo de nuevo, por favor.", estado
 
     # APROBAR / EDITAR / CANCELAR. La persona NO da poder: nunca escribimos a la entidad.
     # Solo le mandamos la carta LISTA a SU correo para que ella la reenvie (feedback juez §2).
@@ -884,7 +907,7 @@ def flujo_enredo(con, wa_id, text, estado, ctx_desi):
         if t in ("env_editar",) or (not es_si and len(t) > 2):
             if t in ("env_editar",):
                 estado["paso"] = "editando"
-                return "Claro. ¿Que le cambio? Escribelo o mandame un audio (ej.: \"no es mi novio, es mi exnovio\").", estado
+                return "Claro. ¿Qué le cambio? Escríbelo o mándame un audio (ej.: \"no es mi novio, es mi exnovio\").", estado
             # escribio directamente el cambio estando en la preview -> aplicar edicion
             estado.setdefault("ediciones", []).append(t[:300])
             return _armar_preview(estado, wa_id)
@@ -894,7 +917,7 @@ def flujo_enredo(con, wa_id, text, estado, ctx_desi):
 
     if paso == "editando":
         if not t or len(t) < 2:
-            return "Dime que le cambio, por favor.", estado
+            return "Dime qué le cambio, por favor.", estado
         vueltas = estado.get("vueltas_edicion", 0) + 1
         estado["vueltas_edicion"] = vueltas
         if vueltas > 5:
@@ -942,14 +965,14 @@ def _enviar_a_persona(estado, wa_id):
     correo_ent = ent.get("correo", "")
     estado.clear()
     if env.get("ok"):
-        instr = ("Te mande la solicitud LISTA a tu correo (" + (correo_persona or "tu bandeja") + ").\n"
-                 "Abrela, dale Reenviar" + ((" y ponle como destinatario: " + correo_ent) if correo_ent else " a la entidad") + ".\n"
-                 "Asi sale a tu nombre, directamente de ti.\n\n"
-                 "Tu numero de desenredo es: " + num + "\n"
-                 "Para ver como va, escribeme \"consultar\" y te pido tu documento.")
+        instr = ("Te mandé la solicitud LISTA a tu correo (" + (correo_persona or "tu bandeja") + ").\n"
+                 "Ábrela, dale Reenviar" + ((" y ponle como destinatario: " + correo_ent) if correo_ent else " a la entidad") + ".\n"
+                 "Así sale a tu nombre, directamente de ti.\n\n"
+                 "Tu número de desenredo es: " + num + "\n"
+                 "Para ver cómo va, escríbeme \"consultar\" y te pido tu documento.")
         return (instr, {})
-    return ("Genere tu numero de desenredo " + num + ", pero no pude mandar la carta a tu correo. "
-            "Guarda tu numero: " + num + " e intenta de nuevo."), {}
+    return ("Generé tu número de desenredo " + num + ", pero no pude mandar la carta a tu correo. "
+            "Guarda tu número: " + num + " e inténtalo de nuevo."), {}
 
 def _texto_estado_enredo(e):
     modo = e.get("modo_envio") or ""
@@ -989,13 +1012,14 @@ def handle(con, wa_id: str, text: str, profile_name: str = None, msg_id: str = N
                 if isinstance(fr, str) and fr.startswith("__BOTONES__"):
                     tipo_b = fr.replace("__BOTONES__", "")
                     if tipo_b == "consentimiento":
-                        cuerpo = ("Para ayudarte a armar y enviar tu solicitud necesito usar tus datos "
-                                  "personales (nombre, documento, correo) solo para este tramite, conforme a "
-                                  "la Ley 1581 de 2012. ¿Autorizas el tratamiento de tus datos?")
-                        r_b = wa_send_buttons(wa_id, cuerpo, [("hd_si", "Si autorizo"), ("hd_no", "No autorizo")], rt)
+                        cuerpo = ("Para ayudarte a armar y presentar tu solicitud necesito pedirte tu nombre, "
+                                  "tu documento y tu correo. Esta autorización es solo para eso.\n"
+                                  "Cómo cuidamos tus datos: https://desenredo.digiworld.com.co/datos.html\n"
+                                  "¿Me autorizas?")
+                        r_b = wa_send_buttons(wa_id, cuerpo, [("hd_si", "Sí autorizo"), ("hd_no", "No autorizo")], rt)
                     elif tipo_b == "aprobar":
                         cuerpo = enr_estado.get("__preview__", "¿Te la mando a tu correo?")
-                        r_b = wa_send_buttons(wa_id, cuerpo, [("env_si", "Si, mandamelo"), ("env_editar", "Editar"), ("env_no", "Cancelar")], rt)
+                        r_b = wa_send_buttons(wa_id, cuerpo, [("env_si", "Sí, enviar"), ("env_editar", "Quiero cambios"), ("env_no", "No enviar")], rt)
                     else:
                         r_b = {"error": "tipo_boton_desconocido"}
                     # Fallback a texto si los botones fallan.
@@ -1102,11 +1126,12 @@ def handle(con, wa_id: str, text: str, profile_name: str = None, msg_id: str = N
 # su estado en la misma tabla conv con la clave "web:<session>". Los botones salen como data
 # (id,label) y el frontend los pinta. Asi WhatsApp y web comparten comportamiento.
 BOTONES_WEB = {
-    "consentimiento": ("Para ayudarte a armar y enviar tu solicitud necesito usar tus datos "
-                       "personales (nombre, documento, correo) solo para este tramite, conforme a la "
-                       "Ley 1581 de 2012. Puedes leer el detalle en /datos.html. ¿Autorizas el tratamiento de tus datos?",
-                       [("hd_si", "Si autorizo"), ("hd_no", "No autorizo")]),
-    "aprobar": (None, [("env_si", "Si, mandamelo"), ("env_editar", "Editar"), ("env_no", "Cancelar")]),
+    "consentimiento": ("Para ayudarte a armar y presentar tu solicitud necesito pedirte tu nombre, tu documento "
+                       "y tu correo. Esta autorización es solo para eso.\n"
+                       "Cómo cuidamos tus datos: /datos.html\n"
+                       "¿Me autorizas?",
+                       [("hd_si", "Sí autorizo"), ("hd_no", "No autorizo")]),
+    "aprobar": (None, [("env_si", "Sí, enviar"), ("env_editar", "Quiero cambios"), ("env_no", "No enviar")]),
 }
 
 def handle_web(con, session_id: str, text: str, coords=None):
@@ -1166,7 +1191,7 @@ def handle_web(con, session_id: str, text: str, coords=None):
     # Oferta de enredo (igual que WhatsApp): si hay puerta y no es P0.
     if ENR is not None and _puerta and not es_emergencia:
         enr_estado = {"paso": "ofrecido", "ctx": _ctx_desi_de_resp(_d_raw, _relato_usuario(history, text))}
-        reply = (reply + "\n\n¿Quieres que te arme la solicitud para esa entidad? Te la mando a tu correo para que tu la reenvies, y te doy tu numero de desenredo. Responde SI.").strip()
+        reply = (reply + "\n\n¿Quieres que te arme la solicitud para esa entidad? Te la mando a tu correo para que tú la reenvíes, y te doy tu número de desenredo. Responde Sí.").strip()
 
     # Saludo en el primer turno (no en P0).
     if turns == 0 and reply and not es_emergencia and not reply.lower().startswith("hola, soy desi"):
