@@ -76,7 +76,7 @@ El mensaje prellenado es «Hola Desi, tengo un enredo». Corto a propósito: el 
    - **Menú lateral** (`MenuLateral`, `componentes.js:279`): un `BotonWhatsApp({ variante: 'secundario', bloque: true })` debajo de «Enredo nuevo».
    - **`datos.html`, `quienes-somos.html` y el `<noscript>` que inyecta `servidor-web.mjs:153`**: un enlace de texto «Habla con Desi por WhatsApp».
 
-5. En escritorio (`min-width: 960px`, el mismo corte de `app.js:340`) `wa.me` abre WhatsApp Web o la app de escritorio; está bien así. (Ver propuesta extra del QR si se aprueba.)
+5. En escritorio (`min-width: 960px`, el mismo corte de `app.js:340`) `wa.me` abre WhatsApp Web o la app de escritorio. Además va el QR del punto 6.5.
 
 **Hecho cuando:** desde la pantalla vacía, en un celular, un toque abre WhatsApp con el chat de Desi y el mensaje escrito; en escritorio abre WhatsApp Web; el botón se ve en día y en noche.
 
@@ -204,9 +204,82 @@ Se usa `<animate>` de SVG (SMIL) porque mover `d` con CSS no funciona en Safari.
 
 ---
 
-## 6. Propuestas extra aprobadas por Freddy
+## 6. Extras aprobados por Freddy (13-dic, 1:34 p. m.)
 
-_(Se llena cuando Freddy apruebe la lista.)_
+Freddy aprobó todos menos el de la app instalable (manifest), que **no** se hace. Van del más al menos importante.
+
+### 6.1 Vista previa al compartir en LinkedIn y X
+
+**Hoy:** `servidor-web.mjs:165-170` inyecta `og:title`, `og:description`, `og:type` y `og:url`, pero no hay `og:image` ni `twitter:card`. La rúbrica pide un post en LinkedIn/X con el enlace, y sin imagen la tarjeta sale sin foto.
+
+**Hacer:**
+1. Imagen `frontend/referencia/compartir.png` de **1200×630**, menos de 300 KB: fondo vainilla `#F8F7F2`, el logotipo horizontal (está en `brain/diseno/prueba/prueba.html:835`, `<template id="logotipo">`), y debajo «¿A qué puerta toco? Cuéntale a Desi tu enredo y te dice a dónde ir.» en `--dz-tinta`. Nada importante en los 60 px de cada borde (LinkedIn recorta).
+2. Agregar al bloque `META` de `servidor-web.mjs`:
+   ```html
+   <meta property="og:site_name" content="Desenredo">
+   <meta property="og:locale" content="es_CO">
+   <meta property="og:image" content="https://desenredo.digiworld.com.co/compartir.png">
+   <meta property="og:image:width" content="1200">
+   <meta property="og:image:height" content="630">
+   <meta property="og:image:alt" content="Desenredo: cuéntale a Desi tu enredo y te dice a qué puerta tocar">
+   <meta name="twitter:card" content="summary_large_image">
+   <meta name="theme-color" content="#F8F7F2">
+   ```
+   La URL de la imagen tiene que ser absoluta.
+3. Lo mismo, con su título, en `datos.html` y `quienes-somos.html`.
+
+**Hecho cuando:** el [Post Inspector de LinkedIn](https://www.linkedin.com/post-inspector/) muestra la imagen, el título y la descripción.
+
+### 6.2 Corregir «no recolecta datos personales»
+
+Es el punto 3.3 de arriba; lo repito porque Freddy lo aprobó como extra. `servidor-web.mjs:160` (JSON-LD), `:165` (meta descripción) y lo que diga `/llms.txt` y el `<noscript>`: cambiar «no recolecta datos personales» por «trata tus datos solo con tu autorización (Ley 1581 de 2012)». También revisar el comentario de `servidor-web.mjs:17` y el `disclaimer` de `/api/orientar`. El endpoint `/api/orientar` sí puede seguir diciendo que él no guarda nada, porque no guarda; la web completa sí guarda (con «Mis enredos»).
+
+### 6.3 Permitir la ubicación (si no, el mapa del handoff anterior no funciona)
+
+**Hoy:** `servidor.mjs:67` manda `Permissions-Policy: microphone=(self), geolocation=(), camera=()`. `geolocation=()` **bloquea** `navigator.geolocation` en toda la página: el navegador ni siquiera pregunta. El punto 8 del [handoff anterior](2026-12-13-handoff-correcciones-web-y-whatsapp.md) pide justo ese permiso.
+
+**Hacer:** cambiar a `geolocation=(self)`. Si el mapa va embebido en un `<iframe>` de otro dominio (Google Maps u OpenStreetMap), también hay que abrir `frame-src` en la CSP de la línea 68-71, porque hoy `default-src 'self'` lo bloquea. Por ejemplo `frame-src https://www.google.com https://www.openstreetmap.org;`, y en `img-src` el dominio de las teselas si se usa Leaflet.
+
+**Hecho cuando:** al pedir la sede más cercana el navegador muestra «¿Permitir ubicación?» y el mapa carga sin errores de CSP en la consola.
+
+### 6.4 Tres ejemplos tocables en la pantalla vacía
+
+**Hoy:** `ConversacionVacia` solo muestra el logo y «Cuéntame tu enredo». El jurado llega sin saber qué escribir.
+
+**Hacer:** debajo del título (y antes del botón de WhatsApp del punto 1), tres botones `dz-opcion` (el estilo que ya existe para opciones). Al tocar uno se envía como si la persona lo hubiera escrito (`preguntaADesi({ tipo: 'texto', texto })`, igual que `enviar_texto` en `app.js`). Si el aviso de datos todavía no está aceptado, se pide primero como hoy y luego se envía el ejemplo.
+
+Textos (uno por puerta distinta, para que se vea que no solo sirve para ruido):
+- «Mi vecino pone música durísimo todas las noches y no me deja dormir» → Inspección de Policía
+- «Mi ex no me da la cuota de alimentos de mi hijo desde hace tres meses» → Comisaría o conciliación
+- «Le presté plata a un amigo y no me la quiere devolver» → Conciliación / conciliador en equidad
+
+Antes de dejarlos, Esteban los corre contra el motor (`brain/agente/desi/ejemplo`, o `POST /api/orientar`) y confirma que cada uno cae en una puerta con certeza. Si alguno queda en «no tengo certeza», se cambia por otro del `eval/set-propio.csv` que sí acierte. Encima de los botones va el rótulo pequeño «Por ejemplo:», para que no parezcan los únicos casos.
+
+Se ocultan cuando empieza la conversación (`estado.empezo`).
+
+### 6.5 Código QR de WhatsApp en escritorio
+
+**Por qué:** el jurado prueba en el portátil. `wa.me` ahí abre WhatsApp Web, que muchos no tienen abierto. Con un QR escanean con el celular y siguen allí.
+
+**Hacer:** solo en `min-width: 960px`. En el menú fijo de la izquierda, debajo del botón de WhatsApp, un QR de 140 px con el texto «Escanéalo con tu celular para hablar con Desi por WhatsApp». El QR apunta a la misma URL del punto 1. Generarlo una vez como **SVG estático** (`referencia/whatsapp-qr.svg`, con cualquier generador local, por ejemplo `npx qrcode -t svg -o …`) y no con un servicio externo en vivo, porque la CSP (`img-src 'self'`) lo bloquearía y además mandaría datos a un tercero. Colores: módulos `--dz-tinta` sobre blanco, con margen blanco de 4 módulos (en noche, el recuadro sigue blanco para que se pueda leer). También va en `quienes-somos.html`.
+
+### 6.6 Accesibilidad: lo que falta
+
+Ya está bien: el hilo tiene `role="log" aria-live="polite"` (`app.js:176,186`), el foco visible existe (`componentes.css:76`) y los botones miden 48 px (`--dz-toque-minimo`). Falta:
+1. **Contraste del amarillo:** `#FCD116` sobre vainilla o blanco no pasa contraste (≈1,4:1). No usarlo nunca para texto ni para el borde único de un control; solo en el nudo y en decoración.
+2. **Botones nuevos** (WhatsApp, ejemplos, enlaces del menú) con `--dz-toque-minimo` y `:focus-visible`, igual que los demás.
+3. **Enlaces que abren otra ventana** (WhatsApp, política): avisarlo en el `aria-label` («se abre en otra ventana»).
+4. **Páginas nuevas** (`quienes-somos.html`, `datos.html`): un solo `<h1>`, títulos en orden, `alt` en cada logo y `lang="es"`.
+5. **Probar con zoom al 200 %** en 360 px: que la barra superior no tape el botón de WhatsApp ni «Hablar».
+
+### 6.7 Cuando el motor no responde, y la página 404
+
+**Hoy:** si `/api/desi` falla, `desi-servicio.js:386-388` (`noPudo`) dice «No pude responderte ahora. Intenta de nuevo.» y «Si estás en peligro ahora, llama al 123.». Está bien, pero no da salida.
+
+**Hacer:**
+1. En ese mensaje, agregar dos botones: **«Intentar otra vez»** (reenvía el último texto de la persona) y **`BotonWhatsApp`** con el texto «Seguir por WhatsApp», por si la web está caída y WhatsApp no.
+2. El 123 como botón que marca (`tel:123`), no solo como texto, con la misma confirmación que ya usa la app para llamar.
+3. **404 con la marca:** hoy una ruta que no existe devuelve el 404 sin estilo del servidor. Crear `referencia/404.html` (estructura de `datos.html`): el nudo, «Esta página se nos enredó», botón «Volver a hablar con Desi» (`/`) y `BotonWhatsApp`. En `servidor.mjs`, cuando `archivo()` devuelve `null` para una ruta que no es `/api/…`, responder 404 con ese HTML. Hay que agregar la prueba en `servidor.test.mjs`.
 
 ---
 
@@ -217,4 +290,9 @@ _(Se llena cuando Freddy apruebe la lista.)_
 3. Tocar «Seguir por WhatsApp»: abre el chat de Desi (+57 311 764 0303) con «Hola Desi, tengo un enredo».
 4. Escribir un caso: el indicador de espera es el nudo desenredándose.
 5. Abrir el menú: están WhatsApp, «Qué es Desenredo» y «Tus datos». Las dos páginas abren, en día y en noche, sin logos rotos.
-6. Activar «reducir movimiento» en el sistema y recargar: nada se mueve.
+6. En la pantalla vacía hay tres ejemplos; tocar uno da una respuesta con puerta.
+7. Pedir la sede más cercana: el navegador pide la ubicación (punto 6.3).
+8. En el portátil, el menú muestra el QR y al escanearlo abre WhatsApp.
+9. Pegar el enlace en el Post Inspector de LinkedIn: sale con imagen.
+10. Abrir `/no-existe`: sale la 404 con la marca y el botón de WhatsApp.
+11. Activar «reducir movimiento» en el sistema y recargar: nada se mueve.
