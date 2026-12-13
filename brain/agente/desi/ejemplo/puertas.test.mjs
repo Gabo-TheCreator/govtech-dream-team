@@ -181,7 +181,22 @@ test("LegalApp: la ruta sale tal cual por secciones, ≤700 por mensaje, y el co
   assert.ok(r2.cuerpo.mensajes.includes(la.PREGUNTA_MUNICIPIO_CONSULTORIO), JSON.stringify(r2.cuerpo.mensajes));
   const r3 = await manejar(e("Kennedy", "la2"), { adaptador });
   assert.match(r3.cuerpo.mensajes[0], /Consultorio jurídico gratuito cerca de ti/);
-  la.usarDatos({ rutas: [], consultorios: [] });
+  la.restaurar();
+});
+
+test("consultorios reales: localidad de Bogotá → Bogotá; ciudad nombrada en la sede manda sobre el municipio inferido", async () => {
+  const la = await import("./legalapp.mjs");
+  la.restaurar();
+  if (!la.hayConsultorios()) return; // sin datos de LegalApp no hay nada que probar
+  const n = (s) => s.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const k = la.consultorioPara("Kennedy");
+  assert.ok(k && n(`${k.nombre} ${k.direccion} ${k.municipio}`).includes("bogota"), JSON.stringify(k));
+  for (const ciudad of ["Barranquilla", "Medellín", "Cartagena"]) {
+    const c = la.consultorioPara(`estoy en ${ciudad}`);
+    if (!c) continue;
+    const otras = ["barranquilla", "medellin", "cartagena", "bogota", "cali"].filter((x) => x !== n(ciudad));
+    assert.ok(!otras.some((x) => n(`${c.nombre} ${c.direccion}`).includes(x)), `${ciudad}: ${c.nombre} ${c.direccion}`);
+  }
 });
 
 test("planes fijos: cada puerta tiene plan, pasan la guardia, ≤700, y se eligen por el relato", async () => {
