@@ -57,6 +57,9 @@ La rúbrica de «¿A qué puerta toco?» mide el **% de casos orientados a la pu
 - **Motor** ([`ejemplo/motor-reglas.mjs`](ejemplo/motor-reglas.mjs)): civil y familia van primero a conciliar (Ley 2220, arts. 68 y 69) y, si ya hay acta o conciliación fallida, al juez; vecino que quiere un acuerdo → conciliador en equidad (con juez de paz como alternativa); violencia sin peligro ahora y niñez → comisaría; le cambiaron la chapa → inspección. El municipio ya no frena la orientación: se pregunta después, solo para la sede.
 - **Sin certeza:** Desi dice que prefiere no adivinar, hace una pregunta y ofrece una persona (Casa de Justicia o consultorio jurídico).
 - **Mensaje:** al final, **una sola línea** `Base: Ley …, art. … · enlace`. Sin citas largas.
+- **Correr un set propio (casos ciegos o el del jurado), en una línea** desde la raíz del repo, con la llave de Jev en `.env`:
+  `node --env-file=.env brain/agente/desi/eval/medir-puertas.mjs --set mi-set.csv`
+  El CSV necesita una columna `relato` y una `autoridad_competente` escrita en palabras (plantilla: [`eval/set-plantilla.csv`](eval/set-plantilla.csv)). Sale el % de puerta correcta, los que remitió a una persona y el tiempo por caso, en `eval/resultados-puertas.md`. El relato no se copia al informe.
 - **Medición:** [`eval/medir-puertas.mjs`](eval/medir-puertas.mjs). Sin red, sobre el banco propio con [`eval/puertas-reto.json`](eval/puertas-reto.json) → [`eval/resultados-puertas.md`](eval/resultados-puertas.md). Con el set del jurado: `node --env-file=.env brain/agente/desi/eval/medir-puertas.mjs --set set.csv` (Jev en vivo, también mide el tiempo por caso).
 
 ## Lo que se sumó el 12-dic en la noche (Freddy con Claude)
