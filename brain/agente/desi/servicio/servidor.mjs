@@ -1,0 +1,96 @@
+// servidor.mjs
+// Servicio HTTP de Desi: el destino del gateway de WhatsApp de Esteban (PR 17).
+//   POST /v1/desi/procesar   cuerpo = contratos/entrada.schema.json
+//     -> 200 { version_contrato, mensajes: [texto], decision: {log sin PII}, ms }
+//   GET  /salud              -> 200 { ok: true }
+// Sin dependencias (node:http). No persiste nada. No envía a WhatsApp: devuelve los
+// mensajes para que el gateway los envíe (el gateway es quien conoce el número).
+//
+// Variables: PORT (8787), DESI_ENABLED, OPENAI_API_KEY / GEMINI_API_KEY (ver .env.example),
+// DESI_SERVICE_TOKEN (opcional: si está, exige el header X-Desi-Token).
+//
+// Uso: node --env-file=.env brain/agente/desi/servicio/servidor.mjs
+
+import { createServer } from "node:http";
+import { timingSafeEqual } from "node:crypto";
+import { readFileSync } from "node:fs";
+import { procesar, logSeguro } from "../ejemplo/index.example.mjs";
+import { validar } from "../ejemplo/validador.mjs";
+import { armarMensaje } from "./mensaje.mjs";
+
+const ENTRADA = JSON.parse(readFileSync(new URL("../contratos/entrada.schema.json", import.meta.url), "utf8"));
+const MAX_BYTES = 16 * 1024; // un mensaje de WhatsApp cabe de sobra
+export const VERSION_CONTRATO = "v1";
+
+function tokenOk(req) {
+  const esperado = process.env.DESI_SERVICE_TOKEN;
+  if (!esperado) return true;
+  const dado = Buffer.from(String(req.headers["x-desi-token"] ?? ""));
+  const e = Buffer.from(esperado);
+  return dado.length === e.length && timingSafeEqual(dado, e);
+}
+
+function json(res, status, cuerpo) {
+  res.writeHead(status, { "Content-Type": "application/json; charset=utf-8" });
+  res.end(JSON.stringify(cuerpo));
+}
+
+function leerCuerpo(req) {
+  return new Promise((ok, mal) => {
+    const trozos = [];
+    let n = 0;
+    req.on("data", (c) => {
+      n += c.length;
+      if (n <= MAX_BYTES) trozos.push(c); // lo que pase del límite se descarta sin guardarlo
+    });
+    req.on("end", () => (n > MAX_BYTES ? mal(Object.assign(new Error("cuerpo_grande"), { status: 413 })) : ok(Buffer.concat(trozos).toString("utf8"))));
+    req.on("error", mal);
+  });
+}
+
+/** Lógica pura, sin HTTP: útil para pruebas y para otro transporte. */
+export async function manejar(entrada, opts = {}) {
+  const t0 = performance.now();
+  const errores = validar(entrada, ENTRADA, ENTRADA, "$", []);
+  if (errores.length) return { status: 400, cuerpo: { error: "entrada_invalida" } };
+  const decision = await procesar(entrada, opts);
+  const m = armarMensaje(decision);
+  return {
+    status: 200,
+    cuerpo: {
+      version_contrato: VERSION_CONTRATO,
+      request_id: entrada.request_id,
+      mensajes: [m.texto],
+      decision: { ...logSeguro(decision), uso_plantilla: m.uso_plantilla, fallas_guardia: m.fallas },
+      ms: Math.round(performance.now() - t0),
+    },
+  };
+}
+
+export function crearServidor(opts = {}) {
+  return createServer(async (req, res) => {
+    try {
+      if (req.method === "GET" && req.url === "/salud") return json(res, 200, { ok: true });
+      if (req.method !== "POST" || req.url !== "/v1/desi/procesar") return json(res, 404, { error: "no_existe" });
+      if (!tokenOk(req)) return json(res, 401, { error: "token" });
+      let entrada;
+      try {
+        entrada = JSON.parse(await leerCuerpo(req));
+      } catch (e) {
+        return json(res, e.status ?? 400, { error: e.status ? "cuerpo_grande" : "json_invalido" });
+      }
+      const r = await manejar(entrada, opts);
+      // Log operacional sin relato ni PII.
+      if (r.status === 200) console.log(JSON.stringify({ evento: "desi_procesar", ...r.cuerpo.decision, ms: r.cuerpo.ms }));
+      return json(res, r.status, r.cuerpo);
+    } catch {
+      // Nunca se devuelve el error crudo (puede traer eco del relato).
+      return json(res, 500, { error: "interno" });
+    }
+  });
+}
+
+if (import.meta.url === `file://${process.argv[1]}`) {
+  const puerto = Number(process.env.PORT ?? 8787);
+  crearServidor().listen(puerto, () => console.log(`[Desi] escuchando en :${puerto} (DESI_ENABLED=${process.env.DESI_ENABLED ?? "false"})`));
+}

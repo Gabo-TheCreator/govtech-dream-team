@@ -56,6 +56,12 @@ export function decidir(extraccion) {
 
   const tema = extraccion?.tema_principal;
 
+  // R09a: si el peligro actual quedó en duda, se pregunta ANTES de rutear a una
+  // puerta de baja urgencia (un "vecino ruidoso" con amenaza dudosa no baja a P3).
+  if ((extraccion?.faltantes_decisivos ?? []).includes("seguridad_actual")) {
+    return preguntar("seguridad_actual");
+  }
+
   // R04: ruido/convivencia en curso, sin peligro.
   if (tema === "convivencia_ruido_vecinos") {
     const c = CATALOGO.ruido();
@@ -79,7 +85,10 @@ export function decidir(extraccion) {
   }
 
   // R09: falta dato decisivo o fuera de alcance → una sola pregunta.
-  const falta = (extraccion?.faltantes_decisivos ?? [])[0] ?? "tipo_tramite";
+  return preguntar((extraccion?.faltantes_decisivos ?? [])[0] ?? "tipo_tramite");
+}
+
+function preguntar(falta) {
   const c = CATALOGO.orientacionGeneral();
   return {
     version_reglas: VERSION_REGLAS, ruta_id: null, regla_id: "R09",
