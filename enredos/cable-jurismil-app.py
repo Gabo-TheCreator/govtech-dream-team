@@ -362,11 +362,94 @@ def desi(wa_id, user_msg, history=""):
     if enlace is None:
         enlace = enlace_generico
     texto = "\n\n".join(partes).strip() or "Cuentame un poco mas de tu caso para orientarte."
+    # CAPA DE DERIVACION: muchos casos reales NO son de las 6 puertas (alimentos->ICBF,
+    # violencia contra la mujer->Linea Purpura, delito->Fiscalia, consumo->SIC, salud->EPS/
+    # Supersalud, servicios publicos->Superservicios, datos->SIC/responsable...). El motor a
+    # veces fuerza una de las 6 o cae en R09. Aqui derivamos a la entidad correcta con su canal,
+    # SIN pisar emergencias (P0) ni violencia familiar (comisaria). Mejora precision y evita
+    # mandar a la puerta equivocada frente al jurado.
+    deriv = _derivar_entidad(relato, d)
+    if deriv:
+        texto = _ajustar_lenguaje(deriv["texto"], tiene_municipio=bool(muni))
+        enlace = deriv.get("enlace")
+        llamar = deriv.get("llamar")
+        d = {**d, "puerta": deriv.get("puerta_cod") or d.get("puerta"), "_derivada": deriv.get("entidad")}
+        return {"texto": texto, "enlace": enlace, "llamar": llamar, "mapa": None, "_raw": d}
     # Ajustes de lenguaje colombiano/cercano + no re-preguntar municipio si ya lo tenemos.
     texto = _ajustar_lenguaje(texto, tiene_municipio=bool(muni))
     # Boton de Google Maps: si hay puerta + municipio, buscamos la entidad cerca.
     mapa = _link_mapa(d.get("puerta"), muni)
     return {"texto": texto, "enlace": enlace, "llamar": llamar, "mapa": mapa, "_raw": d}
+
+# Directorio de entidades FUERA de las 6 puertas, con detector, mensaje y canal oficial.
+# Orden = prioridad (el primero que haga match gana). NO incluye violencia familiar ni P0:
+# esos los maneja el motor (comisaria / emergencias) y no se tocan aqui.
+_DERIVACIONES = [
+    ("linea_purpura", r"\b(l[ií]nea p[uú]rpura|violencia contra la mujer|me siento en riesgo como mujer)\b",
+     "Línea Púrpura (orientación para mujeres)",
+     "Para mujeres en riesgo o que viven violencia, la Línea Púrpura de Bogotá orienta y acompaña gratis, 24 horas.",
+     {"numero": "018000112137", "etiqueta": "Llamar Línea Púrpura"}, None),
+    ("icbf", r"(alimentos|cuota|manutenci[oó]n|visitas?|permiso (?:de|para) (?:viaj|salir)|ni[nñ][oa] trabajando|trabajo infantil|pap[aá] de mi hij|padre de mi hij|madre de mi hij|ver a mi hij|llevar a mi hij|custodia de mi hij|reconocer a mi hij|r[eé]gimen de visitas|menor de edad en riesgo)",
+     "ICBF (Línea 141)",
+     "Para temas de niños, niñas y adolescentes (alimentos, custodia, protección), te orienta el ICBF por la Línea 141, gratis.",
+     {"numero": "141", "etiqueta": "Llamar al 141"},
+     {"url": "https://www.icbf.gov.co/atencion-y-servicios-ciudadania", "etiqueta": "ICBF"}),
+    ("proteccion_animal", r"\b(maltrato animal|maltratan? (?:a )?(?:un|el|mi|los) (?:perr|gat|animal)|animal (?:herido|abandonado|maltratado)|crueldad animal)\b",
+     "Protección animal",
+     "El maltrato animal se reporta a la autoridad de protección animal de tu municipio o a la Policía Ambiental; si el animal está en peligro ahora, llama al 123.",
+     None,
+     {"url": "https://www.minambiente.gov.co/", "etiqueta": "Protección animal"}),
+    ("fiscalia", r"\b(me robaron|hurto|me estafaron|estafa|fraude|me amenazaron de muerte|extorsi[oó]n|me est[aá]n extorsionando|secuestr|abuso sexual|violaci[oó]n|delito)\b",
+     "Fiscalía General",
+     "Eso puede ser un delito. Lo puedes denunciar ante la Fiscalía; si es urgente, llama al 123.",
+     None,
+     {"url": "https://www.fiscalia.gov.co/colombia/servicios-de-informacion-al-ciudadano/donde-y-como-denunciar/", "etiqueta": "Cómo denunciar"}),
+    ("sic_consumo", r"\b(me vendieron|producto da[nñ]ado|no me devuelven|garant[ií]a|me incumpli[oó] (?:la tienda|el almac[eé]n)|compr[eé] y no me|reclamo de compra|derecho de retracto)\b",
+     "Superintendencia de Industria y Comercio (SIC)",
+     "Para problemas de compras, garantías o cobros indebidos, la SIC protege al consumidor y recibe tu queja.",
+     None,
+     {"url": "https://www.sic.gov.co/tramites-y-servicios", "etiqueta": "SIC"}),
+    ("datos", r"\b(uso de mis datos|tratamiento de mis datos|me llaman much[oó]|no autoric[eé] (?:el uso|mis datos)|borren mis datos|habeas data)\b",
+     "SIC – Protección de Datos",
+     "El uso indebido de tus datos personales (Ley 1581) lo atiende la Superintendencia de Industria y Comercio.",
+     None,
+     {"url": "https://www.sic.gov.co/tema/proteccion-de-datos-personales", "etiqueta": "Datos personales"}),
+    ("salud", r"\b(mi eps|no me autorizan|me negaron (?:la cita|el medicamento|la cirug[ií]a)|no me dan la cita|tutela de salud|urgencias m[eé]dicas)\b",
+     "EPS / Supersalud (Línea 192)",
+     "Primero reclama a tu EPS; si no responde, la Supersalud te ayuda por la Línea 192. Si es una urgencia médica, ve a urgencias o llama al 123.",
+     {"numero": "192", "etiqueta": "Llamar al 192"}, None),
+    ("servicios_publicos", r"\b(recibo de (?:luz|agua|gas)|me cortaron (?:la luz|el agua|el gas)|cobro (?:de m[aá]s )?en el recibo|factura (?:de luz|de agua|de gas)|servicio p[uú]blico)\b",
+     "Superservicios",
+     "Primero radica el reclamo ante la empresa del servicio; si no te resuelven, la Superintendencia de Servicios Públicos (Superservicios) interviene.",
+     None,
+     {"url": "https://www.superservicios.gov.co/", "etiqueta": "Superservicios"}),
+    ("laboral", r"\b(no me pagan (?:el sueldo|lo que me deben)|me despidieron sin|no me afili(?:aron|an) a|no me pagan las prestaciones|acoso laboral)\b",
+     "Ministerio del Trabajo",
+     "Para problemas laborales (salarios, despidos, prestaciones), te orienta el Ministerio del Trabajo.",
+     None,
+     {"url": "https://www.mintrabajo.gov.co/atencion-al-ciudadano", "etiqueta": "MinTrabajo"}),
+]
+_DERIV_RX = [(cod, re.compile(rx, re.I), nom, msg, tel, enl) for (cod, rx, nom, msg, tel, enl) in _DERIVACIONES]
+
+def _derivar_entidad(relato, d):
+    """Si el relato es claramente de una entidad fuera de las 6 puertas, devuelve la derivacion.
+    Nunca pisa P0 (emergencia) ni violencia familiar (R03/comisaria): esos los maneja el motor."""
+    try:
+        if (d or {}).get("urgencia") == "P0":
+            return None
+        if (d or {}).get("regla_id") == "R03" or (d or {}).get("puerta") == "comisaria_familia":
+            return None
+        t = (relato or "")
+        for cod, rx, nom, msg, tel, enl in _DERIV_RX:
+            if rx.search(t):
+                return {
+                    "entidad": nom, "puerta_cod": None,
+                    "texto": "Hola, soy Desi, de Desenredo. " + msg + "\n\nDesenredo orienta: esta ruta no es de las 6 entidades que gestiono directamente, pero te dejo a dónde acudir.",
+                    "llamar": tel, "enlace": enl,
+                }
+    except Exception as _e:
+        print("DERIV_ERR", repr(_e)[:120])
+    return None
 
 # Nombre que ve la persona por cada puerta (para la busqueda en Maps).
 _NOMBRE_PUERTA = {
