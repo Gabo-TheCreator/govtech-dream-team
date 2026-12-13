@@ -19,6 +19,8 @@ Diagramas **estáticos y editables** de las cuatro pantallas principales de la d
 
 - **[`sistema/sistema-de-diseno.html`](sistema/sistema-de-diseno.html)** y **[`sistema/componentes.css`](sistema/componentes.css)** — Propuesta de producto, v0.2: el sistema de diseño de la aplicación del ciudadano con Atomic Design (11 átomos, 13 moléculas, 5 organismos, 4 plantillas y las 5 páginas), en HTML y CSS reales a tamaño de celular, sobre [`sistema/tokens.css`](sistema/tokens.css) sin editarlo. La hoja `componentes.css` es la que usa la interfaz; la galería se arma con `sistema/construir.py`. Marcado como propuesta: el movimiento, el modo noche y tres estados del campo para escribir. Falta: empaquetar Nunito, íconos definitivos y los componentes de la aplicación del gobierno.
 
+- **[`color/opciones-de-color.html`](color/opciones-de-color.html)** y **[`color/paletas.css`](color/paletas.css)** — Tres paletas para escoger, pintadas sobre las pantallas reales y con el logotipo encima: oficial (Kit UI de GOV.CO, versión 9.2, leída en la fuente: azul Cobalt `#0943B5`), bandera (mandan los colores del logo) y mixta (base oficial y el tricolor como firma). Contraste AA medido en día y noche. Sin decidir. Ojo: bandera y mixta cambian la regla de [`sistema/`](sistema/README.md) «los colores de la bandera se quedan en el logo».
+
 - **[`mascota/opciones-de-estilo.html`](mascota/opciones-de-estilo.html)** — Tres estilos para Desi, el cóndor, para que el equipo escoja: redonda y tierna, geométrica y plana, y de un solo trazo. En vector y por piezas, para poder animarla. Son bocetos: el estilo no está decidido.
 
 - **[`sistema/`](sistema/README.md)** — Sistema de diseño de Desenredo v0.1 (**propuesta**): logo, tokens de color y tipografía, reglas de uso y voz.
