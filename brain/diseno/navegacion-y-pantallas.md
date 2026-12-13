@@ -13,6 +13,7 @@ Reportado → Aclarado con Desi → Con plan → **Enrutado**.
 - **Solo enrutamos.** Desenredo no hace seguimiento ni acompañamiento del proceso con la entidad. (Decisión de producto de la sesión del sábado en la noche; ver «Lo que choca con el repo», abajo.)
 - **La conversación queda abierta.** Nada de «caso cerrado»: la persona puede volver a ese mismo chat, pedir más información o contar qué pasó, y Desi sigue con el contexto que ya tiene.
 - **Se guarda solo.** El enredo nace con el primer mensaje; no hay botón de guardar ni pantalla de consultar.
+- **Conocer a la persona, en el chat.** (Decisión del domingo 13, 12:27 a. m.) No hay formulario. Desi arma la ficha con lo que la persona cuenta y solo pide un dato, la cédula, para dejar el enredo a nombre de alguien. La pide conversando y después de orientar; si ya venía en el relato, no la pregunta; en lo urgente no se pide.
 - **Confirmar antes de actuar.** Toda acción con efecto en el mundo que no se puede deshacer, como llamar o enviar, se confirma con un botón, en el chat y en la conversación hablada.
 - **Urgente** es una burbuja en la conversación; puede aparecer en cualquier momento y va antes que todo.
 - **Sin certeza:** Desi no adivina, remite a una persona.
@@ -39,9 +40,10 @@ El mapa la muestra así: las cuatro pantallas, las **doce historias de usuario, 
 | 0 | C1 | Llega: la conversación, vacía | Desi, «Cuéntame tu enredo» y el campo de texto con audio y adjuntar. Con el primer mensaje el enredo se crea y se guarda solo | P1 |
 | 1 | C2 | Cuenta su enredo | Desi baja el tono y pregunta una cosa a la vez, solo lo que falta. Recibe texto, audio, imagen, video o ubicación | P1 |
 | 2 | C5 | Recibe el plan, como burbuja | A quién le toca, de dónde sale y los pasos, cada uno con su botón. Debajo, la línea «¿Te sirvió?» | P2 |
-| 3 | C17 | Da el paso: confirma antes de llamar | Burbuja de confirmación antes de llamar o enviar: «Sí, llamar» o «Ahora no» | |
-| 4 | C6 | Ve dónde queda la Inspección | La sede que le toca por localidad, con mapa, horario y qué llevar | P3 |
-| 5 | C10 | Vuelve a la misma conversación | Ya quedó enrutado, pero puede volver, pedir más información o contar qué pasó; Desi sigue con el contexto | |
+| 3 | C25 | Deja su cédula, en el chat | Desi la pide conversando, después del plan, para dejar el enredo a su nombre. Si ya la dio en el relato, no la pregunta | |
+| 4 | C17 | Da el paso: confirma antes de llamar | Burbuja de confirmación antes de llamar o enviar: «Sí, llamar» o «Ahora no» | |
+| 5 | C6 | Ve dónde queda la Inspección | La sede que le toca por localidad, con mapa, horario y qué llevar | P3 |
+| 6 | C10 | Vuelve a la misma conversación | Ya quedó enrutado, pero puede volver, pedir más información o contar qué pasó; Desi sigue con el contexto | |
 
 ### El enredo de comunidad, paso a paso (historia 12 del mapa: el río del resguardo)
 
@@ -160,8 +162,8 @@ Un conector para quien ya usa un asistente. No tiene pantallas propias: son cinc
 
 ## Por decidir
 
-- **Cómo vuelve la persona a sus enredos en otro celular**, ahora que no hay pantalla de consultar.
-- **Permiso de datos y contacto.** El enredo se guarda solo desde el primer mensaje. Falta decidir cómo se da el permiso de datos (los [Acuerdos](../../docs/2026-12-12-acuerdos-identidad-y-datos.md) hablan de un check antes del primer mensaje) y cuándo se pide el contacto.
+- **Cómo vuelve la persona a sus enredos en otro celular.** Con la cédula y el número de desenredo, como dicen los [Acuerdos](../../docs/2026-12-12-acuerdos-identidad-y-datos.md). La cédula sola no basta: quien la conozca vería el enredo.
+- **La cédula frente a la guía de habeas data.** La [guía](../../docs/2026-12-13-habeas-data-paso-a-paso.md) recomienda que la demo no pida cédula ni guarde el relato. El mapa la pide en el chat, después del plan. Falta decidir si es obligatoria o se puede decir «ahora no», si se pide en enredos de violencia y qué texto de autorización va antes del primer mensaje.
 - **«¿Te sirvió?» en una línea,** o los tres botones fijos debajo de cada respuesta que trae el [flujo en dos vías](../../docs/2026-12-12-flujo-comunicacion-dos-vias.md). El mapa trae la línea.
 - **Llamar al 123 sin segunda confirmación.** En lo urgente, el botón rojo abre el marcador de una vez. Las demás llamadas y los envíos sí se confirman.
 - **Mascota y símbolo.** El cóndor y el nudo: cuál va dónde.
@@ -175,7 +177,9 @@ La decisión «solo enrutamos, sin seguimiento» cambia cosas que hoy están esc
 | [brain/01, decisión 4](../01-decisiones.md) y [brain/02](../02-solucion-tecnica.md) | Cuatro capas; la cuarta es el seguimiento | Quedarían tres capas: a quién le toca, dónde queda y la petición lista |
 | [Historias de usuario, HU-04](../05-historias-usuario.md) | Consultar el siguiente paso y el seguimiento (P5) | Pasa a ser «vuelve a la misma conversación»: sin seguimiento del trámite, pero con el chat abierto |
 | [Acuerdos de identidad](../../docs/2026-12-12-acuerdos-identidad-y-datos.md) | Correo de Desenredo en copia para capturar la respuesta de la entidad; consulta con cédula y número de desenredo | Ya no haría falta leer respuestas, y no hay pantalla de consultar |
-| [Consenso, alcance de la demo](../../docs/2026-12-12-consenso-final.md) | Casos de comunidad en el roadmap | Aquí la historia 2 está diseñada; falta decidir si se construye para la demo |
+| [Guía de habeas data](../../docs/2026-12-13-habeas-data-paso-a-paso.md) | Para la demo: orientar sin pedir cédula, nombre ni celular, y no guardar el relato | Aquí Desi pide la cédula en el chat y la conversación queda guardada. Hay que escoger una de las dos antes de grabar |
+| [brain/06, taxonomía](../06-taxonomia-y-ruteo.md) | No pedir nombre, fecha de nacimiento ni cédula para orientar | Se respeta: la cédula se pide después del plan, nunca para orientar |
+| [Consenso, alcance de la demo](../../docs/2026-12-12-consenso-final.md) | Casos de comunidad en el roadmap | Aquí la historia 12 está diseñada; falta decidir si se construye para la demo |
 
 Falta que el equipo lo confirme, sobre todo ingeniería, para no construir seguimiento.
 
