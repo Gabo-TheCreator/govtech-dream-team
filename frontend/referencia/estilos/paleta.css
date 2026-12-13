@@ -1,109 +1,153 @@
 /* ==========================================================================
-   Desenredo · paleta de la aplicación (PROPUESTA: la mixta; falta que el
-   equipo la confirme)
+   Desenredo · paleta de la aplicación: día en vainilla, noche en azul oscuro
 
-   La interfaz toma los colores del Kit UI de GOV.CO, versión 9.2 (agosto de
-   2025, MinTIC y Agencia Nacional Digital): azul Cobalt #0943B5 para actuar,
-   y el amarillo oficial donde habla Desi. El tricolor del logo va como firma:
-   una cinta fina arriba, en proporción 2:1:1.
-   Cada color dice de dónde sale: «GOV.CO», «logo» o «derivado» (calculado a
-   partir de uno de los anteriores; no es oficial).
+   EL DÍA MANDA. La aplicación abre siempre en día, aunque el aparato esté en
+   oscuro. La noche se escoge en el menú lateral y se recuerda.
+     · Día:   <html data-theme="light">  (o sin el atributo)
+     · Noche: <html data-theme="dark">
+
+   De dónde sale cada color (va escrito al lado de cada uno):
+     · logo      los archivos del equipo en brain/diseno/sistema/logo/:
+                 marfil #F8F7F2, tinta #14283A y el tricolor.
+     · GOV.CO    Kit UI de GOV.CO, versión 9.2 (agosto de 2025, MinTIC y
+                 Agencia Nacional Digital).
+     · derivado  calculado a partir de uno de los anteriores; no es oficial.
+   El Kit UI no trae paleta de noche: toda la noche es derivada.
 
    Es un juego de variables --dz-* que repinta los componentes de
-   componentes.css sin tocar el marcado. Se aplica en .dz-app.
-   Va después de tokens.css y componentes.css.
+   componentes.css sin tocar el marcado. Se aplica en .dz-app y va después de
+   tokens.css y componentes.css. Los colores viven solo en este archivo.
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   PUENTE: las reglas que les dan variable propia a los momentos de Desi, al
-   mensaje de la persona, a la barra de arriba y a la cinta. Si la variable no
-   existe, todo queda como hoy. Cuando la paleta quede escogida, pasan a componentes.css.
+   PUENTE: las reglas que les dan variable propia al disco de Desi, a lo que
+   dice Desi, al mensaje de la persona, al botón de hablar, a la barra de
+   arriba y a la cinta. Si la variable no existe, todo queda como en
+   componentes.css. Cuando la paleta quede firme, pasan a componentes.css.
    -------------------------------------------------------------------------- */
-/* Desi es el logo del equipo y va siempre sobre marfil: aquí solo cambia el borde */
-.dz-desi { border-color: var(--dz-desi-borde, var(--dz-accion)); }
+/* Desi es el logo del equipo: su disco va en blanco o en marfil, nunca en otro color */
+.dz-desi { background: var(--dz-desi-fondo, #F8F7F2); border-color: var(--dz-desi-borde, var(--dz-accion)); }
 .dz-desi--escucha::after { border-color: var(--dz-desi-borde, var(--dz-accion)); }
 .dz-mensaje--persona, .dz-audio--persona { background: var(--dz-persona-fondo, var(--dz-accion-suave)); }
+.dz-mensaje--desi, .dz-audio--desi, .dz-escribiendo__puntos { background: var(--dz-desi-mensaje, var(--dz-gris)); }
 .dz-boton-icono--contorno, .dz-boton-icono--contorno:hover, .dz-boton-icono--contorno:active, .dz-boton-icono--contorno.es-presionado {
   border-color: var(--dz-hablar-borde, var(--dz-accion)); color: var(--dz-hablar-texto, var(--dz-accion)); background: var(--dz-hablar-fondo, var(--dz-accion-suave));
 }
-.dz-pantalla::before { content: ""; flex: none; height: var(--dz-cinta-alto, 0px); background: var(--dz-cinta, none); }
-.dz-menu { background-image: var(--dz-cinta, none); background-size: 100% var(--dz-cinta-alto, 0px); background-repeat: no-repeat; background-position: left top; }
-.dz-mensaje--desi, .dz-audio--desi, .dz-escribiendo__puntos { background: var(--dz-desi-mensaje, var(--dz-gris)); }
 .dz-barra:not(.dz-barra--limpia) { background: var(--dz-barra-fondo, var(--dz-superficie)); border-bottom-color: var(--dz-barra-linea, var(--dz-linea)); color: var(--dz-barra-texto, inherit); }
 .dz-barra:not(.dz-barra--limpia) .dz-boton-icono { color: var(--dz-barra-texto, var(--dz-texto)); }
 .dz-barra:not(.dz-barra--limpia) .dz-barra__accion { color: var(--dz-barra-accion, var(--dz-accion)); }
+/* La cinta tricolor del logo, fina, arriba de la pantalla y del menú */
+.dz-pantalla::before { content: ""; flex: none; height: var(--dz-cinta-alto, 0px); background: var(--dz-cinta, none); }
+.dz-menu { background-image: var(--dz-cinta, none); background-size: 100% var(--dz-cinta-alto, 0px); background-repeat: no-repeat; background-position: left top; }
 
 /* --------------------------------------------------------------------------
-   DÍA
+   DÍA · vainilla (el modo principal)
+   El fondo es el marfil del logo; lo que se despega del fondo va en blanco.
    -------------------------------------------------------------------------- */
 .dz-app {
-  --dz-fondo: #FFFFFF;                 /* White, GOV.CO */
-  --dz-superficie: #FFFFFF;
-  --dz-texto: #14283A;                 /* tinta del logo */
-  --dz-texto-secundario: #4C4C4C;      /* Matterhorn, GOV.CO */
-  --dz-borde: #B9B9B9;                 /* Silver, GOV.CO */
-  --dz-borde-fuerte: #7E7E7E;          /* Grey, GOV.CO */
-  --dz-linea: #E3E3E3;                 /* derivado de Silver */
-  --dz-foco: #14283A;
-  --dz-accion: #0943B5;                /* Cobalt, GOV.CO */
+  /* Fondos y texto */
+  --dz-fondo: #F8F7F2;                 /* logo: el marfil, la vainilla */
+  --dz-superficie: #FFFFFF;            /* GOV.CO, White: tarjetas, campo para escribir y menú */
+  --dz-texto: #14283A;                 /* logo: la tinta */
+  --dz-texto-secundario: #4C4C4C;      /* GOV.CO, Matterhorn */
+  --dz-borde: #D9D5C7;                 /* derivado del marfil */
+  --dz-borde-fuerte: #857F70;          /* derivado del marfil: borde de los campos, 3 a 1 o más */
+  --dz-linea: #E9E6DB;                 /* derivado del marfil: separadores */
+  --dz-gris: #EFEDE4;                  /* derivado del marfil: tarjeta de enredo, campo apagado */
+  --dz-gris-2: #DEDACB;                /* derivado del marfil: botón apagado, fondo de la pista */
+  --dz-foco: #14283A;                  /* logo: la tinta */
+
+  /* Actuar */
+  --dz-accion: #0943B5;                /* GOV.CO, Cobalt: el azul principal */
   --dz-accion-presionado: #07348D;     /* derivado de Cobalt */
-  --dz-sobre-accion: #FFFFFF;
-  --dz-accion-suave: #E5ECF8;          /* Solitude, GOV.CO */
-  --dz-gris: #F4F4F4;                  /* White Smoke, GOV.CO */
-  --dz-gris-2: #DCDCDC;                /* derivado de Silver */
-  --dz-peligro: #A80521;               /* Red, GOV.CO */
+  --dz-sobre-accion: #FFFFFF;          /* GOV.CO, White */
+  --dz-accion-suave: #E5ECF8;          /* GOV.CO, Solitude */
+
+  /* Estados (siempre con ícono y texto, nunca solo color) */
+  --dz-peligro: #A80521;               /* GOV.CO, Red: solo lo urgente */
   --dz-peligro-fondo: #FBE9EC;         /* derivado de Red */
   --dz-sobre-peligro: #FFFFFF;
   --dz-peligro-presionado: #7E0419;    /* derivado de Red */
-  --dz-advertencia-texto: #6B5100;     /* derivado de Golden Brown */
-  --dz-advertencia-fondo: #FFFAE8;     /* Corn Silk, GOV.CO */
-  --dz-confirmado: #0F6B4F;            /* derivado de Green */
+  --dz-advertencia-texto: #6B5100;     /* derivado de Golden Brown, GOV.CO */
+  --dz-advertencia-fondo: #FFFAE8;     /* GOV.CO, Corn Silk */
+  --dz-confirmado: #0F6B4F;            /* derivado de Green, GOV.CO: el oficial no alcanza el contraste */
   --dz-confirmado-fondo: #E4F3EE;      /* derivado de Green */
-  --dz-sin-confirmar: #4C4C4C;
-  --dz-sin-confirmar-fondo: #F4F4F4;
-  --dz-velo: rgba(20, 40, 58, .45);
+  --dz-sin-confirmar: #4C4C4C;         /* GOV.CO, Matterhorn */
+  --dz-sin-confirmar-fondo: #EFEDE4;   /* derivado del marfil */
+
+  /* Sombras */
+  --dz-velo: rgba(20, 40, 58, .45);    /* derivado de la tinta: detrás del menú */
   --dz-sombra: 0 1px 2px rgba(20, 40, 58, .06), 0 8px 24px rgba(20, 40, 58, .10);
-  --dz-persona-fondo: #E5ECF8;         /* Solitude, GOV.CO */
-  --dz-desi-borde: #0943B5;
-  --dz-hablar-fondo: #FECC2F;
-  --dz-hablar-borde: #0943B5;
-  --dz-hablar-texto: #14283A;
-  --dz-desi-mensaje: #FEE697;          /* Vis Vis, GOV.CO: así habla Desi */
-  --dz-barra-fondo: #FFFFFF; --dz-barra-texto: #14283A; --dz-barra-accion: #0943B5; --dz-barra-linea: #E3E3E3;
-  --dz-cinta: linear-gradient(90deg, #FCD116 0 50%, #003893 50% 75%, #CE1126 75% 100%);  /* el tricolor del logo, 2:1:1 */
+
+  /* Desi y la persona */
+  --dz-desi-fondo: #FFFFFF;            /* el disco del logo, en blanco: sobre vainilla el marfil se pierde */
+  --dz-desi-borde: #0943B5;            /* GOV.CO, Cobalt */
+  --dz-desi-mensaje: #FEE697;          /* GOV.CO, Vis Vis: así habla Desi */
+  --dz-persona-fondo: #E5ECF8;         /* GOV.CO, Solitude: así habla la persona */
+  --dz-hablar-fondo: #FECC2F;          /* GOV.CO, Sunglow: el botón de hablar */
+  --dz-hablar-borde: #0943B5;          /* GOV.CO, Cobalt */
+  --dz-hablar-texto: #14283A;          /* logo: la tinta */
+
+  /* Barra de arriba y cinta */
+  --dz-barra-fondo: #F8F7F2;           /* logo: el marfil, igual al fondo */
+  --dz-barra-texto: #14283A;           /* logo: la tinta */
+  --dz-barra-accion: #0943B5;          /* GOV.CO, Cobalt */
+  --dz-barra-linea: #E9E6DB;           /* derivado del marfil */
+  --dz-cinta: linear-gradient(90deg, #FCD116 0 50%, #003893 50% 75%, #CE1126 75% 100%);  /* logo: el tricolor, 2:1:1 */
   --dz-cinta-alto: 5px;
 }
 
-/* Noche: todos los tonos son derivados; el Kit UI de GOV.CO no trae paleta de noche */
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) .dz-app {
-    --dz-fondo: #0A1020; --dz-superficie: #121A2E; --dz-texto: #F4F4F4; --dz-texto-secundario: #B9B9B9;
-    --dz-borde: #34405E; --dz-borde-fuerte: #7E8CAA; --dz-linea: #222C44; --dz-foco: #F4F4F4;
-    --dz-accion: #83A0DA; --dz-accion-presionado: #B5C7E9; --dz-sobre-accion: #000000; --dz-accion-suave: #1A2A52;
-    --dz-gris: #1B243A; --dz-gris-2: #2C3855;
-    --dz-peligro: #FF8A9B; --dz-peligro-fondo: #3B0F17; --dz-sobre-peligro: #2A0008; --dz-peligro-presionado: #FFB3BE;
-    --dz-advertencia-texto: #FECC2F; --dz-advertencia-fondo: #3A2E08;
-    --dz-confirmado: #5FD0A8; --dz-confirmado-fondo: #0E3327;
-    --dz-sin-confirmar: #B9B9B9; --dz-sin-confirmar-fondo: #1B243A;
-    --dz-velo: rgba(0, 0, 0, .55); --dz-sombra: 0 1px 2px rgba(0, 0, 0, .30), 0 8px 24px rgba(0, 0, 0, .35);
-    --dz-persona-fondo: #1A2A52;
-    --dz-desi-borde: #FECC2F;
-    --dz-hablar-fondo: #FECC2F; --dz-hablar-borde: #FECC2F; --dz-hablar-texto: #14283A;
-    --dz-desi-mensaje: #3A3010; --dz-barra-fondo: #121A2E; --dz-barra-texto: #F4F4F4; --dz-barra-accion: #83A0DA; --dz-barra-linea: #222C44;
-  }
-}
+/* --------------------------------------------------------------------------
+   NOCHE · azul oscuro (se escoge en el menú)
+   Parte de la tinta del logo: se ve azul, no negro. Todo es derivado.
+   -------------------------------------------------------------------------- */
 :root[data-theme="dark"] .dz-app {
-  --dz-fondo: #0A1020; --dz-superficie: #121A2E; --dz-texto: #F4F4F4; --dz-texto-secundario: #B9B9B9;
-  --dz-borde: #34405E; --dz-borde-fuerte: #7E8CAA; --dz-linea: #222C44; --dz-foco: #F4F4F4;
-  --dz-accion: #83A0DA; --dz-accion-presionado: #B5C7E9; --dz-sobre-accion: #000000; --dz-accion-suave: #1A2A52;
-  --dz-gris: #1B243A; --dz-gris-2: #2C3855;
-  --dz-peligro: #FF8A9B; --dz-peligro-fondo: #3B0F17; --dz-sobre-peligro: #2A0008; --dz-peligro-presionado: #FFB3BE;
-  --dz-advertencia-texto: #FECC2F; --dz-advertencia-fondo: #3A2E08;
-  --dz-confirmado: #5FD0A8; --dz-confirmado-fondo: #0E3327;
-  --dz-sin-confirmar: #B9B9B9; --dz-sin-confirmar-fondo: #1B243A;
-  --dz-velo: rgba(0, 0, 0, .55); --dz-sombra: 0 1px 2px rgba(0, 0, 0, .30), 0 8px 24px rgba(0, 0, 0, .35);
-  --dz-persona-fondo: #1A2A52;
-  --dz-desi-borde: #FECC2F;
-  --dz-hablar-fondo: #FECC2F; --dz-hablar-borde: #FECC2F; --dz-hablar-texto: #14283A;
-  --dz-desi-mensaje: #3A3010; --dz-barra-fondo: #121A2E; --dz-barra-texto: #F4F4F4; --dz-barra-accion: #83A0DA; --dz-barra-linea: #222C44;
+  /* Fondos y texto */
+  --dz-fondo: #0F2030;                 /* derivado de la tinta: un poco más profundo */
+  --dz-superficie: #1A3147;            /* derivado de la tinta: un tono más claro */
+  --dz-texto: #F8F7F2;                 /* logo: el marfil */
+  --dz-texto-secundario: #B4BFCA;      /* derivado de la tinta, aclarada */
+  --dz-borde: #2F4A63;                 /* derivado de la tinta */
+  --dz-borde-fuerte: #7F95AB;          /* derivado de la tinta: borde de los campos, 3 a 1 o más */
+  --dz-linea: #223A52;                 /* derivado de la tinta: separadores */
+  --dz-gris: #223B54;                  /* derivado de la tinta: tarjeta de enredo, campo apagado */
+  --dz-gris-2: #2F4A63;                /* derivado de la tinta: botón apagado, fondo de la pista */
+  --dz-foco: #F8F7F2;                  /* logo: el marfil */
+
+  /* Actuar */
+  --dz-accion: #83A0DA;                /* GOV.CO, Portage: el azul claro de la familia de Cobalt */
+  --dz-accion-presionado: #B5C7E9;     /* GOV.CO, Tropical Blue */
+  --dz-sobre-accion: #0F2030;          /* derivado de la tinta */
+  --dz-accion-suave: #1A3352;          /* derivado de Cobalt, oscurecido */
+
+  /* Estados */
+  --dz-peligro: #FF8A9B;               /* derivado de Red, aclarado */
+  --dz-peligro-fondo: #3B1620;         /* derivado de Red, oscurecido */
+  --dz-sobre-peligro: #2A0008;
+  --dz-peligro-presionado: #FFB3BE;    /* derivado de Red */
+  --dz-advertencia-texto: #FECC2F;     /* GOV.CO, Sunglow */
+  --dz-advertencia-fondo: #3A2E08;     /* derivado de Sunglow, oscurecido */
+  --dz-confirmado: #5FD0A8;            /* derivado de Green, aclarado */
+  --dz-confirmado-fondo: #123A30;      /* derivado de Green, oscurecido */
+  --dz-sin-confirmar: #B4BFCA;
+  --dz-sin-confirmar-fondo: #223B54;
+
+  /* Sombras */
+  --dz-velo: rgba(4, 12, 20, .6);
+  --dz-sombra: 0 1px 2px rgba(0, 0, 0, .30), 0 8px 24px rgba(0, 0, 0, .35);
+
+  /* Desi y la persona */
+  --dz-desi-fondo: #F8F7F2;            /* logo: el marfil. De noche el logo sigue sobre marfil */
+  --dz-desi-borde: #83A0DA;            /* GOV.CO, Portage */
+  --dz-desi-mensaje: #4A3F12;          /* derivado de Sunglow: el amarillo de Desi, atenuado */
+  --dz-persona-fondo: #1F3D5E;         /* derivado de Cobalt, oscurecido */
+  --dz-hablar-fondo: #D9AE2A;          /* derivado de Sunglow, atenuado */
+  --dz-hablar-borde: #D9AE2A;
+  --dz-hablar-texto: #0F2030;          /* derivado de la tinta */
+
+  /* Barra de arriba */
+  --dz-barra-fondo: #0F2030;           /* igual al fondo */
+  --dz-barra-texto: #F8F7F2;           /* logo: el marfil */
+  --dz-barra-accion: #83A0DA;          /* GOV.CO, Portage */
+  --dz-barra-linea: #223A52;
 }

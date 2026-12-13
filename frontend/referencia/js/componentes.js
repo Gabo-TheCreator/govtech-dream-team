@@ -47,7 +47,7 @@ var Componentes = (function () {
   /* ---------- átomos ---------- */
 
   /* Icono({ nombre }) · nombre: menu, telefono, microfono, enviar, adjuntar, reproducir,
-     pausar, detener, cerrar, ubicacion, correo, copiar, hecho */
+     pausar, detener, cerrar, ubicacion, correo, copiar, hecho, alerta, luna, sol */
   function Icono(p) {
     return '<svg class="dz-icono" aria-hidden="true"><use href="#dz-i-' + limpio(p.nombre) + '"/></svg>';
   }
@@ -171,6 +171,15 @@ var Componentes = (function () {
     '</button>';
   }
 
+  /* CambioDeTema({ modo }) · el control para pasar de día a noche y volver. modo: 'dia' o 'noche'
+     (el que está puesto). Dice a cuál se va: en día, «Modo noche»; en noche, «Modo día» */
+  function CambioDeTema(p) {
+    var aNoche = p.modo !== 'noche';
+    return '<button type="button" class="dz-enlace-menu ap-cambio-de-tema"' + alTocar('cambiar-tema') + '>' +
+      Icono({ nombre: aNoche ? 'luna' : 'sol' }) + (aNoche ? 'Modo noche' : 'Modo día') +
+    '</button>';
+  }
+
   /* CampoParaEscribir({ estado, ayuda, tiempo })
      estado: 'reposo' (adjuntar, texto y audio), 'escribiendo' (el audio pasa a ser enviar),
      'grabando' (cancelar, cronómetro y enviar) o 'apagado' (antes de aceptar el aviso de datos) */
@@ -252,7 +261,8 @@ var Componentes = (function () {
     return '<div class="dz-vacio">' + Desi({ tamano: 'l' }) + '<h2 class="dz-titulo">' + limpio(p.titulo) + '</h2></div>';
   }
 
-  /* MenuLateral({ enredos, actual }) · enredos: [{ id, nombre, detalle }]; actual: el id del que está abierto */
+  /* MenuLateral({ enredos, actual, modo }) · enredos: [{ id, nombre, detalle }]; actual: el id del que
+     está abierto; modo: 'dia' o 'noche', para el cambio de tema que va al final */
   function MenuLateral(p) {
     return '<div class="dz-capa">' +
       '<nav class="dz-menu" aria-label="Menú">' +
@@ -263,6 +273,7 @@ var Componentes = (function () {
         (p.enredos || []).map(function (e) {
           return TarjetaDeEnredo({ nombre: e.nombre, detalle: e.detalle, actual: e.id === p.actual, dato: e.id });
         }).join('') +
+        CambioDeTema({ modo: p.modo }) +
       '</nav>' +
       '<button type="button" class="dz-capa__velo" aria-label="Cerrar el menú"' + alTocar('cerrar-menu') + '></button>' +
     '</div>';
@@ -307,6 +318,7 @@ var Componentes = (function () {
     MapaConLaSede: MapaConLaSede,
     TeSirvio: TeSirvio,
     TarjetaDeEnredo: TarjetaDeEnredo,
+    CambioDeTema: CambioDeTema,
     CampoParaEscribir: CampoParaEscribir,
     BarraDeArriba: BarraDeArriba,
     TarjetaDeAccion: TarjetaDeAccion,

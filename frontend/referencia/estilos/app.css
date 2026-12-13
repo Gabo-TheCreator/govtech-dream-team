@@ -10,11 +10,8 @@
 html, body { height: 100%; margin: 0; }
 body { overflow: hidden; }
 /* El escritorio alrededor del celular (body.dz-app, para ganarle al fondo que pone .dz-app) */
-body.dz-app { background: #E6E8EB; }
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) body.dz-app { background: #04070B; }
-}
-:root[data-theme="dark"] body.dz-app { background: #04070B; }
+body.dz-app { background: #E5E1D4; }                              /* día: un tono más hondo que la vainilla */
+:root[data-theme="dark"] body.dz-app { background: #081520; }    /* noche: más hondo que el azul del fondo */
 
 .ap-escena {
   height: 100vh; height: 100dvh;
@@ -33,7 +30,7 @@ body.dz-app { background: #E6E8EB; }
 .ap-pie { flex: none; }
 
 @media (max-width: 600px) {
-  body.dz-app, :root[data-theme="dark"] body.dz-app, :root:not([data-theme="light"]) body.dz-app { background: var(--dz-fondo); }
+  body.dz-app, :root[data-theme="dark"] body.dz-app { background: var(--dz-fondo); }
   .ap-escena { padding: 0; align-items: stretch; }
   .ap-marco { flex: 1; width: 100%; height: auto; max-height: none; border: 0; border-radius: 0; box-shadow: none; }
 }
@@ -50,6 +47,14 @@ body.dz-app { background: #E6E8EB; }
 
 /* al sistema: la tarjeta de enredo es un botón, no un enlace */
 button.dz-enredo { width: 100%; border: 0; font: inherit; text-align: left; cursor: pointer; }
+
+/* El cambio de modo (día o noche): al final del menú y discreto */
+.ap-cambio-de-tema {
+  margin-top: auto; width: 100%; border: 0; background: transparent; cursor: pointer;
+  font: inherit; font-size: var(--dz-texto-s); font-weight: var(--dz-peso-titulo); text-align: left;
+  color: var(--dz-texto-secundario);
+}
+.ap-cambio-de-tema .dz-icono { width: 22px; height: 22px; }
 
 /* El aviso de datos, dentro de la tarjeta */
 .ap-aviso { display: flex; flex-direction: column; gap: 10px; font-size: var(--dz-texto-s); line-height: 1.45; }

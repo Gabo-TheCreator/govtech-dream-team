@@ -11,7 +11,7 @@ Doble clic en `index.html`. No necesita servidor ni instalar nada.
 - `index.html` — la aplicación, para recorrerla.
 - `pantallas.html` — el tablero con los trece estados del recorrido, lado a lado.
 - `index.html#estado=plan` — abre la aplicación en un estado. Los trece: `inicio`, `aviso`, `lista`, `cuenta`, `plan`, `cedula`, `confirmar`, `sede`, `vuelve`, `voz`, `voz-responde`, `voz-confirma`, `menu`.
-- `index.html?paleta=oficial` o `?paleta=bandera` — para comparar con las otras dos paletas. Por defecto va la mixta.
+- `index.html#estado=plan&tema=dark` — el mismo estado, en modo noche.
 
 ## Qué hay en cada archivo
 
@@ -19,12 +19,18 @@ Doble clic en `index.html`. No necesita servidor ni instalar nada.
 |---|---|---|
 | `estilos/tokens.css` | Las variables del equipo, sin tocar | Los tokens |
 | `estilos/componentes.css` | El sistema de diseño (clases `dz-`), sin tocar | Los estilos de los componentes |
-| `estilos/paleta.css` | La paleta mixta como juego de variables, día y noche | El tema |
-| `estilos/paletas-opcionales.css` | Las otras dos paletas. Se borra cuando se escoja | Nada |
+| `estilos/paleta.css` | Todos los colores, en un solo lugar: día en vainilla y noche en azul oscuro. Cada valor dice de dónde sale | El tema |
 | `estilos/app.css` | Lo nuevo de la aplicación (prefijo `ap-`). Lo marcado «al sistema» debería pasar a `componentes.css` | Estilos de la aplicación |
 | `js/componentes.js` | Una función por componente: recibe propiedades y devuelve marcado | Los componentes y sus props |
 | `js/desi-guion.js` | `Desi.responder(entrada, estado)`: la única puerta por donde llegan las respuestas | El cliente del servicio de Desi |
 | `js/app.js` | El estado (un solo objeto), la vista (`pinta()`), las acciones, la voz y los trece estados | El estado, los manejadores y los efectos |
+
+## Día y noche
+
+- **El día manda.** La aplicación abre siempre en día (vainilla: el marfil del logo de fondo y lo que se despega, en blanco), aunque el aparato esté en oscuro.
+- **La noche se escoge** al final del menú lateral («Modo noche») y se recuerda en el navegador. Es azul oscuro, derivado de la tinta del logo; no negro.
+- Se cambia con `data-theme="dark"` en `<html>`. El modo vive en `estado.modo` y el control es `CambioDeTema` en `js/componentes.js`.
+- El disco de Desi va en blanco de día y en marfil de noche: el tricolor del logo solo va sobre blanco o marfil.
 
 ## Las tres pantallas
 
@@ -54,5 +60,4 @@ No hay pantalla de ayuda ni enredos de comunidad. Desi es el logo del equipo: no
 
 - Arriba a la derecha dice «Hablar», no «Llamar».
 - «Leer el aviso» lo muestra dentro de la conversación.
-- La paleta es la mixta.
 - El texto del aviso es la casilla 1 de `docs/autorizacion-datos-personales.md`, tal cual: trae campos por llenar y todavía nombra el celular y el seguimiento.

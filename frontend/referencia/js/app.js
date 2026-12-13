@@ -55,10 +55,11 @@
 
   var estado = null;
 
-  function estadoNuevo(avisoAceptado) {
+  function estadoNuevo(avisoAceptado, modo) {
     return {
       pantalla: 'conversacion',        // 'conversacion' o 'voz'
       menuAbierto: false,
+      modo: modo === 'noche' ? 'noche' : 'dia',   // el día manda: la noche se escoge en el menú
       avisoAceptado: !!avisoAceptado,  // la persona ya aceptó el aviso de datos
       enredo: 'nuevo',                 // qué enredo está abierto: 'nuevo', 'ruido' o 'arriendo'
       empezo: false,                   // ya hay conversación (se fue la pantalla vacía)
@@ -310,10 +311,10 @@
   }
 
   function pintaElMenu() {
-    var firma = estado.menuAbierto ? 'abierto|' + estado.enredo : 'cerrado';
+    var firma = estado.menuAbierto ? ['abierto', estado.enredo, estado.modo].join('|') : 'cerrado';
     if (firmas.menu === firma) return;
     firmas.menu = firma;
-    lugar('capa').innerHTML = estado.menuAbierto ? C.MenuLateral({ enredos: Desi.misEnredos(), actual: estado.enredo }) : '';
+    lugar('capa').innerHTML = estado.menuAbierto ? C.MenuLateral({ enredos: Desi.misEnredos(), actual: estado.enredo, modo: estado.modo }) : '';
   }
 
 
@@ -326,6 +327,7 @@
     switch (accion) {
       case 'abrir-menu':        estado.menuAbierto = true; break;
       case 'cerrar-menu':       estado.menuAbierto = false; break;
+      case 'cambiar-tema':      ponElModo(estado.modo === 'noche' ? 'dia' : 'noche', true); break;
       case 'enredo-nuevo':      abreElEnredo('nuevo'); return;
       case 'abrir-enredo':      abreElEnredo(dato); return;
       case 'ir-a-voz':          vaA('voz'); return;
@@ -456,7 +458,7 @@
     var aceptado = estado.avisoAceptado;
     paraElAudio();
     sueltaLaGrabacion();
-    estado = estadoNuevo(aceptado);
+    estado = estadoNuevo(aceptado, estado.modo);
     estado.enredo = cual;
     if (cual === 'ruido') {
       estado.avisoAceptado = false;
@@ -892,7 +894,7 @@
      ARRANQUE
      ======================================================================== */
 
-  /* Lo que viene en el enlace: index.html?paleta=bandera  ·  index.html#estado=plan&tema=dark */
+  /* Lo que viene en el enlace: index.html#estado=plan&tema=dark */
   function delEnlace() {
     var todo = {};
     [location.search.replace(/^\?/, ''), location.hash.replace(/^#/, '')].forEach(function (parte) {
@@ -904,9 +906,19 @@
     return todo;
   }
 
-  function ponElTema(tema) {
-    if (tema === 'dark' || tema === 'light') document.documentElement.setAttribute('data-theme', tema);
-    else document.documentElement.removeAttribute('data-theme');
+  /* El modo: día (vainilla) o noche (azul oscuro). El día manda: se abre en día aunque el aparato
+     esté en oscuro. Solo se recuerda lo que la persona escoge en el menú. */
+  var CLAVE_DEL_MODO = 'desenredo-modo';
+
+  function modoGuardado() {
+    try { return localStorage.getItem(CLAVE_DEL_MODO) === 'noche' ? 'noche' : 'dia'; } catch (e) { return 'dia'; }
+  }
+
+  function ponElModo(modo, recordar) {
+    modo = modo === 'noche' ? 'noche' : 'dia';
+    if (estado) estado.modo = modo;
+    document.documentElement.setAttribute('data-theme', modo === 'noche' ? 'dark' : 'light');
+    if (recordar) { try { localStorage.setItem(CLAVE_DEL_MODO, modo); } catch (e) {} }
   }
 
   /* Los toques, el teclado y el archivo: un solo lugar para todos */
@@ -940,16 +952,17 @@
 
   /* El tablero de pantallas le avisa a cada marco cuando cambia de día a noche */
   window.addEventListener('message', function (evento) {
-    if (evento.data && evento.data.desenredo === 'tema') ponElTema(evento.data.tema);
+    if (evento.data && evento.data.desenredo === 'tema') { ponElModo(evento.data.tema === 'dark' ? 'noche' : 'dia', false); pinta(); }
   });
   window.addEventListener('hashchange', function () { location.reload(); });
   window.addEventListener('pagehide', function () { paraElAudio(); sueltaLaGrabacion(); });
 
+  /* El modo sale, en este orden: de lo que pida el enlace (el tablero), de lo que la persona escogió, o día */
   var pedido = delEnlace();
-  if (pedido.paleta === 'oficial' || pedido.paleta === 'bandera') document.body.classList.add('paleta-' + pedido.paleta);
-  if (pedido.tema) ponElTema(pedido.tema);
+  var modoInicial = pedido.tema === 'dark' ? 'noche' : pedido.tema === 'light' ? 'dia' : modoGuardado();
 
-  estado = estadoNuevo(false);
+  estado = estadoNuevo(false, modoInicial);
+  ponElModo(modoInicial, false);
   if (pedido.estado && ESTADOS[pedido.estado]) {
     document.body.classList.add('ap-quieta');
     estado.quieta = true;

@@ -6,19 +6,14 @@
   <title>Pantallas reales · Desenredo</title>
   <style>
     /* El tablero: cada marco es la misma aplicación (index.html) abierta en un estado del recorrido */
+    /* El día manda: el tablero abre en día; la noche se pone con el botón */
     :root {
-      --fondo: #F8F7F2; --superficie: #FFFFFF; --tinta: #14283A; --secundario: #4A5A68;
-      --borde: #D0D5DA; --linea: #E3E6EA; --accion: #0943B5; --aviso-fondo: #FFFAE8; --aviso-borde: #E5C76B;
-    }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --fondo: #0A1020; --superficie: #121A2E; --tinta: #F4F4F4; --secundario: #B9B9B9;
-        --borde: #34405E; --linea: #222C44; --accion: #83A0DA; --aviso-fondo: #2A2410; --aviso-borde: #6B5A1E;
-      }
+      --fondo: #EFEDE4; --superficie: #FFFFFF; --tinta: #14283A; --secundario: #4C4C4C;
+      --borde: #D9D5C7; --linea: #E9E6DB; --accion: #0943B5; --aviso-fondo: #FFFAE8; --aviso-borde: #E5C76B;
     }
     :root[data-theme="dark"] {
-      --fondo: #0A1020; --superficie: #121A2E; --tinta: #F4F4F4; --secundario: #B9B9B9;
-      --borde: #34405E; --linea: #222C44; --accion: #83A0DA; --aviso-fondo: #2A2410; --aviso-borde: #6B5A1E;
+      --fondo: #081520; --superficie: #14283A; --tinta: #F8F7F2; --secundario: #B4BFCA;
+      --borde: #2F4A63; --linea: #223A52; --accion: #83A0DA; --aviso-fondo: #2A2410; --aviso-borde: #6B5A1E;
     }
     * { box-sizing: border-box; }
     body { margin: 0; background: var(--fondo); color: var(--tinta); font: 600 16px/1.45 "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
@@ -80,7 +75,6 @@
       <ul>
         <li><b>Arriba dice «Hablar», con el micrófono, y no «Llamar».</b> «Llamar» queda solo para las llamadas de verdad.</li>
         <li><b>«Leer el aviso» lo muestra dentro de la conversación</b> y repite el botón de aceptar. Ya no hay pantalla de ayuda.</li>
-        <li><b>Los colores son los de la paleta mixta.</b> Para ver las otras dos: <a href="index.html?paleta=oficial">oficial</a> y <a href="index.html?paleta=bandera">bandera</a>.</li>
         <li><b>El texto del aviso es el del documento del equipo, tal cual.</b> Trae campos por llenar (responsable, correo, teléfono) y todavía nombra el celular y el seguimiento.</li>
       </ul>
     </div>
@@ -89,6 +83,7 @@
       <ul>
         <li><b>Tres pantallas:</b> la conversación, hablar con Desi y el menú lateral. Sin pantalla de ayuda y sin enredos de comunidad.</li>
         <li><b>Desi es el logo del equipo.</b> No hay mascota ni avatar.</li>
+        <li><b>Abre siempre en día, en vainilla.</b> El modo noche, en azul oscuro, se escoge al final del menú y se recuerda. El botón de arriba les cambia el modo a todos los marcos.</li>
         <li><b>Las respuestas de Desi son fijas:</b> lo que se escriba o se diga no las cambia. No se hace ninguna llamada ni se abre ningún correo.</li>
         <li><b>La sede, el horario y la cédula son de ejemplo.</b></li>
       </ul>
@@ -154,7 +149,7 @@
   <div class="grupo"><h2>El menú lateral</h2><p>Se abre con las tres rayas, desde cualquier pantalla.</p></div>
   <div class="pantallas">
     <figure class="pantalla">
-      <figcaption><span class="numero">13 · Menú</span><h3>Enredo nuevo y mis enredos</h3><p>Los enredos de la persona son conversaciones: al tocar uno se abre donde iba.</p></figcaption>
+      <figcaption><span class="numero">13 · Menú</span><h3>Enredo nuevo y mis enredos</h3><p>Los enredos de la persona son conversaciones: al tocar uno se abre donde iba. Al final, el cambio a modo noche.</p></figcaption>
       <div class="celular"><iframe title="Menú lateral" data-estado="menu"></iframe></div>
     </figure>
   </div>
@@ -167,10 +162,9 @@
   var raiz = document.documentElement;
   var marcos = document.querySelectorAll('iframe[data-estado]');
 
+  /* El día manda: si nadie ha tocado el botón, es día */
   function temaDeAhora() {
-    var puesto = raiz.getAttribute('data-theme');
-    if (puesto) return puesto;
-    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+    return raiz.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
   }
 
   /* Cada marco es la aplicación en su estado, con el mismo tema del tablero */
