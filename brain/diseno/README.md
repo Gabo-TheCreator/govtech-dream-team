@@ -4,6 +4,8 @@ Diagramas **estáticos y editables** de las cuatro pantallas principales de la d
 
 ## Archivos
 
+- **[`../../frontend/`](../../frontend/README.md)** — **El front del ciudadano, listo para pasar a React.** La referencia en HTML que se puede recorrer (tres pantallas, el enredo individual de punta a punta, por texto y por voz), el tablero de sus trece estados, la galería de componentes y el sistema de diseño completo en Markdown. Es lo que entrega producto para que ingeniería construya el front.
+
 - **[`pantallas-hu.svg`](pantallas-hu.svg)** — SVG estático con cuatro pantallas móviles, una por historia:
   - **P1 — Contar el caso** (HU-01, entrada del relato)
   - **P2 — Ruta / puerta competente** (HU-01, resultado; muestra el **aviso de riesgo primero** cuando aplica)

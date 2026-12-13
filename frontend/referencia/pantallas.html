@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pantallas reales · Desenredo</title>
+  <style>
+    /* El tablero: cada marco es la misma aplicación (index.html) abierta en un estado del recorrido */
+    :root {
+      --fondo: #F8F7F2; --superficie: #FFFFFF; --tinta: #14283A; --secundario: #4A5A68;
+      --borde: #D0D5DA; --linea: #E3E6EA; --accion: #0943B5; --aviso-fondo: #FFFAE8; --aviso-borde: #E5C76B;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --fondo: #0A1020; --superficie: #121A2E; --tinta: #F4F4F4; --secundario: #B9B9B9;
+        --borde: #34405E; --linea: #222C44; --accion: #83A0DA; --aviso-fondo: #2A2410; --aviso-borde: #6B5A1E;
+      }
+    }
+    :root[data-theme="dark"] {
+      --fondo: #0A1020; --superficie: #121A2E; --tinta: #F4F4F4; --secundario: #B9B9B9;
+      --borde: #34405E; --linea: #222C44; --accion: #83A0DA; --aviso-fondo: #2A2410; --aviso-borde: #6B5A1E;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--fondo); color: var(--tinta); font: 600 16px/1.45 "Nunito", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    .hoja { max-width: 1760px; margin: 0 auto; padding: 32px 28px 64px; }
+
+    .cabeza { display: flex; justify-content: space-between; align-items: flex-start; gap: 24px; }
+    .antetitulo { margin: 0 0 8px; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--secundario); }
+    h1 { margin: 0 0 10px; max-width: 24ch; font-size: clamp(26px, 3vw, 40px); line-height: 1.12; letter-spacing: -.02em; font-weight: 800; text-wrap: balance; }
+    .entrada { margin: 0; max-width: 74ch; font-size: clamp(16px, 1.3vw, 19px); color: var(--secundario); }
+    .entrada b { color: var(--tinta); }
+    .entrada a { color: var(--accion); font-weight: 800; }
+    .tema { flex: none; min-height: 44px; padding: 9px 16px; border: 1px solid var(--borde); border-radius: 999px; background: var(--superficie); color: var(--tinta); font: inherit; font-size: 14px; cursor: pointer; }
+
+    .cajas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 26px 0 8px; }
+    .caja { padding: 16px 18px; border: 1px solid var(--borde); border-radius: 16px; background: var(--superficie); }
+    .caja--confirmar { border-color: var(--aviso-borde); background: var(--aviso-fondo); }
+    .caja h2 { margin: 0 0 8px; font-size: 18px; font-weight: 800; }
+    .caja ul { margin: 0; padding: 0; list-style: none; }
+    .caja li { padding: 7px 0; border-top: 1px solid var(--linea); font-size: 15px; line-height: 1.4; }
+    .caja li:first-child { border-top: 0; padding-top: 0; }
+
+    .grupo { margin: 38px 0 0; padding-top: 16px; border-top: 2px solid var(--tinta); display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; }
+    .grupo h2 { margin: 0; font-size: clamp(20px, 2vw, 26px); font-weight: 800; }
+    .grupo p { margin: 0; color: var(--secundario); font-size: 15.5px; }
+
+    .pantallas { display: flex; flex-wrap: wrap; gap: 30px 26px; margin-top: 18px; }
+    .pantalla { margin: 0; width: 394px; max-width: 100%; display: flex; flex-direction: column; gap: 8px; }
+    .pantalla figcaption { order: -1; min-height: 92px; }
+    .pantalla .numero { font-size: 12.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--accion); }
+    .pantalla h3 { margin: 1px 0 2px; font-size: 18px; line-height: 1.2; font-weight: 800; }
+    .pantalla p { margin: 0; font-size: 14.5px; line-height: 1.35; color: var(--secundario); }
+    .celular { height: 844px; border: 2px solid var(--tinta); border-radius: 36px; overflow: hidden; background: var(--superficie); }
+    .celular iframe { display: block; width: 100%; height: 100%; border: 0; }
+
+    footer { margin-top: 26px; font-size: 13px; color: var(--secundario); }
+    @media (max-width: 900px) {
+      .hoja { padding: 20px 16px 40px; }
+      .cabeza { flex-direction: column; }
+      .cajas { grid-template-columns: 1fr; }
+      .pantalla figcaption { min-height: 0; }
+    }
+  </style>
+</head>
+<body>
+<div class="hoja">
+
+  <header class="cabeza">
+    <div>
+      <p class="antetitulo">Desenredo · hackatón GovTech · domingo 13 de diciembre de 2026 · pantallas reales</p>
+      <h1>El enredo individual ya se recorre de punta a punta, en tres pantallas</h1>
+      <p class="entrada">Estas son las <b>pantallas reales</b> de la aplicación del ciudadano, armadas con los componentes del sistema de diseño. Cada marco es <b>la misma aplicación</b> abierta en un momento del recorrido de la música a las dos de la mañana: se puede tocar. La aplicación completa está en <a href="index.html">index.html</a>.</p>
+    </div>
+    <button class="tema" id="tema" type="button">Día / noche</button>
+  </header>
+
+  <section class="cajas">
+    <div class="caja caja--confirmar">
+      <h2>Por confirmar</h2>
+      <ul>
+        <li><b>Arriba dice «Hablar», con el micrófono, y no «Llamar».</b> «Llamar» queda solo para las llamadas de verdad.</li>
+        <li><b>«Leer el aviso» lo muestra dentro de la conversación</b> y repite el botón de aceptar. Ya no hay pantalla de ayuda.</li>
+        <li><b>Los colores son los de la paleta mixta.</b> Para ver las otras dos: <a href="index.html?paleta=oficial">oficial</a> y <a href="index.html?paleta=bandera">bandera</a>.</li>
+        <li><b>El texto del aviso es el del documento del equipo, tal cual.</b> Trae campos por llenar (responsable, correo, teléfono) y todavía nombra el celular y el seguimiento.</li>
+      </ul>
+    </div>
+    <div class="caja">
+      <h2>Cómo leer este tablero</h2>
+      <ul>
+        <li><b>Tres pantallas:</b> la conversación, hablar con Desi y el menú lateral. Sin pantalla de ayuda y sin enredos de comunidad.</li>
+        <li><b>Desi es el logo del equipo.</b> No hay mascota ni avatar.</li>
+        <li><b>Las respuestas de Desi son fijas:</b> lo que se escriba o se diga no las cambia. No se hace ninguna llamada ni se abre ningún correo.</li>
+        <li><b>La sede, el horario y la cédula son de ejemplo.</b></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="grupo"><h2>La conversación</h2><p>Escribiendo. Del aviso de datos hasta que la persona vuelve.</p></div>
+  <div class="pantallas">
+    <figure class="pantalla">
+      <figcaption><span class="numero">1 · Inicio</span><h3>Llega y ve el aviso de datos</h3><p>Desi, el aviso con su botón de aceptar y la línea del 123. El campo está apagado hasta que acepte.</p></figcaption>
+      <div class="celular"><iframe title="Inicio" data-estado="inicio"></iframe></div>
+    </figure>
+    <figure class="pantalla">
+      <figcaption><span class="numero">2 · Leer el aviso</span><h3>Lee el aviso completo</h3><p>Aparece dentro de la conversación, con el botón de aceptar otra vez. Sin ventana aparte.</p></figcaption>
+      <div class="celular"><iframe title="Leer el aviso" data-estado="aviso"></iframe></div>
+    </figure>
+    <figure class="pantalla">
+      <figcaption><span class="numero">3 · Lista para empezar</span><h3>Acepta y el campo se activa</h3><p>Queda el aviso verde de que aceptó. Ya puede escribir, grabar un audio o adjuntar.</p></figcaption>
+      <div class="celular"><iframe title="Lista para empezar" data-estado="lista"></iframe></div>
+    </figure>
+    <figure class="pantalla">
+      <figcaption><span class="numero">4 · Cuenta su enredo</span><h3>Cuenta y responde una pregunta</h3><p>Desi baja el tono y pregunta una sola cosa. Mientras arma la respuesta, se ven los tres puntos.</p></figcaption>
+      <div class="celular"><iframe title="Cuenta su enredo" data-estado="cuenta"></iframe></div>
+    </figure>
+    <figure class="pantalla">
+      <figcaption><span class="numero">5 · El plan</span><h3>Recibe el plan</h3><p>A quién le toca, de dónde sale y tres pasos, cada uno con su botón. Debajo, «¿Te sirvió?».</p></figcaption>
+      <div class="celular"><iframe title="El plan" data-estado="plan"></iframe></div>
+    </figure>
+    <figure class="pantalla">
+      <figcaption><span class="numero">6 · La cédula</span><h3>Desi le pide la cédula</h3><p>Después de orientar, para dejar el enredo a su nombre. Queda el aviso verde.</p></figcaption>
+      <div class="celular"><iframe title="La cédula" data-estado="cedula"></iframe></div>
+    </figure>
+    <figure class="pantalla">
+      <figcaption><span class="numero">7 · Confirmar</span><h3>Confirma antes de llamar</h3><p>Llamar no se puede deshacer: primero una tarjeta con «Sí, llamar» y «Ahora no».</p></figcaption>
+      <div class="celular"><iframe title="Confirmar antes de llamar" data-estado="confirmar"></iframe></div>
+    </figure>
+    <figure class="pantalla">
+      <figcaption><span class="numero">8 · Dónde queda</span><h3>Ve dónde queda la Inspección</h3><p>La sede que le toca, con el mapa, el horario y qué llevar.</p></figcaption>
+      <div class="celular"><iframe title="Dónde queda" data-estado="sede"></iframe></div>
+    </figure>
+    <figure class="pantalla">
+      <figcaption><span class="numero">9 · Vuelve</span><h3>Vuelve a la misma conversación</h3><p>Nada de «caso cerrado»: cuenta qué pasó y Desi sigue con el paso 2.</p></figcaption>
+      <div class="celular"><iframe title="Vuelve a la conversación" data-estado="vuelve"></iframe></div>
+    </figure>
+  </div>
+
+  <div class="grupo"><h2>Hablar con Desi</h2><p>La misma conversación, en audio: va el audio de la persona y vuelve la respuesta como pista.</p></div>
+  <div class="pantallas">
+    <figure class="pantalla">
+      <figcaption><span class="numero">10 · Escuchando</span><h3>Desi escucha</h3><p>Tres controles: el menú, el botón para hablar y la equis para volver al chat.</p></figcaption>
+      <div class="celular"><iframe title="Hablar con Desi" data-estado="voz"></iframe></div>
+    </figure>
+    <figure class="pantalla">
+      <figcaption><span class="numero">11 · Desi responde</span><h3>Responde en audio y deja el plan</h3><p>La pista se puede pausar y repetir. Lo que dice queda escrito, y el plan llega debajo.</p></figcaption>
+      <div class="celular"><iframe title="Desi responde" data-estado="voz-responde"></iframe></div>
+    </figure>
+    <figure class="pantalla">
+      <figcaption><span class="numero">12 · Confirmar, hablando</span><h3>Confirma con un solo botón</h3><p>Sin ese toque no se llama. Para decir que no, basta seguir hablando.</p></figcaption>
+      <div class="celular"><iframe title="Confirmar, hablando" data-estado="voz-confirma"></iframe></div>
+    </figure>
+  </div>
+
+  <div class="grupo"><h2>El menú lateral</h2><p>Se abre con las tres rayas, desde cualquier pantalla.</p></div>
+  <div class="pantallas">
+    <figure class="pantalla">
+      <figcaption><span class="numero">13 · Menú</span><h3>Enredo nuevo y mis enredos</h3><p>Los enredos de la persona son conversaciones: al tocar uno se abre donde iba.</p></figcaption>
+      <div class="celular"><iframe title="Menú lateral" data-estado="menu"></iframe></div>
+    </figure>
+  </div>
+
+  <footer>Cada marco carga index.html con su estado en el enlace (por ejemplo, index.html#estado=plan). Los nombres de personas, sedes y horarios son inventados.</footer>
+</div>
+
+<script>
+(function () {
+  var raiz = document.documentElement;
+  var marcos = document.querySelectorAll('iframe[data-estado]');
+
+  function temaDeAhora() {
+    var puesto = raiz.getAttribute('data-theme');
+    if (puesto) return puesto;
+    return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+  }
+
+  /* Cada marco es la aplicación en su estado, con el mismo tema del tablero */
+  for (var i = 0; i < marcos.length; i++) {
+    marcos[i].src = 'index.html#estado=' + marcos[i].getAttribute('data-estado') + '&tema=' + temaDeAhora();
+  }
+
+  document.getElementById('tema').addEventListener('click', function () {
+    var nuevo = temaDeAhora() === 'dark' ? 'light' : 'dark';
+    raiz.setAttribute('data-theme', nuevo);
+    for (var j = 0; j < marcos.length; j++) {
+      try { marcos[j].contentWindow.postMessage({ desenredo: 'tema', tema: nuevo }, '*'); } catch (e) {}
+    }
+  });
+})();
+</script>
+</body>
+</html>
