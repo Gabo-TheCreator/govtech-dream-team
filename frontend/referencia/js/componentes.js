@@ -94,9 +94,18 @@ var Componentes = (function () {
     return '<p class="dz-mensaje dz-mensaje--persona">' + limpio(p.texto) + '</p>';
   }
 
+  /* Las direcciones de sitios que vengan en un texto se pueden tocar y abren en otra pestaña.
+     Se ve el nombre del sitio, no la dirección completa. El texto ya llega limpio. */
+  function conEnlaces(textoLimpio) {
+    return textoLimpio.replace(/https?:\/\/[^\s<]+[^\s<.,;:!?)\]]/g, function (direccion) {
+      var sitio = direccion.replace(/^https?:\/\/(www\.)?/, '').split('/')[0];
+      return '<a class="ap-enlace" href="' + direccion + '" target="_blank" rel="noopener noreferrer">' + sitio + '</a>';
+    });
+  }
+
   /* MensajeDeDesi({ texto, conAvatar }) · con el logo pequeño al lado en el chat; sin él en la pantalla de voz */
   function MensajeDeDesi(p) {
-    var mensaje = '<p class="dz-mensaje dz-mensaje--desi">' + limpio(p.texto) + '</p>';
+    var mensaje = '<p class="dz-mensaje dz-mensaje--desi">' + conEnlaces(limpio(p.texto)) + '</p>';
     if (!p.conAvatar) return mensaje;
     return '<div class="ap-fila">' + Desi({ tamano: 's' }) + mensaje + '</div>';
   }
@@ -214,13 +223,14 @@ var Componentes = (function () {
     '</header>';
   }
 
-  /* TarjetaDeAccion({ variante, titulo, texto, contenido, conMapa, borrador, pasos, opciones, botones, apoyo, apagada, etiqueta })
+  /* TarjetaDeAccion({ variante, titulo, texto, contenido, conMapa, borrador, pasos, notas, opciones, botones, apoyo, apagada, etiqueta })
      Es la respuesta de Desi con acción. De aquí salen las burbujas: plan, dónde queda, confirmar, petición lista…
        variante: 'base' (por defecto) o 'peligro' (lo urgente: roja y con un solo botón)
        contenido: marcado propio en lugar del texto (lo usa el aviso de datos)
        conMapa: pone el mapa arriba (dónde queda)
        borrador: el texto de la petición lista
        pasos: [{ texto, etiqueta }], máximo tres; al tocar uno, data-accion="paso" y data-dato con su lugar
+       notas: ['…'], renglones de texto que van debajo de los pasos o del texto (qué llevar, la dirección de una sede)
        opciones: ['…'], máximo cinco, y elegida: el lugar de la que se escogió
        botones: [{ texto, icono, variante }], máximo dos; data-accion="boton" y data-dato con su lugar
        apagada: ya se usó; sus botones no responden */
@@ -237,6 +247,9 @@ var Componentes = (function () {
       partes += '<div class="dz-tarjeta__pasos">' + p.pasos.map(function (paso, i) {
         return PasoDelPlan({ numero: i + 1, texto: paso.texto, etiqueta: paso.etiqueta, accion: 'paso', dato: i, apagado: p.apagada });
       }).join('') + '</div>';
+    }
+    if (p.notas && p.notas.length) {
+      partes += p.notas.map(function (nota) { return '<p class="dz-tarjeta__texto">' + limpio(nota) + '</p>'; }).join('');
     }
     if (p.opciones && p.opciones.length) {
       partes += '<div class="dz-tarjeta__opciones">' + p.opciones.map(function (opcion, i) {
@@ -268,8 +281,8 @@ var Componentes = (function () {
       '<nav class="dz-menu" aria-label="Menú">' +
         '<p class="dz-titulo">Desenredo</p>' +
         Boton({ texto: 'Enredo nuevo', bloque: true, accion: 'enredo-nuevo' }) +
-        '<hr class="dz-separador">' +
-        '<p class="dz-menu__rotulo">Mis enredos</p>' +
+        /* «Mis enredos» solo aparece si hay enredos guardados (con el servicio de verdad todavía no los hay) */
+        ((p.enredos || []).length ? '<hr class="dz-separador"><p class="dz-menu__rotulo">Mis enredos</p>' : '') +
         (p.enredos || []).map(function (e) {
           return TarjetaDeEnredo({ nombre: e.nombre, detalle: e.detalle, actual: e.id === p.actual, dato: e.id });
         }).join('') +

@@ -1,0 +1,315 @@
+/* ==========================================================================
+   Desenredo · Desi de verdad
+
+   La misma puerta del guion (desi-guion.js), pero le pregunta al servicio:
+
+       DesiServicio.responder(entrada, estado)  ->  una promesa con la lista de
+                                                    respuestas, en el orden en que se pintan
+
+   Solo funciona cuando la aplicación la sirve frontend/servidor.mjs, que es
+   quien habla con Desi (POST /api/desi). Abierta con doble clic, o desde un
+   servidor de archivos, la aplicación sigue usando el guion. app.js escoge.
+
+   QUÉ MANDA
+     { texto, session_id, autorizacion_datos }
+     session_id es un identificador al azar que vive en esta pestaña: no dice
+     nada de la persona. Con «Enredo nuevo» se cambia por otro.
+
+   QUÉ LLEGA HOY DEL SERVICIO
+     mensajes   uno o dos textos. El segundo suele ser «Tu plan, paso a paso:»
+                con una lista numerada.
+     decision   un resumen seguro: urgencia (P0 a P3 o PX), regla_id, ruta_id,
+                puerta, razon_codigo y remitio_persona. NO trae las acciones.
+
+   CÓMO SE PINTA (sin inventar contenido: solo se le da forma a lo que llegó)
+     urgencia P0 ............ la tarjeta de peligro, con el botón del 123
+     una lista numerada ..... la tarjeta con pasos; el paso que manda a llamar
+                              lleva «Llamar», que pasa por la tarjeta de confirmar
+     sin certeza ............ la tarjeta de sin certeza
+     una sede con dirección . una tarjeta con sus datos y «Llamar» si trae teléfono
+     lo demás ............... mensajes de Desi, un párrafo por burbuja
+
+   LO QUE NO SE PUEDE PINTAR TODAVÍA, porque el servicio no lo manda:
+     el mapa de la sede, los botones de cada acción (abrir el canal oficial,
+     ver la sede), las opciones de una pregunta y el borrador de la petición.
+     Cuando el servicio entregue accion_primaria y acciones_secundarias, este
+     archivo deja de leer el texto y pinta desde ahí.
+   ========================================================================== */
+var DesiServicio = (function () {
+  'use strict';
+
+  var RUTA = 'api/desi';
+  var RUTA_DE_SALUD = 'api/salud';
+  var ESPERA_MAXIMA = 20000;           // milisegundos; después, Desi dice que no pudo
+  var CLAVE_DE_SESION = 'desenredo-sesion';
+  var sesionEnMemoria = '';
+
+  /* ---------- la sesión: un identificador al azar, sin nada personal ---------- */
+
+  function identificadorNuevo() {
+    var letras = '';
+    try {
+      var bytes = new Uint8Array(12);
+      window.crypto.getRandomValues(bytes);
+      for (var i = 0; i < bytes.length; i++) letras += ('0' + bytes[i].toString(16)).slice(-2);
+    } catch (e) {
+      while (letras.length < 24) letras += Math.floor(Math.random() * 16).toString(16);
+    }
+    return 'web_' + letras;
+  }
+
+  function sesion() {
+    if (sesionEnMemoria) return sesionEnMemoria;
+    try { sesionEnMemoria = sessionStorage.getItem(CLAVE_DE_SESION) || ''; } catch (e) {}
+    if (!/^web_[0-9a-f]{24}$/.test(sesionEnMemoria)) sesionNueva();
+    return sesionEnMemoria;
+  }
+
+  function sesionNueva() {
+    sesionEnMemoria = identificadorNuevo();
+    try { sessionStorage.setItem(CLAVE_DE_SESION, sesionEnMemoria); } catch (e) {}
+    return sesionEnMemoria;
+  }
+
+  /* ---------- utilidades para leer el texto de Desi ---------- */
+
+  var ES_PASO = /^(\d{1,2})[.)]\s+(.+)$/;
+
+  function parrafos(texto) {
+    return String(texto == null ? '' : texto).split(/\n\s*\n/).map(function (p) { return p.replace(/^\s+|\s+$/g, ''); }).filter(Boolean);
+  }
+  function lineas(parrafo) {
+    return String(parrafo).split('\n').map(function (l) { return l.replace(/^\s+|\s+$/g, ''); }).filter(Boolean);
+  }
+  function tieneLista(parrafo) {
+    return lineas(parrafo).filter(function (l) { return ES_PASO.test(l); }).length >= 2;
+  }
+  function esSede(parrafo) {
+    return /^\s*direcci[oó]n\s*:/im.test(parrafo);
+  }
+  function esPregunta(parrafo) {
+    return /\?\s*$/.test(parrafo);
+  }
+  function sinPuntoFinal(texto) {
+    return String(texto).replace(/[.:]+\s*$/, '');
+  }
+  /* «No tengo certeza… no adivinar. Cuéntame…» -> la primera frase y el resto */
+  function primeraFrase(parrafo) {
+    var corte = /^(.+?[.!?])\s+(\S.*)$/.exec(parrafo.replace(/\n/g, ' '));
+    if (!corte) return { frase: sinPuntoFinal(parrafo), resto: '' };
+    return { frase: sinPuntoFinal(corte[1]), resto: corte[2] };
+  }
+
+  /* ---------- las respuestas, con la forma que app.js ya sabe pintar ---------- */
+
+  function canal(destino, etiqueta, modo) {
+    return { canal_target: destino, etiqueta: etiqueta, modo_accion: modo, disponibilidad: null, origen_catalogo: null };
+  }
+
+  function respuesta(decision, campos) {
+    var r = {
+      version_reglas: decision.version_reglas || null,
+      regla_id: decision.regla_id || null,
+      criticidad: decision.criticidad || null,
+      urgencia: decision.urgencia || null,
+      razon_codigo: decision.razon_codigo || null,
+      puerta: decision.puerta || null,
+      texto: '',
+      pregunta: null,
+      accion_primaria: null,
+      acciones_secundarias: [],
+      falta_en_contrato: {}
+    };
+    for (var campo in campos) r[campo] = campos[campo];
+    return r;
+  }
+
+  /* Llamar: abre el marcador del celular con el número. La persona es quien llama.
+     conConfirmar: pasa primero por la tarjeta de confirmar (todo menos lo urgente) */
+  function llamar(numero, etiqueta, conConfirmar) {
+    var accion = {
+      tipo: conConfirmar ? 'reportar_en_curso' : 'llamar_emergencias',
+      canal: canal(numero, etiqueta, 'llamada_voluntaria'),
+      abre: 'tel:' + numero
+    };
+    if (conConfirmar) {
+      accion.confirmar = {
+        titulo: 'Vas a llamar al ' + numero,
+        texto: 'La llamada sale desde tu celular.',
+        si: 'Sí, llamar',
+        hablando: '¿Llamo al ' + numero + '?',
+        si_hablando: 'Sí, llamar al ' + numero,
+        hecho: null                      // la aplicación no sabe si la llamada se hizo: no lo afirma
+      };
+    }
+    return accion;
+  }
+
+  /* El número al que un paso manda a llamar: «llama al 123 para que…» -> 123 */
+  function numeroParaLlamar(texto) {
+    var m = /\bll[aá]m\w*\s+(?:ya\s+|ahora\s+)?(?:a\s+la\s+l[ií]nea\s+|a\s+la\s+|al\s+|a\s+)?(\d{3}|\d{7,10})\b/i.exec(texto);
+    return m ? m[1] : null;
+  }
+  /* El teléfono de una sede: «Teléfono: 2427030 EXT. 3178.» -> 2427030 */
+  function telefonoDeSede(renglones) {
+    for (var i = 0; i < renglones.length; i++) {
+      var m = /^tel[eé]fono\s*:?\s*\(?\+?([\d][\d\s().-]{5,16}\d)/i.exec(renglones[i]);
+      if (m) return m[1].replace(/\D/g, '');
+    }
+    return null;
+  }
+
+  /* Lo urgente: roja, un solo botón, sin segunda confirmación */
+  function urgente(decision, ps) {
+    var orden = null, cuerpo = [];
+    ps.forEach(function (p) { if (!orden && /^ll[aá]ma\s+al\s+\d{3}\b/i.test(p)) orden = p; else cuerpo.push(p); });
+    var numero = (/\b(\d{3})\b/.exec(orden || ps.join(' ')) || [null, '123'])[1];
+    return respuesta(decision, {
+      texto: cuerpo.join('\n\n'),
+      accion_primaria: llamar(numero, 'Llamar al ' + numero, false),
+      falta_en_contrato: { titulo: orden ? sinPuntoFinal(orden) : 'Si estás en peligro ahora, llama al ' + numero, variante: 'peligro' }
+    });
+  }
+
+  /* Convierte lo que devolvió el servicio en la lista de respuestas que se pintan.
+     Es una función pura: se puede probar sin navegador ni servicio. */
+  function vistaDe(cuerpo) {
+    var decision = (cuerpo && cuerpo.decision) || {};
+    var mensajes = (cuerpo && cuerpo.mensajes) || [];
+    var salida = [];
+
+    mensajes.forEach(function (mensaje, cual) {
+      var ps = parrafos(mensaje);
+      if (!ps.length) return;
+
+      if (cual === 0 && decision.urgencia === 'P0') { salida.push(urgente(decision, ps)); return; }
+
+      var i = 0;
+      var sinCerteza = cual === 0 && !tieneLista(ps[0]) && !esSede(ps[0]) &&
+        (decision.razon_codigo === 'sin_certeza_remitir_persona' || (decision.remitio_persona === true && !decision.consultorio));
+      if (sinCerteza) {
+        var corte = primeraFrase(ps[0]);
+        var notasDeCerteza = [];
+        i = 1;
+        while (i < ps.length && !esPregunta(ps[i]) && !tieneLista(ps[i]) && !esSede(ps[i])) notasDeCerteza.push(ps[i++]);
+        salida.push(respuesta(decision, { texto: corte.resto, falta_en_contrato: { titulo: corte.frase, notas: notasDeCerteza, rol: 'sin-certeza' } }));
+      }
+
+      for (; i < ps.length; i++) {
+        var p = ps[i];
+
+        if (tieneLista(p)) {                               // el plan, paso a paso
+          var antes = [], pasos = [], notas = [];
+          lineas(p).forEach(function (l) {
+            var m = ES_PASO.exec(l);
+            if (m) pasos.push(m[2]); else (pasos.length ? notas : antes).push(l);
+          });
+          while (i + 1 < ps.length && !esPregunta(ps[i + 1]) && !tieneLista(ps[i + 1]) && !esSede(ps[i + 1])) notas = notas.concat(lineas(ps[++i]));
+          salida.push(respuesta(decision, {
+            falta_en_contrato: {
+              titulo: antes.length ? sinPuntoFinal(antes.join(' ')) : 'Tu plan',
+              plan: {
+                pasos: pasos.map(function (texto) {
+                  var numero = numeroParaLlamar(texto);
+                  return { texto: texto, accion: numero ? llamar(numero, 'Llamar', true) : null };
+                }),
+                apoyo: null
+              },
+              notas: notas,
+              sirvio: true,
+              rol: 'plan'
+            }
+          }));
+          continue;
+        }
+
+        if (esSede(p)) {                                   // una sede con sus datos
+          var renglones = lineas(p);
+          var telefono = telefonoDeSede(renglones);
+          salida.push(respuesta(decision, {
+            accion_primaria: telefono ? llamar(telefono, 'Llamar', true) : null,
+            falta_en_contrato: { titulo: sinPuntoFinal(renglones[0]), notas: renglones.slice(1), rol: 'sede' }
+          }));
+          continue;
+        }
+
+        salida.push(respuesta(decision, { texto: p }));    // un párrafo, una burbuja
+      }
+    });
+
+    /* Para la voz: todo lo que Desi dijo se lee en una sola pista */
+    if (salida.length) {
+      salida[0].falta_en_contrato.dicho = mensajes.join('\n\n').replace(/^(\d{1,2})[.)]\s+/gm, 'Paso $1: ');
+      for (var k = 1; k < salida.length; k++) salida[k].falta_en_contrato.callado = true;
+    }
+    return salida;
+  }
+
+  /* Cuando el servicio no responde: un mensaje claro y la línea del 123. Nada técnico. */
+  function noPudo() {
+    return [respuesta({}, { texto: 'No pude responderte ahora. Intenta de nuevo.', falta_en_contrato: { apoyo_suelto: 'Si estás en peligro ahora, llama al 123.', fallo: true } })];
+  }
+
+  /* ---------- la red ---------- */
+
+  function conTope(url, opciones, milisegundos) {
+    var corte = typeof AbortController === 'function' ? new AbortController() : null;
+    var reloj = setTimeout(function () { if (corte) corte.abort(); }, milisegundos);
+    if (corte) opciones.signal = corte.signal;
+    return fetch(url, opciones).then(
+      function (r) { clearTimeout(reloj); return r; },
+      function (e) { clearTimeout(reloj); throw e; }
+    );
+  }
+
+  function preguntaAlServicio(texto, estado) {
+    return conTope(RUTA, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      cache: 'no-store',
+      body: JSON.stringify({ texto: texto, session_id: sesion(), autorizacion_datos: !!(estado && estado.avisoAceptado) })
+    }, ESPERA_MAXIMA).then(function (r) {
+      if (!r.ok) throw new Error('estado ' + r.status);
+      return r.json();
+    }).then(function (cuerpo) {
+      var vista = vistaDe(cuerpo);
+      return vista.length ? vista : noPudo();
+    }).catch(function () { return noPudo(); });
+  }
+
+  /* ---------- la puerta ---------- */
+
+  function responder(entrada, estado) {
+    if (entrada.tipo === 'texto' || entrada.tipo === 'opcion') {
+      var texto = String(entrada.texto || '').slice(0, 8000);
+      if (!texto.replace(/\s/g, '')) return null;
+      return preguntaAlServicio(texto, estado);
+    }
+    /* Un audio que no se pudo pasar a texto, o un archivo: el servicio todavía no los recibe */
+    if (entrada.tipo === 'audio') return respuesta({}, { texto: 'No alcancé a entenderte. Escríbemelo y te respondo.' });
+    if (entrada.tipo === 'archivo') return respuesta({}, { texto: 'Por ahora no puedo abrir archivos. Cuéntame con tus palabras qué dice.' });
+    /* «¿Te sirvió?», «ahora no» y las acciones ya hechas no le preguntan nada a Desi */
+    return null;
+  }
+
+  /* ¿Está el servicio? Solo cuando la aplicación viene de un servidor (no con doble clic) */
+  function disponible() {
+    if (!/^https?:$/.test(location.protocol) || typeof fetch !== 'function') return Promise.resolve(false);
+    return conTope(RUTA_DE_SALUD, { cache: 'no-store' }, 2500)
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (cuerpo) { return !!(cuerpo && cuerpo.ok && cuerpo.desi); })
+      .catch(function () { return false; });
+  }
+
+  return {
+    real: true,
+    responder: responder,
+    disponible: disponible,
+    vistaDe: vistaDe,
+    sesionNueva: sesionNueva,
+    /* Con el servicio, la memoria de la conversación vive en el servidor */
+    memoriaNueva: function () { return {}; },
+    /* El servicio todavía no guarda enredos: el menú no tiene «Mis enredos» */
+    misEnredos: function () { return []; }
+  };
+})();

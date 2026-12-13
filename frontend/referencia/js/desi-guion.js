@@ -5,11 +5,12 @@
 
        Desi.responder(entrada, estado)  ->  respuesta
 
-   Hoy la llena este guion, que solo sabe la historia de la música a las dos
-   de la mañana: lo que la persona escriba o diga no cambia la respuesta.
-   Mañana la llena el servicio de Desi (brain/agente/desi/servicio). Para
-   cambiar el uno por el otro basta reemplazar este archivo: app.js no sabe
-   de dónde viene la respuesta.
+   Este archivo es el guion: solo sabe la historia de la música a las dos de
+   la mañana, y lo que la persona escriba o diga no cambia la respuesta. Lo
+   usan los trece estados, el tablero y la aplicación abierta con doble clic.
+   La misma puerta, hablándole al servicio de Desi de verdad, está en
+   desi-servicio.js. app.js escoge una de las dos al arrancar y no sabe de
+   dónde viene la respuesta.
 
    ENTRADA
      { tipo: 'texto',   texto: '…' }     la persona escribió

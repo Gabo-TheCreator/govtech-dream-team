@@ -5,35 +5,17 @@
    ========================================================================== */
 
 /* --------------------------------------------------------------------------
-   El marco: en computador, un celular de 390 por 844; en celular, toda la pantalla
+   El marco: la aplicación ocupa la ventana. La interfaz de celular es la base;
+   hacia arriba solo cambia cómo se acomoda (ver «De 960 px para arriba», al final)
    -------------------------------------------------------------------------- */
 html, body { height: 100%; margin: 0; }
 body { overflow: hidden; }
-/* El escritorio alrededor del celular (body.dz-app, para ganarle al fondo que pone .dz-app) */
-body.dz-app { background: #E5E1D4; }                              /* día: un tono más hondo que la vainilla */
-:root[data-theme="dark"] body.dz-app { background: #081520; }    /* noche: más hondo que el azul del fondo */
+body.dz-app { background: var(--dz-fondo); }
 
-.ap-escena {
-  height: 100vh; height: 100dvh;
-  display: flex; align-items: center; justify-content: center;
-  padding: 10px;
-}
-.ap-marco {
-  position: relative; flex: none;
-  width: 390px; max-width: 100%; height: 844px; max-height: 100%;
-  overflow: hidden;
-  border: 2px solid var(--dz-texto); border-radius: 36px;
-  background: var(--dz-fondo);
-  box-shadow: 0 18px 50px rgba(20, 40, 58, .18);
-}
+.ap-escena { height: 100vh; height: 100dvh; display: flex; }
+.ap-marco { position: relative; flex: 1; min-width: 0; overflow: hidden; background: var(--dz-fondo); }
 .ap-marco > .dz-pantalla { height: 100%; min-height: 0; }
 .ap-pie { flex: none; }
-
-@media (max-width: 600px) {
-  body.dz-app, :root[data-theme="dark"] body.dz-app { background: var(--dz-fondo); }
-  .ap-escena { padding: 0; align-items: stretch; }
-  .ap-marco { flex: 1; width: 100%; height: auto; max-height: none; border: 0; border-radius: 0; box-shadow: none; }
-}
 
 /* --------------------------------------------------------------------------
    La conversación
@@ -44,6 +26,11 @@ body.dz-app { background: #E5E1D4; }                              /* día: un to
 /* al sistema: el mensaje de Desi con su logo pequeño al lado */
 .ap-fila { align-self: flex-start; display: flex; align-items: flex-end; gap: 8px; max-width: 92%; }
 .ap-fila .dz-mensaje { max-width: none; }
+
+/* al sistema: lo que Desi escribe en varios renglones se ve en varios renglones */
+.dz-mensaje--desi, .dz-tarjeta__texto { white-space: pre-line; }
+/* al sistema: un sitio oficial dentro de un mensaje se puede tocar */
+.ap-enlace { color: var(--dz-accion); font-weight: var(--dz-peso-titulo); text-underline-offset: 3px; overflow-wrap: anywhere; }
 
 /* al sistema: la tarjeta de enredo es un botón, no un enlace */
 button.dz-enredo { width: 100%; border: 0; font: inherit; text-align: left; cursor: pointer; }
@@ -91,6 +78,42 @@ button.dz-enredo { width: 100%; border: 0; font: inherit; text-align: left; curs
   50% { box-shadow: 0 0 0 14px rgba(9, 67, 181, 0); }
 }
 .ap-tiempo, [data-cronometro] { font-variant-numeric: tabular-nums; font-weight: 800; }
+
+/* --------------------------------------------------------------------------
+   De 960 px para arriba: la misma interfaz, acomodada a lo ancho
+   · el menú lateral queda fijo a la izquierda (es el mismo componente; app.js lo deja puesto)
+   · la conversación va en una columna central de ancho cómodo de lectura
+   · las tres rayas se esconden, porque el menú ya está a la vista
+   Entre el celular y 960 px todo sigue igual que en el celular, a todo el ancho.
+   -------------------------------------------------------------------------- */
+@media (min-width: 960px) {
+  .ap-marco > .dz-pantalla {
+    --ap-menu: 300px;          /* el ancho del menú fijo */
+    --ap-columna: 760px;       /* el ancho de lectura de la conversación */
+    display: grid;
+    grid-template-columns: var(--ap-menu) minmax(0, 1fr);
+    grid-template-rows: auto auto minmax(0, 1fr) auto;
+  }
+  /* la cinta tricolor, de lado a lado */
+  .ap-marco > .dz-pantalla::before { grid-column: 1 / -1; grid-row: 1; }
+
+  /* el menú, fijo: sin velo detrás y sin sombra */
+  .ap-marco #capa { grid-column: 1; grid-row: 2 / -1; min-height: 0; display: flex; }
+  .ap-marco .dz-capa { position: static; inset: auto; flex: 1; min-width: 0; }
+  .ap-marco .dz-menu { width: 100%; min-height: 0; overflow-y: auto; box-shadow: none; background-image: none; }
+  .ap-marco .dz-capa__velo { display: none; }
+  .ap-marco [data-accion="abrir-menu"] { display: none; }
+
+  /* la conversación: barra, hilo y campo, alineados a la misma columna */
+  .ap-marco .dz-barra { grid-column: 2; grid-row: 2; padding-left: max(16px, calc((100% - var(--ap-columna)) / 2)); padding-right: max(8px, calc((100% - var(--ap-columna)) / 2 - 8px)); }
+  .ap-marco .dz-hilo { grid-column: 2; grid-row: 3; padding-left: max(16px, calc((100% - var(--ap-columna)) / 2)); padding-right: max(16px, calc((100% - var(--ap-columna)) / 2)); }
+  .ap-marco .ap-pie { grid-column: 2; grid-row: 4; }
+  .ap-marco .dz-escribir { padding-left: max(12px, calc((100% - var(--ap-columna)) / 2)); padding-right: max(12px, calc((100% - var(--ap-columna)) / 2)); }
+  .ap-marco .dz-tarjeta { align-self: flex-start; width: 100%; max-width: 620px; }
+
+  /* hablar con Desi: la misma zona central */
+  .ap-marco .ap-voz { grid-column: 2; grid-row: 3 / -1; padding-left: max(16px, calc((100% - var(--ap-columna)) / 2)); padding-right: max(16px, calc((100% - var(--ap-columna)) / 2)); }
+}
 
 /* --------------------------------------------------------------------------
    Cuando se abre una pantalla por su enlace (#estado=…): quieta, sin animación

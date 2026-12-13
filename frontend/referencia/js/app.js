@@ -8,8 +8,10 @@
      2. LA VISTA      pinta() arma la pantalla a partir del estado. No decide nada.
      3. LAS ACCIONES  lo que pasa cuando la persona toca, escribe o habla:
                       cambian el estado y llaman a pinta().
-     4. DESI          se le pregunta a Desi.responder(...) y su respuesta se
-                      convierte en piezas de la conversación.
+     4. DESI          se le pregunta a `fuente.responder(...)` y su respuesta se
+                      convierte en piezas de la conversación. La fuente es el
+                      guion (desi-guion.js) o el servicio de verdad
+                      (desi-servicio.js): se escoge al arrancar.
      5. LA VOZ        el micrófono y la voz de Desi (lo único que no es estado:
                       son efectos del navegador).
      6. LOS ESTADOS   los trece momentos del recorrido, para abrirlos por
@@ -23,6 +25,22 @@
 
   var C = Componentes;
   var marco = document.getElementById('marco');
+
+  /* De dónde salen las respuestas de Desi. Arranca con el guion; si la aplicación la sirve
+     frontend/servidor.mjs (responde /api/salud), pasa al servicio de verdad. Ver «ARRANQUE». */
+  var fuente = Desi;
+  var fuenteLista = true;      // false mientras se averigua si el servicio está
+  var enEspera = [];           // lo que la persona mandó mientras tanto
+
+  var AJUSTES = {
+    /* INTERRUPTOR · PASAR LA VOZ A TEXTO CON EL NAVEGADOR
+       Solo cuenta con el servicio de verdad: Desi recibe texto, así que lo que la persona dice
+       hay que pasarlo a texto. Se usa el reconocimiento de voz del navegador, si lo tiene.
+       OJO, ES UNA DECISIÓN DE DATOS: en Chrome ese reconocimiento manda el audio a los
+       servidores de Google para transcribirlo. Si eso no se puede, aquí va `false` (o se abre
+       la aplicación con ?voz=no): la persona puede seguir grabando, pero Desi le pide que escriba. */
+    reconocerVoz: true
+  };
 
   /* El aviso de datos. El texto corto es del mapa de pantallas. El texto completo es la
      casilla 1 de docs/autorizacion-datos-personales.md del equipo, frase por frase, sin
@@ -70,8 +88,9 @@
       desiOcupada: false,              // Desi está armando la respuesta
       sonando: null,                   // el id del audio que está sonando
       pendiente: null,                 // una respuesta de Desi que llega enseguida (la cédula, después del plan)
+      leerDesde: null,                 // la pieza desde la que se lee una respuesta larga del servicio
       quieta: false,                   // se abrió por #estado=…: todo llega de una vez, sin animación ni sonido
-      guion: Desi.memoriaNueva()       // la memoria del guion; con el servicio real, sobra
+      guion: fuente.memoriaNueva()     // la memoria del guion; con el servicio real, vive en el servidor
     };
   }
 
@@ -235,7 +254,13 @@
     });
     for (var clave in actuales) caja.removeChild(actuales[clave]);
 
-    if (llegoAlgo) bajaAlFinal(piezas[piezas.length - 1]);
+    if (llegoAlgo) {
+      /* Una respuesta larga del servicio se lee desde arriba: queda a la vista lo que la persona preguntó
+         y debajo lo que Desi respondió. Lo demás baja hasta lo último, como siempre */
+      var ancla = estado.leerDesde;
+      estado.leerDesde = null;
+      bajaAlFinal(ancla ? { id: ancla.id, desdeElComienzo: true } : piezas[piezas.length - 1]);
+    }
   }
 
   /* Lleva la conversación a lo último que llegó. Si es largo (el aviso), lo deja desde su comienzo.
@@ -310,11 +335,18 @@
     if (campo.value) campo.style.height = Math.min(160, campo.scrollHeight + 4) + 'px';
   }
 
+  /* En pantallas anchas (960 px o más) el menú no se abre ni se cierra: queda fijo a la izquierda.
+     Es el mismo componente; lo acomoda app.css */
+  var pantallaAncha = window.matchMedia ? window.matchMedia('(min-width: 960px)') : null;
+  function menuFijo() { return !!(pantallaAncha && pantallaAncha.matches); }
+
   function pintaElMenu() {
-    var firma = estado.menuAbierto ? ['abierto', estado.enredo, estado.modo].join('|') : 'cerrado';
+    var fijo = menuFijo();
+    var visible = estado.menuAbierto || fijo;
+    var firma = visible ? ['abierto', fijo, estado.enredo, estado.modo, fuente.real ? 'servicio' : 'guion'].join('|') : 'cerrado';
     if (firmas.menu === firma) return;
     firmas.menu = firma;
-    lugar('capa').innerHTML = estado.menuAbierto ? C.MenuLateral({ enredos: Desi.misEnredos(), actual: estado.enredo, modo: estado.modo }) : '';
+    lugar('capa').innerHTML = visible ? C.MenuLateral({ enredos: fuente.misEnredos(), actual: estado.enredo, modo: estado.modo }) : '';
   }
 
 
@@ -360,6 +392,7 @@
       pinta();
       return;
     }
+    if (accion.abre) { abre(accion.abre); return; }   // lo urgente: el marcador se abre de una vez
     if (accion.copia) copiaAlPortapapeles(pieza.borrador);
     if (accion.hecho) {                          // se hace de una vez y queda el aviso verde
       pon({ tipo: 'hecho', texto: accion.hecho });
@@ -415,9 +448,20 @@
   function confirma(pieza, si) {
     cambia(pieza, { apagada: true });
     if (!si) { preguntaADesi({ tipo: 'accion', accion: 'ahora-no' }); return; }
-    /* Aquí la aplicación real abre la llamada o el correo en el celular de la persona. Esta no lo hace. */
-    pon({ tipo: 'hecho', texto: pieza.pendiente.confirmar.hecho });
+    /* Con el servicio, la acción trae a dónde ir (tel:…) y se abre el marcador: la persona es quien llama.
+       El guion no abre nada: solo deja el aviso verde de su historia. */
+    if (pieza.pendiente.abre) abre(pieza.pendiente.abre);
+    if (pieza.pendiente.confirmar.hecho) pon({ tipo: 'hecho', texto: pieza.pendiente.confirmar.hecho });
     preguntaADesi({ tipo: 'accion_hecha', accion: pieza.pendiente });
+  }
+
+  /* Abre el marcador del celular (tel:) o un sitio en otra pestaña. La aplicación nunca llama ni envía por la persona. */
+  function abre(destino) {
+    if (window.desenredoPruebas && window.desenredoPruebas.abiertos) { window.desenredoPruebas.abiertos.push(destino); return; }   // para las pruebas automáticas
+    try {
+      if (/^tel:/i.test(destino)) window.location.href = destino;
+      else window.open(destino, '_blank', 'noopener');
+    } catch (e) {}
   }
 
   /* Escribir y enviar */
@@ -470,6 +514,7 @@
       deUnaVez(function () { estado.empezo = true; muestra(Desi.responder({ tipo: 'abrir_enredo', enredo: cual }, estado)); });
     } else {
       estado.enredo = 'nuevo';
+      if (fuente.sesionNueva) fuente.sesionNueva();   // con el servicio, un enredo nuevo es otra conversación
       ponElInicio();
     }
     armada = null;
@@ -484,8 +529,14 @@
 
   /* Le pregunta a Desi y, cuando llega la respuesta, la pone en la conversación */
   function preguntaADesi(entrada) {
-    var respuesta = Desi.responder(entrada, estado);
+    if (!fuenteLista) {                      // todavía no se sabe si hay servicio: se guarda y se manda apenas se sepa
+      enEspera.push(function () { preguntaADesi(entrada); });
+      pinta();
+      return;
+    }
+    var respuesta = fuente.responder(entrada, estado);
     if (!respuesta) { pinta(); return; }
+    if (typeof respuesta.then === 'function') { esperaADesi(respuesta); return; }   // el servicio: llega cuando llegue
     if (estado.quieta) { muestra(respuesta); pinta(); return; }
 
     var conPausa = entrada.tipo === 'texto' || entrada.tipo === 'audio' || entrada.tipo === 'archivo';
@@ -496,6 +547,24 @@
       if (espera) quita(function (pieza) { return pieza === espera; });
       estado.desiOcupada = false;
       muestra(respuesta);
+      pinta();
+    });
+  }
+
+  /* Con el servicio la respuesta tarda lo que tarde: mientras tanto, «Desi está respondiendo».
+     Llega una lista de respuestas y se pintan en orden. La promesa nunca falla: si el servicio
+     no responde, lo que llega es el mensaje de «no pude responderte». */
+  function esperaADesi(promesa) {
+    var elDeAhora = estado;
+    var espera = pon({ tipo: 'pensando' });
+    estado.desiOcupada = true;
+    pinta();
+    promesa.then(function (respuestas) {
+      if (estado !== elDeAhora) return;
+      quita(function (pieza) { return pieza === espera; });
+      estado.desiOcupada = false;
+      estado.leerDesde = ultimaPieza(function (pieza) { return pieza.tipo === 'persona' || pieza.tipo === 'nota' || pieza.tipo === 'archivo'; });
+      [].concat(respuestas || []).forEach(muestra);
       pinta();
     });
   }
@@ -512,7 +581,12 @@
     if (falta.antes) pon({ tipo: 'desi', texto: falta.antes });
 
     /* Lo que Desi dice: en la voz, una pista con su texto; en el chat, mensajes */
-    if (estado.pantalla === 'voz') {
+    if (estado.pantalla === 'voz' && falta.callado) {
+      /* Varias respuestas seguidas (el servicio): se lee todo en una sola pista y el texto va en cada pieza */
+      if (falta.dicho) diceEnVoz(falta.dicho, true);
+      if (respuesta.texto && !esTarjeta) pon({ tipo: 'desi', texto: respuesta.texto });
+      if (respuesta.pregunta && !falta.opciones) pon({ tipo: 'desi', texto: respuesta.pregunta });
+    } else if (estado.pantalla === 'voz') {
       var dicho = falta.dicho || [esTarjeta ? '' : respuesta.texto, respuesta.pregunta].filter(Boolean).join(' ');
       if (dicho) diceEnVoz(dicho);
     } else {
@@ -520,6 +594,7 @@
       if (respuesta.pregunta && !falta.opciones) pon({ tipo: 'desi', texto: respuesta.pregunta });
     }
 
+    if (falta.apoyo_suelto) pon({ tipo: 'apoyo', texto: falta.apoyo_suelto });
     if (falta.hecho) pon({ tipo: 'hecho', texto: falta.hecho });
 
     if (falta.opciones) {
@@ -529,7 +604,9 @@
     if (esTarjeta) {
       var plan = falta.plan;
       pon({
-        tipo: 'tarjeta', rol: plan ? 'plan' : 'respuesta',
+        tipo: 'tarjeta', rol: plan ? 'plan' : (falta.rol || 'respuesta'),
+        variante: falta.variante || null,      // 'peligro': lo urgente
+        notas: falta.notas || null,            // renglones debajo de los pasos o del texto (qué llevar, la dirección…)
         titulo: falta.titulo, texto: respuesta.texto,
         conMapa: !!falta.mapa, borrador: falta.borrador,
         pasos: plan ? plan.pasos.map(function (paso) { return { texto: paso.texto, etiqueta: paso.accion ? paso.accion.canal.etiqueta : '' }; }) : null,
@@ -576,8 +653,10 @@
 
   /* ========================================================================
      5. LA VOZ
-     Audio va, pista de audio viene. Nada de lo que la persona dice sale del
-     celular: la grabación vive en memoria y se pierde al cerrar.
+     Audio va, pista de audio viene. La grabación vive en memoria y se pierde
+     al cerrar: nunca sale del celular. Con el servicio de verdad, lo dicho se
+     pasa a texto con el reconocimiento del navegador (ver AJUSTES.reconocerVoz)
+     y es ese texto el que va a Desi.
      ======================================================================== */
 
   /* --- la voz de Desi (la del aparato, en español) --- */
@@ -643,9 +722,9 @@
   }
 
   /* En la pantalla de voz, lo que Desi dice llega como pista de audio y además queda escrito */
-  function diceEnVoz(texto) {
+  function diceEnVoz(texto, soloLaPista) {
     var pista = pon({ tipo: 'pista', texto: texto, segundos: Math.max(2, Math.round(texto.length / 13)), avance: 0 });
-    pon({ tipo: 'desi', texto: texto });
+    if (!soloLaPista) pon({ tipo: 'desi', texto: texto });
     if (!estado.quieta) suenaLaPista(pista);
   }
 
@@ -707,6 +786,45 @@
     if (estado) estado.sonando = null;
   }
 
+  /* --- pasar la voz a texto (solo con el servicio de verdad, y solo si AJUSTES.reconocerVoz) ---
+     Usa el reconocimiento de voz del navegador, en español de Colombia. Si el navegador no lo
+     tiene, o falla, o no se entendió nada, Desi le pide a la persona que lo escriba. */
+  var Reconocedor = window.SpeechRecognition || window.webkitSpeechRecognition || null;
+
+  function empiezaAOir(g) {
+    if (!fuente.real || !AJUSTES.reconocerVoz || !Reconocedor) return;
+    try {
+      var r = new Reconocedor();
+      r.lang = 'es-CO';
+      r.continuous = true;
+      r.interimResults = false;
+      g.oido = '';
+      r.onresult = function (evento) {
+        for (var i = evento.resultIndex; i < evento.results.length; i++) {
+          if (evento.results[i].isFinal) g.oido += evento.results[i][0].transcript + ' ';
+        }
+      };
+      r.onerror = function () {};
+      r.onend = function () { g.dejoDeOir = true; if (g.alDejarDeOir) g.alDejarDeOir(); };
+      r.start();
+      g.reconocedor = r;
+    } catch (e) { g.reconocedor = null; }
+  }
+
+  /* Espera lo último que el navegador alcanzó a entender (máximo dos segundos y medio) y lo entrega */
+  function terminaDeOir(g, alTerminar) {
+    var yaEsta = false;
+    var entrega = function () {
+      if (yaEsta) return;
+      yaEsta = true;
+      alTerminar(String(g.oido || '').replace(/\s+/g, ' ').replace(/^ | $/g, ''));
+    };
+    if (!g.reconocedor || g.dejoDeOir) { entrega(); return; }
+    g.alDejarDeOir = entrega;
+    setTimeout(entrega, 2500);
+    try { g.reconocedor.stop(); } catch (e) { entrega(); }
+  }
+
   /* --- el micrófono. Si no hay permiso, la nota de voz sale igual, sin sonido: nunca se ve un error --- */
   var grabacion = null;
   var reloj = 0;
@@ -716,6 +834,7 @@
     desbloqueaLaVoz();
     paraElAudio();
     var g = grabacion = { inicio: Date.now(), trozos: [], soltada: false, grabadora: null, microfono: null };
+    empiezaAOir(g);
     estado.grabando = true;
     estado.segundos = 0;
     reloj = setInterval(function () {
@@ -758,7 +877,20 @@
       if (estado !== elDeAhora) return;
       empiezaLaConversacion();
       pon({ tipo: 'nota', segundos: segundos, url: url });
-      preguntaADesi({ tipo: 'audio' });
+      if (!fuente.real) { preguntaADesi({ tipo: 'audio' }); return; }   // el guion no oye: responde lo de su historia
+      /* Con el servicio: lo que la persona dijo se pasa a texto, queda escrito y eso se le pregunta a Desi */
+      estado.desiOcupada = true;
+      pinta();
+      terminaDeOir(g, function (texto) {
+        if (estado !== elDeAhora) return;
+        estado.desiOcupada = false;
+        if (texto) {
+          pon({ tipo: 'persona', texto: texto });
+          preguntaADesi({ tipo: 'texto', texto: texto });
+        } else {
+          preguntaADesi({ tipo: 'audio' });
+        }
+      });
     };
     var apagaElMicrofono = function () { if (g.microfono) g.microfono.getTracks().forEach(function (pista) { pista.stop(); }); };
 
@@ -788,6 +920,7 @@
     grabacion = null;
     if (!g) return;
     g.soltada = true;
+    try { if (g.reconocedor) { g.reconocedor.onend = null; g.reconocedor.abort(); } } catch (e) {}
     try { if (g.grabadora && g.grabadora.state !== 'inactive') { g.grabadora.onstop = null; g.grabadora.stop(); } } catch (e) {}
     if (g.microfono) g.microfono.getTracks().forEach(function (pista) { pista.stop(); });
   }
@@ -959,6 +1092,34 @@
 
   /* El modo sale, en este orden: de lo que pida el enlace (el tablero), de lo que la persona escogió, o día */
   var pedido = delEnlace();
+  if (pedido.voz === 'no') AJUSTES.reconocerVoz = false;
+
+  /* ¿Guion o servicio? Los trece estados por enlace y el tablero usan siempre el guion. Para lo demás se
+     pregunta si está el servicio (solo responde cuando la aplicación la sirve frontend/servidor.mjs).
+     Con ?desi=guion se fuerza el guion aunque el servicio esté. */
+  function buscaElServicio() {
+    if (pedido.desi === 'guion' || typeof DesiServicio === 'undefined') return;
+    fuenteLista = false;
+    DesiServicio.disponible().then(function (hay) {
+      if (hay) {
+        fuente = DesiServicio;
+        estado.guion = fuente.memoriaNueva();
+        document.documentElement.setAttribute('data-desi', 'servicio');
+      }
+      fuenteLista = true;
+      firmas.menu = null;
+      pinta();
+      enEspera.splice(0).forEach(function (hace) { hace(); });
+    });
+  }
+
+  /* Al pasar de celular a pantalla ancha (o al revés), el menú cambia de fijo a desplegable */
+  if (pantallaAncha) {
+    var alCambiarElAncho = function () { firmas.menu = null; pinta(); };
+    if (pantallaAncha.addEventListener) pantallaAncha.addEventListener('change', alCambiarElAncho);
+    else if (pantallaAncha.addListener) pantallaAncha.addListener(alCambiarElAncho);
+  }
+
   var modoInicial = pedido.tema === 'dark' ? 'noche' : pedido.tema === 'light' ? 'dia' : modoGuardado();
 
   estado = estadoNuevo(false, modoInicial);
@@ -978,5 +1139,6 @@
   } else {
     ponElInicio();
     pinta();
+    buscaElServicio();
   }
 })();

@@ -8,7 +8,7 @@ El front del ciudadano, ya diseñado y funcionando en HTML y CSS, con su sistema
 
 - **Tres pantallas:** la conversación, hablar con Desi y el menú lateral.
 - **28 piezas:** 11 átomos, 12 moléculas y 5 organismos.
-- **Un recorrido completo:** el enredo individual de la música a las dos de la mañana, por texto y por voz, con las respuestas de Desi guionadas.
+- **Un recorrido completo:** el enredo individual de la música a las dos de la mañana, por texto y por voz, con las respuestas de Desi guionadas. Y, levantada con su servidor, **conectada a Desi de verdad**.
 
 ## Qué trae
 
@@ -17,13 +17,14 @@ frontend/
   README.md                  esta portada
   SISTEMA-DE-DISENO.md       el sistema completo
   verificar-doc.py           comprueba el documento contra las hojas de estilo y el contrato
+  servidor.mjs               la aplicación con Desi de verdad, en un solo proceso (y servidor.test.mjs, sus pruebas)
   referencia/
     index.html               la aplicación que se puede recorrer
     pantallas.html           los trece estados, lado a lado
     componentes.html         la galería de componentes, en día y en noche
     LEEME.md                 guía corta de la referencia: qué hay en cada archivo y cómo fluye
     estilos/                 tokens.css, componentes.css, paleta.css, app.css
-    js/                      componentes.js, desi-guion.js, app.js
+    js/                      componentes.js, desi-guion.js, desi-servicio.js, app.js
 ```
 
 ## Qué abrir primero
@@ -61,16 +62,28 @@ Es una sugerencia de orden. La estructura del proyecto, el manejo de estado y la
 6. **Conectar a Desi.** Todas las respuestas de la referencia salen de un solo punto: ahí se cambia el guion por el servicio. Para pintar las tarjetas hace falta que el servicio entregue las acciones; hoy devuelve texto. Está en la sección 7 del sistema de diseño.
 7. **Dar por bueno.** La lista de la sección 9: se puede comprobar punto por punto.
 
+## Cómo verla funcionando con Desi de verdad
+
+Desde la raíz del repositorio, con Node 22 o más y sin instalar nada:
+
+```
+node --env-file-if-exists=.env frontend/servidor.mjs
+```
+
+Abre `http://localhost:8790`. Es un solo proceso: sirve `referencia/` y le pasa cada mensaje a Desi por `manejar`, la lógica sin HTTP que exporta su servicio. No toca ningún archivo de Desi. Con las claves en `.env` y `DESI_ENABLED=true` usa el modelo; sin claves responde con sus reglas (hoy, ruido y violencia; lo demás cae en «no tengo certeza»). Abierta con doble clic, la aplicación sigue con el guion.
+
+En pantallas anchas es la misma interfaz, acomodada: el menú fijo a la izquierda y la conversación en una columna central. El detalle está en `referencia/LEEME.md`.
+
 ## Lo que hace falta de ingeniería
 
-- Que la respuesta de Desi traiga las acciones, los pasos del plan y las opciones de las preguntas.
-- Que un navegador le pueda hablar al servicio.
-- Pasar la voz a texto y la respuesta a voz.
+- Que la respuesta de Desi traiga las acciones, los pasos del plan y las opciones de las preguntas. Hoy la interfaz le da forma al texto que llega; con las acciones pinta los botones de cada una y el mapa.
+- Publicarla en una dirección con conexión segura (hoy corre en la máquina de quien la levanta). El servidor que une la interfaz con Desi ya está: `servidor.mjs`.
+- Decidir cómo se pasa la voz a texto. Hoy lo hace el reconocimiento del navegador (en Chrome manda el audio a Google) y la respuesta se lee con la voz del aparato.
 - Guardar los enredos, si se quiere que el menú sirva entre sesiones.
 
 ## Lo que hay que saber de la referencia
 
-- **Las respuestas de Desi son un guion fijo:** la historia de la música a las dos de la mañana. No se conecta a nada, no llama, no abre el correo ni el mapa. Los nombres, la sede, el horario y la cédula son de ejemplo.
+- **Abierta con doble clic, las respuestas de Desi son un guion fijo:** la historia de la música a las dos de la mañana; los nombres, la sede, el horario y la cédula son de ejemplo. **Levantada con `servidor.mjs`, responde Desi de verdad** y se pinta solo lo que Desi devuelve. En ninguno de los dos casos la aplicación llama por la persona: abre el marcador del celular y ella llama.
 - **El texto del aviso de datos** es el del documento de autorización del equipo, tal cual: todavía trae campos por llenar y nombra el celular y el seguimiento, que ya no van. Falta que lo actualice Juan Felipe.
 - **La cédula se ve como la persona la escribe.** Las reglas de Desi piden mostrarla enmascarada: queda por hacer.
 - **No se probó** la voz de Desi con el oído, ni en iPhone, ni en Safari, ni con un micrófono real: solo en el navegador automático, con micrófono de prueba y sin él.
