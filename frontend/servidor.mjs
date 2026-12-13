@@ -14,10 +14,15 @@
 // Con las claves del modelo en .env, Desi usa el modelo; sin ellas, responde con sus reglas.
 //
 // Rutas:
-//   GET  /api/salud   { ok: true, desi: true }
+//   GET  /api/salud   { ok: true, desi: true, conversaciones: true }
 //   POST /api/desi    cuerpo { texto, session_id, autorizacion_datos }
+//                     con la cabecera X-Desenredo-Dueno y autorizacion_datos: true, el turno se
+//                     guarda en «Mis enredos» (ver conversaciones.mjs)
 //                     responde lo mismo que el servicio: { version_contrato, request_id,
 //                     mensajes: [texto], decision: { urgencia, regla_id, ruta_id, puerta, … }, ms }
+//   GET  /api/conversaciones        la lista de «Mis enredos» del dueño (cabecera X-Desenredo-Dueno)
+//   GET  /api/conversaciones/<id>   una conversación, para volver a pintarla
+//   DELETE /api/conversaciones/<id> borrarla
 //   GET  /…           los archivos de frontend/referencia/
 //
 // Cuidados: el relato nunca se escribe en los registros (solo etiquetas y milisegundos),
@@ -25,12 +30,13 @@
 // y no se sirve nada que esté fuera de referencia/.
 
 import { createServer } from "node:http";
-import { randomUUID } from "node:crypto";
-import { readFile, stat } from "node:fs/promises";
+import { randomUUID, createHash } from "node:crypto";
+import { readFile, stat, writeFile, rename, mkdir } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
 
 import { manejar } from "../brain/agente/desi/servicio/servidor.mjs";
+import { crearConversaciones, RE_DUENO } from "./conversaciones.mjs";
 
 const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const RAIZ = path.join(AQUI, "referencia");
@@ -114,6 +120,42 @@ export async function preguntarADesi(cuerpo, opts = {}) {
   return { status: r.status, cuerpo: r.cuerpo };
 }
 
+/**
+ * «Mis enredos» en disco: un archivo JSON por dueño, con el nombre en SHA-256 (el identificador
+ * del navegador no queda escrito en ningún nombre). La carpeta sale de DESENREDO_DATOS_DIR o,
+ * si no, de frontend/.conversaciones/ (fuera de git). En Docker, montarla como volumen.
+ */
+export function almacenEnArchivos(dir) {
+  const archivo = (dueno) => path.join(dir, createHash("sha256").update(dueno).digest("hex") + ".json");
+  let cola = Promise.resolve(); // una escritura a la vez
+  return {
+    async leer(dueno) {
+      try { return JSON.parse(await readFile(archivo(dueno), "utf8")); } catch { return null; }
+    },
+    escribir(dueno, datos) {
+      cola = cola.then(async () => {
+        await mkdir(dir, { recursive: true, mode: 0o700 });
+        const destino = archivo(dueno);
+        const temporal = destino + "." + randomUUID() + ".tmp";
+        await writeFile(temporal, JSON.stringify(datos), { mode: 0o600 });
+        await rename(temporal, destino);
+      });
+      return cola;
+    },
+  };
+}
+
+/** En memoria (pruebas). */
+export function almacenEnMemoria() {
+  const m = new Map();
+  return { leer: (d) => (m.has(d) ? structuredClone(m.get(d)) : null), escribir: (d, x) => { m.set(d, structuredClone(x)); } };
+}
+
+const duenoDe = (req) => {
+  const d = String(req.headers["x-desenredo-dueno"] ?? "");
+  return RE_DUENO.test(d) ? d : null;
+};
+
 /** Un archivo de referencia/, o null si la ruta se sale de ahí o no existe. */
 async function archivoDe(rutaPedida) {
   let ruta;
@@ -137,13 +179,35 @@ async function archivoDe(rutaPedida) {
 }
 
 export function crearServidor(opts = {}) {
+  const conversaciones = crearConversaciones(
+    opts.almacen ?? almacenEnArchivos(process.env.DESENREDO_DATOS_DIR || path.join(AQUI, ".conversaciones")),
+  );
   return createServer(async (req, res) => {
     try {
       const ruta = (req.url ?? "/").split("?")[0];
 
       if (ruta === "/api/salud") {
         if (req.method !== "GET") return json(res, 405, { error: "metodo" });
-        return json(res, 200, { ok: true, desi: true });
+        return json(res, 200, { ok: true, desi: true, conversaciones: true });
+      }
+
+      // «Mis enredos»: la lista, una conversación y borrarla. Siempre con la cabecera del dueño.
+      if (ruta === "/api/conversaciones" || ruta.startsWith("/api/conversaciones/")) {
+        const dueno = duenoDe(req);
+        if (!dueno) return json(res, 400, { error: "dueno" });
+        const id = ruta === "/api/conversaciones" ? null : decodeURIComponent(ruta.slice("/api/conversaciones/".length));
+        if (!id) {
+          if (req.method !== "GET") return json(res, 405, { error: "metodo" });
+          return json(res, 200, { conversaciones: await conversaciones.listar(dueno) });
+        }
+        if (req.method === "GET") {
+          const c = await conversaciones.leer(dueno, id);
+          return c ? json(res, 200, c) : json(res, 404, { error: "no_existe" });
+        }
+        if (req.method === "DELETE") {
+          return (await conversaciones.borrar(dueno, id)) ? json(res, 200, { ok: true }) : json(res, 404, { error: "no_existe" });
+        }
+        return json(res, 405, { error: "metodo" });
       }
 
       if (ruta === "/api/desi") {
@@ -156,6 +220,11 @@ export function crearServidor(opts = {}) {
           return json(res, e.status ?? 400, { error: e.status ? "cuerpo_grande" : "json_invalido" });
         }
         const r = await preguntarADesi(cuerpo, opts);
+        // Se guarda en «Mis enredos» solo si la persona aceptó el aviso de datos y trae su dueño.
+        const dueno = duenoDe(req);
+        if (r.status === 200 && dueno && cuerpo.autorizacion_datos === true) {
+          try { await conversaciones.registrar(dueno, cuerpo.session_id, cuerpo.texto, r.cuerpo); } catch { /* guardar no tumba la respuesta */ }
+        }
         // Registro sin relato ni datos personales: solo etiquetas y milisegundos.
         if (r.status === 200 && !opts.callado) {
           const d = r.cuerpo.decision ?? {};

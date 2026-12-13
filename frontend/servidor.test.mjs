@@ -2,13 +2,13 @@
 // Corren contra Desi de verdad (sin claves responde con sus reglas) y no usan la red.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
-import { crearServidor, entradaDe, preguntarADesi } from "./servidor.mjs";
+import { crearServidor, entradaDe, preguntarADesi, almacenEnMemoria } from "./servidor.mjs";
 
 let servidor;
 let base;
 
 before(async () => {
-  servidor = crearServidor({ callado: true });
+  servidor = crearServidor({ callado: true, almacen: almacenEnMemoria() });
   await new Promise((ok) => servidor.listen(0, "127.0.0.1", ok));
   base = `http://127.0.0.1:${servidor.address().port}`;
 });
@@ -25,7 +25,7 @@ const pregunta = (cuerpo, extra = {}) =>
 test("salud: responde que está vivo", async () => {
   const r = await fetch(base + "/api/salud");
   assert.equal(r.status, 200);
-  assert.deepEqual(await r.json(), { ok: true, desi: true });
+  assert.deepEqual(await r.json(), { ok: true, desi: true, conversaciones: true });
   assert.equal(r.headers.get("x-content-type-options"), "nosniff");
 });
 
@@ -118,4 +118,72 @@ test("si Desi falla por dentro, no se devuelve el error crudo", async () => {
 
 test("preguntarADesi: sin HTTP también valida", async () => {
   assert.equal((await preguntarADesi({ texto: "" })).status, 400);
+});
+
+// ---------- «Mis enredos»: guardar y volver a abrir ----------
+const DUENO = "d_" + "ab".repeat(16);
+const conDueno = (dueno = DUENO) => ({ headers: { "X-Desenredo-Dueno": dueno } });
+const lista = (dueno = DUENO) => fetch(base + "/api/conversaciones", conDueno(dueno)).then((r) => r.json());
+
+test("conversaciones: sin aviso aceptado no se guarda nada", async () => {
+  const d = "d_" + "01".repeat(16);
+  const r = await pregunta({ texto: "Mi vecino pone música a todo volumen", session_id: "web_" + "1".repeat(24), autorizacion_datos: false }, conDueno(d));
+  assert.equal(r.status, 200);
+  assert.deepEqual(await lista(d), { conversaciones: [] });
+});
+
+test("conversaciones: con aviso se guarda cada turno y se vuelve a abrir", async () => {
+  const sesion = "web_" + "2".repeat(24);
+  await pregunta({ texto: "Mi vecino pone música a todo volumen a las 4 de la mañana", session_id: sesion, autorizacion_datos: true }, conDueno());
+  await pregunta({ texto: "Estoy en Bogotá, en Suba", session_id: sesion, autorizacion_datos: true }, conDueno());
+  const { conversaciones } = await lista();
+  assert.equal(conversaciones.length, 1);
+  assert.equal(conversaciones[0].id, sesion);
+  assert.match(conversaciones[0].nombre, /^Mi vecino pone música/);
+  assert.match(conversaciones[0].detalle, /Inspección de Policía · hoy/);
+  const c = await fetch(base + "/api/conversaciones/" + sesion, conDueno()).then((r) => r.json());
+  assert.equal(c.turnos.length, 2);
+  assert.equal(c.turnos[1].texto, "Estoy en Bogotá, en Suba");
+  assert.ok(c.turnos[0].respuesta.mensajes.length > 0);
+});
+
+test("conversaciones: otro dueño no ve ni borra las ajenas", async () => {
+  const otro = "d_" + "cd".repeat(16);
+  const sesion = "web_" + "2".repeat(24);
+  assert.deepEqual(await lista(otro), { conversaciones: [] });
+  assert.equal((await fetch(base + "/api/conversaciones/" + sesion, conDueno(otro))).status, 404);
+  assert.equal((await fetch(base + "/api/conversaciones/" + sesion, { method: "DELETE", ...conDueno(otro) })).status, 404);
+});
+
+test("conversaciones: sin dueño válido, 400; y se puede borrar", async () => {
+  assert.equal((await fetch(base + "/api/conversaciones")).status, 400);
+  assert.equal((await fetch(base + "/api/conversaciones", conDueno("d_corto"))).status, 400);
+  const sesion = "web_" + "2".repeat(24);
+  assert.equal((await fetch(base + "/api/conversaciones/" + sesion, { method: "DELETE", ...conDueno() })).status, 200);
+  assert.deepEqual(await lista(), { conversaciones: [] });
+});
+
+test("conversaciones en archivos: sobreviven a reiniciar el servidor y el nombre no lleva el dueño", async () => {
+  const { mkdtemp, readdir, rm } = await import("node:fs/promises");
+  const { tmpdir } = await import("node:os");
+  const { join } = await import("node:path");
+  const { almacenEnArchivos } = await import("./servidor.mjs");
+  const dir = await mkdtemp(join(tmpdir(), "desenredo-"));
+  try {
+    const uno = crearServidor({ callado: true, almacen: almacenEnArchivos(dir) });
+    await new Promise((ok) => uno.listen(0, "127.0.0.1", ok));
+    const b1 = `http://127.0.0.1:${uno.address().port}`;
+    await fetch(b1 + "/api/desi", { method: "POST", headers: { "Content-Type": "application/json", "X-Desenredo-Dueno": DUENO }, body: JSON.stringify({ texto: "Mi vecino pone música a todo volumen", session_id: "web_" + "3".repeat(24), autorizacion_datos: true }) });
+    await new Promise((ok) => uno.close(ok));
+    const archivos = await readdir(dir);
+    assert.equal(archivos.length, 1);
+    assert.ok(!archivos[0].includes(DUENO));
+    const dos = crearServidor({ callado: true, almacen: almacenEnArchivos(dir) });
+    await new Promise((ok) => dos.listen(0, "127.0.0.1", ok));
+    const l = await fetch(`http://127.0.0.1:${dos.address().port}/api/conversaciones`, conDueno()).then((r) => r.json());
+    await new Promise((ok) => dos.close(ok));
+    assert.equal(l.conversaciones.length, 1);
+  } finally {
+    await rm(dir, { recursive: true, force: true });
+  }
 });

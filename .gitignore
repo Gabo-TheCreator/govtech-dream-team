@@ -21,3 +21,6 @@ build/
 
 # Cualquier otro archivo de credenciales (p. ej. Desenredo.env)
 *.env
+
+# Conversaciones guardadas del front (datos de personas): nunca al repo
+frontend/.conversaciones/
