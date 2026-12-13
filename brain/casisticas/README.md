@@ -12,6 +12,7 @@ Banco de **60 casos sintéticos** para el ruteador de «¿A qué puerta toco?» 
 
 - **[casos.md](casos.md)** — los 60 casos en tabla, formato canónico `id | tema | pregunta | accion | ruta | no_hacer | referencias`.
 - **[casos.jsonl](casos.jsonl)** — los mismos 60 casos legibles por máquina (un JSON por línea), con las fuentes resueltas (código → título → URL) y la bandera `prioridad_demo`.
+- **[doce-enredos-de-punta-a-punta.md](doce-enredos-de-punta-a-punta.md)** — doce enredos ficticios de Juan Felipe, recorridos de punta a punta (relato, ficha, regla, puerta y pantallas), que cubren las 15 categorías de LegalApp. Sus historias de usuario están en [`../diseno/historias-de-usuario-doce-enredos.md`](../diseno/historias-de-usuario-doce-enredos.md).
 - **[00-fuentes-y-demanda.md](00-fuentes-y-demanda.md)** — catálogo de fuentes oficiales por código, estado de verificación en vivo de cada URL (2026-12-12) y evidencia de demanda.
 - **[_build/](_build/)** — insumos y generador: `datos.tsv` (matriz fuente), `fuentes.json` (catálogo de fuentes), `gen.py` (genera `casos.md` + `casos.jsonl` y valida 60 IDs únicos consecutivos, fuente por caso y referencias conocidas).
 
