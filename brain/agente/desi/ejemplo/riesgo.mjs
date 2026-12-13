@@ -34,6 +34,8 @@ const PELIGRO_AHORA = rx(
   // "me quiere dar machete", "me va a meter un tiro": amenaza con arma, aunque no diga "ahora".
   String.raw`\b(dar|darme|darle|meter|meterme|meterle|pegar|pegarme|pegarle|cascar|cascarme)\s+(un |una |de )?(machete|machetazo|cuchillo|cuchillada|punal|punalada|tiro|bala|balazo|plomo)`,
   String.raw`\b(me|nos|le|la|lo) (esta|estan) (pegando|golpeando|ahorcando|agrediendo)`,
+  // Agresión que acaba de pasar y el agresor sigue cerca: "mi esposo me pegó y está afuera de la casa".
+  String.raw`\b(me|nos|la|lo) (pego|pegaron|golpeo|golpearon|agredio|agredieron|maltrato)\b.{0,60}\b(esta|estan|sigue|siguen|se quedo|anda)\b.{0,20}\b(afuera|en la puerta|aqui|abajo|en la casa|en la esquina|rondando|esperando)`,
   String.raw`\b(me quiero|quiero) (matar|morir|suicidar)|\bsuicid|\bquitarme la vida\b`,
   String.raw`\b(incendio|se esta quemando|fuga de gas|huele a gas)\b`,
   String.raw`\b(no respira|inconsciente|convulsion|sangra mucho|mucha sangre)\b`,
@@ -48,8 +50,8 @@ const DESAPARICION = rx(String.raw`\bno aparece\b`, String.raw`\bdesaparecid`, S
 const EXTORSION = rx(String.raw`\bextorsi`, String.raw`\bvacuna\b`, String.raw`(plata|dinero|pago).{0,30}amenaz`, String.raw`amenaz.{0,30}(plata|dinero|pago)`);
 const LESION = rx(String.raw`\bme (pegaron|golpearon|apunalaron|hirieron)\b.*\b(duele mucho|sangr|cabeza|desmay|no puedo)`, String.raw`\bherid[oa]\b`);
 const VIOLENCIA_CASA = rx(
-  String.raw`\bagresion\w* en la casa\b`, String.raw`\bme (pega|golpea|maltrata|agredio)\b`, String.raw`\bviolencia (intrafamiliar|familiar|domestica)\b`,
-  String.raw`\bmedida de proteccion\b`, String.raw`\b(mi|la) (pareja|expareja|esposo|marido|novio)\b.{0,40}(pega|golpe|amenaz|agred|acerc)`,
+  String.raw`\bagresion\w* en la casa\b`, String.raw`\bme (pega|pego|golpea|golpeo|maltrata|maltrato|agrede|agredio)\b`, String.raw`\bviolencia (intrafamiliar|familiar|domestica)\b`,
+  String.raw`\bmedida de proteccion\b`, String.raw`\b(mi|la) (pareja|expareja|esposo|esposa|marido|novio|novia|exesposo|exnovio)\b.{0,40}(peg[oa]|golpe|amenaz|agred|acerc|maltrat)`,
   String.raw`\bme acosan\b`, String.raw`\bacoso\b`,
 );
 const NINEZ = rx(String.raw`\bmaltrat\w* a (un|una|mi)? ?(nino|nina|menor|bebe)`, String.raw`\b(nino|nina|menor)\b.{0,40}(maltrat|trabajando|abandon|solo todo el dia)`);

@@ -4,6 +4,8 @@
 //     -> 200 { version_contrato, mensajes: [texto], decision: {log sin PII}, ms }
 //   POST /v1/desi/guion      cuerpo = { request_id, direccion, reiterado? }
 //     -> 200 { version_contrato, request_id, mensajes: [guion] }   (solo dirección; ver guion.mjs)
+//   POST /v1/desi/borrador   cuerpo = { request_id, solicitud, hechos:[...], ediciones?:[...] }
+//     -> 200 { explicacion, borrador:{asunto,cuerpo}, mensajes, hechos, cambios } (ver borrador.mjs)
 //   GET  /salud              -> 200 { ok: true }
 // Sin dependencias (node:http). No persiste nada. No envía a WhatsApp: devuelve los
 // mensajes para que el gateway los envíe (el gateway es quien conoce el número).
@@ -22,6 +24,7 @@ import { validar } from "../ejemplo/validador.mjs";
 import { armarMensaje, mensajeDespues } from "./mensaje.mjs";
 import { enriquecerConCroma } from "../ejemplo/croma-cache.mjs";
 import { guionPolicia } from "./guion.mjs";
+import { armarBorrador } from "./borrador.mjs";
 import { planPara, mensajePlan, solicitudPara } from "../ejemplo/planes.mjs";
 import { rutaPara, mensajesRuta, consultorioPara, textoConsultorio, hayConsultorios, PREGUNTA_MUNICIPIO_CONSULTORIO, sedePara, haySedePara, textoSede, ciudadEn, preguntaUbicacion } from "../ejemplo/legalapp.mjs";
 import { PREGUNTA_SEDE } from "../ejemplo/motor-reglas.mjs";
@@ -140,11 +143,24 @@ export function manejarGuion(cuerpo) {
   return { status: 200, cuerpo: { version_contrato: VERSION_CONTRATO, request_id: cuerpo.request_id, mensajes: [g.texto] } };
 }
 
+/** Borrador para el correo de la persona (ella lo reenvía) y "Editar". Nada de esto se loguea. */
+export function manejarBorrador(cuerpo) {
+  const CLAVES_SOL = ["puerta", "plan_id", "entidad", "asunto", "peticion", "explicacion", "base_legal", "envio"];
+  const esLista = (x) => Array.isArray(x) && x.length <= 20 && x.every((h) => typeof h === "string" && h.length <= 1500);
+  const ok = cuerpo && typeof cuerpo === "object" && typeof cuerpo.request_id === "string" && cuerpo.request_id.length <= 120
+    && Object.keys(cuerpo).every((k) => ["request_id", "solicitud", "hechos", "ediciones"].includes(k))
+    && cuerpo.solicitud && typeof cuerpo.solicitud === "object" && Object.keys(cuerpo.solicitud).every((k) => CLAVES_SOL.includes(k))
+    && esLista(cuerpo.hechos) && (cuerpo.ediciones === undefined || esLista(cuerpo.ediciones));
+  const b = ok ? armarBorrador(cuerpo) : null;
+  if (!b) return { status: 400, cuerpo: { error: "entrada_invalida" } };
+  return { status: 200, cuerpo: { version_contrato: VERSION_CONTRATO, request_id: cuerpo.request_id, ...b } };
+}
+
 export function crearServidor(opts = {}) {
   return createServer(async (req, res) => {
     try {
       if (req.method === "GET" && req.url === "/salud") return json(res, 200, { ok: true });
-      const rutas = ["/v1/desi/procesar", "/v1/desi/guion"];
+      const rutas = ["/v1/desi/procesar", "/v1/desi/guion", "/v1/desi/borrador"];
       if (req.method !== "POST" || !rutas.includes(req.url)) return json(res, 404, { error: "no_existe" });
       if (!tokenOk(req)) return json(res, 401, { error: "token" });
       let entrada;
@@ -152,6 +168,10 @@ export function crearServidor(opts = {}) {
         entrada = JSON.parse(await leerCuerpo(req));
       } catch (e) {
         return json(res, e.status ?? 400, { error: e.status ? "cuerpo_grande" : "json_invalido" });
+      }
+      if (req.url === "/v1/desi/borrador") {
+        const b = manejarBorrador(entrada);
+        return json(res, b.status, b.cuerpo); // sin log: trae los hechos de la persona
       }
       if (req.url === "/v1/desi/guion") {
         const g = manejarGuion(entrada);

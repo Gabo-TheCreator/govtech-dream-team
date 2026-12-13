@@ -3,7 +3,8 @@
     "que_es": "Planes fijos por puerta y subtema: pasos en lenguaje simple, qué llevar, costo y si necesita abogado. Desi solo elige el plan (puerta que dio el motor + palabras del relato) y lo muestra; no inventa pasos, artículos ni costos. Redactados el 13-dic-2026 a partir de las leyes de cada puerta (2126, 1801, 2220, 497, 1564) y de las rutas de LegalApp. Son inferencia: Juan los revisa.",
     "orden": "Dentro de una puerta gana el plan con más palabras del relato; si ninguno tiene, el primero de la puerta.",
     "formato": "Sin teléfonos ni enlaces (la guardia de salida los bloquea). La base legal va en la línea 'Base:' del mensaje principal.",
-    "peticion": "Frase formal para el correo a la entidad (la arma el gateway con los hechos en palabras de la persona). Juan la revisa."
+    "peticion": "Frase formal para el correo a la entidad (la arma el gateway con los hechos en palabras de la persona). Juan la revisa.",
+    "explicacion": "Qué se le pide a la entidad, en palabras simples. Va ANTES del texto formal del borrador. Juan la revisa."
   },
   "planes": [
     {
@@ -32,7 +33,8 @@
       "lleva": "tu documento y, si los tienes, mensajes, fotos, el dictamen médico o nombres de testigos",
       "costo": "gratis",
       "abogado": "no lo necesitas",
-      "peticion": "Solicito una medida de protección por los hechos de violencia que relato, y que se cite a la otra persona a la audiencia correspondiente."
+      "peticion": "Solicito una medida de protección por los hechos de violencia que relato, y que se cite a la otra persona a la audiencia correspondiente.",
+      "explicacion": "Le pides a la Comisaría de Familia que te proteja: puede ordenar que la otra persona no se te acerque ni te agreda, y después los cita a los dos a una audiencia."
     },
     {
       "id": "comisaria_ninez",
@@ -57,7 +59,8 @@
       "lleva": "la dirección donde pasa y lo que hayas visto o grabado",
       "costo": "gratis",
       "abogado": "no lo necesitas",
-      "peticion": "Pongo en conocimiento una posible situación de maltrato o riesgo de un niño, niña o adulto mayor, y solicito que se verifique y se tomen las medidas de protección que correspondan."
+      "peticion": "Pongo en conocimiento una posible situación de maltrato o riesgo de un niño, niña o adulto mayor, y solicito que se verifique y se tomen las medidas de protección que correspondan.",
+      "explicacion": "Le avisas a la Comisaría de Familia que un niño o un adulto mayor puede estar en riesgo, para que vayan a revisar y lo protejan si hace falta."
     },
     {
       "id": "inspeccion_ruido",
@@ -79,7 +82,8 @@
       "lleva": "tu documento, la dirección del vecino y tus anotaciones o videos",
       "costo": "gratis",
       "abogado": "no lo necesitas",
-      "peticion": "Presento queja (querella) por comportamientos contrarios a la convivencia por ruido, y solicito que se cite a la persona responsable a audiencia."
+      "peticion": "Presento queja (querella) por comportamientos contrarios a la convivencia por ruido, y solicito que se cite a la persona responsable a audiencia.",
+      "explicacion": "Le pides a la Inspección de Policía que llame a la persona que hace el ruido a una audiencia, para que pare y, si sigue, le pongan una medida."
     },
     {
       "id": "inspeccion_amenaza",
@@ -102,7 +106,8 @@
       "lleva": "tu documento, la dirección de quien te amenazó y, si los tienes, mensajes, audios o testigos",
       "costo": "gratis",
       "abogado": "no lo necesitas",
-      "peticion": "Presento queja (querella) por amenazas contrarias a la convivencia, y solicito que se cite a la persona responsable y se tomen las medidas que correspondan."
+      "peticion": "Presento queja (querella) por amenazas contrarias a la convivencia, y solicito que se cite a la persona responsable y se tomen las medidas que correspondan.",
+      "explicacion": "Le pides a la Inspección de Policía que llame a la persona que te amenaza a una audiencia y tome medidas para que no siga."
     },
     {
       "id": "inspeccion_vivienda",
@@ -122,7 +127,8 @@
       "lleva": "tu documento, el contrato de arriendo y los recibos de pago",
       "costo": "gratis",
       "abogado": "no lo necesitas",
-      "peticion": "Presento querella porque se me impide el ingreso a la vivienda que ocupo, y solicito que se restablezca mi acceso mientras se resuelve el asunto."
+      "peticion": "Presento querella porque se me impide el ingreso a la vivienda que ocupo, y solicito que se restablezca mi acceso mientras se resuelve el asunto.",
+      "explicacion": "Le pides a la Inspección de Policía que te dejen volver a entrar a tu vivienda mientras se resuelve el problema de fondo."
     },
     {
       "id": "inspeccion_espacio",
@@ -144,7 +150,8 @@
       "lleva": "tu documento, la dirección y las fotos",
       "costo": "gratis",
       "abogado": "no lo necesitas",
-      "peticion": "Presento queja por la ocupación indebida del espacio público, y solicito que se verifique y se ordene corregirla."
+      "peticion": "Presento queja por la ocupación indebida del espacio público, y solicito que se verifique y se ordene corregirla.",
+      "explicacion": "Le pides a la Inspección de Policía que revise quién está ocupando el andén o la calle y ordene que lo despeje."
     },
     {
       "id": "conciliacion_alimentos",
@@ -166,7 +173,8 @@
       "lleva": "tu documento, el registro civil del niño o la niña, las cuentas de sus gastos y dónde vive o trabaja la otra persona",
       "costo": "gratis en consultorios, Personería y Casa de Justicia; los centros privados cobran",
       "abogado": "no lo necesitas",
-      "peticion": "Solicito audiencia de conciliación para fijar la cuota de alimentos de mi hijo o hija, citando al padre o madre que no aporta."
+      "peticion": "Solicito audiencia de conciliación para fijar la cuota de alimentos de mi hijo o hija, citando al padre o madre que no aporta.",
+      "explicacion": "Le pides al Centro de Conciliación que cite al papá o a la mamá que no aporta a una reunión para acordar cuánto va a dar cada mes. No es una demanda: es para llegar a un acuerdo con ayuda de un conciliador."
     },
     {
       "id": "conciliacion_custodia",
@@ -189,7 +197,8 @@
       "lleva": "tu documento, el registro civil del niño o la niña y la dirección de la otra persona",
       "costo": "gratis en consultorios, Personería y Casa de Justicia; los centros privados cobran",
       "abogado": "no lo necesitas",
-      "peticion": "Solicito audiencia de conciliación para acordar la custodia, las visitas y la cuota de alimentos de mi hijo o hija."
+      "peticion": "Solicito audiencia de conciliación para acordar la custodia, las visitas y la cuota de alimentos de mi hijo o hija.",
+      "explicacion": "Le pides al Centro de Conciliación una reunión con la otra persona para acordar con quién vive el niño, las visitas y la cuota. Es para llegar a un acuerdo, no es una demanda."
     },
     {
       "id": "conciliacion_civil",
@@ -215,7 +224,8 @@
       "lleva": "tu documento, el contrato o los papeles del negocio, recibos, mensajes y la dirección de la otra persona",
       "costo": "gratis en consultorios y Casa de Justicia; los centros privados cobran según el valor",
       "abogado": "no lo necesitas",
-      "peticion": "Solicito audiencia de conciliación con la otra parte para llegar a un acuerdo sobre la deuda o el incumplimiento que relato."
+      "peticion": "Solicito audiencia de conciliación con la otra parte para llegar a un acuerdo sobre la deuda o el incumplimiento que relato.",
+      "explicacion": "Le pides al Centro de Conciliación una reunión con la otra persona para llegar a un acuerdo sobre la plata o lo que no cumplió. Si no hay acuerdo, te dan una constancia para seguir."
     },
     {
       "id": "equidad_comunidad",
@@ -236,7 +246,8 @@
       "lleva": "tu documento y la dirección de la otra persona",
       "costo": "gratis",
       "abogado": "no lo necesitas",
-      "peticion": "Solicito la intervención de un conciliador en equidad para llegar a un acuerdo con la otra persona."
+      "peticion": "Solicito la intervención de un conciliador en equidad para llegar a un acuerdo con la otra persona.",
+      "explicacion": "Le pides a un conciliador en equidad, una persona de tu comunidad, que los reúna para que lleguen a un acuerdo. Es gratis y no es un juicio."
     },
     {
       "id": "juez_paz_comunidad",
@@ -256,7 +267,8 @@
       "lleva": "tu documento y lo que muestre el problema: fotos, papeles o testigos",
       "costo": "gratis",
       "abogado": "no lo necesitas",
-      "peticion": "Solicito la intervención del juez de paz para resolver el conflicto que relato."
+      "peticion": "Solicito la intervención del juez de paz para resolver el conflicto que relato.",
+      "explicacion": "Le pides al juez de paz, una persona elegida por la comunidad, que escuche a las dos partes y resuelva el problema. Es gratis."
     },
     {
       "id": "juez_restitucion",
@@ -276,7 +288,8 @@
       "lleva": "tu documento, el contrato de arriendo y lo que muestre que no te ha pagado",
       "costo": "radicar la demanda no cuesta, pero hay gastos como las notificaciones y un abogado particular cobra",
       "abogado": "sí, o un consultorio jurídico gratuito",
-      "peticion": "Solicito orientación para iniciar el proceso de restitución del inmueble arrendado por falta de pago."
+      "peticion": "Solicito orientación para iniciar el proceso de restitución del inmueble arrendado por falta de pago.",
+      "explicacion": "Pides que te orienten para empezar el proceso ante el juez para que te devuelvan la vivienda que arrendaste y no te pagan."
     },
     {
       "id": "juez_despues_de_conciliar",
@@ -297,7 +310,8 @@
       "lleva": "tu documento, el acta o la constancia y las pruebas de lo que no han cumplido",
       "costo": "gratis con un consultorio jurídico",
       "abogado": "un consultorio jurídico gratuito te acompaña",
-      "peticion": "Solicito orientación para pedir ante el juez el cumplimiento del acta de conciliación o continuar el proceso después de la constancia de no acuerdo."
+      "peticion": "Solicito orientación para pedir ante el juez el cumplimiento del acta de conciliación o continuar el proceso después de la constancia de no acuerdo.",
+      "explicacion": "Pides que te orienten para llevar al juez el acta de conciliación que no cumplieron, o para seguir el proceso si no hubo acuerdo."
     }
   ]
 }

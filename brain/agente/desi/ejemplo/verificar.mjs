@@ -188,6 +188,7 @@ import "../eval/casos.test.mjs"; // 60 casos del banco + variantes + guardia de 
 import "./gemini-adapter.test.mjs"; // adaptador Gemini con fetch falso
 import "./openai-adapter.test.mjs"; // adaptador GPT-6 Luna con fetch falso
 import "../servicio/servidor.test.mjs"; // servicio HTTP /v1/desi/procesar
+import "../servicio/borrador.test.mjs"; // borrador al correo de la persona + Editar + fallos del front (13-dic)
 import "./jev-adapter.test.mjs"; // clasificador Jev (TypeSafe) con fetch falso
 import "../croma/precargar.test.mjs"; // Croma: precarga con respuestas simuladas + caché en Desi
 import "./escalamiento.test.mjs"; // escalamiento "la policía ya vino" + datos solo cuando hacen falta

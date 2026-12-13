@@ -132,6 +132,10 @@ export async function procesar(entrada, opts = {}) {
   // el motor para reglas deterministas; nunca se copia a la salida ni a los logs.
   extraccion = { ...extraccion, conciliacion_previa: detectarConciliacionPrevia(entrada.texto), amenaza_vecino: detectarAmenazaVecino(entrada.texto), texto_original: entrada.texto };
   if (!extraccion.municipio_explicito && entrada.ubicacion_municipal?.municipio) extraccion.municipio_explicito = entrada.ubicacion_municipal.municipio;
+  // 2d) Red de seguridad: si el filtro local ve violencia en la familia ("mi esposo me pegó")
+  // y el modelo no la marcó, gana el filtro (solo puede subir la urgencia, nunca bajarla).
+  const sinTemaUtil = ["desconocido", "otros", undefined, null].includes(extraccion.tema_principal);
+  if (sinTemaUtil && evaluarRiesgo(entrada.texto).senales.includes("violencia_familiar")) extraccion = { ...extraccion, tema_principal: "proteccion_violencia_familiar" };
 
   // 3) Motor de reglas deriva criticidad/urgencia/ruta/accion.
   const d = decidir(extraccion, { catalogo: opts.catalogo });
