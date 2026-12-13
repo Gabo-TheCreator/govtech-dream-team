@@ -22,7 +22,7 @@ import { validar } from "../ejemplo/validador.mjs";
 import { armarMensaje, mensajeDespues } from "./mensaje.mjs";
 import { enriquecerConCroma } from "../ejemplo/croma-cache.mjs";
 import { guionPolicia } from "./guion.mjs";
-import { planPara, mensajePlan } from "../ejemplo/planes.mjs";
+import { planPara, mensajePlan, solicitudPara } from "../ejemplo/planes.mjs";
 import { rutaPara, mensajesRuta, consultorioPara, textoConsultorio, hayConsultorios, PREGUNTA_MUNICIPIO_CONSULTORIO, sedePara, haySedePara, textoSede, ciudadEn, preguntaUbicacion } from "../ejemplo/legalapp.mjs";
 import { PREGUNTA_SEDE } from "../ejemplo/motor-reglas.mjs";
 import { frasePuerta } from "../ejemplo/puertas.mjs";
@@ -121,6 +121,9 @@ export async function manejar(entrada, opts = {}) {
       version_contrato: VERSION_CONTRATO,
       request_id: entrada.request_id,
       mensajes: [m.texto, despues, ...literal, sede ? textoSede(sede) : null, remision].filter(Boolean),
+      // Para el correo a la entidad (lo arma el gateway): entidad, petición formal y base legal.
+      // Los hechos van en palabras de la persona (el gateway los tiene); NUNCA el texto de Desi.
+      solicitud: solicitudPara(decision, entrada.texto),
       decision: { ...logSeguro(decision), uso_plantilla: m.uso_plantilla, fallas_guardia: m.fallas },
       ms: Math.round(performance.now() - t0),
     },

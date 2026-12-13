@@ -26,3 +26,18 @@ export function mensajePlan(plan) {
     `Costo: ${plan.costo}. Abogado: ${plan.abogado}.`,
   ].join("\n");
 }
+
+const ENTIDAD = { comisaria_familia: "Comisaría de Familia", inspeccion_policia: "Inspección de Policía", centro_conciliacion: "Centro de Conciliación", conciliador_equidad: "Conciliador en equidad", juez_paz: "Juez de paz", juez: "Juzgado" };
+/** Lo que el gateway necesita para el correo a la entidad. null si no hay puerta (o es P0). */
+export function solicitudPara(decision, texto) {
+  if (!decision?.puerta || decision.urgencia === "P0") return null;
+  const plan = planPara(decision.puerta, texto);
+  const b = decision.base_legal;
+  return {
+    puerta: decision.puerta,
+    entidad: ENTIDAD[decision.puerta] ?? null,
+    asunto: plan?.peticion ? `${ENTIDAD[decision.puerta]}: ${plan.peticion.split(",")[0].replace(/\.$/, "")}` : null,
+    peticion: plan?.peticion ?? null,
+    base_legal: b ? `${b.norma}${b.articulo ? `, art. ${b.articulo}` : ""}` : null,
+  };
+}
