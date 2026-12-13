@@ -26,7 +26,7 @@ Reglas:
    estar a salvo es "violencia_familiar" o la que aplique, no "amenaza_inmediata".
 4. faltante_decisivo: el único dato que más cambia a qué puerta tocar. Si hay
    cualquier duda de peligro, el faltante es "si_hay_peligro".
-5. pregunta_aclaracion: una sola pregunta, corta, en "usted", sin tecnicismos.
+5. pregunta_aclaracion: una sola pregunta, corta, en "tú", cercana, sin tecnicismos.
    Nunca pidas cédula, nombre, foto ni documentos para orientar.
 6. resumen_neutral: una frase, sin nombres de personas, direcciones, números de
    documento ni datos de terceros.

@@ -59,7 +59,7 @@ flowchart TD
 
 **El modelo no tiene poder:** no tiene herramientas ni acceso a la base, y su salida son categorías cerradas. Ver [Seguridad](seguridad.md). **Lo que el LLM nunca ve:** la tabla de rutas, las sedes, la cédula, la dirección, el correo y los casos de otras personas. Si no los ve, no los puede inventar ni filtrar. [I]
 
-**Si se cae Gemini:** el filtro de riesgo y las plantillas siguen. La persona recibe «No le entendí bien, ¿me lo cuenta en una frase?» o, si hubo P0, el 123. Croma y LegalApp no se consultan en vivo: la tabla se baja una vez al repo ([LegalApp](../docs/legalapp-datos-y-huecos.md)). [A]
+**Si se cae Gemini:** el filtro de riesgo y las plantillas siguen. La persona recibe «No te entendí bien, ¿me lo cuentas en una frase?» o, si hubo P0, el 123. Croma y LegalApp no se consultan en vivo: la tabla se baja una vez al repo ([LegalApp](../docs/legalapp-datos-y-huecos.md)). [A]
 
 ## Documentos de esta carpeta
 
@@ -117,7 +117,7 @@ OK: compuertas deterministas en verde.
 | 2 | Tabla de rutas en JSON: las 8 a 10 rutas de la demo con `tipo_institucion`, norma y URL de LegalApp | Ingeniería + Gabriel | [P] |
 | 3 | Confirmar que `gemini-3.8-flash` acepta el esquema (una llamada de prueba) | Freddy | [NV] |
 | 4 | Facturación activa en el proyecto de la API key (no el plan gratis) | Esteban | [P] |
-| 5 | Tono (usted o tú). Nombre: **Desi** (decidido) | Freddy | [P] |
+| 5 | Tono: tú, cercano (decidido). Nombre: **Desi** (decidido) | Freddy | [A] |
 | 6 | Set de prueba ciego de 20 relatos | Gabriel o Juan Felipe | [I] |
 | 7 | Actualizar la autorización de datos: WhatsApp, Gemini y Whisper como encargados, transferencia internacional | Juan Felipe | [P] validar con abogado |
 
