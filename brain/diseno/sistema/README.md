@@ -8,7 +8,8 @@
 
 | Tema | Estado | Detalle |
 |---|---|---|
-| Símbolo | Elegido por Esteban | Un solo trazo: un nudo que se suelta y sigue derecho. Tricolor en proporción 2:1:1 (amarillo, azul, rojo). |
+| Símbolo | **Decidido** (13-dic, 12:36 a. m.) | Un solo trazo: un nudo que se suelta y sigue derecho. Tricolor en proporción 2:1:1 (amarillo, azul, rojo). Es el logo. |
+| Mascota | **Decidido** (13-dic, 12:36 a. m.) | El cóndor: protege y representa autoridad y justicia. Va en el video, en el perfil de WhatsApp y en las ilustraciones. No reemplaza al logo. Falta dibujarlo. |
 | Azules de la interfaz | Elegido por Esteban | `#3366CC` como color de acción y `#007BFF` como acento. |
 | Tipografía | **Pendiente** | Propuesta: Nunito (600 para texto, 800 para títulos). Atkinson Hyperlegible se descartó. |
 | Lema | **Pendiente** | Propuesta: «Cuéntanos tu problema. Te decimos a dónde ir.» |
