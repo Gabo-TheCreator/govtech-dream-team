@@ -146,5 +146,12 @@ export function textoConsultorio(c) {
     .filter(Boolean).join("\n");
 }
 
-export const PREGUNTA_MUNICIPIO_CONSULTORIO = "¿En qué municipio o localidad estás? Te digo el consultorio jurídico gratuito más cercano; solo uso ese dato para buscarlo.";
+export const PREGUNTA_MUNICIPIO_CONSULTORIO = "¿Me compartes tu ubicación? Así te digo cuál es el consultorio jurídico gratuito más cercano. Si prefieres, escríbeme tu barrio o tu municipio.";
+const CERCANA = {
+  comisaria_familia: "la Comisaría de Familia más cercana", inspeccion_policia: "la Inspección de Policía más cercana",
+  centro_conciliacion: "el centro de conciliación gratuito más cercano", conciliador_equidad: "la Casa de Justicia más cercana",
+  juez_paz: "la Casa de Justicia más cercana", juez: "el consultorio jurídico gratuito más cercano",
+};
+/** Pide la ubicación (el gateway de WhatsApp pide el permiso); si no la comparte, que la escriba. */
+export const preguntaUbicacion = (puerta) => `¿Me compartes tu ubicación? Así te digo cuál es ${CERCANA[puerta] ?? "la sede más cercana"}. Si prefieres, escríbeme tu barrio o tu municipio.`;
 export const hayConsultorios = () => CONSULTORIOS.length > 0;

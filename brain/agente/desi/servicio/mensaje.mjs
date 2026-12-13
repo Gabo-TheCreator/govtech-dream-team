@@ -9,7 +9,8 @@ import { lineaBase, lineaQueLlevar, frasePuerta } from "../ejemplo/puertas.mjs";
 
 const nombreEnTexto = (id) => (frasePuerta(id) ?? "\u0000").replace(/^(?:la|un|el) /, "").toLowerCase();
 
-const PIE = "Desenredo te orienta. No es asesoría jurídica ni radica por ti.";
+// Sin leyenda al pie (Freddy y Juan, 13-dic): repetirla en cada mensaje genera fricción.
+const PIE = null;
 
 // Los enlaces genéricos de LegalApp no se muestran en el chat (Freddy, 13-dic): la
 // persona necesita a dónde ir y por qué, no un portal. Siguen en la decisión para la app.
@@ -21,7 +22,7 @@ function lineaCanal(accion) {
   if (ES_PORTAL_GENERICO.test(c.canal_target ?? "")) return null;
   if (accion.tipo === "reportar_en_curso" && c.modo_accion === "llamada_voluntaria") return `Si está pasando ahora, llama al ${c.canal_target}${c.etiqueta ? ` (${c.etiqueta})` : ""}.`;
   if (c.modo_accion === "llamada_voluntaria") return `Llama al ${c.canal_target}${c.etiqueta ? ` (${c.etiqueta})` : ""}.`;
-  if (c.modo_accion === "enlace") return `${c.etiqueta ?? "Canal oficial"}: ${c.canal_target}`;
+  if (c.modo_accion === "enlace") return c.etiqueta ? `${c.etiqueta}.` : null; // sin el enlace en el chat (Freddy y Juan, 13-dic)
   if (c.modo_accion === "instruccion") return c.etiqueta ? `${c.etiqueta}.` : null;
   return null;
 }
@@ -54,7 +55,7 @@ export function plantillaFija(decision) {
   if (decision.urgencia === "P0") {
     return "Si tú o alguien está en peligro ahora, llama al 123 o a las emergencias de tu municipio.\nNo necesitas darnos ningún dato.\nCuando estés a salvo, escríbenos y seguimos.";
   }
-  return `No te entendí del todo. ¿Me cuentas en una frase qué pasó y en qué municipio?\n${PIE}`;
+  return "No te entendí del todo. ¿Me cuentas en una frase qué pasó?";
 }
 
 /**
@@ -72,8 +73,8 @@ export function armarMensaje(decision) {
   const porQue = p0 || yaExplica ? null : decision.por_que ?? null;
   const llevar = p0 ? null : lineaQueLlevar(decision.que_llevar);
   const base = p0 ? null : lineaBase(decision.base_legal);
-  const url0 = decision.fuentes?.[0]?.url;
-  const fuente = !p0 && url0 && !ES_PORTAL_GENERICO.test(url0) && !/gestornormativo/.test(url0) && url0 !== decision.base_legal?.url && url0 !== decision.accion_primaria?.canal?.canal_target ? `Fuente: ${url0}` : null;
+  // Sin enlaces de fuente en el chat: la norma se menciona y basta (Freddy y Juan, 13-dic).
+  const fuente = null;
   // La pregunta (el siguiente paso que se ofrece) va al final, justo antes del pie.
   const pie = [decision.pregunta, p0 ? (decision.puerta ? null : "Cuando estés a salvo, escríbeme y vemos qué sigue.") : PIE];
   const ctx = { ...permitidosDe(decision), urgencia: decision.urgencia };
@@ -121,6 +122,6 @@ export function lineasCroma(decision) {
   const contacto = (decision.acciones_secundarias ?? []).find((a) => a.tipo === "orientar_sede" && a.canal?.modo_accion === "llamada_voluntaria");
   if (contacto) out.push(`Contacto oficial: ${(contacto.canal.etiqueta ?? "").replace(/\s*\(tel[eé]fono oficial, SIGEP\)$/, "")}, tel. ${contacto.canal.canal_target}`);
   const norma = decision.base_legal ? null : (decision.fuentes ?? []).slice(1).find((f) => /Gestor Normativo/.test(f.organismo ?? ""));
-  if (norma) out.push(`Norma: ${norma.servicio ?? "ver texto oficial"}: ${norma.url}`);
+  if (norma?.servicio) out.push(`Esto se basa en la ${norma.servicio}.`);
   return out;
 }

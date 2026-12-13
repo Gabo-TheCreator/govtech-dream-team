@@ -211,7 +211,7 @@ test("croma en Desi: ruido → agrega norma (fuente) y contacto oficial; sigue v
   const m = armarMensaje(d);
   assert.equal(m.uso_plantilla, false, m.fallas.join());
   assert.match(m.texto, /tel\. 6013387000/);
-  assert.ok(m.texto.includes(d.fuentes[1].url));
+  assert.ok(!m.texto.includes(d.fuentes[1].url), "la norma se menciona, sin enlace");
 });
 
 test("croma en Desi: P0 no recibe nada del caché", async () => {
