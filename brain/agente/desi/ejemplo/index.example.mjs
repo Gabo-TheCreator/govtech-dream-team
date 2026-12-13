@@ -49,6 +49,9 @@ export function logSeguro(decision) {
     urgencia: decision.urgencia,
     razon_codigo: decision.razon_codigo,
     ruta_id: decision.ruta_id,
+    // Para el panel de la entidad: a qué puerta se mandó y si hubo certeza. Solo etiquetas.
+    puerta: decision.puerta ?? null,
+    remitio_persona: (decision.acciones_secundarias ?? []).some((a) => a.tipo === "ofrecer_orientacion_humana"),
   };
 }
 
