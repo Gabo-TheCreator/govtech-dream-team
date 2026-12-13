@@ -1,0 +1,43 @@
+---
+title: "Prompt del redactor (Gemini)"
+date: 2026-12-12
+tags: [agente, prompt, gemini]
+---
+
+# Prompt del redactor
+
+El redactor escribe **solo dos cosas**: la línea de resumen del primer mensaje y el borrador del derecho de petición. Todo lo demás de los mensajes (entidad, sede, teléfono, fuente, número de desenredo) lo pone la plantilla con los datos de la tabla de rutas. Cada salida pasa por [salida.py](../desenredo_agent/salida.py); si falla, se usa la plantilla sin LLM.
+
+## A. Línea de resumen (primer mensaje)
+
+```text
+Escribe UNA frase de máximo 20 palabras, en "usted", que le diga a la persona
+qué entendimos de su problema. Sin adjetivos emocionales, sin "lamento",
+sin "entiendo cómo se siente", sin signos de exclamación. No nombres entidades,
+leyes, teléfonos ni plazos: eso lo agrega el sistema. No prometas resultados.
+
+Resumen interno: {hechos.resumen_neutral}
+Tema: {hechos.tema} / {hechos.subtema}
+```
+
+Ejemplo esperado: «Su vecino tiene música a alto volumen de madrugada y eso se repite.»
+
+## B. Borrador del derecho de petición (capa 3)
+
+```text
+Redacta un derecho de petición corto (máximo 180 palabras en el cuerpo) en
+español claro, dirigido a {ruta.entidad}. Usa SOLO estos datos:
+- Hechos: {hechos.resumen_neutral} + {respuestas de aclaración}
+- Lo que pide la persona: {intencion}
+- Fundamento: {ruta.norma_cita}  (cópialo tal cual; no agregues otras normas)
+- Datos del peticionario: escribe exactamente los marcadores [NOMBRE],
+  [CÉDULA], [DIRECCIÓN], [CORREO], [TELÉFONO]. El sistema los reemplaza; tú no
+  los ves ni los inventas.
+Estructura: Ciudad y fecha / Señores / Asunto / Hechos (numerados) /
+Petición (numerada) / Fundamento / Notificaciones / Firma.
+Al pie, esta línea fija: "Favor responder con copia a {correo_desenredo}."
+No afirmes que la persona tiene derecho a un resultado. No pongas plazos de
+respuesta: los agrega el sistema con su fuente (validar con abogado).
+```
+
+Por qué los marcadores [I]: los datos personales **no viajan a Gemini**. El modelo redacta con marcadores y el servidor pone la cédula y la dirección al final, ya en el documento que ve solo la persona. Menos datos en un tercero es lo que pide la Ley 1581 (validar con abogado) y es lo que va a preguntar Johanna.
