@@ -1,0 +1,446 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mapa de componentes · Desenredo</title>
+<style>
+:root{
+  --bg:#F8F7F2; --sup:#FFFFFF; --tinta:#14283A; --sec:#4A5A68; --borde:#D0D5DA; --linea:#E3E6EA;
+  --accion:#3366CC; --accion-suave:#E4ECFA; --sobre-accion:#FFFFFF;
+  --peligro:#B3261E; --peligro-fondo:#FDECEA; --ok:#1E6B3A; --ok-fondo:#E6F4EA;
+  --gris:#EEF0F2; --gris2:#DDE1E6; --wa:#DCF3D5; --wa-borde:#B9DDAE;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0E1A26; --sup:#15273A; --tinta:#EEF2F6; --sec:#9FB0C0; --borde:#2C4258; --linea:#22364A;
+    --accion:#7AA7FF; --accion-suave:#1B3152; --sobre-accion:#0B1622;
+    --peligro:#FF8F85; --peligro-fondo:#3A1A17; --ok:#6FD39A; --ok-fondo:#143524;
+    --gris:#1D3145; --gris2:#2A4159; --wa:#1E3B2B; --wa-borde:#2E5740;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0E1A26; --sup:#15273A; --tinta:#EEF2F6; --sec:#9FB0C0; --borde:#2C4258; --linea:#22364A;
+  --accion:#7AA7FF; --accion-suave:#1B3152; --sobre-accion:#0B1622;
+  --peligro:#FF8F85; --peligro-fondo:#3A1A17; --ok:#6FD39A; --ok-fondo:#143524;
+  --gris:#1D3145; --gris2:#2A4159; --wa:#1E3B2B; --wa-borde:#2E5740;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tinta);font:16px/1.45 "Nunito",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:1760px;margin:0 auto;padding:32px 28px 64px}
+header.top{display:flex;justify-content:space-between;gap:24px;align-items:flex-start;margin-bottom:22px}
+.eyebrow{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--sec);margin:0 0 8px}
+h1{font-size:clamp(26px,3vw,40px);line-height:1.12;margin:0 0 10px;letter-spacing:-.02em;font-weight:800;max-width:26ch;text-wrap:balance}
+.lede{font-size:clamp(16px,1.3vw,19px);color:var(--sec);margin:0;max-width:74ch}
+.lede b{color:var(--tinta)}
+button.tema{flex:none;border:1px solid var(--borde);background:var(--sup);color:var(--tinta);font:inherit;font-size:14px;padding:9px 16px;border-radius:999px;cursor:pointer}
+
+/* ciclo de vida */
+.ciclo{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:var(--sup);border:1px solid var(--borde);border-radius:16px;padding:16px 8px;margin:18px 0 10px}
+.ciclo div{padding:4px 14px;border-left:1px solid var(--linea);position:relative}
+.ciclo div:first-child{border-left:0}
+.ciclo b{display:block;font-size:16px;font-weight:800}
+.ciclo span{font-size:13.5px;color:var(--sec);line-height:1.3;display:block}
+.ciclo i{font-style:normal;font-size:12px;font-weight:800;color:var(--accion);display:block;margin-bottom:2px}
+.banderas{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 6px;font-size:14px;color:var(--sec)}
+.banderas span{background:var(--sup);border:1px solid var(--borde);border-radius:999px;padding:5px 12px}
+.banderas span b{color:var(--tinta)}
+.banderas span.u{border-color:var(--peligro);color:var(--peligro)} .banderas span.u b{color:var(--peligro)}
+
+/* producto */
+section.prod{margin-top:44px}
+.phead{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 16px;border-bottom:2px solid var(--tinta);padding-bottom:8px;margin-bottom:12px}
+.phead .n{font-size:13px;font-weight:800;letter-spacing:.08em;color:var(--accion)}
+.phead h2{font-size:clamp(21px,2vw,28px);margin:0;font-weight:800;letter-spacing:-.01em}
+.phead p{margin:0;color:var(--sec);font-size:15.5px;flex:1 1 380px}
+.nav{display:flex;flex-wrap:wrap;gap:6px 4px;align-items:center;margin:0 0 6px;font-size:14px}
+.nav b{font-weight:800;margin-right:6px;color:var(--sec);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.nav span{background:var(--accion-suave);color:var(--accion);border-radius:8px;padding:3px 9px;font-weight:700;white-space:nowrap}
+.nav em{font-style:normal;color:var(--sec);padding:0 2px}
+.nav span.alt{background:var(--gris);color:var(--sec)}
+.grid{display:flex;flex-wrap:wrap;gap:22px 18px;margin-top:16px}
+.histo{margin:34px 0 0;font-size:19px;font-weight:800;display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;border-top:1px solid var(--borde);padding-top:16px}
+.histo i{font-style:normal;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--accion)}
+.filad{margin:4px 0 0;color:var(--sec);font-size:15px;max-width:96ch}
+.grid.flujo{counter-reset:paso}
+.grid.flujo figure.f .id::before{counter-increment:paso;content:"Paso " counter(paso) " · ";color:var(--sec)}
+.m.adj{border:1.5px solid var(--accion);font-weight:800}
+figure.f{margin:0;display:flex;flex-direction:column;gap:6px}
+figure.f.ph{width:212px} figure.f.dk{width:432px} figure.f.wa{width:212px}
+figcaption{order:-1}
+figcaption .id{font-size:12px;font-weight:800;color:var(--accion);letter-spacing:.04em}
+figcaption .hu{font-size:11px;font-weight:700;color:var(--sec);border:1px solid var(--borde);border-radius:5px;padding:0 5px;margin-left:5px}
+figcaption h3{font-size:16px;line-height:1.2;margin:1px 0 1px;font-weight:800}
+figcaption code{font:12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--sec);overflow-wrap:anywhere}
+.nota{font-size:13px;line-height:1.35;color:var(--sec);margin:0}
+
+/* marcos */
+.scr{background:var(--sup);border:1.5px solid var(--tinta);border-radius:22px;padding:12px 10px 10px;display:flex;flex-direction:column;gap:7px;min-height:372px;position:relative}
+.dk .scr{border-radius:10px;min-height:268px;padding:0;gap:0;flex-direction:row;overflow:hidden}
+.wa .scr{background:var(--gris)}
+.scr .top{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;color:var(--sec);border-bottom:1px solid var(--linea);padding-bottom:6px}
+.scr .top .dot{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--accion);flex:none}
+.scr .top .lnk{margin-left:auto;color:var(--accion);font-weight:800}
+.ham{width:15px;height:11px;border-top:2px solid var(--tinta);border-bottom:2px solid var(--tinta);position:relative;flex:none}
+.ham::after{content:"";position:absolute;left:0;right:0;top:2.5px;border-top:2px solid var(--tinta)}
+.scr.pan{padding:0;gap:0;flex-direction:row;overflow:hidden}
+.pnl{width:80%;padding:12px 10px;display:flex;flex-direction:column;gap:6px;border-right:1.5px solid var(--tinta);background:var(--sup)}
+.dk .pnl{width:176px}
+.dim{flex:1;background:var(--gris2);opacity:.7}
+.lst{display:flex;flex-direction:column;gap:2px}
+.lst span{font-size:11.5px;font-weight:700;color:var(--sec);padding:3px 7px;border-radius:6px}
+.lst span.on{background:var(--accion-suave);color:var(--accion)}
+.sep{border-top:1px solid var(--linea);margin:2px 0}
+.act{align-self:flex-start;max-width:94%;border:1.5px solid var(--accion);border-radius:10px;border-bottom-left-radius:3px;padding:7px 8px;display:flex;flex-direction:column;gap:5px;font-size:11.5px;line-height:1.25;background:var(--sup)}
+.act b{font-size:12px;display:block}
+.act.r{border-color:var(--peligro);background:var(--peligro-fondo)}
+.act.r b{color:var(--peligro)}
+.act .btn{padding:5px 6px;font-size:11.5px}
+.act .map{height:64px}
+.scr .top.nb{border-bottom:0;padding-bottom:0}
+.voz{margin-top:auto;display:flex;flex-direction:column;gap:6px}
+.voz .p{text-align:center}
+.voz .fila{display:grid;grid-template-columns:1fr auto 1fr;align-items:end}
+.voz .mic{grid-column:2;width:56px;height:56px;border-radius:50%;border:2px solid var(--accion);color:var(--accion);background:var(--accion-suave);display:flex;align-items:center;justify-content:center}
+.voz .x{grid-column:3;justify-self:end;width:32px;height:32px;border-radius:50%;background:var(--tinta);color:var(--sup);display:flex;align-items:center;justify-content:center}
+.act .step{padding:5px 6px}
+.h{font-size:14.5px;font-weight:800;line-height:1.2}
+.p{font-size:12px;line-height:1.3;color:var(--sec)}
+.btn{background:var(--accion);color:var(--sobre-accion);font-size:12px;font-weight:800;text-align:center;border-radius:9px;padding:7px 6px}
+.btn.s{background:transparent;color:var(--accion);border:1.5px solid var(--accion)}
+.btn.r{background:var(--peligro);color:#fff}
+.inp{border:1.5px solid var(--borde);border-radius:9px;padding:6px 8px;font-size:11.5px;color:var(--sec)}
+.box{background:var(--gris);border-radius:9px;padding:7px 8px;font-size:11.5px;line-height:1.3}
+.box b{display:block;font-size:12px}
+.al{background:var(--peligro-fondo);color:var(--peligro);border:1.5px solid var(--peligro);border-radius:9px;padding:7px 8px;font-size:12px;font-weight:800;line-height:1.25}
+.okb{background:var(--ok-fondo);color:var(--ok);border-radius:9px;padding:6px 8px;font-size:11.5px;font-weight:800}
+.map{height:86px;border-radius:9px;background:repeating-linear-gradient(135deg,var(--gris) 0 9px,var(--gris2) 9px 10px);position:relative}
+.map::after{content:"";position:absolute;left:50%;top:44%;width:14px;height:14px;margin:-7px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--accion)}
+.orb{width:74px;height:74px;border-radius:50%;border:2px solid var(--accion);margin:8px auto 2px;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;color:var(--accion);background:var(--accion-suave)}
+.d,.m{font-size:11.5px;line-height:1.3;border-radius:10px;padding:6px 8px;max-width:88%}
+.d{background:var(--gris);align-self:flex-start;border-bottom-left-radius:3px}
+.wa .d{background:var(--sup)}
+.m{background:var(--accion-suave);align-self:flex-end;border-bottom-right-radius:3px}
+.wa .m{background:var(--wa);border:1px solid var(--wa-borde)}
+.row{display:flex;gap:5px} .row>*{flex:1}
+.chips{display:flex;flex-wrap:wrap;gap:4px}
+.chips span{font-size:10.5px;font-weight:700;border:1px solid var(--borde);border-radius:999px;padding:2px 7px;color:var(--sec)}
+.step{display:flex;gap:7px;align-items:flex-start;border:1px solid var(--borde);border-radius:9px;padding:6px 7px}
+.step i{font-style:normal;flex:none;width:18px;height:18px;border-radius:50%;background:var(--accion-suave);color:var(--accion);font-size:11px;font-weight:800;display:flex;align-items:center;justify-content:center}
+.step div{flex:1;min-width:0;font-size:11.5px;line-height:1.25}
+.step div b{display:block;font-size:12px}
+.step u{flex:none;text-decoration:none;font-size:10.5px;font-weight:800;color:var(--accion);border:1px solid var(--accion);border-radius:6px;padding:1px 6px;align-self:center;white-space:nowrap}
+.tl{border-left:2px solid var(--borde);margin-left:6px;padding-left:10px;display:flex;flex-direction:column;gap:6px}
+.tl div{font-size:11.5px;line-height:1.25;position:relative}
+.tl div::before{content:"";position:absolute;left:-15.5px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--borde)}
+.tl div.on::before{background:var(--accion)}
+.tl div b{display:block;font-size:12px}
+.tabs{margin-top:auto;display:flex;border-top:1px solid var(--linea);padding-top:6px}
+.tabs span{flex:1;text-align:center;font-size:10.5px;font-weight:800;color:var(--sec)}
+.tabs span.on{color:var(--accion)}
+.cmp{margin-top:auto;display:flex;gap:5px;align-items:center}
+.cmp .inp{flex:1;border-radius:999px}
+.cmp i{font-style:normal;min-width:26px;height:26px;padding:0 5px;border-radius:13px;border:1.5px solid var(--accion);flex:none;font-size:9px;font-weight:800;color:var(--accion);display:flex;align-items:center;justify-content:center}
+.vacio{flex:1;display:flex;flex-direction:column;justify-content:center;gap:7px;text-align:center}
+.vacio .chips{justify-content:center}
+.act .opc{display:flex;flex-direction:column;gap:4px}
+.fb{align-self:flex-start;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--sec)}
+.fb span{border:1.5px solid var(--accion);color:var(--accion);border-radius:999px;padding:1px 9px;font-weight:800}
+.au{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;border-radius:10px;padding:6px 8px;max-width:88%;min-width:128px}
+.au.m2{background:var(--accion-suave);color:var(--accion);align-self:flex-end;border-bottom-right-radius:3px}
+.au.d2{background:var(--gris);color:var(--sec);align-self:flex-start;border-bottom-left-radius:3px}
+.au.c{align-self:stretch;max-width:none}
+.au .pl{flex:none;width:20px;height:20px;border-radius:50%;background:var(--accion);position:relative}
+.au .pl::after{content:"";position:absolute;left:7.5px;top:5.5px;border-left:7px solid var(--sobre-accion);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.au .on{flex:1;display:flex;align-items:center;gap:2px;height:16px;min-width:0}
+.au .on span{flex:1;background:currentColor;border-radius:1px;opacity:.6}
+.au .tr{flex:1;height:3px;border-radius:2px;background:var(--gris2);position:relative;min-width:0}
+.au .tr::after{content:"";position:absolute;left:0;top:0;bottom:0;width:38%;border-radius:2px;background:var(--accion)}
+.lede a{color:var(--accion);font-weight:800}
+.cobw{overflow-x:auto;margin-top:14px;border:1px solid var(--borde);border-radius:14px;background:var(--sup)}
+table.cob{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
+table.cob th,table.cob td{padding:8px 10px;border-top:1px solid var(--linea);text-align:center;vertical-align:middle}
+table.cob thead th{border-top:0;font-size:12.5px;font-weight:800;color:var(--sec);line-height:1.2;background:var(--gris)}
+table.cob th:first-child,table.cob td:first-child{text-align:left}
+table.cob td:first-child b{display:block;font-size:14.5px}
+table.cob td:first-child span{color:var(--sec);font-size:13px}
+table.cob i{display:inline-block;width:12px;height:12px;border-radius:50%;background:var(--accion);border:2px solid var(--accion);box-sizing:border-box}
+table.cob i.op{background:transparent}
+table.cob tfoot td{font-weight:800;color:var(--sec);font-size:13px;background:var(--gris)}
+/* escritorio */
+.side{width:98px;border-right:1px solid var(--linea);padding:10px 8px;display:flex;flex-direction:column;gap:5px;flex:none}
+.side b{font-size:11.5px;font-weight:800;margin-bottom:4px}
+.side span{font-size:10.5px;color:var(--sec);font-weight:700;padding:2px 5px;border-radius:5px}
+.side span.on{background:var(--accion-suave);color:var(--accion)}
+.main{flex:1;padding:10px 12px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.kpis div{background:var(--gris);border-radius:8px;padding:5px 7px;font-size:10px;color:var(--sec);line-height:1.2}
+.kpis div b{display:block;font-size:15px;color:var(--tinta)}
+.chart{height:70px;border-radius:8px;border:1px solid var(--linea);display:flex;align-items:flex-end;gap:4px;padding:6px}
+.chart span{flex:1;background:var(--accion);opacity:.75;border-radius:2px 2px 0 0}
+.heat{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:2px;align-content:start;min-width:0;width:100%}
+.heat span{height:16px;min-width:0;border-radius:2px;background:var(--accion)}
+.tbl{border:1px solid var(--linea);border-radius:8px;overflow:hidden;font-size:10.5px}
+.tbl div{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.2fr) minmax(0,1.3fr) minmax(0,.9fr);gap:6px;padding:4px 7px;border-top:1px solid var(--linea);color:var(--sec)}
+.tbl div:first-child{border-top:0;background:var(--gris);font-weight:800;color:var(--tinta)}
+.cols{display:flex;gap:8px;flex:1;min-height:0} .cols>*{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+pre.tool{margin:0;font:10.5px/1.35 ui-monospace,SFMono-Regular,Menlo,monospace;background:var(--gris);border-radius:8px;padding:7px 8px;white-space:pre-wrap;color:var(--tinta)}
+
+.cierre{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:48px}
+.caja{background:var(--sup);border:1px solid var(--borde);border-radius:16px;padding:16px 18px}
+.caja h3{margin:0 0 8px;font-size:18px;font-weight:800}
+.caja ul{margin:0;padding:0;list-style:none}
+.caja li{font-size:15px;line-height:1.4;padding:7px 0;border-top:1px solid var(--linea)}
+.caja li:first-child{border-top:0;padding-top:0}
+footer{margin-top:22px;font-size:13px;color:var(--sec)}
+@media (max-width:900px){
+  .wrap{padding:20px 16px 40px} header.top{flex-direction:column}
+  .ciclo{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 0}
+  .ciclo div:nth-child(odd){border-left:0}
+  .cierre{grid-template-columns:1fr}
+  figure.f.dk{width:100%} figure.f.ph,figure.f.wa{width:calc(50% - 9px)}
+}
+@media (max-width:460px){ figure.f.ph,figure.f.wa{width:100%} }
+/* componentes sueltos */
+figure.f.cp{width:212px} figure.f.cp.w{width:432px}
+.cp .scr{min-height:0;border:1.5px dashed var(--borde);border-radius:12px;padding:10px;gap:7px}
+figcaption .uso{display:block;font-size:12px;line-height:1.3;color:var(--sec);font-weight:700}
+.cmp.off{opacity:.45}
+.pen{display:flex;gap:4px;align-items:center;padding:9px 10px}
+.pen span{width:5px;height:5px;border-radius:50%;background:var(--sec);opacity:.65}
+table.cob.tx{min-width:760px}
+table.cob.tx th,table.cob.tx td{text-align:left}
+table.cob.tx td:first-child{font-weight:800}
+.resumen b{font-size:20px}
+@media (max-width:900px){ figure.f.cp{width:calc(50% - 9px)} figure.f.cp.w{width:100%} }
+@media (max-width:460px){ figure.f.cp{width:100%} }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div>
+    <p class="eyebrow">Desenredo · hackatón GovTech · actualizado el domingo 13 de diciembre de 2026 · wireframes de baja fidelidad</p>
+    <h1>Cuatro pantallas y 22 componentes arman la aplicación del ciudadano</h1>
+    <p class="lede">Este mapa trae <b>solo las pantallas y las piezas con las que se arman</b>, sin las historias. Es el punto de partida para el sistema de diseño y para la mascota. Las doce historias de usuario están en el <a href="mapa-de-pantallas.html">mapa de pantallas</a>.</p>
+  </div>
+  <button class="tema" id="tema" type="button">Día / noche</button>
+</header>
+
+<div class="ciclo resumen">
+  <div><i>Pantallas</i><b>4</b><span>La conversación, hablar con Desi, el menú lateral y la ayuda</span></div>
+  <div><i>Componentes</i><b>22</b><span>Cada uno se diseña una vez y se usa en las doce historias</span></div>
+  <div><i>Tarjeta de acción</i><b>1 tarjeta, 10 burbujas</b><span>Las diez burbujas de Desi salen de una sola tarjeta y sus variantes</span></div>
+  <div><i>Gobierno</i><b>8 componentes propios</b><span>Lo demás lo comparte con la aplicación del ciudadano</span></div>
+</div>
+
+<div id="app"></div>
+
+<section class="cierre">
+  <div class="caja"><h3>Lo que ya hay para el sistema de diseño</h3><ul>
+    <li><b>Colores, letra y tamaños.</b> Ya están propuestos en el sistema de diseño del repositorio. Este mapa usa esos colores.</li>
+    <li><b>El logo,</b> el nudo que se suelta, ya está decidido y dibujado.</li>
+    <li><b>La mascota,</b> el cóndor, ya está decidida. Falta el estilo y el dibujo.</li>
+    <li><b>Falta:</b> los íconos, las ilustraciones y cada componente en su tamaño real. Aquí todo está a escala reducida: en el celular el texto va de 18 px y los botones de 48 px de alto.</li>
+  </ul></div>
+  <div class="caja"><h3>Por decidir</h3><ul>
+    <li><b>El estilo de arte del cóndor.</b> De ahí salen también los íconos y las ilustraciones.</li>
+    <li><b>Hablar con Desi: pantalla aparte o un modo de la conversación.</b> Usa las mismas piezas en los dos casos. Recomendación: dejarla como pantalla, porque es la que le sirve a quien no lee o no escribe con facilidad.</li>
+    <li><b>Dónde entra el juego.</b> Recomendación: que el avance del enredo se vea como el nudo que se va soltando y que Desi celebre cada paso que da la persona. En lo urgente, nada de juego.</li>
+    <li><b>Lo que es propuesta:</b> tres estados del campo para escribir y «Desi está respondiendo». No están en las historias.</li>
+  </ul></div>
+  <div class="caja"><h3>Los topes que salen de las doce historias</h3><ul>
+    <li><b>Una tarjeta lleva máximo dos botones.</b></li>
+    <li><b>Un plan lleva máximo tres pasos.</b></li>
+    <li><b>Una pregunta lleva máximo cinco respuestas,</b> y Desi hace una sola por turno.</li>
+    <li><b>El rojo es solo para lo urgente.</b> Ningún estado depende solo del color: siempre lleva texto.</li>
+    <li><b>Llamar o enviar</b> pasan siempre por la tarjeta de confirmar.</li>
+  </ul></div>
+</section>
+<footer>Desi por WhatsApp y Desenredo para asistentes no tienen pantallas propias: usan las de WhatsApp y las del asistente. Los nombres de personas, sedes y horarios son inventados.</footer>
+</div>
+
+<script>
+(function(){
+var T=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;')};
+function el(e){
+  var k=e[0],a=e[1],b=e[2],c=e[3];
+  switch(k){
+    case 'top': return '<div class="top"><span class="dot"></span>'+T(a)+'</div>';
+    case 'top2': return '<div class="top"><span class="ham"></span>'+T(a)+'</div>';
+    case 'topm': return '<div class="top nb"><span class="ham"></span></div>';
+    case 'voz': return '<div class="voz"><div class="p">'+T(a)+'</div><div class="fila"><div class="mic"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></div><div class="x"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></div></div></div>';
+    case 'top3': return '<div class="top"><span class="ham"></span>'+T(a)+'<span class="lnk">Llamar</span></div>';
+    case 'act': return '<div class="act'+(c===1?' r':'')+'">'+(c==='map'?'<div class="map"></div>':'')+'<div><b>'+T(a[0])+'</b>'+T(a[1]||'')+'</div>'+(b.length?'<div class="row">'+b.map(function(x,i){return '<div class="btn'+(c===1?' r':(i?' s':''))+'">'+T(x)+'</div>'}).join('')+'</div>':'')+'</div>';
+    case 'plan': return '<div class="act"><div><b>'+T(a[0])+'</b>'+T(a[1]||'')+'</div>'+b.map(function(x){return el(['step',x[0],x[1],x[2]])}).join('')+(c?'<div class="p">'+T(c)+'</div>':'')+'</div>';
+    case 'opc': return '<div class="act"><div><b>'+T(a)+'</b></div><div class="opc">'+b.map(function(x){return '<div class="btn s">'+T(x)+'</div>'}).join('')+'</div></div>';
+    case 'fb': return '<div class="fb">¿Te sirvió?<span>Sí</span><span>No</span></div>';
+    case 'lst': return '<div class="lst">'+a.map(function(x,i){return '<span class="'+(i===b?'on':'')+'">'+T(x)+'</span>'}).join('')+'</div>';
+    case 'sep': return '<div class="sep"></div>';
+    case 'vacio': return '<div class="vacio">'+a.map(el).join('')+'</div>';
+    case 'h': return '<div class="h">'+T(a)+'</div>';
+    case 'p': return '<div class="p">'+T(a)+'</div>';
+    case 'btn': return '<div class="btn">'+T(a)+'</div>';
+    case 'btn2': return '<div class="btn s">'+T(a)+'</div>';
+    case 'btnr': return '<div class="btn r">'+T(a)+'</div>';
+    case 'inp': return '<div class="inp">'+T(a)+'</div>';
+    case 'box': return '<div class="box"><b>'+T(a)+'</b>'+T(b||'')+'</div>';
+    case 'al': return '<div class="al">'+T(a)+'</div>';
+    case 'ok': return '<div class="okb">'+T(a)+'</div>';
+    case 'map': return '<div class="map"></div>';
+    case 'orb': return '<div class="orb">'+T(a||'Desi')+'</div>';
+    case 'd': return '<div class="d">'+T(a)+'</div>';
+    case 'm': return '<div class="m">'+T(a)+'</div>';
+    case 'adj': return '<div class="m adj">Archivo · '+T(a)+'</div>';
+    case 'aud': return '<div class="au m2"><span class="pl"></span><span class="on">'+[5,9,13,7,11,15,8,12,6,10,14,7,9,5].map(function(v){return '<span style="height:'+v+'px"></span>'}).join('')+'</span>'+T(a||'0:34')+'</div>';
+    case 'pista': return '<div class="au d2'+(b?' c':'')+'"><span class="pl"></span><span class="tr"></span>'+T(a||'0:18')+'</div>';
+    case 'row': return '<div class="row">'+a.map(el).join('')+'</div>';
+    case 'chips': return '<div class="chips">'+a.map(function(x){return '<span>'+T(x)+'</span>'}).join('')+'</div>';
+    case 'step': return '<div class="step"><i>'+T(a)+'</i><div><b>'+T(b)+'</b></div>'+(c?'<u>'+T(c)+'</u>':'')+'</div>';
+    case 'tl': return '<div class="tl">'+a.map(function(x){return '<div class="'+(x[2]?'on':'')+'"><b>'+T(x[0])+'</b>'+T(x[1])+'</div>'}).join('')+'</div>';
+    case 'tabs': return '<div class="tabs">'+['Desi','Mis enredos','Ayuda'].map(function(x,i){return '<span class="'+(i===a?'on':'')+'">'+x+'</span>'}).join('')+'</div>';
+    case 'cmp': return '<div class="cmp"><i>adjuntar</i><div class="inp">'+T(a||'Escribe aquí')+'</div><i>audio</i></div>';
+    case 'kpis': return '<div class="kpis">'+a.map(function(x){return '<div><b>'+T(x[0])+'</b>'+T(x[1])+'</div>'}).join('')+'</div>';
+    case 'chart': return '<div class="chart">'+[30,45,38,60,52,74,66,88,70,95,80,62].map(function(v){return '<span style="height:'+v+'%"></span>'}).join('')+'</div>';
+    case 'heat': var o='';for(var i=0;i<54;i++){o+='<span style="opacity:'+(0.08+((i*37)%11)/12).toFixed(2)+'"></span>'}return '<div class="heat">'+o+'</div>';
+    case 'tbl': return '<div class="tbl">'+a.map(function(r){return '<div>'+r.map(function(x){return '<span>'+T(x)+'</span>'}).join('')+'</div>'}).join('')+'</div>';
+    case 'cols': return '<div class="cols">'+a.map(function(col){return '<div>'+col.map(el).join('')+'</div>'}).join('')+'</div>';
+    case 'cmp2': return '<div class="cmp'+(b?' '+b:'')+'"><i>'+T(a[0])+'</i><div class="inp">'+T(a[1])+'</div><i>'+T(a[2])+'</i></div>';
+    case 'pen': return '<div class="d pen"><span></span><span></span><span></span></div>';
+    case 'tool': return '<pre class="tool">'+T(a)+'</pre>';
+  }
+  return '';
+}
+function frame(f){
+  var inner, cls='scr';
+  if(f.pan){ cls+=' pan'; inner='<div class="pnl">'+f.b.map(el).join('')+'</div><div class="dim"></div>'; }
+  else if(f.k==='dk'){
+    inner='<div class="main">'+(f.side===false?'':'<div class="top"><span class="ham"></span>Desenredo · entidades<span class="lnk">'+T(f.on)+'</span></div>')+f.b.map(el).join('')+'</div>';
+  } else { inner=f.b.map(el).join(''); }
+  return '<figure class="f '+f.k+'"><figcaption><span class="id">'+f.id+'</span>'+(f.hu?'<span class="hu">'+f.hu+'</span>':'')+'<h3>'+T(f.t)+'</h3><code>'+T(f.r)+'</code></figcaption><div class="'+cls+'">'+inner+'</div><p class="nota">'+T(f.n)+'</p></figure>';
+}
+
+var GOB=[
+ {id:'G1',k:'dk',side:false,t:'Ingreso',r:'/admin/ingresar',n:'Aquí sí hay cuenta: correo institucional y rol de la entidad.',b:[['h','Desenredo · entidades'],['p','Ingreso para servidores públicos'],['inp','Correo institucional'],['inp','Contraseña'],['row',[['btn','Ingresar'],['p','Solo ve datos agregados quien no tenga rol de caso.']]]]},
+ {id:'G11',k:'dk',pan:true,t:'Menú lateral',r:'las tres rayas, arriba a la izquierda',n:'El mismo patrón del ciudadano: las tres rayas abren el panel con las páginas y lo que se abrió hace poco.',b:[['h','Desenredo · entidades'],['lst',['Panorama','Mapa de calor','Enredos','Comunidades','Alertas','Rutas','Calidad de Desi','Ajustes'],0],['sep'],['p','Abiertos hace poco'],['box','••••M9Q · Ruido','Suba · en marcha'],['box','Vereda Alta · Vía dañada','41 personas']]},
+ {id:'G2',k:'dk',on:'Panorama',t:'Panorama',r:'/admin',n:'La foto del día: cuánto llega, de qué, a quién se enruta y qué está subiendo.',b:[['h','Panorama · último mes'],['kpis',[['1.284','enredos'],['71 %','enrutados'],['9 %','urgentes'],['1:40','min a la puerta']]],['cols',[[['p','Enredos por semana'],['chart']],[['p','Lo que más llega'],['box','Convivencia','38 %'],['box','Arriendo','17 %']]]]]},
+ {id:'G3',k:'dk',on:'Mapa',t:'Mapa de calor',r:'/admin/mapa',n:'Qué se repite y dónde. Las zonas con menos de cinco enredos no se muestran.',b:[['h','Mapa de calor'],['chips',['Tema: convivencia','Último mes','Bogotá','Individual y comunidad']],['cols',[[['heat']],[['p','Donde más se repite'],['box','Suba','212'],['box','Kennedy','187'],['box','Bosa','143']]]]]},
+ {id:'G4',k:'dk',on:'Enredos',t:'Enredos',r:'/admin/enredos',n:'La lista completa, con filtros. Sin nombres, cédulas ni teléfonos.',b:[['h','Enredos'],['chips',['Estado','Tema','Entidad','Canal','Urgentes']],['tbl',[['Número','Tema','Le toca a','Estado'],['••••M9Q','Ruido','Inspección de Policía','Enrutado'],['••••2HX','Arriendo','Juez civil','Con plan'],['••••8TR','Basuras','Empresa de aseo','Con plan'],['••••5LD','Alimentos','Comisaría','Reportado']]]]},
+ {id:'G5',k:'dk',on:'Enredos',t:'Un enredo',r:'/admin/enredos/:numero',n:'El caso por dentro: la ruta que se sugirió, su fuente y en qué estado quedó. El relato, sin datos personales.',b:[['h','••••M9Q · Ruido del vecino'],['cols',[[['box','Ruta sugerida','Inspección de Policía. Ley 1801 de 2016.'],['box','Entró por','WhatsApp · Suba'],['chips',['Individual','No urgente']]],[['tl',[['Reportado','sáb 12',1],['Plan listo','3 pasos',1],['Confirmó: llamar al cuadrante','sáb 12',1],['Enrutado','dio el paso',1]]]]]]]},
+ {id:'G6',k:'dk',on:'Comunidades',t:'Comunidades',r:'/admin/comunidades',n:'Los enredos que son de varios: cuánta gente se ha sumado y hacia dónde van.',b:[['h','Enredos de comunidad'],['tbl',[['Comunidad','Tema','Le toca a','Personas'],['El Rincón','Basuras','Empresa de aseo','14'],['Vereda Alta','Vía dañada','Alcaldía','41'],['Conjunto Sol','Ruido','Inspección','9']]],['p','Un enredo que suma gente rápido sube a Alertas.']]},
+ {id:'G7',k:'dk',on:'Alertas',t:'Alertas tempranas',r:'/admin/alertas',n:'Avisa antes de que escale: un tema que sube en una zona, o una comunidad que crece.',b:[['h','Alertas'],['al','Convivencia en Suba: 3 veces más que el mes pasado'],['box','Vereda Alta','41 personas sumadas en 5 días al mismo enredo.'],['box','Cuándo avisar','Más de 20 enredos del mismo tema en una zona, en 7 días.']]},
+ {id:'G8',k:'dk',on:'Rutas',t:'Rutas',r:'/admin/rutas',n:'La tabla que decide a quién le toca. Cada fila con su norma y con quién la validó.',b:[['h','Rutas'],['tbl',[['Tema','Le toca a','Norma','Validada'],['Ruido','Inspección de Policía','Ley 1801','Sí'],['Deuda','Conciliación','Ley 2220','Sí'],['Alimentos','Comisaría','Ley 1098','Pendiente']]],['p','Desi no inventa la entidad: sale de esta tabla.']]},
+ {id:'G9',k:'dk',on:'Calidad',t:'Calidad de Desi',r:'/admin/calidad',n:'Cuánto acierta, medido con casos de prueba, y cuántas veces dijo «no tengo certeza».',b:[['h','Calidad de Desi'],['kpis',[['13 de 15','casos acertados'],['2','sin certeza'],['0','rutas inventadas'],['1:40','min a la puerta']]],['tbl',[['Caso','Esperado','Respondió','Resultado'],['Ruido 4 a. m.','Inspección','Inspección','Acierta'],['Deuda con chats','Conciliación','Conciliación','Acierta']]]]},
+ {id:'G10',k:'dk',on:'Ajustes',t:'Ajustes y exportar',r:'/admin/ajustes',n:'Quién entra y con qué rol, y la salida a Excel para la entidad que no tiene dónde alojar nada.',b:[['h','Ajustes'],['cols',[[['box','Personas y roles','Quién ve agregados y quién ve casos.'],['box','Entidad','Ministerio de Justicia']],[['box','Exportar','Los datos agregados, a Excel.'],['btn2','Descargar']]]]]}
+];
+var P=[
+{n:'01',t:'Aplicación del ciudadano',p:'Cuatro pantallas. Lo que pasa dentro de la conversación se arma siempre con las mismas piezas: cada componente se diseña una vez y se usa en las doce historias.',
+ nav:[['Cuatro pantallas',['La conversación','Hablar con Desi','Menú lateral','Ayuda']],['Componentes',['La base','Los mensajes','La tarjeta de acción','Las piezas pequeñas']]],
+ rows:[
+ {k:'Las pantallas',t:'La conversación, hablar con Desi, el menú lateral y la ayuda',d:'La conversación sale dos veces: vacía y con un enredo andando. Debajo de cada pantalla, las piezas con las que se arma.',f:[
+ {id:'C1',k:'ph',t:'La conversación, vacía',r:'/',n:'El inicio. Se arma con la barra de arriba, Desi, una tarjeta de acción para el aviso de datos, el texto de apoyo y el campo para escribir.',b:[['top3','Desi'],['vacio',[['orb','Desi'],['h','Cuéntame tu enredo']]],['act',['Antes de empezar','Te oriento con lo que me cuentes. No es asesoría jurídica. Tus datos se tratan como dice el aviso.'],['Acepto y empiezo','Leer el aviso']],['p','Si estás en peligro ahora, llama al 123.'],['cmp','Escribe tu enredo']]},
+ {id:'C2',k:'ph',t:'La conversación, con un enredo',r:'/ · la misma pantalla',n:'Aquí pasa todo: mensaje va, mensaje viene. Se arma con la barra de arriba, los mensajes, las tarjetas de acción, «¿te sirvió?» y el campo para escribir.',b:[['top3','Desi'],['m','El vecino de arriba tiene la música a todo volumen otra vez'],['d','Tranqui, esto tiene salida.'],['plan',['Tu plan · le toca a la Inspección de Policía','Ley 1801 de 2016, art. 33.'],[['1','Ahora: llamar a la Policía','Llamar'],['2','Si se repite: ir a la Inspección','Ver']],'Desenredo te orienta. No es asesoría jurídica ni radica por ti.'],['fb'],['cmp','Escribe aquí']]},
+ {id:'C3',k:'ph',t:'Hablar con Desi',r:'/ · con «Llamar», arriba a la derecha',n:'La misma conversación, en audio: va el audio de la persona y vuelve la respuesta de Desi como una pista. Se arma con la barra de arriba, Desi, la pista de audio, el botón de hablar y el de cerrar.',b:[['topm'],['vacio',[['orb','Desi'],['h','Te escucho']]],['pista','0:18',1],['voz','Toca para hablar']]},
+ {id:'C12',k:'ph',pan:true,t:'Menú lateral',r:'las tres rayas, arriba a la izquierda',n:'Se abre desde cualquier pantalla. Se arma con un botón, las tarjetas de enredo y los enlaces.',b:[['h','Desenredo'],['btn','Enredo nuevo'],['sep'],['p','Mis enredos'],['box','Ruido del vecino','Enrutado · hoy'],['box','Arriendo','Con plan · 3 dic'],['box','El río del resguardo','De comunidad · 42'],['sep'],['lst',['Enredo de comunidad','Ayuda'],-1]]},
+ {id:'C16',k:'ph',t:'Ayuda',r:'/ayuda',n:'Qué es, qué no hace y qué pasa con los datos. Se arma con la barra de arriba, títulos y texto.',b:[['top2','Ayuda'],['h','Qué hace Desenredo'],['p','Te orienta y te deja los pasos listos.'],['h','Qué no hace'],['p','No da asesoría jurídica, no envía por ti, no te representa, no hace seguimiento.'],['h','Tus datos'],['p','Qué guardamos y cómo borrarlos.']]}
+ ]},
+
+ {k:'Componentes · la base',t:'Lo que está en todas las pantallas',d:'Tres piezas que se ven siempre. Aquí vive la mascota.',c:[
+ {t:'Barra de arriba',u:'En las cuatro pantallas',n:'Tres variantes. Las tres rayas siempre abren el menú lateral. «Llamar» pasa a hablar con Desi.',b:[['p','En la conversación'],['top3','Desi'],['p','En una página'],['top2','Ayuda'],['p','Hablando con Desi'],['topm']]},
+ {t:'Campo para escribir',u:'En la conversación',n:'Adjuntar, texto y audio. Cuatro estados. Solo el primero está en las historias: escribiendo, grabando y apagado son propuesta.',b:[['p','En reposo'],['cmp','Escribe tu enredo'],['p','Escribiendo'],['cmp2',['adjuntar','El vecino de arriba…','enviar']],['p','Grabando'],['cmp2',['cancelar','Grabando · 0:07','enviar']],['p','Apagado, antes de aceptar el aviso'],['cmp2',['adjuntar','Escribe tu enredo','audio'],'off']]},
+ {t:'Desi, la mascota',u:'En la conversación vacía y al hablar con Desi',n:'El lugar del cóndor. Hoy es un círculo: falta decidir el estilo y dibujarlo. Más abajo está lo que cada pantalla le pide.',b:[['vacio',[['orb','Desi'],['h','Cuéntame tu enredo']]]]}
+ ]},
+
+ {k:'Componentes · los mensajes',t:'Lo que va y lo que viene en la conversación',d:'Mensaje va, mensaje viene. O audio va, pista de audio viene: es la misma conversación.',c:[
+ {t:'Mensaje de la persona',u:'En las doce historias',n:'A la derecha. Texto libre: la persona cuenta todo de una vez.',b:[['m','Son las dos de la mañana y el vecino de arriba tiene la música a todo volumen']]},
+ {t:'Mensaje de Desi',u:'En las doce historias',n:'A la izquierda. Corto, de a una idea. Una sola pregunta por turno.',b:[['d','Tranqui, esto tiene salida.'],['d','¿En qué localidad vives?']]},
+ {t:'Nota de voz',u:'En la conversación y al hablar con Desi',n:'El audio que manda la persona. Se puede volver a oír.',b:[['aud','0:34']]},
+ {t:'Respuesta en audio',u:'En la conversación y al hablar con Desi',n:'La respuesta de Desi como pista: reproducir, pausar y repetir. Lo que dice queda también escrito.',b:[['pista','0:18']]},
+ {t:'Archivo',u:'En la historia 12',n:'El documento, la foto o el video que adjunta la persona.',b:[['adj','Pliego de peticiones.pdf']]},
+ {t:'Aviso de que algo quedó hecho',u:'En las historias 4, 5 y 12',n:'Verde y con texto. Confirma lo que ya pasó: no pide nada.',b:[['ok','Listo. Este enredo quedó a tu nombre'],['ok','Llamaste al cuadrante']]},
+ {t:'Desi está respondiendo',u:'Entre un mensaje y su respuesta',n:'Propuesta: no está en las historias. Hace falta mientras Desi arma la respuesta.',b:[['pen']]}
+ ]},
+
+ {k:'Componentes · la tarjeta de acción',t:'Las diez burbujas de Desi salen de una sola tarjeta',d:'Título, texto y hasta dos botones. Con cuatro variantes y una línea se dibujan las diez burbujas y el aviso de datos.',c:[
+ {t:'La tarjeta base',u:'Aviso de datos, confirmar, canal en línea, petición lista, sin certeza, invitar o sumarse',n:'Título, texto y uno o dos botones: el principal y el secundario.',b:[['act',['Vas a llamar al cuadrante de tu barrio','Es un reporte, no una emergencia. La llamada sale desde tu celular.'],['Sí, llamar','Ahora no']]]},
+ {t:'De peligro',u:'Urgente',n:'Roja y con un solo botón. Va antes que todo y no pide ningún dato. Es el único rojo de la aplicación.',b:[['act',['Si estás en peligro ahora, llama al 123','No necesitas darme ningún dato. Cuando estés a salvo, escríbeme y seguimos.'],['Llamar al 123'],1]]},
+ {t:'Con mapa',u:'Dónde queda',n:'La sede que le toca a la persona, con el mapa, el horario y qué llevar.',b:[['act',['Inspección de Policía · Engativá','Lun a vie, 7:00 a. m. a 4:00 p. m. Lleva la cédula y las fechas del ruido.'],['Cómo llegar','Llamar'],'map']]},
+ {t:'Con pasos',u:'Plan',n:'A quién le toca, de dónde sale y hasta tres pasos, cada uno con su botón. Cierra con el texto de apoyo.',b:[['plan',['Tu plan · le toca a la Inspección de Policía','Ley 1801 de 2016, art. 33.'],[['1','Ahora: llamar a la Policía','Llamar'],['2','Si se repite: ir a la Inspección','Ver'],['3','Hablar con el vecino, con un conciliador','Ver']],'Desenredo te orienta. No es asesoría jurídica ni radica por ti.']]},
+ {t:'Con opciones',u:'Pregunta con opciones',n:'Una pregunta y hasta cinco respuestas como botones. La persona también puede escribirla o decirla.',b:[['opc','¿Hace cuánto no les pagas?',['Menos de 90 días','Más de 90 días','No sé']]]},
+ {t:'«¿Te sirvió?»',u:'Debajo de cada respuesta, menos la urgente',n:'Una línea con dos respuestas. No es tarjeta.',b:[['fb']]}
+ ]},
+
+ {k:'De la burbuja al componente',t:'De cuál tarjeta sale cada burbuja',d:'Las que más se necesitan son el plan y «dónde queda»: diez y siete de las doce historias.',tab:{cols:['Burbuja','Sale de','Botones','Historias que la necesitan'],rows:[
+  ['Aviso de datos','La tarjeta base','Acepto y empiezo · Leer el aviso','Todas, al empezar'],
+  ['Urgente','La tarjeta de peligro','Llamar al 123','1 de 12; va antes que todo'],
+  ['Pregunta con opciones','La tarjeta con opciones','Las respuestas, hasta cinco','3 de 12'],
+  ['Plan','La tarjeta con pasos','Uno por paso: Ver, Llamar o Abrir','10 de 12'],
+  ['Dónde queda','La tarjeta con mapa','Cómo llegar · Llamar','7 de 12'],
+  ['Canal en línea','La tarjeta base','Abrir el canal','2 de 12'],
+  ['Petición lista','La tarjeta base','Abrir en mi correo · Copiar','4 de 12'],
+  ['Confirmar','La tarjeta base','Sí · Ahora no','5 de 12'],
+  ['Sin certeza','La tarjeta base','Ver dónde queda','1 de 12'],
+  ['Invitar o sumarse','La tarjeta base','Compartir · Copiar, o Sumarme · Ahora no','1 de 12'],
+  ['¿Te sirvió?','Una línea, sin tarjeta','Sí · No','Todas, menos la urgente']
+ ]}},
+
+ {k:'Componentes · las piezas pequeñas',t:'De qué están hechas las tarjetas y las pantallas',d:'Las piezas que se repiten adentro de todo lo anterior.',c:[
+ {t:'Botones',u:'En todas las tarjetas',n:'Tres: principal, secundario y de peligro. El de peligro solo va en lo urgente.',b:[['btn','Sí, llamar'],['btn2','Ahora no'],['btnr','Llamar al 123']]},
+ {t:'Paso del plan',u:'Dentro de la tarjeta con pasos',n:'Número, qué hacer y su botón: Ver, Llamar o Abrir. Hay pasos sin botón.',b:[['step','1','Ahora: llamar a la Policía','Llamar'],['step','2','Tener la lista de lo que debes']]},
+ {t:'Mapa con la sede',u:'Dentro de la tarjeta con mapa',n:'El punto de la sede que le toca a la persona.',b:[['map']]},
+ {t:'Tarjeta de enredo y enlaces',u:'En el menú lateral',n:'Un enredo de la persona: su nombre, en qué va y cuándo. Al tocarla se abre su conversación. Debajo, los enlaces del menú.',b:[['box','Ruido del vecino','Enrutado · hoy'],['box','El río del resguardo','De comunidad · 42'],['lst',['Enredo de comunidad','Ayuda'],-1]]},
+ {t:'Botón de hablar y de cerrar',u:'Al hablar con Desi',n:'El micrófono grande para hablar y la equis para volver al chat.',b:[['voz','Toca para hablar']]},
+ {t:'Texto de apoyo',u:'En la conversación vacía y al final del plan',n:'Letra pequeña para lo que siempre debe estar a la vista.',b:[['p','Si estás en peligro ahora, llama al 123.'],['p','Desenredo te orienta. No es asesoría jurídica ni radica por ti.']]}
+ ]},
+
+ {k:'La mascota',t:'Lo que las pantallas le piden al cóndor',d:'Para quien lo dibuje. Las dos primeras filas ya están en el wireframe; las otras son propuesta.',tab:{cols:['Dónde aparece','Tamaño','Qué hace ahí','De dónde sale'],rows:[
+  ['La conversación vacía','Grande, al centro','Saluda e invita a contar el enredo','Está en el wireframe'],
+  ['Hablar con Desi','Grande, al centro','Escucha, habla mientras suena la pista y pregunta antes de una acción','Está en el wireframe'],
+  ['Mientras Desi responde','Pequeña, en la conversación','Piensa','Propuesta'],
+  ['Cuando la persona da un paso','Pequeña, junto al aviso verde','Celebra','Propuesta'],
+  ['En lo urgente','No aparece','Ahí no hay juego: solo el botón rojo','Propuesta'],
+  ['Fuera de la aplicación','El que pida cada pieza','Perfil de WhatsApp, video e ilustraciones','Ya lo decidió el equipo']
+ ]}}
+ ]},
+{n:'02',t:'Aplicación del gobierno',p:'Web de escritorio para la entidad. Todavía no se ha repasado como la del ciudadano: las pantallas están tal como estaban en el mapa de pantallas.',
+ nav:[['Menú lateral',['Panorama','Mapa','Enredos','Comunidades','Alertas','Rutas','Calidad','Ajustes']]],
+ rows:[
+ {k:'Las pantallas',t:'El ingreso, el menú lateral y nueve páginas',d:'Sin nombres, cédulas ni teléfonos en ninguna.',f:GOB},
+ {k:'Componentes propios',t:'Lo que solo usa la aplicación del gobierno',d:'Comparte con la del ciudadano la barra de arriba, el menú lateral, los botones, la tarjeta y el texto. Estos ocho son propios.',c:[
+ {t:'Indicadores',u:'En panorama y en calidad de Desi',w:1,n:'Un número grande y qué mide.',b:[['kpis',[['1.284','enredos'],['71 %','enrutados'],['9 %','urgentes'],['1:40','min a la puerta']]]]},
+ {t:'Tabla',u:'En enredos, comunidades, rutas y calidad',w:1,n:'Filas de cuatro columnas.',b:[['tbl',[['Número','Tema','Le toca a','Estado'],['••••M9Q','Ruido','Inspección de Policía','Enrutado'],['••••2HX','Arriendo','Juez civil','Con plan']]]]},
+ {t:'Gráfico de barras',u:'En panorama',n:'Cuánto llega por semana.',b:[['chart']]},
+ {t:'Mapa de calor',u:'En el mapa de calor',n:'Dónde se repite un tema. Las zonas con menos de cinco enredos no se muestran.',b:[['heat']]},
+ {t:'Filtros',u:'En el mapa de calor y en enredos',n:'Para acotar lo que se ve.',b:[['chips',['Tema: convivencia','Último mes','Bogotá']]]},
+ {t:'Alerta',u:'En alertas',n:'Avisa de algo que está subiendo. En el wireframe sale en rojo; el sistema de diseño deja el rojo solo para peligro inmediato, así que le toca el ámbar de advertencia.',b:[['al','Convivencia en Suba: 3 veces más que el mes pasado']]},
+ {t:'Línea de tiempo',u:'En un enredo',n:'Por dónde pasó el enredo.',b:[['tl',[['Reportado','sáb 12',1],['Plan listo','3 pasos',1],['Enrutado','dio el paso',1]]]]},
+ {t:'Campo de formulario',u:'En el ingreso',n:'Solo aquí hay cuenta y contraseña.',b:[['inp','Correo institucional'],['inp','Contraseña']]}
+ ]}
+ ]}
+];
+var NC=0;
+function comp(c){NC++;return '<figure class="f cp'+(c.w?' w':'')+'"><figcaption><span class="id">Componente '+NC+'</span><h3>'+T(c.t)+'</h3><span class="uso">'+T(c.u)+'</span></figcaption><div class="scr">'+c.b.map(el).join('')+'</div><p class="nota">'+T(c.n)+'</p></figure>';}
+function tabla(t){return '<div class="cobw"><table class="cob tx"><thead><tr>'+t.cols.map(function(x){return '<th>'+T(x)+'</th>'}).join('')+'</tr></thead><tbody>'+t.rows.map(function(r){return '<tr>'+r.map(function(x){return '<td>'+T(x)+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>';}
+var out='';
+P.forEach(function(p){
+  out+='<section class="prod"><div class="phead"><span class="n">'+p.n+'</span><h2>'+T(p.t)+'</h2><p>'+T(p.p)+'</p></div>';
+  p.nav.forEach(function(nv){out+='<div class="nav"><b>'+T(nv[0])+'</b>'+nv[1].map(function(x){return '<span>'+T(x)+'</span>'}).join('<em>·</em>')+'</div>'});
+  p.rows.forEach(function(r){
+    out+='<h3 class="histo"><i>'+T(r.k)+'</i>'+T(r.t)+'</h3><p class="filad">'+T(r.d)+'</p>';
+    if(r.f) out+='<div class="grid">'+r.f.map(frame).join('')+'</div>';
+    if(r.c) out+='<div class="grid">'+r.c.map(comp).join('')+'</div>';
+    if(r.tab) out+=tabla(r.tab);
+  });
+  out+='</section>';
+});
+document.getElementById('app').innerHTML=out;
+var root=document.documentElement;
+document.getElementById('tema').addEventListener('click',function(){
+  var cur=root.getAttribute('data-theme');
+  if(!cur){cur=window.matchMedia&&window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';}
+  root.setAttribute('data-theme',cur==='dark'?'light':'dark');
+});
+})();
+</script>
+</body>
+</html>

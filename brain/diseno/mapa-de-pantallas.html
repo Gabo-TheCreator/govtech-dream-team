@@ -146,6 +146,17 @@ figcaption code{font:12px/1.3 ui-monospace,SFMono-Regular,Menlo,monospace;color:
 .act .opc{display:flex;flex-direction:column;gap:4px}
 .fb{align-self:flex-start;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700;color:var(--sec)}
 .fb span{border:1.5px solid var(--accion);color:var(--accion);border-radius:999px;padding:1px 9px;font-weight:800}
+.au{display:flex;align-items:center;gap:6px;font-size:10.5px;font-weight:800;border-radius:10px;padding:6px 8px;max-width:88%;min-width:128px}
+.au.m2{background:var(--accion-suave);color:var(--accion);align-self:flex-end;border-bottom-right-radius:3px}
+.au.d2{background:var(--gris);color:var(--sec);align-self:flex-start;border-bottom-left-radius:3px}
+.au.c{align-self:stretch;max-width:none}
+.au .pl{flex:none;width:20px;height:20px;border-radius:50%;background:var(--accion);position:relative}
+.au .pl::after{content:"";position:absolute;left:7.5px;top:5.5px;border-left:7px solid var(--sobre-accion);border-top:4.5px solid transparent;border-bottom:4.5px solid transparent}
+.au .on{flex:1;display:flex;align-items:center;gap:2px;height:16px;min-width:0}
+.au .on span{flex:1;background:currentColor;border-radius:1px;opacity:.6}
+.au .tr{flex:1;height:3px;border-radius:2px;background:var(--gris2);position:relative;min-width:0}
+.au .tr::after{content:"";position:absolute;left:0;top:0;bottom:0;width:38%;border-radius:2px;background:var(--accion)}
+.lede a{color:var(--accion);font-weight:800}
 .cobw{overflow-x:auto;margin-top:14px;border:1px solid var(--borde);border-radius:14px;background:var(--sup)}
 table.cob{border-collapse:collapse;width:100%;min-width:900px;font-size:14px}
 table.cob th,table.cob td{padding:8px 10px;border-top:1px solid var(--linea);text-align:center;vertical-align:middle}
@@ -198,7 +209,7 @@ footer{margin-top:22px;font-size:13px;color:var(--sec)}
   <div>
     <p class="eyebrow">Desenredo · hackatón GovTech · actualizado el domingo 13 de diciembre de 2026 · wireframes de baja fidelidad</p>
     <h1>Todas las pantallas de Desenredo, en un solo mapa</h1>
-    <p class="lede">Cuatro productos sobre un mismo enredo: la <b>aplicación del ciudadano</b>, la <b>aplicación del gobierno</b>, <b>Desi por WhatsApp</b> y <b>Desenredo para asistentes</b>. Cada pantalla trae su ruta y lo que hace. Los datos que se ven son inventados.</p>
+    <p class="lede">Cuatro productos sobre un mismo enredo: la <b>aplicación del ciudadano</b>, la <b>aplicación del gobierno</b>, <b>Desi por WhatsApp</b> y <b>Desenredo para asistentes</b>. Cada pantalla trae su ruta y lo que hace. Los datos que se ven son inventados. Las pantallas solas, con las piezas con las que se arman, están en el <a href="mapa-de-componentes.html">mapa de componentes</a>.</p>
   </div>
   <button class="tema" id="tema" type="button">Día / noche</button>
 </header>
@@ -280,6 +291,8 @@ function el(e){
     case 'd': return '<div class="d">'+T(a)+'</div>';
     case 'm': return '<div class="m">'+T(a)+'</div>';
     case 'adj': return '<div class="m adj">Archivo · '+T(a)+'</div>';
+    case 'aud': return '<div class="au m2"><span class="pl"></span><span class="on">'+[5,9,13,7,11,15,8,12,6,10,14,7,9,5].map(function(v){return '<span style="height:'+v+'px"></span>'}).join('')+'</span>'+T(a||'0:34')+'</div>';
+    case 'pista': return '<div class="au d2'+(b?' c':'')+'"><span class="pl"></span><span class="tr"></span>'+T(a||'0:18')+'</div>';
     case 'row': return '<div class="row">'+a.map(el).join('')+'</div>';
     case 'chips': return '<div class="chips">'+a.map(function(x){return '<span>'+T(x)+'</span>'}).join('')+'</div>';
     case 'step': return '<div class="step"><i>'+T(a)+'</i><div><b>'+T(b)+'</b></div>'+(c?'<u>'+T(c)+'</u>':'')+'</div>';
@@ -310,7 +323,7 @@ var P=[
  rows:[
  {k:'Las cuatro pantallas',t:'La conversación, hablar con Desi, el menú lateral y la ayuda',d:'Esto es toda la aplicación. Las doce historias de abajo empiezan en la conversación vacía y pasan dentro de ella.',f:[
  {id:'C1',hu:'P1',k:'ph',t:'La conversación, vacía',r:'/',n:'El inicio. Desi saluda con el aviso de datos dentro de la conversación: un toque para aceptar, sin ventana aparte, y ahí se activa el campo de texto. El 123 se ve desde antes de aceptar. Con el primer mensaje el enredo se crea y se guarda solo.',b:[['top3','Desi'],['vacio',[['orb','Desi'],['h','Cuéntame tu enredo']]],['act',['Antes de empezar','Te oriento con lo que me cuentes. No es asesoría jurídica. Tus datos se tratan como dice el aviso.'],['Acepto y empiezo','Leer el aviso']],['p','Si estás en peligro ahora, llama al 123.'],['cmp','Escribe tu enredo']]},
- {id:'C3',k:'ph',t:'Interfaz agéntica: hablar con Desi',r:'/ · con «Llamar», arriba a la derecha',n:'Tres controles y nada más: el menú, el botón para hablar y la equis para volver al chat. Lo que se diga queda escrito en la conversación.',b:[['topm'],['vacio',[['orb','Desi'],['h','Te escucho']]],['voz','Toca para hablar']]},
+ {id:'C3',k:'ph',t:'Interfaz agéntica: hablar con Desi',r:'/ · con «Llamar», arriba a la derecha',n:'La misma conversación, en audio: va el audio de la persona y vuelve la respuesta de Desi como una pista que se puede pausar y repetir. Tres controles y nada más: el menú, el botón para hablar y la equis para volver al chat. Lo que se diga queda escrito en la conversación.',b:[['topm'],['vacio',[['orb','Desi'],['h','Te escucho']]],['pista','0:18',1],['voz','Toca para hablar']]},
  {id:'C18',k:'ph',t:'Confirmar antes de actuar, hablando',r:'/ · en la interfaz agéntica',n:'Lo mismo cuando se habla con Desi: aparece un solo botón para confirmar. Sin ese toque no se llama ni se envía nada.',b:[['topm'],['vacio',[['orb','Desi'],['h','¿Te comunico con el cuadrante?']]],['btn','Sí, llamar al cuadrante'],['voz','Toca para hablar']]},
  {id:'C12',k:'ph',pan:true,t:'Menú lateral: páginas y mis enredos',r:'las tres rayas, arriba a la izquierda',n:'Se abre desde cualquier pantalla. Trae los enredos de la persona, que son conversaciones: los propios y los de comunidad a los que se sumó. Al tocar uno se abre su chat.',b:[['h','Desenredo'],['btn','Enredo nuevo'],['sep'],['p','Mis enredos'],['box','Ruido del vecino','Enrutado · hoy'],['box','Arriendo','Con plan · 3 dic'],['box','El río del resguardo','De comunidad · 42'],['sep'],['lst',['Enredo de comunidad','Ayuda'],-1]]},
  {id:'C16',k:'ph',t:'Ayuda',r:'/ayuda',n:'Qué es, qué no hace y qué pasa con los datos.',b:[['top2','Ayuda'],['h','Qué hace Desenredo'],['p','Te orienta y te deja los pasos listos.'],['h','Qué no hace'],['p','No da asesoría jurídica, no envía por ti, no te representa, no hace seguimiento.'],['h','Tus datos'],['p','Qué guardamos y cómo borrarlos.']]}

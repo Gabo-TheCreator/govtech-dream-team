@@ -15,6 +15,8 @@ Diagramas **estáticos y editables** de las cuatro pantallas principales de la d
 
 - **[`historias-de-usuario-doce-enredos.md`](historias-de-usuario-doce-enredos.md)** — Propuesta de producto: las doce historias de usuario de los doce enredos de prueba, qué burbujas usa cada uno y lo que cambia frente al mapa anterior. La aplicación del ciudadano queda en cuatro pantallas y diez burbujas.
 
+- **[`mapa-de-componentes.html`](mapa-de-componentes.html)** (y su imagen, [`mapa-de-componentes.png`](mapa-de-componentes.png)) — Propuesta de producto: solo las pantallas y los componentes con los que se arman, sin las historias. La aplicación del ciudadano son cuatro pantallas y 22 componentes; las diez burbujas de Desi salen de una sola tarjeta de acción con cuatro variantes. La del gobierno suma ocho componentes propios. Trae también lo que las pantallas le piden a la mascota. Es el punto de partida para aplicar [`sistema/`](sistema/README.md) a las pantallas.
+
 - **[`sistema/`](sistema/README.md)** — Sistema de diseño de Desenredo v0.1 (**propuesta**): logo, tokens de color y tipografía, reglas de uso y voz.
 
 ## Reglas de estos mockups

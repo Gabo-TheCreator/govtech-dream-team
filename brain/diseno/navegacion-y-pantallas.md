@@ -4,6 +4,8 @@
 
 El mapa completo, con un wireframe por pantalla: [`mapa-de-pantallas.html`](mapa-de-pantallas.html) (descargar y abrir con doble clic; tiene modo día y noche). Abajo va la misma vista como imagen.
 
+Las pantallas solas, con las piezas con las que se arman, están en [`mapa-de-componentes.html`](mapa-de-componentes.html): es el punto de partida para el sistema de diseño y la mascota.
+
 Las etiquetas **P1 a P5** son las pantallas de las [historias de usuario](../05-historias-usuario.md).
 
 ## El ciclo de vida de un enredo
@@ -27,7 +29,7 @@ Web para celular, sin usuario ni contraseña. **Cuatro pantallas y nada más:** 
 | Pantalla | Ruta | Para qué |
 |---|---|---|
 | La conversación | `/` | Todo: contar el enredo, recibir el plan y dar el paso |
-| Hablar con Desi | `/`, con «Llamar» | La misma conversación, hablada |
+| Hablar con Desi | `/`, con «Llamar» | La misma conversación, en audio: va el audio de la persona y vuelve la respuesta de Desi como una pista que se puede pausar y repetir |
 | Menú lateral | las tres rayas | Enredo nuevo, mis enredos, enredo de comunidad y ayuda |
 | Ayuda | `/ayuda` | Qué es, qué no hace y qué pasa con los datos |
 
@@ -83,7 +85,7 @@ Cada respuesta es un texto corto y, si hace falta, una de estas diez burbujas. S
 
 | # | Pantalla | Ruta | Qué hace |
 |---|---|---|---|
-| C3 | Interfaz agéntica: hablar con Desi | `/` («Llamar», arriba a la derecha) | Ida y vuelta por voz. Tres controles: el menú, el botón para hablar y la equis para volver al chat |
+| C3 | Interfaz agéntica: hablar con Desi | `/` («Llamar», arriba a la derecha) | Ida y vuelta por voz: audio va, pista de audio viene. Tres controles: el menú, el botón para hablar y la equis para volver al chat |
 | C18 | Confirmar antes de actuar, hablando | `/` (interfaz agéntica) | Un solo botón para confirmar antes de llamar o enviar |
 | C12 | Menú lateral: páginas y mis enredos | las tres rayas | Enredo nuevo, los enredos de la persona (propios y de comunidad), enredo de comunidad y ayuda |
 | C16 | Ayuda | `/ayuda` | Qué es, qué no hace y qué pasa con los datos |
