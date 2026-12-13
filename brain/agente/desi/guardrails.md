@@ -31,6 +31,8 @@ La idea central: **cada guardrail importante es código, no una frase en el prom
 | G13 | **Si el modelo falla, se responde igual** con plantilla | Orquestador: tiempo límite al LLM; si se pasa o el validador falla, plantilla fija | [I] Probar apagando la API key |
 | G14 | **Fuera de Bogotá no se muestra una sede de Bogotá** | Tabla de rutas: la sede se filtra por municipio antes que por cercanía | Variante V06 (Chocontá), CASO-053 (Soacha) |
 | G15 | **No se piden fotos de cédula ni documentos de menores** para orientar | Prompt de sistema (regla 6) + plantilla | CASO-055 |
+| G16 | **Datos solo cuando hacen falta:** el guion para la policía acepta solo la dirección; nombre y cédula solo al radicar | `servicio/guion.mjs` (rechaza cualquier campo extra) + `OFERTAS` en el motor | `escalamiento.test.mjs` |
+| G17 | **No repetir el primer paso si ya falló:** si la persona ya acudió a la policía y sigue, se ofrece el siguiente escalón | `escalamiento.mjs` (detector local) + R04 escalado | `escalamiento.test.mjs` |
 
 ## Qué responde
 

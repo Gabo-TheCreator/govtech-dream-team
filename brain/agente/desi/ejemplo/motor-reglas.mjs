@@ -15,14 +15,23 @@ export const RAZONES = {
   VIOLENCIA_A_SALVO: "violencia_familiar_persona_a_salvo",
   SIN_DATO: "falta_dato_decisivo",
   TIMEOUT_SIN_PELIGRO: "timeout_modelo_sin_peligro",
+  RUIDO_REITERADO: "ruido_sigue_tras_autoridad_escalar",
+};
+
+// Preguntas que ofrecen el siguiente paso. Los datos se piden SOLO cuando la persona
+// elige algo que los necesita, y solo los necesarios (premisa del equipo, 12-dic):
+//   guion para la policía -> solo la dirección; radicar -> nombre, cédula y dirección.
+export const OFERTAS = {
+  guion: "¿Quieres que te arme lo que le dices a la policía cuando llames? Solo necesito la dirección.",
+  querella: "¿Quieres que te deje lista la querella? Si dices que sí, te pido nombre, cédula y dirección.",
 };
 
 // Resuelve P0 ANTES de pedir datos o esperar al modelo.
 // peligroExplicito puede venir de la extracción del modelo O de una heurística local
 // mínima aplicada al texto crudo (para no depender del modelo ante peligro claro).
-export function filtroPeligroInmediato({ peligroExplicito, municipio }) {
+export function filtroPeligroInmediato({ peligroExplicito, municipio }, catalogo = CATALOGO) {
   if (!peligroExplicito) return null;
-  const canal = CATALOGO.emergencias(municipio); // contingencia territorial verificada
+  const canal = catalogo.emergencias(municipio); // contingencia territorial verificada
   return {
     version_reglas: VERSION_REGLAS,
     ruta_id: canal.ruta_id,
@@ -46,12 +55,16 @@ export function filtroPeligroInmediato({ peligroExplicito, municipio }) {
 }
 
 // Decide el resto cuando NO hay peligro inmediato.
-export function decidir(extraccion) {
+// opts.catalogo: fuente de rutas inyectable (hoy catalogo.mjs; mañana una lectura de
+// ClickHouse con la MISMA forma: emergencias, ruido, ... ). El motor no sabe de dónde salen.
+export function decidir(extraccion, { catalogo = CATALOGO } = {}) {
+  const CATALOGO = catalogo; // sombra local: todas las reglas leen la fuente inyectada
+  const municipio = extraccion?.municipio_explicito ?? null;
   // R01 primero, por si el modelo marcó peligro.
   const p0 = filtroPeligroInmediato({
     peligroExplicito: !!(extraccion && extraccion.senal_peligro_actual),
-    municipio: extraccion?.municipio_explicito ?? null,
-  });
+    municipio,
+  }, catalogo);
   if (p0) return p0;
 
   const tema = extraccion?.tema_principal;
@@ -59,18 +72,39 @@ export function decidir(extraccion) {
   // R09a: si el peligro actual quedó en duda, se pregunta ANTES de rutear a una
   // puerta de baja urgencia (un "vecino ruidoso" con amenaza dudosa no baja a P3).
   if ((extraccion?.faltantes_decisivos ?? []).includes("seguridad_actual")) {
-    return preguntar("seguridad_actual");
+    return preguntar("seguridad_actual", catalogo);
+  }
+
+  // R04 escalado: la persona YA acudió a la policía y el ruido sigue. No se repite el
+  // primer paso: se ofrece la querella ante la Inspección y, después, la Personería.
+  if (tema === "convivencia_ruido_vecinos" && extraccion?.intentos_previos === "si") {
+    const c = CATALOGO.querellaInspeccion();
+    return {
+      ...base({
+        ruta_id: c.ruta_id, regla_id: "R04", criticidad: "media", urgencia: "P3",
+        razon_codigo: RAZONES.RUIDO_REITERADO,
+        texto: "Tranqui, esto tiene salida. Si la policía ya vino y el ruido sigue, el siguiente paso es una querella ante la Inspección de Policía: con ella se abre un proceso de convivencia contra quien hace el ruido.",
+        accion: { tipo: "generar_borrador", canal: c.canal }, fuentes: [c.fuente],
+      }),
+      pregunta: OFERTAS.querella,
+      acciones_secundarias: [CATALOGO.personeria(municipio)],
+    };
   }
 
   // R04: ruido/convivencia en curso, sin peligro.
   if (tema === "convivencia_ruido_vecinos") {
     const c = CATALOGO.ruido();
-    return base({
-      ruta_id: c.ruta_id, regla_id: "R04", criticidad: "baja", urgencia: "P3",
-      razon_codigo: RAZONES.RUIDO,
-      texto: "Entiendo la molestia. Esto se resuelve por convivencia: aquí tienes la guía oficial de qué hacer frente al exceso de ruido.",
-      accion: { tipo: "abrir_canal_oficial", canal: c.canal }, fuentes: [c.fuente],
-    });
+    const enCurso = CATALOGO.reportarRuidoEnCurso?.(municipio);
+    return {
+      ...base({
+        ruta_id: c.ruta_id, regla_id: "R04", criticidad: "baja", urgencia: "P3",
+        razon_codigo: RAZONES.RUIDO,
+        texto: "Entiendo la molestia. Esto se resuelve por convivencia: aquí tienes la guía oficial de qué hacer frente al exceso de ruido.",
+        accion: { tipo: "abrir_canal_oficial", canal: c.canal }, fuentes: [c.fuente],
+      }),
+      pregunta: OFERTAS.guion,
+      acciones_secundarias: enCurso ? [enCurso] : [],
+    };
   }
 
   // R03: violencia familiar, persona a salvo.
@@ -85,11 +119,11 @@ export function decidir(extraccion) {
   }
 
   // R09: falta dato decisivo o fuera de alcance → una sola pregunta.
-  return preguntar((extraccion?.faltantes_decisivos ?? [])[0] ?? "tipo_tramite");
+  return preguntar((extraccion?.faltantes_decisivos ?? [])[0] ?? "tipo_tramite", catalogo);
 }
 
-function preguntar(falta) {
-  const c = CATALOGO.orientacionGeneral();
+function preguntar(falta, catalogo = CATALOGO) {
+  const c = catalogo.orientacionGeneral();
   return {
     version_reglas: VERSION_REGLAS, ruta_id: null, regla_id: "R09",
     criticidad: "baja", urgencia: "PX", razon_codigo: RAZONES.SIN_DATO,

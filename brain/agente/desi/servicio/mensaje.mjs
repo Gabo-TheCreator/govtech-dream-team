@@ -9,11 +9,21 @@ const PIE = "Desenredo te orienta. No es asesoría jurídica ni radica por ti.";
 
 function lineaCanal(accion) {
   const c = accion?.canal;
-  if (!c) return null;
+  if (!c || accion.tipo === "pedir_dato") return null; // la pregunta ya pide el dato
+  if (accion.tipo === "reportar_en_curso" && c.modo_accion === "llamada_voluntaria") return `Si está pasando ahora, llama al ${c.canal_target}${c.etiqueta ? ` (${c.etiqueta})` : ""}.`;
   if (c.modo_accion === "llamada_voluntaria") return `Llama al ${c.canal_target}${c.etiqueta ? ` (${c.etiqueta})` : ""}.`;
   if (c.modo_accion === "enlace") return `${c.etiqueta ?? "Canal oficial"}: ${c.canal_target}`;
   if (c.modo_accion === "instruccion") return c.etiqueta ? `${c.etiqueta}.` : null;
   return null;
+}
+
+/** Caminos secundarios del catálogo (no los del caché de Croma, que van en lineasCroma). */
+export function lineasSecundarias(decision) {
+  if (decision.urgencia === "P0") return [];
+  return (decision.acciones_secundarias ?? [])
+    .filter((a) => a.tipo === "reportar_en_curso" || (a.tipo === "orientar_sede" && a.canal?.modo_accion !== "llamada_voluntaria"))
+    .map(lineaCanal)
+    .filter(Boolean);
 }
 
 /** Datos permitidos para la guardia: solo lo que viene en la decisión. */
@@ -44,10 +54,11 @@ export function armarMensaje(decision) {
   const partes = [decision.texto];
   const canal = lineaCanal(decision.accion_primaria);
   if (canal) partes.push(canal);
-  if (decision.pregunta) partes.push(decision.pregunta);
+  for (const a of lineasSecundarias(decision)) partes.push(a);
   const fuente = decision.fuentes?.[0]?.url;
   if (fuente && !partes.some((p) => p.includes(fuente))) partes.push(`Fuente: ${fuente}`);
-  const pie = decision.urgencia !== "P0" ? [PIE] : [];
+  // La pregunta (el siguiente paso que se ofrece) va al final, justo antes del pie.
+  const pie = [decision.pregunta, decision.urgencia !== "P0" ? PIE : null].filter(Boolean);
   const ctx = { ...permitidosDe(decision), urgencia: decision.urgencia };
 
   // Primero con los datos del caché de Croma (contacto y norma); si no cabe o la guardia

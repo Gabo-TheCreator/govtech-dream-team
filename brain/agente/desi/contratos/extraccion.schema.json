@@ -86,6 +86,12 @@
       "enum": ["si", "no", "desconocido"],
       "default": "desconocido"
     },
+    "intentos_previos": {
+      "type": "string",
+      "enum": ["si", "no", "desconocido"],
+      "default": "desconocido",
+      "description": "'si' solo si la persona dice que YA acudió a una autoridad (p. ej. la policía vino o la llamó) por este mismo problema y sigue igual. Activa el escalamiento (querella). Sin evidencia: 'desconocido'."
+    },
     "senal_peligro_actual": {
       "type": "boolean",
       "description": "true solo si el relato describe peligro inmediato/amenaza actual explícita. Dispara R01 ANTES de pedir datos o esperar verificación. Ante duda plausible, el backend trata como condicional, no lo suprime."
