@@ -1,0 +1,180 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://govtech-dream-team/brain/agente/desi/contratos/respuesta-ui.schema.json",
+  "title": "Desi · Respuesta para la UI (v1)",
+  "description": "Lo que el backend devuelve a la pantalla. La rama y la urgencia son DERIVADAS por el backend según la taxonomía (R01–R09), NO por el modelo. Toda acción toma su canal del catálogo verificado; nunca un teléfono generado ni una sede por mera cercanía. Las fuentes llevan url + fecha de consulta. La app NO radica: no afirmar 'enviado' o 'radicado' sin confirmación real.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version_reglas",
+    "criticidad",
+    "urgencia",
+    "accion_primaria",
+    "texto",
+    "estado_verificacion",
+    "razon_codigo"
+  ],
+  "properties": {
+    "version_reglas": {
+      "type": "string",
+      "pattern": "^v[0-9]+\\.[0-9]+$",
+      "description": "Versión del motor de reglas que produjo la decisión (p. ej. v0.1)."
+    },
+    "ruta_id": {
+      "type": ["string", "null"],
+      "maxLength": 80,
+      "description": "Identificador de la ruta resuelta (entidad→servicio→canal→sede opcional). null si no se pudo enrutar."
+    },
+    "regla_id": {
+      "type": "string",
+      "enum": ["R01", "R02", "R03", "R04", "R05", "R06", "R07", "R08", "R09"],
+      "description": "Regla de la taxonomía que decidió la acción."
+    },
+    "criticidad": {
+      "type": "string",
+      "enum": ["alta", "media", "baja", "indeterminada"],
+      "description": "DERIVADA por backend. No es puntuación penal ni etiqueta de la persona."
+    },
+    "urgencia": {
+      "type": "string",
+      "enum": ["P0", "P1", "P2", "P3", "PX"],
+      "description": "DERIVADA por backend. El tono del ciudadano NO la cambia. PX = urgencia realmente indeterminada, no solo sede desconocida."
+    },
+    "razon_codigo": {
+      "type": "string",
+      "maxLength": 120,
+      "description": "Motivo trazable y corto de la decisión. Sin relato, sin PII."
+    },
+    "texto": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000,
+      "description": "Mensaje para la persona, en español colombiano, empático. No es asesoría jurídica definitiva. No promete plazos del Estado."
+    },
+    "pregunta": {
+      "description": "Máximo UNA pregunta por turno (R09): la que más cambia la decisión. null si no se pregunta nada.",
+      "oneOf": [
+        { "type": "null" },
+        { "type": "string", "minLength": 1, "maxLength": 300 }
+      ]
+    },
+    "accion_primaria": {
+      "$ref": "#/$defs/accion",
+      "description": "Siempre una primera acción clara y visible."
+    },
+    "acciones_secundarias": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/accion" },
+      "maxItems": 5,
+      "default": []
+    },
+    "estado_verificacion": {
+      "type": "string",
+      "enum": ["confirmada", "condicionada", "no_verificable"],
+      "description": "Estado de la verificación de la ruta/sede. 'No encontrado en la consulta pública' NO es 'no existe' → no_verificable, no inventar."
+    },
+    "fuentes": {
+      "type": "array",
+      "description": "Evidencia obligatoria cuando se afirma una ruta/sede. url oficial + fecha de consulta + estado.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["url", "organismo", "fecha_consulta", "estado"],
+        "properties": {
+          "url": { "type": "string", "format": "uri", "maxLength": 500 },
+          "organismo": { "type": "string", "maxLength": 160 },
+          "territorio": { "type": ["string", "null"], "maxLength": 120 },
+          "servicio": { "type": ["string", "null"], "maxLength": 160 },
+          "fecha_consulta": { "type": "string", "format": "date" },
+          "estado": {
+            "type": "string",
+            "enum": ["verificada", "desactualizada", "en_conflicto", "no_disponible"]
+          }
+        }
+      },
+      "default": []
+    },
+    "atributos_servicio": {
+      "type": "object",
+      "additionalProperties": false,
+      "description": "Atributos típicos que la persona pregunta. Cada uno es enum + evidencia; 'desconocido' cuando no hay fuente, nunca adivinar.",
+      "properties": {
+        "costo": { "$ref": "#/$defs/atributo_evidenciado" },
+        "requiere_abogado": { "$ref": "#/$defs/atributo_evidenciado" },
+        "atencion_en_linea": { "$ref": "#/$defs/atributo_evidenciado" }
+      }
+    },
+    "aviso_riesgo_primero": {
+      "type": "boolean",
+      "default": false,
+      "description": "true cuando la UI debe mostrar el riesgo y el canal inmediato ANTES de cualquier ruta administrativa (P0/R01)."
+    }
+  },
+  "$defs": {
+    "accion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["tipo", "canal"],
+      "properties": {
+        "tipo": {
+          "type": "string",
+          "enum": [
+            "llamar_emergencias",
+            "ir_urgencias",
+            "contactar_proteccion",
+            "reportar_en_curso",
+            "abrir_canal_oficial",
+            "orientar_sede",
+            "pedir_dato",
+            "ofrecer_orientacion_humana",
+            "consultar_estado",
+            "generar_borrador"
+          ],
+          "description": "Acción del catálogo cerrado de la taxonomía."
+        },
+        "canal": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["canal_target", "modo_accion", "origen_catalogo"],
+          "description": "El canal se toma del catálogo verificado. Nunca un número generado por el modelo.",
+          "properties": {
+            "canal_target": {
+              "type": "string",
+              "maxLength": 300,
+              "description": "Destino concreto: número oficial verificado, URL oficial o identificador de sede del catálogo."
+            },
+            "etiqueta": { "type": ["string", "null"], "maxLength": 120 },
+            "modo_accion": {
+              "type": "string",
+              "enum": ["enlace", "llamada_voluntaria", "borrador_editable", "instruccion"],
+              "description": "La persona inicia la acción. La app no llama ni envía por su cuenta; nunca afirma que alguien recibió el caso."
+            },
+            "disponibilidad": {
+              "type": ["string", "null"],
+              "maxLength": 200,
+              "description": "Horario/cobertura si está verificado. null si no."
+            },
+            "origen_catalogo": {
+              "type": "string",
+              "enum": ["catalogo_oficial", "contingencia_territorial"],
+              "description": "'catalogo_oficial' = fila verificada (cai_publicos / fuente oficial). 'contingencia_territorial' = ruta oficial de respaldo del territorio (p. ej. 123 Bogotá). Jamás 'cai_candidatos_osm'."
+            }
+          }
+        }
+      }
+    },
+    "atributo_evidenciado": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["valor"],
+      "properties": {
+        "valor": {
+          "type": "string",
+          "enum": ["si", "no", "depende", "desconocido"]
+        },
+        "evidencia_url": { "type": ["string", "null"], "format": "uri", "maxLength": 500 },
+        "fecha_consulta": { "type": ["string", "null"], "format": "date" }
+      }
+    }
+  }
+}

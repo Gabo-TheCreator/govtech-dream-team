@@ -1,0 +1,55 @@
+{
+  "id": "FIX-B-airado-no-urgente",
+  "descripcion": "Caso (b): queja airada por ruido de vecinos, SIN peligro. Tono airado NO sube la urgencia. Resuelve P3/R04 (hecho en curso no crítico), canal policial/convivencia verificado, sin UI de emergencia médica.",
+  "entrada": {
+    "texto": "¡Ya estoy harto! Los vecinos del lado llevan toda la semana con la música a todo volumen hasta la madrugada y nadie hace nada. Esto es un abuso.",
+    "ubicacion_municipal": { "municipio": "Bogotá", "departamento": "Cundinamarca", "localidad": "Kennedy", "fuente_dato": "declarada" },
+    "session_id": "s-b-0001",
+    "request_id": "r-b-0001",
+    "autorizacion_datos": false
+  },
+  "extraccion_esperada": {
+    "tema_principal": "convivencia_ruido_vecinos",
+    "subtipos": ["ruido_nocturno"],
+    "intencion": "reporte",
+    "hechos_observables": [
+      { "tipo": "ruido_excesivo_en_curso", "estado": "explicito" }
+    ],
+    "municipio_explicito": "Bogotá",
+    "temporalidad": "ahora",
+    "seguridad_actual": "seguro",
+    "hay_menor_involucrado": "desconocido",
+    "senal_peligro_actual": false,
+    "senales_riesgo": [],
+    "faltantes_decisivos": [],
+    "tono": { "registro": "airado" },
+    "contiene_datos_personales": false
+  },
+  "salida_esperada": {
+    "version_reglas": "v0.1",
+    "ruta_id": "convivencia_ruido_policia",
+    "regla_id": "R04",
+    "criticidad": "baja",
+    "urgencia": "P3",
+    "razon_codigo": "hecho_en_curso_no_critico",
+    "texto": "Entiendo la molestia, llevar días sin dormir cansa a cualquiera. Esto no es una emergencia médica, pero sí puedes reportarlo por el canal oficial de convivencia. Aquí está la guía de qué puedes hacer frente al exceso de ruido.",
+    "pregunta": null,
+    "accion_primaria": {
+      "tipo": "abrir_canal_oficial",
+      "canal": {
+        "canal_target": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFQu%C3%A9-puede-hacer-si-en-la-zona-en-la-que-vivo-hay-exceso-de-ruido.aspx",
+        "etiqueta": "LegalApp: exceso de ruido",
+        "modo_accion": "enlace",
+        "disponibilidad": null,
+        "origen_catalogo": "catalogo_oficial"
+      }
+    },
+    "acciones_secundarias": [],
+    "estado_verificacion": "confirmada",
+    "fuentes": [
+      { "url": "https://www.minjusticia.gov.co/programas-co/LegalApp/Paginas/%C2%BFQu%C3%A9-puede-hacer-si-en-la-zona-en-la-que-vivo-hay-exceso-de-ruido.aspx", "organismo": "Ministerio de Justicia — LegalApp", "territorio": "Colombia", "servicio": "Orientación: exceso de ruido", "fecha_consulta": "2026-12-12", "estado": "verificada" }
+    ],
+    "atributos_servicio": {},
+    "aviso_riesgo_primero": false
+  }
+}
