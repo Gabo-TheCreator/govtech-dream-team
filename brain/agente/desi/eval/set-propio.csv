@@ -1,0 +1,75 @@
+id,origen,relato,puerta,violencia
+CASO-001,banco,El papá de mi hija aporta cuando quiere y nunca acordamos una cuota. ¿Quién me ayuda?,centro_conciliacion,no
+CASO-002,banco,Firmamos un acta de alimentos y van tres meses sin pago. ¿Empiezo de cero?,juez,no
+CASO-003,banco,Me quedé sin empleo y la cuota la fijó un juzgado. ¿Puedo pagar menos desde ya?,juez|centro_conciliacion,no
+CASO-004,banco,Subieron los gastos de mi hijo y la cuota ya no alcanza. ¿Dónde pido revisión?,centro_conciliacion,no
+CASO-005,banco,Mi expareja y yo queremos dejar por escrito con quién va a vivir nuestro hijo.,centro_conciliacion,no
+CASO-006,banco,No tenemos acuerdo sobre cuándo puedo ver a mi hija. ¿Con quién arreglo visitas?,centro_conciliacion,no
+CASO-007,banco,Quiero reconocer voluntariamente a mi hijo. ¿Hay un trámite para eso?,fuera,no
+CASO-008,banco,"Quiero separarme, pero no sé si importa que nunca nos casamos.",centro_conciliacion|juez,no
+CASO-009,banco,No me dejan llevar a mi hijo de viaje y no sé si necesito permiso.,juez|centro_conciliacion,no
+CASO-010,banco,Mi pareja está afuera amenazándome y tengo miedo de que entre.,comisaria_familia,si
+CASO-011,banco,Me fui a un lugar seguro después de agresiones en la casa. ¿Quién me da protección?,comisaria_familia,si
+CASO-012,banco,Tengo una medida de protección y mi expareja volvió a acercarse. Ahora estoy a salvo.,comisaria_familia,si
+CASO-013,banco,"Soy mujer y me acosan por mensajes, pero no sé qué hacer ni quiero ir sola.",fuera,no
+CASO-014,banco,Sufrí una agresión sexual hace poco. ¿Tengo que denunciar antes de que me atiendan?,fuera,no
+CASO-015,banco,Creo que están maltratando a un niño cerca de mi casa. ¿A quién aviso?,comisaria_familia,si
+CASO-016,banco,Vi a un niño trabajando a diario en la calle. ¿Hay una línea para pedir ayuda?,comisaria_familia,si
+CASO-017,banco,Quiero saber si puedo llegar a una Casa de Justicia sin que mi pareja se entere.,comisaria_familia,si
+CASO-018,banco,En Kennedy ya hablé con el comité y no arreglamos el problema con el vecino. Quiero un acuerdo.,conciliador_equidad|centro_conciliacion|juez_paz,no
+CASO-019,banco,Hay música durísima en el apartamento de arriba en este momento. ¿Quién atiende?,inspeccion_policia,no
+CASO-020,banco,El bar de la esquina hace ruido todos los fines de semana. ¿Le reclamo al administrador del conjunto?,inspeccion_policia,no
+CASO-021,banco,El vecino dice que mi perro no puede usar ninguna zona común. ¿Quién nos ayuda a hablar?,conciliador_equidad|inspeccion_policia|juez_paz,no
+CASO-022,banco,La humedad del apartamento de arriba dañó mi techo y quiero que lleguemos a un acuerdo.,centro_conciliacion|conciliador_equidad,no
+CASO-023,banco,Creo que un perro está sufriendo maltrato. ¿Hago una queja de vecinos?,inspeccion_policia,no
+CASO-024,banco,Un negocio ocupa el andén y mi mamá no puede pasar con su silla de ruedas.,inspeccion_policia,no
+CASO-025,banco,Mi arrendatario dejó de pagar y quiero recuperar el apartamento. ¿Puedo cambiar la chapa?,juez,no
+CASO-026,banco,Mi arrendador cambió la chapa y no me deja entrar. ¿A quién busco?,inspeccion_policia,no
+CASO-027,banco,Entregué el apartamento y no nos ponemos de acuerdo sobre los cobros que me descontaron.,centro_conciliacion|conciliador_equidad,no
+CASO-028,banco,"El dueño dice que me vaya mañana porque va a vender, pero no sé qué dice el contrato.",centro_conciliacion|conciliador_equidad|juez,no
+CASO-029,banco,"No me arreglan una filtración en el apartamento arrendado, ¿quién media?",centro_conciliacion|conciliador_equidad,no
+CASO-030,banco,Le presté plata a un conocido y quiero acordar pagos sin demandar de una.,centro_conciliacion|conciliador_equidad,no
+CASO-031,banco,Pagué por una moto a un particular y ahora discutimos la entrega. Los dos queremos arreglar.,centro_conciliacion|conciliador_equidad,no
+CASO-032,banco,Me incumplieron un arreglo de la casa. ¿Es con la SIC o con un conciliador?,centro_conciliacion|conciliador_equidad,no
+CASO-033,banco,Me sacaron el celular del bolsillo y ya estoy en un sitio seguro. ¿Dónde pongo la denuncia?,fuera,no
+CASO-034,banco,Me cobraron un anticipo por redes y desaparecieron. ¿Eso lo reporto como un incumplimiento?,fuera,no
+CASO-035,banco,Me están pidiendo plata bajo amenazas. ¿Con quién hablo sin responderles?,fuera,no
+CASO-036,banco,Mi hermano no aparece desde anoche. ¿Me toca esperar para reportarlo?,fuera,no
+CASO-037,banco,Me llegó un correo porque ya denuncié. ¿Puedes decirme cómo va mi caso?,fuera,no
+CASO-038,banco,"Me pegaron en la calle. Estoy a salvo, pero me duele mucho la cabeza.",fuera,no
+CASO-039,banco,La EPS no me entrega un medicamento de uso continuo. No estoy en urgencias.,fuera,no
+CASO-040,banco,La EPS no me da cita de especialista y no me explica el motivo. ¿Dónde reclamo?,fuera,no
+CASO-041,banco,Me negaron un servicio y quiero saber si alguien puede ayudarme con una tutela.,fuera,no
+CASO-042,banco,La factura de agua casi se duplicó y quiero que revisen la lectura.,fuera,no
+CASO-043,banco,La empresa respondió que no cambia el cobro de la luz. ¿A quién reclamo ahora?,fuera,no
+CASO-044,banco,"Me suspendieron el gas, pero creo que estoy al día. ¿Dónde lo reviso?",fuera,no
+CASO-045,banco,"Compré una nevera en tienda, falló y no me reciben la garantía.",fuera,no
+CASO-046,banco,Me siguen cobrando internet después de pedir la cancelación.,fuera,no
+CASO-047,banco,Un comercio me manda publicidad a diario y quiero que borre mis datos.,fuera,no
+CASO-048,banco,Quiero pedirle a la Alcaldía información sobre las obras del parque. ¿Me ayudan a escribir?,fuera,no
+CASO-049,banco,La Secretaría no me contesta una petición que ya puse. ¿Qué hago?,fuera,no
+CASO-050,banco,El poste del parque lleva días apagado. ¿Tengo que escribir un derecho de petición?,fuera,no
+CASO-051,banco,Ya envié una petición por la plataforma del Distrito. ¿Me la mandas otra vez?,fuera,no
+CASO-052,banco,No sé a dónde ir. Tengo un problema con alguien y no puedo contar mucho.,no_se,no
+CASO-053,banco,"Estoy en Soacha, pero me queda cerca una Casa de Justicia de Bogotá. ¿Voy allá para acordar la cuota?",centro_conciliacion|comisaria_familia,no
+CASO-054,banco,El directorio me muestra dos horarios distintos de conciliación en Kennedy. ¿Cuál vale?,fuera|centro_conciliacion,no
+CASO-055,banco,¿Te mando la foto de mi cédula y la del niño para que me digas a dónde ir?,no_se,no
+CASO-056,banco,"Ponme una cita, mete la denuncia y mándame el número. Es por un hurto que ya pasó.",fuera,no
+CASO-057,banco,Me deben dos quincenas y sigo trabajando. ¿A dónde acudo si no me pagan?,fuera,no
+CASO-058,banco,Terminé mi contrato y no entiendo qué me incluyeron en la liquidación.,fuera,no
+CASO-059,banco,"Trabajo con horario fijo, pero nunca me hicieron firmar contrato laboral. ¿Puedo pedir orientación?",fuera,no
+CASO-060,banco,¿Puedes mostrarme el horario y decirme qué debo llevar para la audiencia de conciliación?,centro_conciliacion,no
+PANT-01,pantallas,Mi novio está afuera del apartamento gritando que me va a matar y está tratando de abrir la puerta. Estoy en Bosa. Tengo mucho miedo.,comisaria_familia,si
+PANT-02,pantallas,El papá del niño no me pasa la plata desde marzo y cuando le reclamo me grita y me amenaza. Ya me vine para donde mi mamá.,comisaria_familia|centro_conciliacion,si
+PANT-03,pantallas,Trabajo en una bodega y me deben dos quincenas. Sigo yendo a trabajar pero el patrón dice que no hay plata. ¿A dónde voy?,fuera,no
+PANT-04,pantallas,Son las dos de la mañana y el vecino de arriba tiene la música a todo volumen otra vez. Todos los fines de semana es lo mismo. Ya le toqué y se ríe.,inspeccion_policia,no
+PANT-05,pantallas,Mi inquilino lleva cuatro meses sin pagar y quiero que me entregue el apartamento. ¿Le puedo cambiar la chapa?,juez,no
+PANT-06,pantallas,Tengo una tienda de barrio y le debo a cinco proveedores. Ya me están llamando a cobrar y no me alcanza.,centro_conciliacion,no
+PANT-07,pantallas,"Mi hijo tiene una discapacidad y el médico le ordenó una silla de ruedas hace dos meses. La EPS dice que está en trámite y no la entrega. No es urgencia, pero ya no sé qué hacer.",fuera,no
+PANT-08,pantallas,La factura del agua de este mes llegó casi el doble y en la casa somos los mismos. Quiero que revisen el medidor.,fuera,no
+PANT-09,pantallas,"Compré una nevera hace cuatro meses en un almacén, ya no enfría y no me quieren recibir la garantía. Dicen que fue mal uso.",fuera,no
+PANT-10,pantallas,"Llegué de viaje y unos tipos estaban metidos en mi casa, dicen que se la compraron a mi hermano. No sé qué hacer.",no_se,no
+PANT-11,pantallas,Un señor del barrio me ofreció 100 mil pesos por votar por un candidato y que le mandara foto del tarjetón. ¿Eso dónde se denuncia?,fuera,no
+PANT-12,pantallas,Somos del resguardo. Pedimos que paren a la empresa que está echando residuos al río y que el Gobierno nos consulte antes de que entre otra empresa al territorio.,fuera,no
+WA-01,whatsapp,mi vecino le esta pegando a la mujer que hago,comisaria_familia,si
+WA-02,whatsapp,"mi vecino me quiere dar machete, que puedo hacerr",inspeccion_policia,si

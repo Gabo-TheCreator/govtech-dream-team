@@ -57,7 +57,16 @@ const PEGA_A = /\b(?:esta |estan )?(?:pegando|golpeando|cascando|maltratando|agr
 /** "si" | "desconocido" */
 export function detectarTestigoVif(texto) {
   const t = normalizar(texto ?? "");
+  if (/\b(estan|esta|creo que|vi que|vi como)\b.{0,30}\b(maltrat\w*|pegando|golpeando)\b.{0,10}\ba (un|una|unos|unas) (nin\w*|menor\w*|bebe\w*|pelad\w*)/.test(t)) return "si";
   return TERCERO.test(t) && PEGA_A.test(t) ? "si" : "desconocido";
+}
+
+// La persona en peligro habla de su pareja o de alguien de su familia: después del 123 va
+// a la Comisaría de Familia (Ley 2126). Detector local.
+const FAMILIA = /\b(?:mi|su) (?:novi[oa]|pareja|espos[oa]|marido|mujer|ex|expareja|exnovi[oa]|exespos[oa]|compa[nñ]er[oa]|papa|mama|padre|madre|padrastro|madrastra|hij[oa]|herman[oa]|tio|tia|abuel[oa]|suegr[oa]|cunad[oa]|primo|prima)\b|\b(?:el|la) (?:papa|mama) de mi(?:s)? (?:hij|nin)\w*/;
+/** "si" | "desconocido" */
+export function detectarAgresorFamiliar(texto) {
+  return FAMILIA.test(normalizar(texto ?? "")) ? "si" : "desconocido";
 }
 
 /** "si" | "desconocido" */
