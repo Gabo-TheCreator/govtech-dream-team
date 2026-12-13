@@ -14,7 +14,7 @@ import { readFileSync, existsSync } from "node:fs";
 export const RUTA_CACHE = new URL("../croma/cache.json", import.meta.url);
 
 // Ruta del motor → qué traer del caché. PROPUESTA de Freddy con Claude (13-dic);
-// la entidad y el artículo competentes los revisa Juan.
+// Juan revisa la entidad y el artículo competentes.
 export const RUTA_A_CROMA = {
   convivencia_ruido_policia: { entidad: "secretaria-gobierno-bogota", norma: "ley-1801-de-2016", articulo: "33" },
   proteccion_comisaria_familia: { entidad: "secretaria-integracion-social-bogota", norma: "ley-2126-de-2021", articulo: null },
