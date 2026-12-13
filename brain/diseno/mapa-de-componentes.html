@@ -221,16 +221,16 @@ table.cob.tx td:first-child{font-weight:800}
 <header class="top">
   <div>
     <p class="eyebrow">Desenredo · hackatón GovTech · actualizado el domingo 13 de diciembre de 2026 · wireframes de baja fidelidad</p>
-    <h1>Cuatro pantallas y 22 componentes arman la aplicación del ciudadano</h1>
-    <p class="lede">Este mapa trae <b>solo las pantallas y las piezas con las que se arman</b>, sin las historias. Es el punto de partida para el sistema de diseño. Las doce historias de usuario están en el <a href="mapa-de-pantallas.html">mapa de pantallas</a>.</p>
+    <h1>Tres pantallas y 22 componentes arman la aplicación del ciudadano</h1>
+    <p class="lede">Este mapa trae <b>solo las pantallas y las piezas con las que se arman</b>, sin las historias. Es el punto de partida para el sistema de diseño. Las historias de usuario están en el <a href="mapa-de-pantallas.html">mapa de pantallas</a>.</p>
   </div>
   <button class="tema" id="tema" type="button">Día / noche</button>
 </header>
 
 <div class="ciclo resumen">
-  <div><i>Pantallas</i><b>4</b><span>La conversación, hablar con Desi, el menú lateral y la ayuda</span></div>
-  <div><i>Componentes</i><b>22</b><span>Cada uno se diseña una vez y se usa en las doce historias</span></div>
-  <div><i>Tarjeta de acción</i><b>1 tarjeta, 10 burbujas</b><span>Las diez burbujas de Desi salen de una sola tarjeta y sus variantes</span></div>
+  <div><i>Pantallas</i><b>3</b><span>La conversación, hablar con Desi y el menú lateral</span></div>
+  <div><i>Componentes</i><b>22</b><span>Cada uno se diseña una vez y se usa en las once historias</span></div>
+  <div><i>Tarjeta de acción</i><b>1 tarjeta, 9 burbujas</b><span>Las nueve burbujas de Desi salen de una sola tarjeta y sus variantes</span></div>
   <div><i>Gobierno</i><b>8 componentes propios</b><span>Lo demás lo comparte con la aplicación del ciudadano</span></div>
 </div>
 
@@ -245,10 +245,11 @@ table.cob.tx td:first-child{font-weight:800}
   </ul></div>
   <div class="caja"><h3>Por decidir</h3><ul>
     <li><b>Hablar con Desi: pantalla aparte o un modo de la conversación.</b> Usa las mismas piezas en los dos casos. Recomendación: dejarla como pantalla, porque es la que le sirve a quien no lee o no escribe con facilidad.</li>
+    <li><b>Leer el aviso:</b> se muestra dentro de la conversación, porque ya no hay pantalla de ayuda.</li>
     <li><b>Dónde entra el movimiento.</b> Recomendación: que el avance del enredo se vea como el nudo del logo que se va soltando. En lo urgente, nada de adorno.</li>
     <li><b>Lo que es propuesta:</b> tres estados del campo para escribir y «Desi está respondiendo». No están en las historias.</li>
   </ul></div>
-  <div class="caja"><h3>Los topes que salen de las doce historias</h3><ul>
+  <div class="caja"><h3>Los topes que salen de las once historias</h3><ul>
     <li><b>Una tarjeta lleva máximo dos botones.</b></li>
     <li><b>Un plan lleva máximo tres pasos.</b></li>
     <li><b>Una pregunta lleva máximo cinco respuestas,</b> y Desi hace una sola por turno.</li>
@@ -297,7 +298,6 @@ function el(e){
     case 'chips': return '<div class="chips">'+a.map(function(x){return '<span>'+T(x)+'</span>'}).join('')+'</div>';
     case 'step': return '<div class="step"><i>'+T(a)+'</i><div><b>'+T(b)+'</b></div>'+(c?'<u>'+T(c)+'</u>':'')+'</div>';
     case 'tl': return '<div class="tl">'+a.map(function(x){return '<div class="'+(x[2]?'on':'')+'"><b>'+T(x[0])+'</b>'+T(x[1])+'</div>'}).join('')+'</div>';
-    case 'tabs': return '<div class="tabs">'+['Desi','Mis enredos','Ayuda'].map(function(x,i){return '<span class="'+(i===a?'on':'')+'">'+x+'</span>'}).join('')+'</div>';
     case 'cmp': return '<div class="cmp"><i>adjuntar</i><div class="inp">'+T(a||'Escribe aquí')+'</div><i>audio</i></div>';
     case 'kpis': return '<div class="kpis">'+a.map(function(x){return '<div><b>'+T(x[0])+'</b>'+T(x[1])+'</div>'}).join('')+'</div>';
     case 'chart': return '<div class="chart">'+[30,45,38,60,52,74,66,88,70,95,80,62].map(function(v){return '<span style="height:'+v+'%"></span>'}).join('')+'</div>';
@@ -333,35 +333,34 @@ var GOB=[
  {id:'G10',k:'dk',on:'Ajustes',t:'Ajustes y exportar',r:'/admin/ajustes',n:'Quién entra y con qué rol, y la salida a Excel para la entidad que no tiene dónde alojar nada.',b:[['h','Ajustes'],['cols',[[['box','Personas y roles','Quién ve agregados y quién ve casos.'],['box','Entidad','Ministerio de Justicia']],[['box','Exportar','Los datos agregados, a Excel.'],['btn2','Descargar']]]]]}
 ];
 var P=[
-{n:'01',t:'Aplicación del ciudadano',p:'Cuatro pantallas. Lo que pasa dentro de la conversación se arma siempre con las mismas piezas: cada componente se diseña una vez y se usa en las doce historias.',
- nav:[['Cuatro pantallas',['La conversación','Hablar con Desi','Menú lateral','Ayuda']],['Componentes',['La base','Los mensajes','La tarjeta de acción','Las piezas pequeñas']]],
+{n:'01',t:'Aplicación del ciudadano',p:'Tres pantallas, para un enredo individual. Lo que pasa dentro de la conversación se arma siempre con las mismas piezas: cada componente se diseña una vez y se usa en las once historias. El enredo de comunidad queda aplazado.',
+ nav:[['Tres pantallas',['La conversación','Hablar con Desi','Menú lateral']],['Componentes',['La base','Los mensajes','La tarjeta de acción','Las piezas pequeñas']]],
  rows:[
- {k:'Las pantallas',t:'La conversación, hablar con Desi, el menú lateral y la ayuda',d:'La conversación sale dos veces: vacía y con un enredo andando. Debajo de cada pantalla, las piezas con las que se arma.',f:[
+ {k:'Las pantallas',t:'La conversación, hablar con Desi y el menú lateral',d:'La conversación sale dos veces: vacía y con un enredo andando. Debajo de cada pantalla, las piezas con las que se arma.',f:[
  {id:'C1',k:'ph',t:'La conversación, vacía',r:'/',n:'El inicio. Se arma con la barra de arriba, Desi, una tarjeta de acción para el aviso de datos, el texto de apoyo y el campo para escribir.',b:[['top3','Desi'],['vacio',[['orb','Desi'],['h','Cuéntame tu enredo']]],['act',['Antes de empezar','Te oriento con lo que me cuentes. No es asesoría jurídica. Tus datos se tratan como dice el aviso.'],['Acepto y empiezo','Leer el aviso']],['p','Si estás en peligro ahora, llama al 123.'],['cmp','Escribe tu enredo']]},
  {id:'C2',k:'ph',t:'La conversación, con un enredo',r:'/ · la misma pantalla',n:'Aquí pasa todo: mensaje va, mensaje viene. Se arma con la barra de arriba, los mensajes, las tarjetas de acción, «¿te sirvió?» y el campo para escribir.',b:[['top3','Desi'],['m','El vecino de arriba tiene la música a todo volumen otra vez'],['d','Tranqui, esto tiene salida.'],['plan',['Tu plan · le toca a la Inspección de Policía','Ley 1801 de 2016, art. 33.'],[['1','Ahora: llamar a la Policía','Llamar'],['2','Si se repite: ir a la Inspección','Ver']],'Desenredo te orienta. No es asesoría jurídica ni radica por ti.'],['fb'],['cmp','Escribe aquí']]},
  {id:'C3',k:'ph',t:'Hablar con Desi',r:'/ · con «Llamar», arriba a la derecha',n:'La misma conversación, en audio: va el audio de la persona y vuelve la respuesta de Desi como una pista. Se arma con la barra de arriba, Desi, la pista de audio, el botón de hablar y el de cerrar.',b:[['topm'],['vacio',[['orb','Desi'],['h','Te escucho']]],['pista','0:18',1],['voz','Toca para hablar']]},
- {id:'C12',k:'ph',pan:true,t:'Menú lateral',r:'las tres rayas, arriba a la izquierda',n:'Se abre desde cualquier pantalla. Se arma con un botón, las tarjetas de enredo y los enlaces.',b:[['h','Desenredo'],['btn','Enredo nuevo'],['sep'],['p','Mis enredos'],['box','Ruido del vecino','Enrutado · hoy'],['box','Arriendo','Con plan · 3 dic'],['box','El río del resguardo','De comunidad · 42'],['sep'],['lst',['Enredo de comunidad','Ayuda'],-1]]},
- {id:'C16',k:'ph',t:'Ayuda',r:'/ayuda',n:'Qué es, qué no hace y qué pasa con los datos. Se arma con la barra de arriba, títulos y texto.',b:[['top2','Ayuda'],['h','Qué hace Desenredo'],['p','Te orienta y te deja los pasos listos.'],['h','Qué no hace'],['p','No da asesoría jurídica, no envía por ti, no te representa, no hace seguimiento.'],['h','Tus datos'],['p','Qué guardamos y cómo borrarlos.']]}
+ {id:'C12',k:'ph',pan:true,t:'Menú lateral',r:'las tres rayas, arriba a la izquierda',n:'Se abre desde cualquier pantalla. Se arma con un botón y las tarjetas de enredo.',b:[['h','Desenredo'],['btn','Enredo nuevo'],['sep'],['p','Mis enredos'],['box','Ruido del vecino','Enrutado · hoy'],['box','Arriendo','Con plan · 3 dic']]}
  ]},
 
  {k:'Componentes · la base',t:'Lo que está en todas las pantallas',d:'Tres piezas que se ven siempre.',c:[
- {t:'Barra de arriba',u:'En las cuatro pantallas',n:'Tres variantes. Las tres rayas siempre abren el menú lateral. «Llamar» pasa a hablar con Desi.',b:[['p','En la conversación'],['top3','Desi'],['p','En una página'],['top2','Ayuda'],['p','Hablando con Desi'],['topm']]},
+ {t:'Barra de arriba',u:'En la conversación y al hablar con Desi',n:'Dos variantes. Las tres rayas siempre abren el menú lateral. «Llamar» pasa a hablar con Desi.',b:[['p','En la conversación'],['top3','Desi'],['p','Hablando con Desi'],['topm']]},
  {t:'Campo para escribir',u:'En la conversación',n:'Adjuntar, texto y audio. Cuatro estados. Solo el primero está en las historias: escribiendo, grabando y apagado son propuesta.',b:[['p','En reposo'],['cmp','Escribe tu enredo'],['p','Escribiendo'],['cmp2',['adjuntar','El vecino de arriba…','enviar']],['p','Grabando'],['cmp2',['cancelar','Grabando · 0:07','enviar']],['p','Apagado, antes de aceptar el aviso'],['cmp2',['adjuntar','Escribe tu enredo','audio'],'off']]},
  {t:'Desi',u:'En la conversación vacía y al hablar con Desi',n:'Desi es el logo del equipo, el nudo, tal cual. No hay mascota ni avatar: en el wireframe es un círculo y en el sistema de diseño ya es el símbolo.',b:[['vacio',[['orb','Desi'],['h','Cuéntame tu enredo']]]]}
  ]},
 
  {k:'Componentes · los mensajes',t:'Lo que va y lo que viene en la conversación',d:'Mensaje va, mensaje viene. O audio va, pista de audio viene: es la misma conversación.',c:[
- {t:'Mensaje de la persona',u:'En las doce historias',n:'A la derecha. Texto libre: la persona cuenta todo de una vez.',b:[['m','Son las dos de la mañana y el vecino de arriba tiene la música a todo volumen']]},
- {t:'Mensaje de Desi',u:'En las doce historias',n:'A la izquierda. Corto, de a una idea. Una sola pregunta por turno.',b:[['d','Tranqui, esto tiene salida.'],['d','¿En qué localidad vives?']]},
+ {t:'Mensaje de la persona',u:'En las once historias',n:'A la derecha. Texto libre: la persona cuenta todo de una vez.',b:[['m','Son las dos de la mañana y el vecino de arriba tiene la música a todo volumen']]},
+ {t:'Mensaje de Desi',u:'En las once historias',n:'A la izquierda. Corto, de a una idea. Una sola pregunta por turno.',b:[['d','Tranqui, esto tiene salida.'],['d','¿En qué localidad vives?']]},
  {t:'Nota de voz',u:'En la conversación y al hablar con Desi',n:'El audio que manda la persona. Se puede volver a oír.',b:[['aud','0:34']]},
  {t:'Respuesta en audio',u:'En la conversación y al hablar con Desi',n:'La respuesta de Desi como pista: reproducir, pausar y repetir. Lo que dice queda también escrito.',b:[['pista','0:18']]},
- {t:'Archivo',u:'En la historia 12',n:'El documento, la foto o el video que adjunta la persona.',b:[['adj','Pliego de peticiones.pdf']]},
- {t:'Aviso de que algo quedó hecho',u:'En las historias 4, 5 y 12',n:'Verde y con texto. Confirma lo que ya pasó: no pide nada.',b:[['ok','Listo. Este enredo quedó a tu nombre'],['ok','Llamaste al cuadrante']]},
+ {t:'Archivo',u:'Cuando la persona adjunta algo',n:'El documento, la foto o el video que adjunta la persona.',b:[['adj','Factura del agua.pdf']]},
+ {t:'Aviso de que algo quedó hecho',u:'En las historias 4 y 5',n:'Verde y con texto. Confirma lo que ya pasó: no pide nada.',b:[['ok','Listo. Este enredo quedó a tu nombre'],['ok','Llamaste al cuadrante']]},
  {t:'Desi está respondiendo',u:'Entre un mensaje y su respuesta',n:'Propuesta: no está en las historias. Hace falta mientras Desi arma la respuesta.',b:[['pen']]}
  ]},
 
- {k:'Componentes · la tarjeta de acción',t:'Las diez burbujas de Desi salen de una sola tarjeta',d:'Título, texto y hasta dos botones. Con cuatro variantes y una línea se dibujan las diez burbujas y el aviso de datos.',c:[
- {t:'La tarjeta base',u:'Aviso de datos, confirmar, canal en línea, petición lista, sin certeza, invitar o sumarse',n:'Título, texto y uno o dos botones: el principal y el secundario.',b:[['act',['Vas a llamar al cuadrante de tu barrio','Es un reporte, no una emergencia. La llamada sale desde tu celular.'],['Sí, llamar','Ahora no']]]},
+ {k:'Componentes · la tarjeta de acción',t:'Las nueve burbujas de Desi salen de una sola tarjeta',d:'Título, texto y hasta dos botones. Con cuatro variantes y una línea se dibujan las nueve burbujas y el aviso de datos.',c:[
+ {t:'La tarjeta base',u:'Aviso de datos, confirmar, canal en línea, petición lista y sin certeza',n:'Título, texto y uno o dos botones: el principal y el secundario.',b:[['act',['Vas a llamar al cuadrante de tu barrio','Es un reporte, no una emergencia. La llamada sale desde tu celular.'],['Sí, llamar','Ahora no']]]},
  {t:'De peligro',u:'Urgente',n:'Roja y con un solo botón. Va antes que todo y no pide ningún dato. Es el único rojo de la aplicación.',b:[['act',['Si estás en peligro ahora, llama al 123','No necesitas darme ningún dato. Cuando estés a salvo, escríbeme y seguimos.'],['Llamar al 123'],1]]},
  {t:'Con mapa',u:'Dónde queda',n:'La sede que le toca a la persona, con el mapa, el horario y qué llevar.',b:[['act',['Inspección de Policía · Engativá','Lun a vie, 7:00 a. m. a 4:00 p. m. Lleva la cédula y las fechas del ruido.'],['Cómo llegar','Llamar'],'map']]},
  {t:'Con pasos',u:'Plan',n:'A quién le toca, de dónde sale y hasta tres pasos, cada uno con su botón. Cierra con el texto de apoyo.',b:[['plan',['Tu plan · le toca a la Inspección de Policía','Ley 1801 de 2016, art. 33.'],[['1','Ahora: llamar a la Policía','Llamar'],['2','Si se repite: ir a la Inspección','Ver'],['3','Hablar con el vecino, con un conciliador','Ver']],'Desenredo te orienta. No es asesoría jurídica ni radica por ti.']]},
@@ -369,17 +368,16 @@ var P=[
  {t:'«¿Te sirvió?»',u:'Debajo de cada respuesta, menos la urgente',n:'Una línea con dos respuestas. No es tarjeta.',b:[['fb']]}
  ]},
 
- {k:'De la burbuja al componente',a:'burbujas',t:'De cuál tarjeta sale cada burbuja',d:'Las que más se necesitan son el plan y «dónde queda»: diez y siete de las doce historias.',tab:{cols:['Burbuja','Sale de','Botones','Historias que la necesitan'],rows:[
+ {k:'De la burbuja al componente',a:'burbujas',t:'De cuál tarjeta sale cada burbuja',d:'Las que más se necesitan son el plan y «dónde queda»: nueve y siete de las once historias.',tab:{cols:['Burbuja','Sale de','Botones','Historias que la necesitan'],rows:[
   ['Aviso de datos','La tarjeta base','Acepto y empiezo · Leer el aviso','Todas, al empezar'],
-  ['Urgente','La tarjeta de peligro','Llamar al 123','1 de 12; va antes que todo'],
-  ['Pregunta con opciones','La tarjeta con opciones','Las respuestas, hasta cinco','3 de 12'],
-  ['Plan','La tarjeta con pasos','Uno por paso: Ver, Llamar o Abrir','10 de 12'],
-  ['Dónde queda','La tarjeta con mapa','Cómo llegar · Llamar','7 de 12'],
-  ['Canal en línea','La tarjeta base','Abrir el canal','2 de 12'],
-  ['Petición lista','La tarjeta base','Abrir en mi correo · Copiar','4 de 12'],
-  ['Confirmar','La tarjeta base','Sí · Ahora no','5 de 12'],
-  ['Sin certeza','La tarjeta base','Ver dónde queda','1 de 12'],
-  ['Invitar o sumarse','La tarjeta base','Compartir · Copiar, o Sumarme · Ahora no','1 de 12'],
+  ['Urgente','La tarjeta de peligro','Llamar al 123','1 de 11; va antes que todo'],
+  ['Pregunta con opciones','La tarjeta con opciones','Las respuestas, hasta cinco','2 de 11'],
+  ['Plan','La tarjeta con pasos','Uno por paso: Ver, Llamar o Abrir','9 de 11'],
+  ['Dónde queda','La tarjeta con mapa','Cómo llegar · Llamar','7 de 11'],
+  ['Canal en línea','La tarjeta base','Abrir el canal','2 de 11'],
+  ['Petición lista','La tarjeta base','Abrir en mi correo · Copiar','3 de 11'],
+  ['Confirmar','La tarjeta base','Sí · Ahora no','4 de 11'],
+  ['Sin certeza','La tarjeta base','Ver dónde queda','1 de 11'],
   ['¿Te sirvió?','Una línea, sin tarjeta','Sí · No','Todas, menos la urgente']
  ]}},
 
@@ -387,7 +385,7 @@ var P=[
  {t:'Botones',u:'En todas las tarjetas',n:'Tres: principal, secundario y de peligro. El de peligro solo va en lo urgente.',b:[['btn','Sí, llamar'],['btn2','Ahora no'],['btnr','Llamar al 123']]},
  {t:'Paso del plan',u:'Dentro de la tarjeta con pasos',n:'Número, qué hacer y su botón: Ver, Llamar o Abrir. Hay pasos sin botón.',b:[['step','1','Ahora: llamar a la Policía','Llamar'],['step','2','Tener la lista de lo que debes']]},
  {t:'Mapa con la sede',u:'Dentro de la tarjeta con mapa',n:'El punto de la sede que le toca a la persona.',b:[['map']]},
- {t:'Tarjeta de enredo y enlaces',u:'En el menú lateral',n:'Un enredo de la persona: su nombre, en qué va y cuándo. Al tocarla se abre su conversación. Debajo, los enlaces del menú.',b:[['box','Ruido del vecino','Enrutado · hoy'],['box','El río del resguardo','De comunidad · 42'],['lst',['Enredo de comunidad','Ayuda'],-1]]},
+ {t:'Tarjeta de enredo',u:'En el menú lateral',n:'Un enredo de la persona: su nombre, en qué va y cuándo. Al tocarla se abre su conversación.',b:[['box','Ruido del vecino','Enrutado · hoy'],['box','Arriendo','Con plan · 3 dic']]},
  {t:'Botón de hablar y de cerrar',u:'Al hablar con Desi',n:'El micrófono grande para hablar y la equis para volver al chat.',b:[['voz','Toca para hablar']]},
  {t:'Texto de apoyo',u:'En la conversación vacía y al final del plan',n:'Letra pequeña para lo que siempre debe estar a la vista.',b:[['p','Si estás en peligro ahora, llama al 123.'],['p','Desenredo te orienta. No es asesoría jurídica ni radica por ti.']]}
  ]}

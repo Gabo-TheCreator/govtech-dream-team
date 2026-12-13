@@ -1,5 +1,7 @@
 # Los doce enredos se responden con cuatro pantallas y diez burbujas
 
+> **Alcance vigente (domingo 13 de diciembre, 7:38 a. m., decisión de producto).** La aplicación del ciudadano queda en **tres pantallas** (la conversación, hablar con Desi y el menú lateral): sale la ayuda. El foco es el **enredo individual**; el de comunidad queda **aplazado** y no entra en esta entrega. Las burbujas bajan a **nueve** (sale «invitar o sumarse»). **Desi es el logo**, sin mascota ni avatar. Donde este documento diga cuatro pantallas, diez burbujas o comunidad, manda esta nota; los mapas ya están al día.
+
 **Estado: Propuesta de producto.** Domingo 13 de diciembre de 2026, 12:11 a. m. Gabriel, sobre los [doce enredos de punta a punta](../casisticas/doce-enredos-de-punta-a-punta.md) de Juan Felipe y el [mapa de pantallas](mapa-de-pantallas.html). Falta que el equipo la confirme.
 
 ## Lo que hay que saber
