@@ -1,5 +1,5 @@
 // paridad.test.mjs — desi-local.js (Desi empaquetado para el navegador) responde lo mismo
-// que el servicio de Node en los 60 casos del banco. node --test frontend/desi-local/paridad.test.mjsparidad.test.mjs
+// que el servicio de Node en los 60 casos del banco. node --test frontend/desi-local/paridad.test.mjs
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
