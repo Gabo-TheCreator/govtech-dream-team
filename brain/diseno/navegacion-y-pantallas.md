@@ -13,7 +13,7 @@ Reportado → Aclarado con Desi → Con plan → **Enrutado**.
 - **Solo enrutamos.** Desenredo no hace seguimiento ni acompañamiento del proceso con la entidad. (Decisión de producto de la sesión del sábado en la noche; ver «Lo que choca con el repo», abajo.)
 - **La conversación queda abierta.** Nada de «caso cerrado»: la persona puede volver a ese mismo chat, pedir más información o contar qué pasó, y Desi sigue con el contexto que ya tiene.
 - **Se guarda solo.** El enredo nace con el primer mensaje; no hay botón de guardar ni pantalla de consultar.
-- **Conocer a la persona, en el chat.** (Decisión del domingo 13, 12:27 a. m.) No hay formulario. Desi arma la ficha con lo que la persona cuenta. El único dato que puede hacer falta es la cédula, para dejar el enredo a nombre de alguien. Cómo y cuándo se pide está en [«La cédula»](#la-cédula-anónimo-por-defecto-a-su-nombre-si-quiere), abajo.
+- **Conocer a la persona, en el chat.** (Decisión del domingo 13, 12:27 a. m.) No hay formulario. Desi arma la ficha con lo que la persona cuenta. El único dato que puede hacer falta es la cédula, para dejar el enredo a nombre de alguien. Cómo y cuándo se pide está en [«La cédula»](#la-cédula-y-el-aviso-de-datos), abajo.
 - **Confirmar antes de actuar.** Toda acción con efecto en el mundo que no se puede deshacer, como llamar o enviar, se confirma con un botón, en el chat y en la conversación hablada.
 - **Urgente** es una burbuja en la conversación; puede aparecer en cualquier momento y va antes que todo.
 - **Sin certeza:** Desi no adivina, remite a una persona.
@@ -37,10 +37,10 @@ El mapa la muestra así: las cuatro pantallas, las **doce historias de usuario, 
 
 | Paso | # | Momento | Qué pasa | HU |
 |---|---|---|---|---|
-| 0 | C1 | Llega: la conversación, vacía | Desi, «Cuéntame tu enredo» y el campo de texto con audio y adjuntar. Con el primer mensaje el enredo se crea y se guarda solo | P1 |
+| 0 | C1 | Llega: la conversación, vacía | Desi saluda con el aviso de datos y la persona acepta con un toque; ahí se activa el campo de texto con audio y adjuntar. Con el primer mensaje el enredo se crea y se guarda solo | P1 |
 | 1 | C2 | Cuenta su enredo | Desi baja el tono y pregunta una cosa a la vez, solo lo que falta. Recibe texto, audio, imagen, video o ubicación | P1 |
 | 2 | C5 | Recibe el plan, como burbuja | A quién le toca, de dónde sale y los pasos, cada uno con su botón. Debajo, la línea «¿Te sirvió?» | P2 |
-| 3 | C25 | Si quiere, lo deja a su nombre | Después del plan, Desi ofrece una vez dejar el enredo a su nombre con la cédula. Puede decir «ahora no». Si ya la dio en el relato, no la pregunta | |
+| 3 | C25 | Desi le pide la cédula | Conversando y después del plan, para dejar el enredo a su nombre. Si ya la dio en el relato, no la pregunta. En lo urgente no se pide | |
 | 4 | C17 | Da el paso: confirma antes de llamar | Burbuja de confirmación antes de llamar o enviar: «Sí, llamar» o «Ahora no» | |
 | 5 | C6 | Ve dónde queda la Inspección | La sede que le toca por localidad, con mapa, horario y qué llevar | P3 |
 | 6 | C10 | Vuelve a la misma conversación | Ya quedó enrutado, pero puede volver, pedir más información o contar qué pasó; Desi sigue con el contexto | |
@@ -160,21 +160,32 @@ Un conector para quien ya usa un asistente. No tiene pantallas propias: son cinc
 - **Gobierno:** G2, G3 y G4.
 - **WhatsApp:** W1 a W5, la misma conversación hasta confirmar la acción.
 
-## La cédula: anónimo por defecto, a su nombre si quiere
+## La cédula y el aviso de datos
 
-**Propuesta de producto** del domingo 13 de diciembre, 12:35 a. m., para cuadrar la decisión de la cédula con la [guía de habeas data](../../docs/2026-12-13-habeas-data-paso-a-paso.md). Falta que la confirmen el equipo y el abogado.
+### La cédula · decisión de producto (domingo 13 de diciembre, 12:43 a. m.)
 
-- **Para orientar no se pide nada.** Ni cédula, ni nombre, ni celular. Es lo que piden la guía y la regla de Desi, y deja en pie la frase para el jurado: «no sabemos quién eres».
-- **Sin cédula, el enredo existe igual.** Tiene su número de desenredo y queda en ese celular. No queda a nombre de nadie, pero sí cuenta para el mapa del gobierno, que no necesita saber quién es la persona.
-- **Después del plan, Desi la ofrece una vez:** «¿Dejo este enredo a tu nombre? Solo necesito tu cédula». La persona puede decir «ahora no». Si ya la dio en el relato, Desi no la pregunta.
-- **Nunca en lo urgente ni en enredos de violencia.** Ahí Desi no la ofrece. Es el riesgo que señala la guía: atar a una cédula el relato de una víctima.
-- **Solo es necesaria donde el paso la exige:** para la petición lista, que va firmada (por verificar con el abogado); para crear un enredo de comunidad o sumarse; y para volver al enredo desde otro celular, junto con el número de desenredo.
+Gabriel y Juan Felipe. Reemplaza la propuesta de las 12:35 a. m. Falta que la confirmen ingeniería y el abogado.
+
+- **Lo urgente va por la vía rápida y queda 100 % anónimo.** Desi no pide nada: muestra el 123 y ya. Solo después, y si la persona quiere, el enredo se asocia a su cédula (historia 1, paso 3).
+- **Al resto, Desi le pide la cédula,** para dejar el enredo a nombre de alguien (C25). La pide conversando y después de orientar, para no frenar la respuesta. Si ya venía en el relato, no la pregunta.
+- **La petición no tiene que llevar la cédula.** Pedirla no puede entorpecer el proceso.
 - **La cédula nunca se ve en la aplicación del gobierno.**
+- **Lectura de producto, por confirmar:** en el mapa «urgente» es todo enredo con riesgo o violencia, también cuando la persona ya está a salvo (historias 1 y 2). Es el riesgo que señala la [guía de habeas data](../../docs/2026-12-13-habeas-data-paso-a-paso.md): atar a una cédula el relato de una víctima.
+
+### El aviso de datos · recomendación de producto, por confirmar
+
+- **Desi saluda con el aviso dentro de la conversación y la persona acepta con un toque** (C1). Sin ventana aparte y sin pantalla previa. Al aceptar se activa el campo de texto.
+- **«Si sigues usando el servicio, aceptas» no se recomienda.** La guía del equipo lo dice con la norma leída: la autorización debe ser previa, expresa e informada, por un medio que se pueda consultar después, y el silencio nunca vale (Ley 1581, arts. 3 y 9; Decreto 1377, art. 7). Un toque en «Acepto» deja esa prueba; seguir escribiendo, no.
+- **El 123 se ve desde antes de aceptar.** Nadie en peligro tiene que aceptar nada para ver a quién llamar.
+- **Lo sensible se autoriza en el momento, también en la conversación.** Si la persona cuenta algo de salud o de violencia, Desi le pide ese permiso ahí, como dice el paso 4 de la guía. Si dice que no, igual se le da la puerta. Así no hace falta una segunda casilla al inicio.
+- **Diferencia con la guía:** la guía pide una pantalla de aviso antes del chat, con dos casillas sin marcar. Aquí es un mensaje de Desi con un botón. Que eso sea suficiente lo confirma el abogado.
+- Con la cédula en el flujo, el texto del aviso tiene que decir para qué se pide.
 
 ## Por decidir
 
 - **Cómo vuelve la persona a sus enredos en otro celular.** Con la cédula y el número de desenredo, como dicen los [Acuerdos](../../docs/2026-12-12-acuerdos-identidad-y-datos.md). La cédula sola no basta: quien la conozca vería el enredo.
-- **Confirmar la propuesta de la cédula** (arriba): opcional, después del plan y nunca en lo urgente ni en violencia. Y el texto de autorización que va antes del primer mensaje: la guía pide dos casillas sin marcar; el mapa trae una sola línea.
+- **Confirmar el aviso de datos:** un mensaje de Desi con un botón, dentro de la conversación, en vez de la pantalla con dos casillas que pide la guía.
+- **Confirmar qué cuenta como urgente para quedar anónimo:** el mapa incluye todo enredo con riesgo o violencia, también cuando la persona ya está a salvo.
 - **«¿Te sirvió?» en una línea,** o los tres botones fijos debajo de cada respuesta que trae el [flujo en dos vías](../../docs/2026-12-12-flujo-comunicacion-dos-vias.md). El mapa trae la línea.
 - **Llamar al 123 sin segunda confirmación.** En lo urgente, el botón rojo abre el marcador de una vez. Las demás llamadas y los envíos sí se confirman.
 - **Mascota y símbolo.** El cóndor y el nudo: cuál va dónde.
@@ -188,7 +199,7 @@ La decisión «solo enrutamos, sin seguimiento» cambia cosas que hoy están esc
 | [brain/01, decisión 4](../01-decisiones.md) y [brain/02](../02-solucion-tecnica.md) | Cuatro capas; la cuarta es el seguimiento | Quedarían tres capas: a quién le toca, dónde queda y la petición lista |
 | [Historias de usuario, HU-04](../05-historias-usuario.md) | Consultar el siguiente paso y el seguimiento (P5) | Pasa a ser «vuelve a la misma conversación»: sin seguimiento del trámite, pero con el chat abierto |
 | [Acuerdos de identidad](../../docs/2026-12-12-acuerdos-identidad-y-datos.md) | Correo de Desenredo en copia para capturar la respuesta de la entidad; consulta con cédula y número de desenredo | Ya no haría falta leer respuestas, y no hay pantalla de consultar |
-| [Guía de habeas data](../../docs/2026-12-13-habeas-data-paso-a-paso.md) | Para la demo: orientar sin pedir cédula, nombre ni celular, y no guardar el relato | La propuesta de «La cédula» las cuadra: para orientar no se pide nada; la cédula es opcional y va después. Queda una diferencia: aquí la conversación se guarda en el celular de la persona |
+| [Guía de habeas data](../../docs/2026-12-13-habeas-data-paso-a-paso.md) | Para la demo: orientar sin pedir cédula, nombre ni celular, y no guardar el relato | Sigue la diferencia. Decisión de producto: lo urgente queda anónimo y al resto Desi le pide la cédula, después de orientar. Y la conversación queda guardada. Falta que lo vea el abogado |
 | [brain/06, taxonomía](../06-taxonomia-y-ruteo.md) | No pedir nombre, fecha de nacimiento ni cédula para orientar | Se respeta: la cédula se pide después del plan, nunca para orientar |
 | [Consenso, alcance de la demo](../../docs/2026-12-12-consenso-final.md) | Casos de comunidad en el roadmap | Aquí la historia 12 está diseñada; falta decidir si se construye para la demo |
 
