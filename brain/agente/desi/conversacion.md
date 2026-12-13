@@ -58,7 +58,7 @@ Mensaje 2: número de desenredo + petición lista para que la envíe ella
 
 ## Plantillas
 
-Las llaves `{…}` las llena el sistema con la decisión de la tabla de rutas. Solo `{resumen}` y el cuerpo de la petición los escribe Gemini ([prompts/redactor.md](prompts/redactor.md)). Si lo que escribe Gemini no pasa el [validador](desenredo_agent/salida.py), `{resumen}` se reemplaza por «Esto es lo que le recomiendo.»
+Las llaves `{…}` las llena el sistema con la decisión de la tabla de rutas. Solo `{resumen}` y el cuerpo de la petición los escribe el modelo ([prompt del redactor](ejemplo/prompt-redactor.es-CO.md)). Si lo que escribe el modelo no pasa el [validador](ejemplo/guardia-salida.mjs), `{resumen}` se reemplaza por «Esto es lo que te recomiendo.»
 
 ### Mensaje 1, primera vez
 
@@ -96,7 +96,7 @@ Para dejarte lista la petición y hacerle seguimiento, envíame:
 
 ### Mensaje 1, persona que ya usó Desenredo
 
-La cédula ya la escribió en este WhatsApp; se busca por su huella (HMAC) y nunca se muestra completa ([acuerdos de identidad](../docs/2026-12-12-acuerdos-identidad-y-datos.md)).
+La cédula ya la escribió en este WhatsApp; se busca por su huella (HMAC) y nunca se muestra completa ([acuerdos de identidad](../../../docs/2026-12-12-acuerdos-identidad-y-datos.md)).
 
 ```text
 {resumen}
@@ -122,7 +122,7 @@ Si la persona no tiene correo: «Te dejo la petición adjunta. Puedes imprimirla
 
 ### Urgente (P0)
 
-Un solo mensaje. No pide datos, no espera a Gemini ni a Croma ([riesgo.py](desenredo_agent/riesgo.py) lo decide sin red).
+Un solo mensaje. No pide datos, no espera al modelo ni a Croma ([riesgo.mjs](ejemplo/riesgo.mjs) lo decide sin red).
 
 ```text
 Si tú o alguien está en peligro ahora, llama al 123.
@@ -199,4 +199,4 @@ No te entendí bien el audio. ¿Me lo escribes o lo grabas otra vez más despaci
 
 ---
 
-Related: [Arquitectura del agente](README.md) · [Guardrails](guardrails.md) · [Acuerdos de identidad](../docs/2026-12-12-acuerdos-identidad-y-datos.md) · [Sistema de diseño](../brain/diseno/sistema/README.md)
+Related: [Base del agente Desi](README.md) · [Guardrails](guardrails.md) · [Acuerdos de identidad](../../../docs/2026-12-12-acuerdos-identidad-y-datos.md) · [Sistema de diseño](../../diseno/sistema/README.md)

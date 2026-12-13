@@ -126,7 +126,7 @@ Lo que la demo necesita y para cuándo. El reparto y la forma de construirlo son
 - [Jueces del track](docs/jueces-del-track.md)
 - [Fuentes de datos (Croma y datos abiertos)](docs/fuentes-de-datos-croma.md)
 - [Autorización de datos personales (Ley 1581)](docs/autorizacion-datos-personales.md)
-- [Arquitectura del agente: guardrails, cómo le habla a la persona, modelo y evaluación](agent/README.md)
+- [Agente Desi: arquitectura, guardrails, seguridad, tono y evaluación](brain/agente/desi/README.md)
 - [Índice de todos los documentos](docs/README.md)
 
 ## Entrega

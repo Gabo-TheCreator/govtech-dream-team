@@ -1,6 +1,6 @@
 # ADR-001 — Modelo del agente Desi: GPT-6 Luna vía Responses API
 
-- **Estado:** Decidido (para la base del agente; la conexión real la cierra Freddy)
+- **Estado:** Decidido. Confirmado por Freddy el 12-dic, 8:45 p. m. (hay clave de OpenAI). Adaptador real: [`../ejemplo/openai-adapter.mjs`](../ejemplo/openai-adapter.mjs). Respaldo: [ADR-002 Gemini](ADR-002-modelo-gemini.md).
 - **Fecha:** 2026-12-12
 - **Ámbito:** Backend de orientación de Desenredo (agente «Desi»). No afecta producción hoy: no hay backend live en el repo; esto es contrato + referencia.
 - **Fuente del modelo:** <https://developers.openai.com/api/docs/models/gpt-6-luna> (consultada 2026-12-12).

@@ -184,3 +184,6 @@ test("negativo: una salida con origen OSM NO pasa (control del validador de GATE
   // debe fallar el enum del schema
   assert.notEqual(errs(malo, schemaRespuesta).length, 0, "el schema debe rechazar origen OSM");
 });
+import "../eval/casos.test.mjs"; // 60 casos del banco + variantes + guardia de salida
+import "./gemini-adapter.test.mjs"; // adaptador Gemini con fetch falso
+import "./openai-adapter.test.mjs"; // adaptador GPT-6 Luna con fetch falso

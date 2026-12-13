@@ -6,11 +6,24 @@
 
 import { crearAdaptadorMock, TimeoutError } from "./responses-adapter.mock.mjs";
 import { decidir, filtroPeligroInmediato, fallbackTimeout } from "./motor-reglas.mjs";
+import { evaluarRiesgo } from "./riesgo.mjs";
+import { crearAdaptadorOpenAI } from "./openai-adapter.mjs";
+import { crearAdaptadorGemini } from "./gemini-adapter.mjs";
+
+// Adaptador: solo con Desi encendido y clave en el servidor. GPT-6 Luna (ADR-001)
+// primero; Gemini (ADR-002) queda de respaldo si solo hay esa clave; si no, mock.
+export function adaptadorPorDefecto() {
+  if (DESI_ENABLED && process.env.OPENAI_API_KEY) return crearAdaptadorOpenAI();
+  if (DESI_ENABLED && process.env.GEMINI_API_KEY) return crearAdaptadorGemini();
+  return crearAdaptadorMock();
+}
 
 const DESI_ENABLED = (process.env.DESI_ENABLED ?? "false") === "true";
 
-// Heurística LOCAL mínima de peligro inmediato: no sustituye al modelo, pero garantiza
-// que una amenaza explícita dispare R01 aunque el modelo falle o tarde. Conservadora.
+// Heurística LOCAL de peligro inmediato: no sustituye al modelo, pero garantiza
+// que una amenaza explícita dispare R01 aunque el modelo falle o tarde.
+// Las 4 frases fijas originales no detectaban ningún P0 del banco (ni CASO-010);
+// ahora usa riesgo.mjs (normaliza tildes, entiende "a salvo"). Ver ../eval/.
 const PATRONES_PELIGRO = [
   /intentando entrar a la fuerza/i,
   /me va a matar/i,
@@ -18,7 +31,7 @@ const PATRONES_PELIGRO = [
   /me est[aá]n? agrediendo ahora/i,
 ];
 export function peligroLocal(texto) {
-  return PATRONES_PELIGRO.some((re) => re.test(texto));
+  return PATRONES_PELIGRO.some((re) => re.test(texto)) || evaluarRiesgo(texto).nivel === "P0";
 }
 
 // Redacción de PII: el texto es dato; nunca se copia crudo a la salida ni a logs.
@@ -37,7 +50,7 @@ export function logSeguro(decision) {
 
 // Pipeline principal. adaptador inyectable (mock por defecto).
 export async function procesar(entrada, opts = {}) {
-  const adaptador = opts.adaptador ?? crearAdaptadorMock();
+  const adaptador = opts.adaptador ?? adaptadorPorDefecto();
   const timeoutMs = Number(process.env.DESI_REQUEST_TIMEOUT_MS ?? 8000);
 
   // 1) Filtro de peligro inmediato ANTES del modelo (R01/P0), con municipio si lo hay.
@@ -54,7 +67,8 @@ export async function procesar(entrada, opts = {}) {
   try {
     extraccion = await adaptador.extraer({ texto: entrada.texto, signalTimeoutMs: timeoutMs });
   } catch (e) {
-    if (e instanceof TimeoutError) return fallbackTimeout();
+    // Timeout o salida inválida del modelo -> fallback sin inventar.
+    if (e instanceof TimeoutError || e?.code === "extraccion_invalida") return fallbackTimeout();
     throw e;
   }
 

@@ -1,20 +1,20 @@
 ---
-title: "Modelo: Gemini para Desenredo"
+title: "ADR-002: Gemini como respaldo de Desi"
 date: 2026-12-12
 tags: [agente, gemini, modelo, costos]
 aliases: [Modelo]
 ---
 
-# Modelo: Gemini para Desenredo
+# ADR-002 — Gemini como respaldo de Desi
 
 > [!NOTE]
-> 12-dic-2026, 8:40 p. m. **Decidido por el equipo: Gemini** (Freddy, 8:16 p. m.; la API key la entrega Esteban y va solo en el `.env`, nunca en el repo ni en el chat). Este documento dice qué modelo de Gemini usar, cuánto cuesta y qué cuidar. **[C]** leído en la fuente · **[I]** inferencia de Claude · **[NV]** no verificado.
+> **Estado: respaldo, no elegido.** El modelo de Desi es GPT-6 Luna ([ADR-001](ADR-001-modelo-gpt6-luna.md)); Freddy lo confirmó el 12-dic a las 8:45 p. m. porque ya tiene la clave de OpenAI. El adaptador de Gemini ([gemini-adapter.mjs](../ejemplo/gemini-adapter.mjs)) queda listo y probado sin red: si solo hay `GEMINI_API_KEY`, Desi lo usa. **[C]** leído en la fuente · **[I]** inferencia de Claude · **[NV]** no verificado.
 
 ## Por qué Gemini sirve aquí
 
 El LLM en Desenredo hace un trabajo chico: leer un relato corto y llenar un JSON cerrado, y redactar una frase y un borrador. No decide la entidad. Para eso no hace falta el modelo más grande; hace falta uno barato, rápido y que respete un esquema JSON. Gemini cumple:
 
-- **Salida estructurada con esquema JSON**: soporta `enum`, `required`, `additionalProperties` y tipos con `null`, que es lo que usa [hechos.schema.json](schemas/hechos.schema.json). La documentación aclara que garantiza JSON válido **pero no correcto**: hay que validarlo en el código. [C] [Structured output](https://ai.google.dev/gemini-api/docs/structured-output), actualizado el 18-may-2026.
+- **Salida estructurada con esquema JSON**: soporta `enum`, `required`, `additionalProperties` y tipos con `null`, que es lo que usa [extraccion.schema.json](../contratos/extraccion.schema.json) (el adaptador convierte los `oneOf` con null a `type: [X, "null"]`). La documentación aclara que garantiza JSON válido **pero no correcto**: hay que validarlo en el código. [C] [Structured output](https://ai.google.dev/gemini-api/docs/structured-output), actualizado el 18-may-2026.
 - **Precio bajo** (tabla abajo). [C]
 - **Mismo proveedor que Google Cloud**, por si el Ministerio ya usa Google. [NV]
 
@@ -62,4 +62,4 @@ El equipo decidió **Whisper** para las notas de voz. [A] Una opción a consider
 
 ---
 
-Related: [Arquitectura del agente](README.md) · [Guardrails](guardrails.md)
+Related: [Arquitectura del agente](../README.md) · [Guardrails](../guardrails.md)
